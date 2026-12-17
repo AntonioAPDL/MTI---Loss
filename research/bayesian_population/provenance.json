@@ -1,0 +1,20 @@
+{
+  "successor_base": "00abac6d46cbd809d3f3a461167c74785f5d095d",
+  "reference_commit": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+  "reference": "https://github.com/AntonioAPDL/RQR-GIBBS",
+  "source_hashes": {
+    "application/R/rqr_dpm_fit.R": "677d7586909479017526f11268501f19b5cb054f238f62bf0562110b1d7f7e02",
+    "application/R/rqr_dp_fit.R": "51798e320c7afe08e2be6539523ecd32403b9cbe89eb0f27ff81e23d63543874",
+    "application/R/rqr_dp_draws.R": "7b1401040412f9512ae27a403c980f32289a03e653c20593337a90e2730371e1",
+    "application/R/mti_api_compatibility.R": "b1d728a8c1caccf0c4e0c4d8615727640ff1be1902ac652383b9731ff0f77fe5",
+    "application/R/rqr_tcsp_hybrid_bayes.R": "2e363e9cd892e85e95c767ef8399b572506ea11dd697e46b931165fd9063ffab",
+    "application/man/rqr_dpm_uq.Rd": "90bddbcc2a5d2966e4d7bd7b9bf3fc7d44301d979d4e41009c141cb1296706b0",
+    "application/man/mpi_mti_api.Rd": "586fe9e211666e15dac8239bf786b1a877dee651c82beefa79edba3c50eb24cf",
+    "application/tests/testthat/test-rqr-bayes-uq-dpm.R": "861c855dcb3064e80a278267bbc5d036277ce284d806fa8b48300247138207d6",
+    "application/LICENSE": "90a30467f9f5c9d7245c7a37c69d95b89b70f1be7c99bf7f0fde37cc86f50768",
+    "application/DESCRIPTION": "6ecff66cd168e583c126a85eb06dc16b54d2239b28406f77d679f60e4a367b4d"
+  },
+  "license": "MIT; copyright Antonio De Leon (2026)",
+  "protected_asset_map_sha256": "fbf889003cfa3b2ec9cbca40f6a2d18339bda1e8dbc1e0c52275612e6dcb0618",
+  "note": "Remote baseline preserves Overleaf build.sh mode change; all frozen bytes pass. Prior Stage17 proofs remain internally reviewed, not externally certified."
+}
