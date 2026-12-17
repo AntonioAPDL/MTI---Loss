@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,graphicx,natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage[breaklinks,hidelinks]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Retained-mean constraints: Supplement}
+\fancyfoot[C]{S\thepage}
+\setlength{\parindent}{1.4em}\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}\linespread{1.06}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplement to \emph{Short intervals with a constraint on the retained mean}}
+\author{}\date{Working paper \quad 17 December 2026}
+\begin{document}
+\maketitle
+\noindent This supplement gives the full contact-inference and joint-protection
+proofs, consolidated fixed-shift geometry and computation, population laws,
+the frozen policy, and numerical tables. It uses $c$ for retained mass,
+$\delta$ for signed displacement in measurement units, and $\eta$ for
+a nonnegative allowance in population SD units. The exact-contact result
+requires finite fourth moment and local smoothness; the distribution-free
+protection result requires only iid continuity and finite positive variance.
+The proofs and deterministic checks are distinct from the closed empirical
+evaluation. No additional stochastic experiment accompanies this revision.
+\tableofcontents
+\input{supp-contact}
+\input{supp-rank}
+\input{supp-legacy}
+\input{supp-laws}
+\input{supp-policy}
+\section{Reproduction and scope}
+The frozen protocol, implementations, scored summaries and shard ledger
+remain under \texttt{run16/}. The supplied replication archive and separate
+prediction archive preserve the paired matrices and saved shards. The
+saved-prediction release check verified all 39 cells, 2,280 shard hashes,
+48,000 functional and 180,000 protection datasets, 2,252,258 prediction
+rows and zero recorded fitting errors. No historical replicate is pooled
+with this evaluation. The original local freeze is not public preregistration.
+
+\texttt{revision/contact\_check.py} checks the population contact equations,
+reflection and curvature at high precision. \texttt{revision/rank\_check.py}
+uses independent exact sums and a beta/binomial implementation to check
+the rank constants and sign-path calculation. These scripts are deterministic;
+neither proves the asymptotic empirical-process result by numerical experiment.
+\texttt{revision/verify\_and\_build.py} traces the numerical displays to
+the unchanged summaries and builds the inventory display. Its optional raw
+directory argument verifies the original inventory byte digests before
+recomputing the four displayed selections and unrestricted comparators.
+Without it the script uses the saved small derived table. The complete
+recorded inventory grid remains in \texttt{inventory/grain\_sensitivity.csv}.
+
+Main and supplementary PDFs build with \texttt{bash build.sh}; neither
+requires production fitting. The existing audited saved-output checks used
+Python 3.11 and GCC 8.5 with the pinned package versions, whereas the
+original production report used Python 3.12 and GCC 14.2. No equality of
+new stochastic streams across compilers is claimed. No new production
+invocation is needed to verify the manuscript.
+\input{references}
+\end{document}

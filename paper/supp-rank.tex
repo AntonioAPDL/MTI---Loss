@@ -1,0 +1,147 @@
+\section{Joint protection for finite intervals}\label{supp:rank}
+Let $F$ be any continuous law with mean zero and variance one; this
+standardization is for proof only. The procedure need not know the mean
+or variance. A gap in the support is allowed. Its integrated quantile
+$H(t)=\int_0^t Q(v)\,dv$ is continuous on $[0,1]$ even if $Q$ jumps.
+Define
+\[
+ a=\frac{\eta^2}{1+\eta^2},\qquad
+ g(t)=\frac{\eta^2(1-t)^2}{t},\qquad
+ B_j(t)=\Pr\{\operatorname{Bin}(n,t)\le j\}.
+\]
+
+\subsection{Sufficiency and tail thresholds}
+First, for an event of probability $p>0$ and retained mean $m$,
+the omitted mean is $-pm/(1-p)$. The between-group contribution to
+variance is $pm^2/(1-p)$, so
+$|m|\le\sqrt{(1-p)/p}$, with the $p=1$ case interpreted directly.
+Thus a mean failure after excluding mass $t$ requires $t>a$.
+
+Let $r$ be the infimum of $t\in[0,1)$ for which the lower
+$(1-t)$-quantile slice has mean below $-\eta$; let $l$ be the
+analogous lower-tail exclusion threshold for an upper slice with mean
+above $\eta$. Set a threshold to one if its failure set is empty.
+These one-sided means are monotone in $t$, continuous for $t<1$,
+and equal zero at $t=0$. Hence $r,l\ge a$. If $r<1$, continuity
+gives upper-tail first moment $\eta(1-r)$ at the threshold; if $l<1$,
+the lower-tail first moment is $-\eta(1-l)$. Equality need not itself
+be a failure. This definition treats equality, impossible failures,
+and quantile gaps without assuming a positive density.
+
+When $r+l<1$, the critical upper and lower tails are disjoint.
+Cauchy--Schwarz applied separately to their first moments and then
+summed gives
+\[
+ 1=\E X^2\ \ge\ \frac{\eta^2(1-r)^2}{r}
+                   +\frac{\eta^2(1-l)^2}{l}=g(r)+g(l).
+\]
+Suppose $a<s\le b$, $s+b\le1$ and $g(s)+g(b)>1$.
+Since $g$ decreases on $(0,1)$, either $r,l\ge s$, or the smaller
+threshold is below $s$ and the larger is above $b$. Indeed, in the
+second case disjoint tails with larger threshold at most $b$ would
+contradict the last inequality; overlapping tails give a larger
+threshold at least $1-\min(r,l)>1-s\ge b$.
+
+Let a data-based closed interval $I$ contain
+$H_m=[X_{(m+1)},X_{(n-m)}]$ almost surely. If its mean is below
+$-\eta$, adding all observations in the population below its lower
+endpoint can only decrease its mean. Its upper one-sided truncation
+therefore also fails. Its upper cutoff must lie below the critical
+upper-tail threshold, which implies at most $m$ sample observations
+in that fixed tail because $U(I)\ge X_{(n-m)}$. For the opposite
+direction use $L(I)\le X_{(m+1)}$. Fixed critical cutoffs have zero
+probability under a continuous law, so boundary equality changes no
+sampling probability. Empty failure sets contribute probability zero,
+consistent with $B_m(1)=0$. A union bound yields
+\[
+ \Pr\{\text{mean failure of }I\}
+ \le B_m(r)+B_m(l)
+ \le\max\{2B_m(s),B_m(a)+B_m(b)\}.
+\]
+This argument uses a directional truncation implication. It does not
+assert that every enlargement improves absolute mean displacement.
+
+The probability transform gives
+$F(X_{(n-m)})-F(X_{(m+1)})\sim
+\operatorname{Beta}(n-2m-1,2m+2)$. Consequently its probability of
+content below $c$ is $B_{2m+1}(1-c)$. Containment preserves content,
+and combining the two failure probabilities proves the main lower
+bound for every rule containing $H_m$, including randomized rules.
+
+\subsection{Necessity with an unknown remote component}
+Take $F_{M,r}=(1-r)\operatorname{Unif}[0,1]+r\operatorname{Unif}[M,M+1]$
+with fixed $r>a$ and let $M\to\infty$. For any nonempty interval
+selecting only body observations, its retained mean lies in $[0,1]$.
+Uniformly over that range its standardized displacement tends to
+$\sqrt{r/(1-r)}>\eta$.
+
+Condition on all $n$ sample observations coming from the body. Their
+joint distribution and any independent auxiliary randomization do not
+depend on $M$. For a fixed measurable procedure with almost surely
+finite endpoints, the probability that its upper endpoint reaches
+$M$ tends to zero. On the complementary event it either selects only
+the body and fails displacement, or selects no mass and fails by
+definition. The body-only event has probability $(1-r)^n$.
+Thus for every such procedure
+\[
+ \inf_F J_F\le\limsup_{M\to\infty}J_{F_{M,r}}
+                    \le1-(1-r)^n.
+\]
+Let $r\downarrow a$ only after this limit. This proves the upper
+bound $1-B_0(a)$ uniformly over the whole model class. An endpoint
+allowed to be infinite, or a procedure supplied with the unknown
+separation, would not satisfy this argument's hypotheses.
+
+If the reported interval is contained in $H_m$ almost surely, at most
+$m$ remote observations force its upper endpoint to be in $[0,1]$.
+The same reasoning now gives upper bound $1-B_m(a)$. This stronger
+bound cannot be applied to arbitrary finite procedures.
+
+\subsection{Integer thresholds and the content scan}
+Exact rational evaluation at $c=9/10$, $\eta=1/10$, $s=13/1000$
+and $b=37/1000$ gives the following bounds. A separate beta/binomial
+implementation agrees before rounding.
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+$n$&$m$&Lower for rules containing $H_m$&Upper for rules inside $H_m$\\\midrule
+301&0&.949954064045&.949965854008\\
+302&0&.950449887858&.950461241592\\
+477&1&.949894764019&.949895063181\\
+478&1&.950304885792&.950305174457\\
+500&1&.958555611472&.958555742912\\
+500&2&.872384895947&.872386225051\\\bottomrule
+\end{tabular}
+\end{center}
+The $m=0$ upper bound also applies to every finite procedure. It is
+increasing in $n$. At $301$ it is strictly below $.95$; at $302$ the
+range lower bound is strictly above $.95$. Thus $302$ is the exact
+minimum sample size for this specification, not an assertion that the
+range has minimal expected width or that thresholds are sharp for
+all specifications.
+
+For content after adaptive placement, the uniform transformation
+turns failure of a $k$-observation span into a scan event. This is
+related to the classical maximum-cluster calculation of \citet{naus},
+whose event uses a fixed-length window on the uniform line. Here the
+high-content case has a convenient reflection derivation. Put
+$h=n-k+1$ and $d=1-c\le1/2$. Conditional on $M$ uniform observations
+in the two end segments $[0,d]$ and $[c,1]$, translate the right
+segment by $-c$ and order the pooled positions. The side labels are
+independent fair signs. If $j$ labels are negative, the omission
+count starts at $j$ and ends at $M-j$; it must remain at least $h$.
+For $h\le j\le M-h$, reflection at the first crossing of $h-1$
+leaves $\binom Mj-\binom M{h-1}$ valid paths. Hence the probability
+that all eligible spans have content at least $c$ is
+\[
+ \sum_{M=2h}^n \binom nM(2d)^M(1-2d)^{n-M}2^{-M}
+ \sum_{j=h}^{M-h}\left\{\binom Mj-\binom M{h-1}\right\}.
+\]
+A separate integer path recurrence agrees for every $2\le k\le n$
+through $n=14$. At $n=500,c=.90$ the probabilities are
+$.934269948349$ for $k=466$ and $.955251247128$ for $k=467$.
+This is a simultaneous content calculation; it does not control the
+retained mean. Classical order-statistic content statements
+\citep{wilks}, smallest tolerance regions \citep{smallest} and
+data-selected tolerance sets \citep{frey} supply the relevant context;
+their original objectives should not be replaced by a joint moment
+objective when interpreting comparisons.

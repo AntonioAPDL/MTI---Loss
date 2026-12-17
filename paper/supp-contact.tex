@@ -1,0 +1,278 @@
+\section{Proof of the contact inference theorem}\label{supp:contact}
+This section proves the contact inference theorem of the main article; the argument does not
+use the simulation outputs. We retain its notation $u_0,L_0,U_0,K,D,r$
+and $\eta_0>0$. Write $I_0=[L_0,U_0]$. All probability orders initially
+refer to the joint law of observations and marks. For empirical weights
+the marks are constant. The assumptions give positive bounded density
+and bounded quantile derivatives on slightly enlarged compact
+neighborhoods of the two endpoint probabilities, and a Lipschitz
+quantile on a compact neighborhood of $[u_0,u_0+c]$.
+
+\subsection{A marked quantile bound}
+Set $V_i=F(X_i)$, $\bar A_n=n^{-1}\sum_i A_i$, and
+\[
+ G_n(v)=\frac{\sum_i A_i\ind\{V_i\le v\}}{n\bar A_n},\qquad
+ e_n(v)=G_n(v)-v.
+\]
+The $V_i$ are iid uniforms and independent of the marks. The two mark
+laws have mean one, finite exponential moments, and second moment
+$\nu$. Symmetrizing the unnormalized centered indicator sums and
+ordering the $V_i$ reduces their supremum to a maximum of signed
+partial sums. The $L^2$ maximal inequality, conditionally on the
+locations and marks, bounds its expectation by a constant times
+$(\sum_i A_i^2)^{1/2}$. The term due to centering by $v$ has the same
+order. Together with $\bar A_n-1=O_p(n^{-1/2})$, this proves
+$\|e_n\|_\infty=O_p(n^{-1/2})$. The largest normalized jump is
+$O_p(\log n/n)$, including the constant-weight case.
+
+For each fixed $C$, the marked Bernstein bound gives
+\begin{equation}\label{eq:modulus}
+ \sup_{|v-v'|\le Cn^{-1/2}}|e_n(v)-e_n(v')|
+ =O_p\{n^{-3/4}\sqrt{\log n}+n^{-1}(\log n)^2\}.
+\end{equation}
+Here is a discretization justification. On a grid of mesh $n^{-3}$,
+an interval of length at most $h$ has a centered marked count with
+variance at most a constant times $nh$. Its Bernstein bound has a
+fixed exponential scale because the marks have an exponential moment.
+A union bound over the $O(n^6)$ grid intervals gives, after division by
+$n$, $O_p\{\sqrt{h\log n/n}+\log n/n\}$. Nonnegative marks bracket
+arbitrary intervals by grid intervals; apply the same bound to the
+two added slivers. Division by $\bar A_n$ adds
+$O_p(hn^{-1/2})$. Taking $h=Cn^{-1/2}+2n^{-3}$ establishes the stated,
+slightly looser bound. A tight random $C$ is handled by first restricting
+it to a fixed large constant.
+
+Let $v=G_n^{-1}(p)$, with either tight endpoint convention. Uniformly
+on a fixed interior compact set, $v-p=O_p(n^{-1/2})$ and the appropriate
+one-sided value of $G_n(v)-p$ is bounded by its largest jump. Therefore
+\eqref{eq:modulus} implies
+\[
+ v-p=-e_n(p)+O_p\{n^{-3/4}\sqrt{\log n}+n^{-1}(\log n)^2\}.
+\]
+Taylor expansion of $Q(v)$ gives, uniformly near either endpoint
+probability,
+\begin{equation}\label{eq:bahadur}
+ Q_n^A(p)=Q(p)-\frac{e_n(p)}{f\{Q(p)\}}+R_n(p),
+ \qquad \sup_p|R_n(p)|=o_p(n^{-2/3}).
+\end{equation}
+Tight fractional supports use $Q_n^A(u+)$ at the lower end and
+$Q_n^A(u+c)$ at the upper end. Changing the convention at a jump
+alters the value by at most an adjacent order-statistic gap. Uniform
+spacings, represented by normalized independent exponential variables,
+have maximal gap $O_p(\log n/n)$. Positive local density transfers this
+bound to the observations near either endpoint. This is negligible at
+the $n^{-2/3}$ objective scale. Thus \eqref{eq:bahadur} covers the
+tight conventions actually used in the theorem.
+
+\subsection{The feasible boundary and global localization}
+Let $d_n^A$ use the exact integrated quantile, weighted mean and
+weighted population-divisor SD. On a neighborhood of $u_0$, the
+integrated-quantile error is $O_p(n^{-1/2})$ by uniform central quantile
+control. Finite fourth moment and independence of the marks give that
+order also for the weighted first and second moments, hence for the SD.
+Consequently $\sup|d_n^A-d|=O_p(n^{-1/2})$ there.
+The integrated empirical quantile is continuous and piecewise affine;
+almost everywhere
+\[
+ (d_n^A)'(u)=\frac{Q_n^A(u+c)-Q_n^A(u)}{c\sigma_n^A}.
+\]
+This derivative is bounded away from zero near $u_0$ with probability
+tending to one. The contact boundary $b_n$ solving
+$d_n^A(b_n)=\operatorname{sign}\{d(u_0)\}\eta_0$ therefore exists
+locally and $b_n-u_0=O_p(n^{-1/2})$. The other signed boundary stays
+away from $u_0$. Local feasible starts satisfy $r(u-b_n)\ge0$.
+Thus $n^{1/3}(b_n-u_0)\to_p0$.
+
+Both minimizing starts are globally consistent. On compact interior
+start sets the width converges uniformly by quantile consistency. A
+sequence of starts tending to zero has width with liminf at least
+$Q(c)-Q(0+)$: bound its upper endpoint below by $Q_n^A(c-\epsilon)$
+and its lower endpoint above by $Q_n^A(\epsilon)$, then let
+$\epsilon\downarrow0$. The analogous bound holds at $1-c$, also
+when an endpoint limit is infinite. Global uniqueness and lower
+semicontinuity of the extended width now separate the optimum from
+every fixed exterior neighborhood. Comparison with the feasible $b_n$
+proves constrained consistency; comparison with $u_0$ proves free
+consistency.
+
+To strengthen this to a rate, put $a(p)=1/f\{Q(p)\}$ and use
+\eqref{eq:bahadur}. Uniformly for small $v$,
+\begin{align}
+ w_n^A(u_0+v)-w_n^A(u_0)
+ ={}&w(u_0+v)-w(u_0)\notag\\
+ &-a(u_0+c)\{e_n(u_0+c+v)-e_n(u_0+c)\}\notag\\
+ &+a(u_0)\{e_n(u_0+v)-e_n(u_0)\}
+ +O_p(|v|n^{-1/2})+o_p(n^{-2/3}).\label{eq:local-objective}
+\end{align}
+For the unnormalized centered marked process at a fixed probability
+$p$, the expected supremum of increments over $|v|\le\rho$ is bounded
+by a constant times $\sqrt{\rho/n}$. Symmetrization restricts the
+signed partial sums to $|V_i-p|\le\rho$; the conditional maximal
+inequality and Jensen's inequality give the bound from
+$\E\sum_i A_i^2\ind\{|V_i-p|\le\rho\}\le2n\nu\rho$.
+Normalization adds $O_p(\rho n^{-1/2})$ on $\bar A_n$ bounded away
+from zero. Include both fixed endpoint probabilities.
+
+The deterministic drift is at least $kv^2$ locally, for a $k>0$.
+At $b_n-u_0=O_p(n^{-1/2})$, \eqref{eq:modulus} and
+\eqref{eq:local-objective} show that the comparison objective differs
+from $w_n^A(u_0)$ by $o_p(n^{-2/3})$. For shells with radii
+$\rho_j=2^j M n^{-1/3}$ inside the consistency neighborhood, the
+increment maximal bound and Markov's inequality bound the chance of
+offsetting $k\rho_j^2$ by $C(2^jM)^{-3/2}$. Their sum is
+$O(M^{-3/2})$. The smooth-coefficient error is negligible relative to
+the drift on all these shells; the uniform remainder and comparison
+error are negligible even on the smallest shell. Consistency handles
+the exterior. Taking $n$ and then $M$ large proves
+\[
+ \widehat u_n-u_0=O_p(n^{-1/3}),\qquad
+ \widehat u_n^0-u_0=O_p(n^{-1/3}).
+\]
+
+\subsection{The local process and its minima}
+Substitute $v=tn^{-1/3}$ in \eqref{eq:local-objective} and multiply by
+$n^{2/3}$. On bounded $t$ sets the drift tends uniformly to $Kt^2/2$,
+and the smooth-coefficient error and remainder vanish. The two marked
+local increments converge to independent two-sided Brownian motions
+with variance multiplier $\nu$.
+
+For completeness, Poissonize the number of observations to $N$ with
+mean $n$, keeping divisor $n$ in the unnormalized process. Local counts
+at the two separated probabilities and on their two sides are
+independent compound Poisson increments. On an interval of length
+$|t|n^{-1/3}$, their rate is $n^{2/3}|t|$; centering and multiplying
+the marked sums by $n^{-1/3}$ yields variance $\nu|t|$. Exponential
+moments give the martingale Lindeberg condition and tightness on
+bounded $t$ intervals, hence the Brownian functional limit. Couple the
+first $N$ and first $n$ iid marked points. Since
+$\E|N-n|=O(\sqrt n)$, the expected extra or omitted marks in these
+local intervals are $O(n^{1/6})$; multiplying by $n^{-1/3}$ makes
+their total vanish, uniformly on bounded $t$ sets. This de-Poissonizes
+the result. Normalization by $\bar A_n$ changes the stochastic part
+by a factor tending to one and adds deterministic drift
+$O_p(n^{2/3}n^{-1/3}n^{-1/2})=O_p(n^{-1/6})$.
+
+Since $a(u_0)=a(u_0+c)=1/f_0$, the difference of the two independent
+motions has coefficient $\sqrt{2\nu}/f_0$. It follows that
+\[
+ n^{2/3}\{w_n^A(u_0+tn^{-1/3})-w_n^A(u_0)\}
+ \ \Longrightarrow\ Z_\nu(t)
+\]
+uniformly on compact sets in the usual empirical-process sense. The
+limit is continuous and coercive. Its minima on the line and either
+half-line are unique almost surely, as in the Gaussian argmin theory
+of \citet{kim}. One can check uniqueness directly on each compact
+interval: for a continuous path $z$, the concave function
+$\lambda\mapsto\min_t\{z(t)+\lambda t\}$ is differentiable for
+Lebesgue-almost every $\lambda$. Two distinct minimizing locations
+would give different one-sided derivatives. Fubini's theorem thus
+gives uniqueness almost surely for almost every deterministic slope.
+On a compact interval, adding any fixed linear slope to Brownian
+motion gives an equivalent Gaussian path law (apply the finite-energy
+linear drift on each independent half). Uniqueness therefore also
+holds at zero slope. Apply this to an increasing sequence of compact
+intervals and use coercivity for the line or half-line. Near zero,
+the one-sided law of the iterated logarithm makes the process negative
+arbitrarily close to zero on either side. Its half-line minimum
+therefore satisfies $rT_r>0$ almost surely.
+
+Localize to a compact interval with the preceding rate bound. The
+rescaled feasible boundary tends to zero and every point on the
+limiting half-line can be approximated by feasible starts. Uniform
+local convergence, uniqueness and continuity then give the constrained
+and free argmin and minimum limits jointly, as in the argmin argument
+of \citet[Theorem~2.7]{kim}. In particular,
+\begin{align*}
+ n^{2/3}\{W_n-w_n^A(u_0)\}&\Longrightarrow\min_{rt\ge0}Z_\nu(t),\\
+ n^{2/3}\{W_n^0-w_n^A(u_0)\}&\Longrightarrow\min_{t\in\R}Z_\nu(t).
+\end{align*}
+Their paired difference proves the price limit. It is nonnegative and
+is zero exactly when the free limiting minimum is on the feasible
+side. Reflection symmetry and absence of a minimum at zero make the
+probability of this event one half.
+
+One needs an extra argument to conclude
+$\Pr(P_n>0)\to1/2$, because weak convergence to a law with an atom
+does not suffice. Distinct positive sample support widths are almost
+surely unequal: condition on all observations except one in any
+nontrivial endpoint-difference equality, and use its atomless law.
+Every free minimizing support thus is the same pair, though its
+starts may range over an interval of length at most the largest
+normalized endpoint mass. That range is $O_p(\log n/n)$.
+Positive price is equivalent to infeasibility of this free support.
+The negligible range of its starts and $b_n-u_0=O_p(n^{-1/2})$ reduce
+that event to the sign of the free cube-root start. Its limiting sign
+is fair and nonzero. This proves the assertion, and also that the
+sampling average posterior probability of positive price tends to
+one half for exponential weights. No datasetwise constant posterior
+probability is asserted.
+
+\subsection{Endpoint and width expansions}
+Taylor expansion at the two endpoint probabilities, uniform quantile
+error $O_p(n^{-1/2})$, and the cube-root rate yield
+\[
+ n^{1/3}(L_n-L_0,U_n-U_0)\Longrightarrow(T_r/f_0,T_r/f_0).
+\]
+For width, the objective improvement is $O_p(n^{-2/3})$, hence
+negligible at root $n$. Evaluating \eqref{eq:bahadur} at the fixed
+probabilities gives
+\[
+ W_n-w(u_0)=\frac{c-\{G_n(u_0+c)-G_n(u_0)\}}{f_0}
+                         +o_p(n^{-1/2}).
+\]
+The bracket is $F_n^A(I_0)$ almost surely. If $C_i=\ind\{X_i\in I_0\}$,
+\[
+ \sqrt n\{F_n^A(I_0)-c\}
+ =\frac{n^{-1/2}\sum_i A_i(C_i-c)}{\bar A_n}.
+\]
+The iid central limit theorem gives variance $\nu c(1-c)$.
+This proves the stated width expansion and limit, also for the free
+width. Location errors move both endpoints in the same direction;
+their first-order contribution to width cancels.
+
+\subsection{Conditional Bayesian-bootstrap conclusions}
+For exponential marks the endpoint limit has strictly positive
+$r$-direction. Consequently
+$\Pr_{X,A}\{r(L_n^A-L_0)\le0\}\to0$, and similarly for the upper
+endpoint. Taking conditional expectations and applying Markov's
+inequality shows that each conditional wrong-side posterior
+probability tends to zero in sampling probability. If $r=1$, a fixed
+positive lower posterior quantile eventually exceeds the true
+endpoint with probability tending to one. If $r=-1$, a fixed upper
+posterior quantile is eventually below it. Either way the equal-tail
+interval misses. For a fixed number $B$ of posterior draws, the
+probability that any draw lies on the other side is at most $B$ times
+the unconditional wrong-side probability. Percentile intervals made
+from those draws have the same zero-coverage limit.
+
+For width subtract the empirical and exponential-weight expansions,
+and let $p_n=n^{-1}\sum_i C_i$. Then
+\begin{align*}
+ \sqrt n(W_n^A-W_n^1)
+  &=-\sqrt n\{F_n^A(I_0)-p_n\}/f_0+o_p(1),\\
+ \sqrt n\{F_n^A(I_0)-p_n\}
+  &=\frac{n^{-1/2}\sum_i(A_i-1)(C_i-p_n)}{\bar A_n}.
+\end{align*}
+Given the data, the numerator satisfies a triangular-array Lindeberg
+CLT: the coefficients are bounded, $p_n\to c$, and exponential marks
+have finite moments. Its conditional variance tends to $c(1-c)$.
+Conditional $\bar A_n\to1$. Jointly negligible remainders are also
+conditionally negligible in sampling probability, by Markov's
+inequality applied to their conditional tail probabilities. Thus the
+conditional centered width law tends to
+$N\{0,c(1-c)/f_0^2\}$ in sampling probability. The empirical sampling
+law has that same limit. The continuous normal limit gives nominal
+coverage for exact posterior equal-tail width quantiles at this law.
+Fixed-$B$ sample quantiles add simulation error, so this last nominal
+coverage statement does not apply unchanged to them.
+
+These arguments concern exact optimization and fixed positive contact.
+An approximate solver would need $o_p(n^{-2/3})$ objective error and
+constraint/end-mass errors negligible on the location and width
+scales used above. Fixed floating-point tolerances do not literally
+satisfy such conditions as $n\to\infty$. A smoothed posterior,
+parametric distribution model, uniform law, zero-contact law or
+disconnected support is a different experiment. The result neither
+validates a remedy from cube-root resampling theory \citep{cjn} nor
+replaces its moving-constraint analysis with a directional delta
+method \citep{fang}.

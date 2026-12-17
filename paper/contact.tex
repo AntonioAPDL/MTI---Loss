@@ -1,0 +1,48 @@
+\subsection{First contact with the mean constraint}\label{sec:contact}
+Let $u_0$ be the unrestricted minimizing start and put
+$d(u)=\{M(u)-\mu\}/\sigma$. The first allowance at which this
+window is feasible is $\eta_0=|d(u_0)|$. If the free minimizer is
+not unique, the corresponding threshold is the minimum of $|d|$ over
+the free minimizing set. The next result assumes a unique minimizer.
+
+\begin{prop}[The price at first contact]\label{prop:contact}
+Suppose $Q$ is continuous and strictly increasing, the variance is finite
+and positive, and the extended width has a unique global minimum at
+$u_0\in(0,1-c)$. Suppose $w$ is twice continuously differentiable near
+$u_0$, $K=w''(u_0)>0$, and $\eta_0>0$. Write
+$r=-\operatorname{sign}\{d(u_0)\}$ and $D=d'(u_0)=w(u_0)/(c\sigma)$.
+As $\eta\uparrow\eta_0$,
+\begin{align}
+ u_\eta-u_0&=\frac{r}{D}(\eta_0-\eta)+o(\eta_0-\eta),\notag\\
+ P_F(\eta)&=\frac{K}{2D^2}(\eta_0-\eta)^2
+                  +o\{(\eta_0-\eta)^2\}.\label{eq:contact-price}
+\end{align}
+For $\eta\ge\eta_0$ the price is zero. If the endpoint densities
+are positive, both endpoints move to first order by
+$r(\eta_0-\eta)/\{Df(L_0)\}$, where $f(L_0)=f(U_0)$.
+\end{prop}
+\begin{proof}
+The sliding mean has positive derivative, so the inverse function theorem
+gives a nearby boundary solving
+$d(u_\eta)=\operatorname{sign}\{d(u_0)\}\eta$ and the first expansion.
+Positive curvature makes $w$ strictly decreasing just to the left of
+$u_0$ and increasing just to its right. Global uniqueness and lower
+semicontinuity separate $w(u_0)$ from widths outside any sufficiently
+small neighborhood. Since $w(u_\eta)\to w(u_0)$, the constrained
+minimum is this boundary for allowances just below contact. Taylor
+expansion at $w'(u_0)=0$ proves \eqref{eq:contact-price}. The derivative
+of either quantile is the reciprocal endpoint density; $w'(u_0)=0$
+makes those densities equal. If $\eta\ge\eta_0$, $u_0$ is feasible.
+\end{proof}
+
+The price is locally a squared positive part: its first derivative is
+continuous and zero at contact, whereas its second derivative generally
+jumps. A small price can therefore accompany appreciable motion of both
+endpoints. For the mean-one lognormal with exact contact at $c=.90$ and
+$\eta_0=.10$, solving the mass and mean equations gives log standard
+deviation $h=0.184240745485511\ldots$. Its free width is $.595032$,
+$D=3.558083$, $K=65.441724$, and $K/(2D^2)=2.584595$ in measurement
+units. At allowances $.09$ and $.099$ the price divided by
+$(.10-\eta)^2$ is $2.523040$ and $2.577953$, approaching this coefficient.
+These are deterministic population calculations. A zero-contact symmetric
+law, flat or multiple minima, and a quantile gap require different analyses.

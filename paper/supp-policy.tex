@@ -1,0 +1,7 @@
+\section{Frozen randomized policy and numerical evidence}
+Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
+
+The policy uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the release implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. No historical training replicate is pooled with the current evaluation. The same outer datasets are used for all methods; Dense integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
+
+\input{revision/coverage_detail}
+\input{revision/protection_detail}

@@ -1,0 +1,150 @@
+\section{Fixed-shift geometry and computation}\label{supp:legacy}
+The interval-target development below consolidates material from the
+earlier tolerance preprint \citep{legacy}; regression and dynamic
+endpoint models are treated separately in \citet{extensions}.
+No historical fitted objects or validation samples enter the present
+evaluation.
+
+\subsection{Admissible shifts and the MPI path}
+Under the continuous strictly increasing quantile assumptions in the
+main article, $M_c(0)<\mu<M_c(1-c)$ and
+$M_c'(u)=\{Q(u+c)-Q(u)\}/c>0$. Therefore every shift strictly between
+$M_c(0)-\mu$ and $M_c(1-c)-\mu$ has exactly one interior start
+$u_\delta$. The distinct-root fixed-shift equations identify it as a
+global minimizer of the convex coefficient risk. Since every other
+distinct-root minimizer must satisfy the same equations, it is unique
+among such roots. The endpoint values of the shift range correspond
+to one-sided limiting windows; infinite support endpoints can give
+infinite limiting widths. Inactive roots outside a finite support
+need not have a unique endpoint representation.
+
+The zero-shift interval is the mean-preserving interval (MPI).
+The equal-tailed interval has recovery shift
+$M_c\{(1-c)/2\}-\mu$. Every shortest start $u$ has recovery shift
+$M_c(u)-\mu$; if the shortest set has several elements, its recovery
+shifts form a set too. These statements reparameterize interval
+placement and do not identify a universal tilt across populations.
+
+There is also a useful path in content. Where the density is positive
+and continuous, differentiating the MPI mass and first-moment equations
+with respect to $c$ gives
+\[
+ \frac{dL_c}{dc}=\frac{\mu-U_c}{(U_c-L_c)f(L_c)}<0,
+ \qquad
+ \frac{dU_c}{dc}=\frac{\mu-L_c}{(U_c-L_c)f(U_c)}>0.
+\]
+Thus the regular MPI intervals are nested. With a continuous positive
+density on an interval support the unique path extends continuously
+through $0<c<1$. Define its entry score
+$S_F(x)=\inf\{c:x\in[L_c,U_c]\}$, with infimum one if empty.
+Nesting and boundary continuity give
+\[
+ \Pr\{S_F(X)\le c\}=c,\qquad
+ \E[(X-\mu)\ind\{S_F(X)\le c\}]=0.
+\]
+The lower half-lines determine the finite signed measure in the
+second identity, hence $S_F(X)$ is uniform and
+$\E[X\mid S_F(X)]=\mu$ almost surely. This population property is
+not an automatic property of a fitted score or a new tolerance
+guarantee. Positive affine transformations preserve the geometry
+with the shift rescaled; arbitrary monotone transformations need
+not preserve retained means.
+
+\subsection{Fractional empirical score balance}
+For arbitrary probability masses $w_i$, an interior coefficient-risk
+minimizer admits joint subgradient allocations $z_i\in[0,1]$, equal
+to one strictly inside and zero strictly outside its roots, satisfying
+\[
+ \sum_iw_i z_i=c,\qquad
+ \sum_i w_i z_i x_i=c\left(\sum_iw_i x_i+\delta\right).
+\]
+These equations follow by writing the subgradient of the same convex
+coefficient objective in $(s,v)$. They allow fractional allocation
+only at roots. They do not assert that the closed interval containing
+all root observations has exact mass $c$ or that same mean. Gaussian
+root penalties add score terms and likewise do not preserve the
+unpenalized identities automatically.
+
+\subsection{Why a width penalty defines a different target}
+The quadratic width penalty in the regularized criterion of \citet{rqr}
+provides a useful contrast with outer minimization. For
+$\E\rho_q\{(X-a)(X-b)\}+\lambda_W(b-a)^2/2$, the coefficient
+coordinates give penalty $\lambda_W(s^2-4v)/2$. The two stationary
+scores therefore imply
+\[
+ p=q-2\lambda_W,\qquad
+ m(I)=\mu+\frac{2\lambda_W}{p}(\mu-m_0),\quad m_0=(a+b)/2.
+\]
+Even after setting $q=c+2\lambda_W$ to restore content, this generally
+changes mean-preserving placement. It is a different target, not a
+way to choose among equivalent MPI minimizers. For a differentiable
+penalty $P(w)$, $w=b-a>0$, the content score becomes
+$p=q-2P'(w)/w$; a width-independent correction requires a quadratic
+penalty up to a constant. The outer criterion in the main article
+instead compares widths after specifying the admissible mean shifts.
+
+\subsection{A separate fixed-target generalized posterior}
+\label{supp:fixed-computation}
+For completeness, fixed-shift Gibbs and ECM calculations can be
+retained without making them the posterior on the optimized width
+functional. Give raw roots $a,b$ independent $N(0,\lambda^{-1})$
+priors, $\lambda>0$, and fix $c,\delta$ and loss scale $s_R>0$.
+With $e_i=(x_i-a)(x_i-b)$ the generalized posterior is proportional to
+\[
+ \exp\left[-s_R^{-1}\sum_i
+ \{\rho_c(e_i)-c\delta(a+b-2x_i)\}\right]
+ \exp\{-\lambda(a^2+b^2)/2\}.
+\]
+The report-independent subtraction in the main loss cancels from
+this finite-data posterior. Since $\rho_c\ge0$, a linear exponential
+tilt times a Gaussian prior has finite integral; positivity is
+immediate. This proves propriety, not a response likelihood or
+frequentist coverage.
+
+Write $\xi=(1-2c)/\{c(1-c)\}$ and
+$\phi=2/\{c(1-c)\}$. The normal--exponential identity
+\citep{kozumi} represents the unnormalized loss factor by
+\[
+ e^{-\rho_c(e)/s_R}\ \propto\
+ \int_0^\infty N(e\mid\xi v,\phi s_Rv)
+                  s_R^{-1}e^{-v/s_R}\,dv.
+\]
+This identity is in the product residual $e$, without a change-of-variable
+Jacobian in $x$; it is not an observation density for $x$.
+Let $d_{ai}=x_i-b$, $d_{bi}=x_i-a$ and
+$q_i=(\phi s_Rv_i)^{-1}$. Conditional on the other root and scales,
+root $j\in\{a,b\}$ is normal with precision and canonical mean
+\[
+ Q_j=\lambda+\sum_iq_i d_{ji}^2,\qquad
+ H_j=\sum_iq_i d_{ji}(x_i d_{ji}-\xi v_i)+\frac{nc\delta}{s_R}.
+\]
+Its mean is $H_j/Q_j$ and variance $Q_j^{-1}$. The positive tilt
+has a positive canonical shift for both roots. The scale conditional
+has density proportional to
+\[
+ v_i^{-1/2}\exp\left\{-\frac12\left(
+ \frac{v_i}{2s_Rc(1-c)}+
+ \frac{c(1-c)e_i^2}{2s_Rv_i}\right)\right\}.
+\]
+For $e_i\ne0$, its inverse expectation is
+$\tau_i=1/\{c(1-c)|e_i|\}$. Replacing inverse scales by these
+expectations gives the ECM conditional maximizations
+\[
+ \widetilde Q_j=\lambda+\frac{\sum_i\tau_i d_{ji}^2}{\phi s_R},\qquad
+ \widetilde H_j=\frac{\sum_i d_{ji}(\tau_i x_i d_{ji}-\xi)}{\phi s_R}
+                         +\frac{nc\delta}{s_R}.
+\]
+The second root update uses the updated first root but the same
+E-step weights. At zero residual the inverse expectation diverges;
+a numerical floor changes the update and must be checked against
+the original objective. Conditional normality does not make the
+joint root objective quadratic or guarantee a global ECM mode.
+Sorting each pair is needed before interpreting lower/upper endpoint
+summaries. No new fits from these algorithms are reported here.
+
+The earlier content-only DP check and calibrated MTI-ECM procedure
+remain different reporting decisions in \citet{legacy}. Their
+learning rates, priors, historical validation and batch partitions
+do not calibrate the Bayesian-bootstrap optimum or its joint mean
+constraint. They are retained as context rather than merged into
+the present numerical comparisons.

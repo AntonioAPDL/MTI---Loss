@@ -1,0 +1,16 @@
+\begin{table}[ht]
+\centering\small
+\caption{Results for $n=500$, $c=.90$, $\eta=.10$. Width errors are mean absolute errors in population SD units. $L,U,W$ are empirical coverages of nominal 95\% marginal posterior intervals, each from 2,000 samples and 1,000 posterior draws. The last column averages the posterior probability of positive price; the uniform endpoints are nonunique.}\label{tab:func}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{2}{c}{Width error}&\multicolumn{3}{c}{Coverage}&\\
+Law & Empirical & Posterior median & $L$ & $U$ & $W$ & $\Pr(P_F>0\mid x)$\\\midrule
+Normal & 0.1195 & 0.1320 & 0.9640 & 0.9530 & 0.8700 & 0.1072\\
+Mild & 0.1105 & 0.1178 & 0.8400 & 0.9645 & 0.9130 & 0.3744\\
+Contact & 0.1113 & 0.1161 & 0.7595 & 0.9450 & 0.9160 & 0.4713\\
+Active & 0.1503 & 0.1483 & 0.9355 & 0.9430 & 0.9535 & 0.9938\\
+Reflected & 0.1497 & 0.1472 & 0.9450 & 0.9355 & 0.9485 & 0.9942\\
+Heavy & 0.3601 & 0.3470 & 0.9380 & 0.9445 & 0.9445 & 0.9998\\
+Gap & 0.1276 & 0.1285 & 0.9405 & 0.9450 & 0.9420 & 0.9960\\
+Uniform & 0.0518 & 0.0638 & -- & -- & 0.7380 & 0.6078\\
+\bottomrule\end{tabular}
+\end{table}
