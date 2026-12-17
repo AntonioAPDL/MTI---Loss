@@ -1,5 +1,5 @@
 """Serial subprocess governor with aggregate child CPU and wall limits."""
-import json,os,resource,subprocess,sys,time
+import hashlib,json,os,resource,subprocess,sys,time
 from pathlib import Path
 from ..native import workdir
 from ..storage import write_json
@@ -27,6 +27,9 @@ def run(stage):
         os.setsid()
     env=os.environ.copy()
     for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:env[name]='1'
+    root=ROOT/'research/bayesian_population'
+    source_map={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file() and p.suffix in ('.py','.cpp','.R','.json') and 'evidence' not in p.parts}
+    write_json(w/(stage+'-provenance.json'),dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),source_hashes=source_map,config=c,python=sys.version,threads=1))
     before=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.monotonic()
     with (w/(stage+'.log')).open('x') as log:
         p=subprocess.Popen([sys.executable,'-m','research.bayesian_population.comp_validation.runner',stage,'--worker'],cwd=ROOT,env=env,preexec_fn=limits,stdout=log,stderr=subprocess.STDOUT)

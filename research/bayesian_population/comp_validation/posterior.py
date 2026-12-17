@@ -36,9 +36,9 @@ def run():
         for K in [20,40]:
             seed=int(generator(c['engineering_seed'],7,0 if law=='normal' else 1,n,K,0).bit_generator.random_raw())
             dest=out/f'repeat-{law}-{n}-K{K}';dest.mkdir();start=time.perf_counter();cpu=time.process_time()
-            fit=dpm(z['data'],draws=1000,warmup=1000,chains=4,K=K,seed=seed,domain=domain,prior=configured_prior(old,domain))
-            np.savez_compressed(dest/'parameters.npz',data=z['data'],weights=fit['weights'],location=fit['location'],variance=fit['variance'],trace=fit['trace'])
-            gate=assess(fit['trace'][...,:3],['mu','sigma','CDF_data_median'],dest/'state')
+            fit=dpm(z['data'],draws=1000,warmup=1000,chains=4,K=K,seed=seed,domain=domain,prior=configured_prior(old,domain),diagnostic_state=True)
+            np.savez_compressed(dest/'parameters.npz',data=z['data'],weights=fit['weights'],location=fit['location'],variance=fit['variance'],trace=fit['trace'],sampler_states=fit['sampler_states'],allocation_counts=fit['allocation_counts'])
+            gate=assess(np.concatenate([fit['trace'][...,:3],fit['sampler_states']],axis=2),['mu','sigma','CDF_data_median','global_location','occupied_components','empty_raw_second_share','occupied_max_variance','empty_weight'],dest/'state')
             terminal=float(fit['weights'][...,-1].max());qualified=gate['passed'] and terminal<=.001
             rows.append(dict(id=dest.name,law=law,n=n,K=K,seed=seed,state_gate=gate,terminal_max=terminal,terminal_passed=terminal<=.001,
                              qualified_state_only=qualified,full_target_qualified=False,seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu,

@@ -47,11 +47,11 @@ class ExactSweep:
         # is excluded by left search. Thus breakpoints have their own tight hull.
         return min(bisect_right(self.P,u)-1,len(self.w)-1),min(bisect_left(self.P,u+self.c)-1,len(self.w)-1)
 
-    def path(self,etas):
+    def path(self,etas,absolute=False):
         out=[];sd=math.sqrt(float(self.var));c=float(self.c)
         for eta in etas:
             if math.isnan(eta) or eta<0:raise ValueError('nonnegative allowance required')
-            bound=None if math.isinf(eta) else rational(eta)**2*self.var
+            bound=None if math.isinf(eta) else rational(eta)**2*(1 if absolute else self.var)
             def feasible(d):return bound is None or d*d<=bound
             selected=[];best=None
             for row in self.candidates:
@@ -81,14 +81,14 @@ class ExactSweep:
             assert positive[0]==i and positive[-1]==j
             exact_closed=sum(self.w[i:j+1]);closed_d=sum(w*z for w,z in zip(self.w[i:j+1],self.z[i:j+1]))/exact_closed-self.mu
             supports=sorted({(r[1],r[2]) for r in selected})
-            out.append(dict(eta=float(eta),L=float(self.x[i]),U=float(self.x[j]),width=float(width),
+            out.append(dict(eta=None if absolute else float(eta),epsilon=float(eta) if absolute else None,allowance_value=float(eta),L=float(self.x[i]),U=float(self.x[j]),width=float(width),
                 start=float(u),start_rational=str(u),mass=c,mean=float(self.x[0]+self.mu+disp),displacement=float(disp),
                 standardized_displacement=float(disp)/sd,closed_mass=float(exact_closed),closed_displacement=float(closed_d),
-                status='exact_rational_finite_law',numerical_gap=0.,support_ids=[i,j],tie=len(supports)>1,
+                status='exact_rational_finite_law',allowance_type='absolute' if absolute else 'standardized',numerical_gap=0.,support_ids=[i,j],tie=len(supports)>1,
                 tied_support_ids=[list(s) for s in supports],attainable_optimal_cells=[dict(start=[str(r[3]),str(r[4])],displacement=[str(r[5]),str(r[6])],open=r[7]) for r in selected],
                 evaluations=len(self.candidates),posterior_draw=self.draw.metadata,
                 note='exact given finite input masses; DP truncation remains a separate approximation'))
-        free=next((r for r in out if math.isinf(r['eta'])),None)
+        free=next((r for r in out if math.isinf(r['allowance_value'])),None)
         if free:
             for r in out:r.update(price=r['width']-free['width'],raw_price=r['width']-free['width'],price_error_bound=0.,free_width=free['width'])
         return out

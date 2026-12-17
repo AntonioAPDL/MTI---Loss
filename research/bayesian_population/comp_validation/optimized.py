@@ -33,6 +33,7 @@ def density_bounds(draw,a,b):
 class CachedSolver:
     def __init__(self,draw,c=.9,gap=1e-6,cap=65536):
         if not isinstance(draw,MixtureDraw) or not 0<c<1 or gap<=0 or cap<3:raise ValueError('invalid continuous problem')
+        draw=MixtureDraw(draw.weights.copy(),draw.loc.copy(),draw.variance.copy(),draw.domain,draw.offset,draw.scale,draw.metadata)
         self.draw=draw;self.c=c;self.tol=gap*draw.sigma;self.cap=cap;self.cache={};self.hits=0;self.pruned=0;self.u_mode=None
 
     def node(self,u):

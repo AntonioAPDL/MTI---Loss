@@ -76,7 +76,12 @@ class Solver{
   for(int i=0;i<K;++i){
    ld l=domain?(L>0?std::log(L):-INFINITY):L,r=domain?(U>0?std::log(U):-INFINITY):U;
    ld a=(l-m[i])/s[i],b=(r-m[i])/s[i];
-   ld q=order==0?mass(a,b):(domain?std::exp(m[i]+v[i]/2)*mass(a-s[i],b-s[i]):m[i]*mass(a,b)+s[i]*(phi(a)-phi(b)));
+   ld q=mass(a,b);
+   if(order==1)q=domain?std::exp(m[i]+v[i]/2)*mass(a-s[i],b-s[i]):m[i]*q+s[i]*(phi(a)-phi(b));
+   if(order==2){
+    if(domain)q=std::exp(2*m[i]+2*v[i])*mass(a-2*s[i],b-2*s[i]);
+    else q=(m[i]*m[i]+v[i])*q+2*m[i]*s[i]*(phi(a)-phi(b))+v[i]*((std::isfinite(a)?a*phi(a):0)-(std::isfinite(b)?b*phi(b):0));
+   }
    out+=w[i]*q;
   }
   if(!std::isfinite(out))throw std::runtime_error("interval overflow");
@@ -138,6 +143,18 @@ class Solver{
 extern "C" int mti_path_v1(int K,const double*w,const double*m,const double*v,int domain,double c,double sigma,double tolerance,int cap,int E,const double*eta,double*out){
  try{if(!w||!m||!v||!eta||!out||E<1||E>10000)return 2;Solver solver(K,w,m,v,domain,c,sigma,tolerance,cap);for(int j=0;j<E;++j)solver.solve(eta[j],out+14*j);return 0;}
  catch(const std::exception&){return 2;}catch(...){return 3;}
+}
+extern "C" int mti_queries_v1(int K,const double*w,const double*m,const double*v,int domain,int N,const double*x,double*out){
+ try{if(!x||!out||!w||!m||!v||N<1||N>1000000)return 2;Solver solver(K,w,m,v,domain,.9,1,1e-6,65536);
+  for(int j=0;j<N;++j){if(std::isnan(x[j]))return 2;ld p=solver.interval(-INFINITY,x[j],0),sf=solver.interval(x[j],INFINITY,0),h=solver.interval(-INFINITY,x[j],1),h2=solver.interval(-INFINITY,x[j],2),f=solver.density(x[j]);
+   ld values[]={p,sf,h,h2,f};for(int k=0;k<5;++k){out[5*j+k]=double(values[k]);if(!std::isfinite(out[5*j+k]))return 2;}}
+  return 0;}catch(...){return 2;}
+}
+extern "C" int mti_quantiles_v1(int K,const double*w,const double*m,const double*v,int domain,int N,const double*p,double*out){
+ try{if(!p||!out||!w||!m||!v||N<1||N>1000000)return 2;Solver solver(K,w,m,v,domain,.9,1,1e-6,65536);
+  for(int j=0;j<N;++j){Q q=solver.quantile(p[j]);ld residual=p[j]>.5?(1-p[j])-solver.interval(q.x,INFINITY,0):solver.interval(-INFINITY,q.x,0)-p[j];
+   ld values[]={q.x,q.lo,q.hi,residual};for(int k=0;k<4;++k)out[4*j+k]=double(values[k]);}
+  return 0;}catch(...){return 2;}
 }
 #ifdef MTI_SELF_TEST
 int main(){double w[]={.4,.6},m[]={-2,2},v[]={.1,.2},eta[]={INFINITY,0,.1},out[42];return mti_path_v1(2,w,m,v,0,.9,2.1,1e-6,65536,3,eta,out);}

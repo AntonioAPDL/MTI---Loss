@@ -48,11 +48,22 @@ def library():
         f.argtypes=[ct.c_int,vec,vec,vec,ct.c_int,ct.c_double,ct.c_double,ct.c_double,ct.c_int,ct.c_int,vec,vec];f.restype=ct.c_int;_HANDLES[key]=f
     return _HANDLES[key]
 
+def parameters(draw):
+    if not isinstance(draw,MixtureDraw):raise ValueError('mixture draw required')
+    arrays=[np.array(v,dtype=float,order='C',copy=True) for v in [draw.weights,draw.loc,draw.variance]]
+    w,m,v=arrays
+    if (w.ndim!=1 or not w.size or m.shape!=w.shape or v.shape!=w.shape or
+            not all(np.isfinite(a).all() for a in arrays) or (w<0).any() or abs(w.sum()-1)>1e-12 or (v<=0).any() or
+            draw.domain not in ('real','positive') or not np.isfinite([draw.offset,draw.scale,draw.sigma]).all() or draw.scale<=0 or draw.sigma<=0):
+        raise ValueError('invalid or mutated bridge input')
+    return arrays
+
+
 def path(draw,etas,c=.9,relative_gap=1e-6,max_evaluations=65536):
     if not isinstance(draw,MixtureDraw):raise ValueError('mixture draw required')
     e=np.ascontiguousarray(np.r_[np.inf,np.asarray(etas,float)])
     if (e.ndim!=1 or len(e)<2 or np.isnan(e).any() or (e<0).any() or not 0<c<1 or relative_gap<=0 or max_evaluations<3):raise ValueError('invalid controls')
-    output=np.empty((len(e),14));params=[np.ascontiguousarray(v,float) for v in [draw.weights,draw.loc,draw.variance]]
+    output=np.empty((len(e),14));params=parameters(draw)
     rc=library()(len(draw.weights),*params,int(draw.domain=='positive'),c,draw.sigma/draw.scale,relative_gap,max_evaluations,len(e),e,output)
     if rc:raise ArithmeticError('native mixture path unresolved: status '+str(rc))
     out=[];free=output[0,2]*draw.scale
@@ -65,6 +76,39 @@ def path(draw,etas,c=.9,relative_gap=1e-6,max_evaluations=65536):
         out.append(dict(eta=float(eta),L=float(L),U=float(U),width=float(width),start=float(r[3]),displacement=float(r[4]*draw.scale),mass=c,
             closed_mass=float(s['mass']),closed_displacement=float(s['displacement']),numerical_gap=float(gap),evaluations=int(r[7]),cache_hits=int(r[8]),monotone_prunes=int(r[9]),quantile_calls=int(r[10]),shape_certificate=int(r[11]),
             status='numerical_gap_met' if r[12]==0 else 'unresolved_global_gap',quantile_width_enclosure=float(r[13]*draw.scale),
+            free_L=float(draw.offset+draw.scale*output[0,0]),free_U=float(draw.offset+draw.scale*output[0,1]),free_displacement=float(draw.scale*output[0,4]),
             price=max(0,float(price)),raw_price=float(price),price_error_bound=float(error),free_width=float(free),free_status='numerical_gap_met' if output[0,12]==0 else 'unresolved_global_gap',
-            backend='native_v1_experimental',tie='near-ties not excluded' if r[11]==0 else False,posterior_draw=draw.metadata))
+            active=bool(abs(abs(r[4]*draw.scale)-eta*draw.sigma)<=1e-8*draw.sigma),backend='native_v1_experimental',tie='near-ties not excluded' if r[11]==0 else False,posterior_draw=draw.metadata))
     return out
+
+
+def queries(draw,x):
+    return _query(draw,x,False)
+
+def quantiles(draw,p):
+    return _query(draw,p,True)
+
+def _query(draw,values,inverse):
+    if not isinstance(draw,MixtureDraw):raise ValueError('mixture required')
+    original=np.asarray(values,float);shape=original.shape
+    if np.isnan(original).any() or (inverse and (not np.isfinite(original).all() or ((original<0)|(original>1)).any())):raise ValueError('invalid query')
+    if original.size==0:raise ValueError('nonempty query required')
+    args=np.ascontiguousarray(original.ravel() if inverse else ((original-draw.offset)/draw.scale).ravel())
+    columns=4 if inverse else 5;output=np.empty((len(args),columns))
+    # The already verified library path and source/compiler identity are shared.
+    library();key=hashlib.sha256(json.dumps(identity(),sort_keys=True).encode()).hexdigest()[:20]
+    handle=ct.CDLL(str(directory()/'native'/key/'mixture.so'))
+    f=getattr(handle,'mti_quantiles_v1' if inverse else 'mti_queries_v1')
+    vec=np.ctypeslib.ndpointer(np.float64,flags='C_CONTIGUOUS')
+    f.argtypes=[ct.c_int,vec,vec,vec,ct.c_int,ct.c_int,vec,vec];f.restype=ct.c_int
+    params=parameters(draw)
+    rc=f(len(draw.weights),*params,int(draw.domain=='positive'),len(args),args,output)
+    if rc:raise ArithmeticError('native query unresolved')
+    if inverse:
+        output[:,:3]=draw.offset+draw.scale*output[:,:3]
+        return output.reshape(*shape,columns)
+    h=output[:,2].copy();h2=output[:,3].copy();p=output[:,0]
+    output[:,2]=draw.offset*p+draw.scale*h
+    output[:,3]=draw.offset**2*p+2*draw.offset*draw.scale*h+draw.scale**2*h2
+    output[:,4]/=draw.scale
+    return output.reshape(*shape,columns)

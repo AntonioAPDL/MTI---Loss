@@ -11,7 +11,7 @@ def banks():
     for law,domain in [('normal','real'),('heavy','positive')]:
         for n in [100,500]:
             p=workdir()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz'
-            z=np.load(p);yield law,n,domain,z,sha(p)
+            loaded=np.load(p);z={k:loaded[k] for k in loaded.files};yield law,n,domain,z,sha(p)
 
 def draw(z,i,domain):
     C,B,K=z['weights'].shape;j,k=divmod(int(i),B)
@@ -52,6 +52,9 @@ if __name__=='__main__':
     elif stage=='compare':
         from .experiments import compare
         compare()
+    elif stage=='ties':
+        from .ties import run as adjudicate
+        adjudicate()
     elif stage=='dp':
         from .dp_diagnostic import run as diagnose_dp
         diagnose_dp()

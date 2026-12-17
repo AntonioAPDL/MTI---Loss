@@ -1,4 +1,5 @@
 """Immutable deterministic draw blocks; parallel execution requires allocation."""
+from functools import lru_cache
 import hashlib,json,os,resource,time
 from pathlib import Path
 import numpy as np
@@ -18,6 +19,14 @@ def schedule(fixture,fit_hash,draws,chunk=64):
     return [dict(fixture=fixture,fit_sha256=fit_hash,start=i,stop=min(i+chunk,draws),key=f'{fixture}-{fit_hash[:12]}-{i:06}-{min(i+chunk,draws):06}') for i in range(0,draws,chunk)]
 
 
+@lru_cache(maxsize=2)
+def load_fit(path,digest):
+    if sha(path)!=digest:raise RuntimeError('changed fit input')
+    loaded=np.load(path);z={k:loaded[k] for k in loaded.files}
+    for a in z.values():a.flags.writeable=False
+    return z
+
+
 def execute(job,fit_path,domain,output,etas,resume=False):
     p=Path(fit_path)
     if sha(p)!=job['fit_sha256']:raise RuntimeError('changed fit input')
@@ -33,7 +42,7 @@ def execute(job,fit_path,domain,output,etas,resume=False):
         index=0
         while (root/f'interrupted-{job["key"]}-{index}').exists():index+=1
         dest.rename(root/f'interrupted-{job["key"]}-{index}')
-    dest.mkdir();z=np.load(p,mmap_mode='r');start=time.perf_counter();cpu=time.process_time();rows=[];statuses=[];errors=[]
+    dest.mkdir();z=load_fit(str(p),job['fit_sha256']);start=time.perf_counter();cpu=time.process_time();rows=[];statuses=[];errors=[]
     for i in range(job['start'],job['stop']):
         try:r=path(draw(z,i,domain),etas)
         except (ArithmeticError,ValueError) as exc:
@@ -67,7 +76,7 @@ def run(jobs,fit_path,domain,output,etas,workers=1,resume=False,execute_requeste
         p=directory()/'parallel_authorization.json'
         if not p.exists():raise RuntimeError('no facility-approved multicore allocation; serial emulation only')
         auth=json.loads(p.read_text())
-        if not auth.get('authorized') or workers>min(4,auth.get('cores',0)):raise RuntimeError('worker count not authorized')
+        if not auth.get('authorized') or workers>min(4,auth.get('cores',0)) or auth.get('memory_MiB',0)<workers*config()['max_RSS_MiB']:raise RuntimeError('worker count not authorized')
         from concurrent.futures import ProcessPoolExecutor
         import multiprocessing
         args=[(j,fit_path,domain,output,etas,resume) for j in jobs]

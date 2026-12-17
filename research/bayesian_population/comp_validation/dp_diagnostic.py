@@ -26,7 +26,7 @@ def restore(bank,j,model='DP'):
 
 def run():
     c=config();w=workdir();out=directory()/'dp';out.mkdir();base=w/'engineering-rehearsal-release'
-    primary=np.load(base/'DP/draws.npz');fine=np.load(base/'DP/refinement/draws.npz');etas=c['etas']+[np.inf]
+    primary=dict(np.load(base/'DP/draws.npz'));fine=dict(np.load(base/'DP/refinement/draws.npz'));etas=c['etas']+[np.inf]
     rows=[];orig=np.load(base/'DP/path.npz');cols=orig['columns'].tolist();old=orig['values'].reshape(1000,12,-1)
     exact_arrays=[];refined_arrays=[];start=time.perf_counter();cpu=time.process_time()
     cap=1000
@@ -61,7 +61,7 @@ def run():
         write_json(out/f'worst-{name}-legacy.json',legacy_path([d],c['etas'],.9))
         np.savez_compressed(out/f'worst-{name}-input.npz',support=d.x,weights=d.w)
     # Original BB archived 1000 draws, same target; no fresh observations.
-    bank=np.load(base/'BB/draws.npz');bbold=np.load(base/'BB/path.npz')['values'].reshape(1000,12,-1)
+    bank=dict(np.load(base/'BB/draws.npz'));bbold=np.load(base/'BB/path.npz')['values'].reshape(1000,12,-1)
     bbmax=0.;bbrows=[]
     for j in range(1000):
         d=restore(bank,j,'BB');a=ExactSweep(d,.9).path(etas)

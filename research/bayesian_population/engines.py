@@ -169,7 +169,7 @@ def component_posterior(values, labels, K, global_mean, prior):
 
 
 def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
-        domain='real', prior=None):
+        domain='real', prior=None, diagnostic_state=False):
     """Finite stick approximation; diagnostics are separate and mandatory for use.
 
     Returns parameter arrays [chain,draw,component], actual distribution draws,
@@ -184,6 +184,8 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
         z=np.log(z)
     W=np.empty((chains,draws,K)); M=np.empty_like(W); V=np.empty_like(W)
     trace=np.empty((chains,draws,4)); populations=[]
+    extra=np.empty((chains,draws,5)) if diagnostic_state else None
+    allocation_counts=np.empty((chains,draws,K),int) if diagnostic_state else None
     for chain in range(chains):
         g=generator(seed,chain)
         global_mean=p.center+p.global_sd*g.normal()
@@ -217,8 +219,14 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
                 # Permutation-invariant state summaries; functional summaries
                 # must be added by the path runner before any acceptance gate.
                 trace[chain,j]=d.mu,d.sigma,d.cdf(np.median(x)),weights[-1]
+                if diagnostic_state:
+                    second=means**2+variance if domain=='real' else np.exp(2*means+2*variance)
+                    raw_second=weights@second
+                    extra[chain,j]=global_mean,np.count_nonzero(n),(weights*second)[n==0].sum()/raw_second,variance[n>0].max(),weights[n==0].sum()
+                    allocation_counts[chain,j]=n
     digest=hashlib.sha256(W.tobytes()+M.tobytes()+V.tobytes()).hexdigest()
     return dict(draws=populations,weights=W,location=M,variance=V,trace=trace,
+                sampler_states=extra,allocation_counts=allocation_counts,
                 metadata={'model':'DPM','seed':int(seed),'prior':asdict(p),'domain':domain,
                           'K':K,'warmup':warmup,'retained':draws,'chains':chains,
                           'parameter_sha256':digest,'diagnostics_status':'not yet checked'})

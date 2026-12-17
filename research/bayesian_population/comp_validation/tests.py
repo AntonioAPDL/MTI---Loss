@@ -108,4 +108,77 @@ class WeightedTests(unittest.TestCase):
         d=WeightedDraw([0,1,2],[.25,.5,.25]);r=ExactSweep(d,.5).path([np.inf])[0]
         self.assertEqual(r['width'],0);self.assertEqual(r['support_ids'],[1,1])
 
+class BridgeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):build()
+
+    def test_quantiles_moments_and_tail_brackets(self):
+        from .native import queries,quantiles
+        from scipy.integrate import quad
+        for domain in ['real','positive']:
+            d=MixtureDraw([.3,.7],[-.3,.8],[.15,.6],domain,offset=2,scale=1.7)
+            p=np.array([0,1e-12,.1,.5,.9,1-1e-12,1,.5])
+            q=quantiles(d,p)
+            self.assertTrue(np.all(q[:,1]<=q[:,0]));self.assertTrue(np.all(q[:,0]<=q[:,2]))
+            self.assertLess(np.max(abs(q[:,3])),2e-14)
+            np.testing.assert_allclose(q[:,0],d.quantile(p),rtol=2e-11,atol=1e-11)
+            x=np.array([-np.inf,2.2,3.,6.,np.inf]);vals=queries(d,x)
+            np.testing.assert_allclose(vals[:,0],d.cdf(x),atol=3e-15)
+            np.testing.assert_allclose(vals[:,1],d.survival(x),atol=3e-15)
+            for k in [1,2]:
+                np.testing.assert_allclose(vals[:,k+1],d.partial_moment(x,k),rtol=1e-11,atol=1e-11)
+            for x in [3.,6.]:
+                reference=quad(lambda y:y*y*float(d.density(y)),2 if domain=='positive' else -np.inf,x,epsabs=1e-10)[0]
+                self.assertAlmostEqual(float(queries(d,x)[3]),reference,places=8)
+        d=MixtureDraw([1],[0],[1]);q=quantiles(d,[1e-300,1e-100,1e-12,1-1e-12])
+        np.testing.assert_allclose(q[:,0],norm.ppf([1e-300,1e-100,1e-12,1-1e-12]),atol=2e-12)
+        vals=queries(d,[10,11]);self.assertGreater(vals[0,1],0)
+        np.testing.assert_allclose(vals[:,1],norm.sf([10,11]),rtol=1e-12)
+
+    def test_invalid_mutated_input_and_unrepresentable_units(self):
+        from .native import queries,quantiles
+        d=MixtureDraw([.5,.5],[0,1],[1,2]);d.loc=np.array([0.])
+        with self.assertRaises(ValueError):path(d,[.1])
+        with self.assertRaises(ValueError):queries(d,[0])
+        good=MixtureDraw([1],[0],[1])
+        with self.assertRaises(ValueError):quantiles(good,[-1])
+        with self.assertRaises(ValueError):quantiles(good,[np.nan])
+        with self.assertRaises(ValueError):queries(good,[np.nan])
+        with self.assertRaises(ArithmeticError):path(MixtureDraw([1],[0],[1e-10],offset=1e14),[0])
+
+    def test_sampler_instrumentation_keeps_exact_seed_prefix(self):
+        from ..engines import dpm,Prior
+        a=dpm([-1.,0.,1.],draws=12,warmup=8,chains=4,K=2,seed=231,prior=Prior())
+        b=dpm([-1.,0.,1.],draws=12,warmup=8,chains=4,K=2,seed=231,prior=Prior(),diagnostic_state=True)
+        for key in ['weights','location','variance','trace']:np.testing.assert_array_equal(a[key],b[key])
+        self.assertEqual(b['sampler_states'].shape,(4,12,5))
+        self.assertTrue(np.all(b['allocation_counts'].sum(axis=2)==3))
+
+    def test_serial_emulated_parallel_resume_and_stale_inputs(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from ..storage import sha,verify
+        from .blocks import schedule,run,aggregate
+        with TemporaryDirectory(dir=__import__('os').environ.get('MTI_BP_WORK')) as tmp:
+            root=Path(tmp);fit=root/'fit.npz'
+            weights=np.ones((4,4,1));location=np.zeros_like(weights);variance=np.ones_like(weights)
+            np.savez_compressed(fit,weights=weights,location=location,variance=variance,trace=np.zeros((4,4,4)))
+            ids=schedule('fixture',sha(fit),16,4)
+            one=run(ids,fit,'real',root/'a',[0,.1],execute_requested=True)
+            two=run(list(reversed(ids)),fit,'real',root/'b',[0,.1],execute_requested=True)
+            self.assertTrue(one['complete']);self.assertTrue(two['complete'])
+            for a,b in zip(one['paths'],two['paths']):np.testing.assert_array_equal(np.load(a/'path.npz')['values'],np.load(b/'path.npz')['values'])
+            self.assertFalse(aggregate(ids,root/'missing')['complete'])
+            with self.assertRaises(RuntimeError):aggregate(ids+ids,root/'a')
+            interrupted=root/'c'/ids[0]['key'];interrupted.mkdir(parents=True);(interrupted/'x.part').write_text('interrupted')
+            with self.assertRaises(RuntimeError):run(ids,fit,'real',root/'c',[0,.1],execute_requested=True)
+            recovered=run(ids,fit,'real',root/'c',[0,.1],resume=True,execute_requested=True)
+            self.assertTrue(recovered['complete']);self.assertTrue(list((root/'c').glob('interrupted-*')))
+            with self.assertRaises(RuntimeError):run(ids,fit,'positive',root/'a',[0,.1],execute_requested=True)
+            with self.assertRaises(RuntimeError):run(ids,fit,'real',root/'d',[0,.1],workers=2,execute_requested=True)
+            four=schedule('fixture',sha(fit),16,8)
+            final=run(four,fit,'real',root/'e',[0,.1],execute_requested=True)
+            x=np.concatenate([np.load(p/'path.npz')['values'] for p in one['paths']]);y=np.concatenate([np.load(p/'path.npz')['values'] for p in final['paths']])
+            np.testing.assert_array_equal(x,y)
+
 if __name__=='__main__':unittest.main(verbosity=2)
