@@ -1,5 +1,5 @@
 {
-  "version": "bp-dev-1",
+  "version": "bp-dev-2",
   "seeds": {
     "engineering": 11632828395994565355,
     "prior": 13741389065984436824,
@@ -48,12 +48,18 @@
       "offset": 0.0
     },
     "stronger": {
-      "global_sd": 1.0,
-      "variance_max": 1.0
+      "global_sd": 0.75,
+      "variance_max": 0.64
     },
     "weaker": {
-      "global_sd": 3.0,
-      "variance_max": 6.25
+      "global_sd": 2.0,
+      "variance_max": 4.0
+    },
+    "domain_overrides": {
+      "positive": {
+        "global_sd": 1.0,
+        "variance_max": 1.0
+      }
     }
   },
   "dp": {
@@ -63,7 +69,8 @@
     "residual_mass": 1e-12,
     "absolute_moment_error": 1e-08,
     "moment_risk_per_draw": 1e-08,
-    "atom_cap": 2048
+    "atom_cap": 2048,
+    "refinement_factor": 100
   },
   "mcmc": {
     "chains": 4,
