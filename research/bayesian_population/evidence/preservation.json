@@ -1,0 +1,11 @@
+{
+  "protected_file_count": 105,
+  "all_protected_bytes_match": true,
+  "frozen_manifest_passed": true,
+  "paper_run16_diff_empty": true,
+  "references": {
+    "RQR-GIBBS": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+    "MTI-EXTENSIONS": "488d072507f977362ba6c2890e02692e81df9d72"
+  },
+  "baseline": "00abac6d46cbd809d3f3a461167c74785f5d095d"
+}

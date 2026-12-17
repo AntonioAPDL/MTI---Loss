@@ -1,0 +1,73 @@
+phase,law,n,model,eta,R,available,status,planned_R,L_error,U_error,width_MAE,price_error,width_coverage,CI_length,reason
+development,normal,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,normal,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,normal,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,normal,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,normal,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,normal,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,mild,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,mild,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,mild,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,mild,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,mild,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,mild,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,contact,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,contact,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,contact,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,contact,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,contact,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,contact,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,active,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,active,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,active,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,active,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,active,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,active,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,left,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,left,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,left,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,left,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,left,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,left,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,heavy,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,heavy,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,heavy,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,heavy,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,heavy,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,heavy,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,split,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,split,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,split,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,split,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,split,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,split,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,box,100,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,box,100,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,box,100,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,box,500,BB,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,box,500,DP,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+development,box,500,DPM,0.1,0,0,NOT EVALUATED,32,,,,,,,engineering/resource gates closed
+confirmation,normal,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,normal,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,normal,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,mild,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,mild,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,mild,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,contact,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,contact,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,contact,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,active,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,active,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,active,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,left,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,left,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,left,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,heavy,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,heavy,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,heavy,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,split,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,split,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,split,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,box,500,BB,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,box,500,DP,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
+confirmation,box,500,DPM,0.1,0,0,NOT EVALUATED,unselected (400 or 800),,,,,,,engineering/resource gates closed
