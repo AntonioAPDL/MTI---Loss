@@ -66,6 +66,43 @@ The risk is convex in $(s,v)$ on the entire coefficient plane. The distinct-root
 
 At $\delta=0$ this is the mean-preserving interval (MPI). In midpoint and half-width coordinates $m_0=(L+U)/2$, $h_0=(U-L)/2$, the tilt term is $-2c\delta(m_0-x)$; $m_0$ is a geometric midpoint, distinct from the retained mean $m(I)$. The proposition does not assert that every displacement is attainable. Nor does it prescribe how to compare minima taken at different values of $\delta$. Adding a function of $\delta$ alone changes the latter comparison without changing a single fitted interval. Width in \eqref{eq:target} supplies that comparison. Adding a width penalty to the original loss generally changes both score equations instead; the supplement derives that distinction for the quadratic regularization in \citet{rqr}.
 
+The fixed-mean selection property below is the shadow-of-an-atom
+property of \citet[Examples~2.5 and~4.7]{shadow}. Its zero-shift
+contraction consequence was also given in \citet{legacy}.
+\begin{prop}[Convex order at a specified retained mean]\label{prop:convex}
+Let $F$ have finite first moment. Let $L<U$ be finite, and let
+$A:\R\to[0,1]$ equal one on $(L,U)$ and zero outside $[L,U]$,
+with arbitrary boundary allocations. Suppose $\int A\,dF=c$ and
+$\int xA(x)\,dF(x)=cm$, where $m=\mu+\delta$.
+For every measurable $g:\R\to[0,1]$ with the same mass and first moment,
+\[
+ \frac{A\,dF}{c}\preceq_{\rm cx}\frac{g\,dF}{c}.
+\]
+Here convex order means that the expectation of every real-valued convex
+function is no larger under the first law, allowing $+\infty$ on the right.
+\end{prop}
+\begin{proof}
+For convex $\varphi$, let $h$ be its affine secant through
+$(L,\varphi(L))$ and $(U,\varphi(U))$. On $(L,U)$ both
+$g-A$ and $\varphi-h$ are nonpositive; outside $[L,U]$ both
+are nonnegative. At the endpoints $\varphi-h=0$.
+Thus $\int(g-A)(\varphi-h)\,dF\ge0$, while equal mass and
+first moment give $\int(g-A)h\,dF=0$. Division by $c$ proves the claim.
+The selected law is supported on a compact interval, and an affine
+minorant of $\varphi$ is integrable under $F$, so the integrals are well defined.
+\end{proof}
+
+With finite second moment this minimizes retained variance among all
+selections of the same mass and mean, including noncontiguous selections.
+At $\delta=0$, taking $g\equiv c$ gives $F_A\preceq_{\rm cx}F$,
+where $F_A=A\,dF/c$. The rejected law
+$F_R=(1-A)\,dF/(1-c)$ also has mean $\mu$; the mixture
+$F=cF_A+(1-c)F_R$ gives $F\preceq_{\rm cx}F_R$ by first using
+the integrable functions $(x-t)_+$ and rearranging their expectations.
+For nonzero shift there is no such comparison with $F$, whose mean differs.
+The result fixes exact content and displacement, rather than minimizing
+variance over the relaxed width problem in \eqref{eq:target}.
+
 \subsection{The width curve}
 For a continuous strictly increasing quantile function $Q$ on $(0,1)$ put
 \begin{equation}\label{eq:slide}
@@ -122,7 +159,7 @@ The fractional end masses give the two subgradient equations for \eqref{eq:loss}
 \subsection{Posterior paths}
 For a fixed absolute shift, a Bayes action minimizes posterior expected loss. Integrating the risk over a posterior on $F$ gives the risk under its posterior predictive law. Under the Bayesian bootstrap the predictive law is the empirical distribution. For a signed standardized shift $t$, replacing $\delta$ by $t\sigma_F$ in each draw instead yields the coefficient $t\E(\sigma_F\mid x)$, which can differ from $t$ times the predictive standard deviation.
 
-To study the optimizer itself we sample $w_i=E_i/\sum_j E_j$ with independent unit exponential $E_i$. This is the Bayesian bootstrap applied to a loss-defined functional \citep{rubin,lyddon}. This construction is a posterior distribution of the optimizer, rather than an exponentiated-loss posterior on roots. There is no separate DP content check: a draw of $F$ already supplies both retained mass and retained mean. Within a draw we calculate the weighted mean and standard deviation and use the same weights at every allowance. In particular, we form $P_F(\eta)$ before taking quantiles. The difference between marginal medians need not equal the median paired difference. The median of the widths need not equal the width of the pair of marginal median endpoints either.
+To study the optimizer itself we sample $w_i=E_i/\sum_j E_j$ with independent unit exponential $E_i$. This is the Bayesian bootstrap applied to a loss-defined functional \citep{rubin,lyddon}. This construction is a posterior distribution of the optimizer, rather than an exponentiated-loss posterior on roots. Summing the observation-level Dirichlet weights at tied values gives grouped Dirichlet parameters equal to their multiplicities. There is no separate DP content check: a draw of $F$ already supplies both retained mass and retained mean. Within a draw we calculate the weighted mean and standard deviation and use the same weights at every allowance. In particular, we form $P_F(\eta)$ before taking quantiles. The difference between marginal medians need not equal the median paired difference. The median of the widths need not equal the width of the pair of marginal median endpoints either.
 
 The same tight support can admit a range of shifts under different allocations of the end masses. We retain this range and the indicator that the constraint increases width. A rule choosing the attainable shift closest to zero can exclude a true boundary value from every equal-tail interval. We do not use that convention for inference on a unique tilt.
 
@@ -200,7 +237,7 @@ We optimize closed bands containing at least 80\% under the specified weights an
 
 \input{revision/inventory_table}
 
-Hamburg's count band meets its own mean constraint but retains only 62.071\% of solid volume. Its volume-mean displacement is $-102.959$\um{}, rather than its count-mean displacement of $-9.996$\um{}. These are different quantities. For volume selection, reducing the displacement from $+24.29$ to $+9.62$\um{} increases width from 452.16434 to 457.66946\um{}. The retained volume-weighted SD increases slightly, from 115.41 to 116.54\um{}, even though both are far below the full inventory SD of 177.70\um{}. Minimizing width subject to a mean constraint does not minimize variance. Ottawa's free volume band already has displacement $+8.38$\um{}, so its support and width remain unchanged; its retained volume-weighted SD is 23.48\um{}.
+Hamburg's count band meets its own mean constraint but retains only 62.071\% of solid volume. Its volume-mean displacement is $-102.959$\um{}, rather than its count-mean displacement of $-9.996$\um{}. These are different quantities. For volume selection, reducing the displacement from $+24.29$ to $+9.62$\um{} increases width from 452.16434 to 457.66946\um{}. The retained volume-weighted SD increases slightly, from 115.41 to 116.54\um{}, even though both are far below the full inventory SD of 177.70\um{}. These whole-grain bands can differ in actual retention and retained mean, so the exact-mass, fixed-mean variance comparison in Proposition~\ref{prop:convex} does not order their spreads. Minimizing width subject to a mean allowance does not minimize variance. Ottawa's free volume band already has displacement $+8.38$\um{}, so its support and width remain unchanged; its retained volume-weighted SD is 23.48\um{}.
 
 \begin{figure}[ht]
 \centering\includegraphics[width=.98\linewidth]{revision/inventory_allowance.pdf}

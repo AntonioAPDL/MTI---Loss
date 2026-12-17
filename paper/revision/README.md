@@ -11,6 +11,7 @@ python paper/revision/contact_check.py
 python paper/revision/rank_check.py
 python paper/revision/calculation_checks.py
 python paper/revision/prose_check.py
+python paper/revision/convex_order_check.py
 python paper/revision/verify_and_build.py --output /absolute/disposable/directory
 ```
 
@@ -20,6 +21,14 @@ the mass/first-moment integrals, augmentation identity and Gaussian-root tilt.
 The rank script uses exact integer sums, a separate beta/binomial calculation
 and small sign-path enumeration. Numerical checks do not constitute an
 external review of the probabilistic proofs.
+
+The convex-order check independently minimizes stop-loss expectations over
+all fractional selections of fixed mass and first moment on finite supports.
+It checks boundary atoms and the zero-shift retained/full/rejected comparison;
+the main article supplies the proof and credits the known shadow property.
+`../../research/rb_decision/` contains a separate optional integration note and
+deterministic helper. It is not used in the article's reporting procedure or
+its frozen validation.
 
 `verify_and_build.py` reads the unchanged `run16/out/` CSVs and the small
 `inventory_audit.csv`, checks the primary anchors and creates the TeX tables,

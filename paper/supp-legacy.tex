@@ -142,6 +142,31 @@ joint root objective quadratic or guarantee a global ECM mode.
 Sorting each pair is needed before interpreting lower/upper endpoint
 summaries. No new fits from these algorithms are reported here.
 
+One could instead condition on bootstrap weights and use a separately
+normalized law
+\[
+ \pi(\theta\mid w,x)\propto\pi_0(\theta)
+ \exp\{-\lambda_G n\textstyle\sum_i w_i\ell_{c,\delta}(x_i;\theta)\}.
+\]
+This generalized update \citep{bissiri} adds conditional uncertainty, an
+endpoint prior and a learning rate; it is not the bootstrap optimizer.
+For fixed weights, assume a unique minimizer separated in risk from the
+complement of each neighborhood, positive prior mass in each neighborhood,
+and a finite normalizing integral at some positive learning rate.
+Increasing $\lambda_G$ then concentrates this law at that minimizer.
+In a regular fixed-target
+large-sample setting let $H$ be the population risk Hessian and $V$ the
+loss-score covariance. The generalized posterior has covariance
+$H^{-1}/(n\lambda_G)$, whereas the sampling and loss-likelihood-bootstrap
+covariance is $H^{-1}VH^{-1}/n$ under the corresponding regularity
+conditions \citep[Sections~2--3]{lyddon}. Full covariance matching by a
+scalar requires $V=H/\lambda_G$. These regular statements do not extend
+automatically to width-optimized endpoints at contact. Neither extra
+conditional uncertainty nor augmentation supplies unobserved tail mass
+or establishes calibrated coverage. Conjugate augmentation can still be
+useful for the structured models in \citet{extensions}; no hybrid
+posterior is used in this article.
+
 The earlier content-only DP check and calibrated MTI-ECM procedure
 remain different reporting decisions in \citet{legacy}. Their
 learning rates, priors, historical validation and batch partitions
