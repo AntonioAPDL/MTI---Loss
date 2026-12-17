@@ -11,3 +11,7 @@ qa
 texenv
 Article.pdf
 *.synctex*
+
+inspect/
+MTI_Manuscript.pdf
+inventory/compare_sand.py

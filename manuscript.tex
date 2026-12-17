@@ -15,6 +15,8 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\ind}{\mathbf 1}
 \newcommand{\um}{\ensuremath{\,\mu\mathrm m}}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newtheorem{prop}{Proposition}
 \newtheorem{theorem}{Theorem}
 \title{\bfseries Short intervals with a constraint on the retained mean}
@@ -70,7 +72,7 @@ For a continuous strictly increasing quantile function $Q$ on $(0,1)$ put
 with endpoint values interpreted by limits. The extreme values of $M$ are the endpoints of the univariate zonoid trimmed region \citep{koshevoy}. The representation of a specified mass and barycenter by a quantile slice also appears in the shadow of an atom in martingale transport \citep[Example 4.7]{shadow}. Here we compare the lengths of the supports of these slices.
 
 \begin{prop}\label{prop:profile}
-Under these conditions $W_F(\eta)$ is the minimum of $w$ over the closed interval of starts satisfying $|M(u)-\mu|\le\eta\sigma$. The interval contains the unique solution of $M(u)=\mu$.
+Under these conditions $W_F(\eta)$ is the minimum of $w$ over the closed interval of starts satisfying $|M(u)-\mu|\le\eta\sigma$. The feasible set contains the unique solution of $M(u)=\mu$.
 \end{prop}
 \begin{proof}
 The first and last windows of mass $c$ have means on opposite sides of $\mu$. Between the extremes $M$ is continuous with $M'(u)=w(u)/c>0$. Now take any interval of mass greater than $c$. Its first and last subwindows of mass $c$ bracket its conditional mean. A window between them has the same mean, lies inside the original interval and is weakly shorter. Minimizing over exact mass therefore suffices. The extended width is lower semicontinuous on a compact feasible set, and the zero-shift solution has finite width.
@@ -80,7 +82,7 @@ Where the density $f$ is positive and continuous at both endpoints,
 \[
  w'(u)=1/f\{Q(u+c)\}-1/f\{Q(u)\}.
 \]
-On a differentiable branch where $M(u)=\mu+\tau\eta\sigma$, $\tau\in\{-1,1\}$, the derivative of the optimal width with respect to $\eta$ is $\tau c\sigma w'(u)/w(u)$. A strict interior optimum remains feasible over a neighborhood of allowances and its width is locally constant there. For distributions with gaps we use tight endpoints and consider the one-sided limits at a gap. The width can jump even when the window mean is continuous.
+On a differentiable branch where $M(u)=\mu+\tau\eta\sigma$, $\tau\in\{-1,1\}$, the derivative of the optimal width with respect to $\eta$ is $\tau c\sigma w'(u)/w(u)$. If a global minimizer is strictly feasible, tightening the allowance until it binds leaves the optimal width unchanged. For distributions with gaps we use tight endpoints and consider the one-sided limits at a gap. The width can jump even when the window mean is continuous.
 
 Define $P_F(\eta)=W_F(\eta)-W_F(\infty)$. If $p=p(I)<1$, the omitted mean differs from $\mu$ by $-p\{m(I)-\mu\}/(1-p)$. The between-group variance gives
 \begin{equation}\label{eq:cs}
@@ -90,7 +92,7 @@ Thus $P_F(\eta)=0$ for $\eta\ge\sqrt{(1-c)/c}$. The threshold is sufficient and 
 
 \begin{figure}[t]
 \centering\includegraphics[width=.98\linewidth]{curve.pdf}
-\caption{Population widths for 90\% retention. The left panel compares three windows under a mean-one lognormal distribution with log standard deviation 1.25. The other panels show how the optimal width changes with the allowance. A break in the right panel occurs when the main component alone becomes feasible.}\label{fig:curve}
+\caption{Population widths for 90\% retention. The left panel compares three windows under a mean-one lognormal distribution with log standard deviation 1.25. Labels give width and, in parentheses, standardized displacement. The other panels show how the optimal width changes with the allowance. A break in the right panel occurs when the main component alone becomes feasible.}\label{fig:curve}
 \end{figure}
 
 \section{Estimation under random probability weights}
@@ -117,3 +119,114 @@ For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\mu-t\sigma)=
 These follow by the quotient rule for the retained mean and differentiation of the second central moment. Since $\det J=-(U-L)f(L)f(U)/c$, the influence function is $-J^{-1}\psi$ at positive endpoint densities. The standardized version generally needs a fourth moment for a finite influence variance. For a fixed absolute shift the last term drops out.
 
 A regular expansion for a fixed shift does not settle inference for the minimizing start. At a smooth interior shortest window with common endpoint density $f_0$, the first-order perturbation of the width at that start is $(c-A)/f_0$. The optimizing location itself can have cube-root fluctuations \citep{kim}. When the constraint just touches the unconstrained solution, a linear expansion based on a strictly binding boundary is inappropriate. We examine the repeated-sampling behavior of pointwise posterior limits separately in these regimes.
+
+\section{Choosing a single interval}\label{sec:choice}
+Suppose that the interval will be applied to a population from which we have an independent sample of size $n$. Write $S_F(I)$ for the event in \eqref{eq:target} that both inequalities hold, with zero mass counted as failure. We distinguish the two probabilities
+\[
+ q_x(I)=\Pr\{S_F(I)\mid x\},\qquad
+ J_F(D)=\Pr_{X,R}\{S_F(D(X,R))\}.
+\]
+The first integrates over the posterior at fixed data. The second repeats the entire procedure $D$, including any internal randomization $R$, at fixed $F$. A high value of one does not in general imply a high value of the other.
+
+\subsection{A posterior constraint}
+One can minimize length subject to $q_x(I)\ge q_0$. Under the Bayesian bootstrap, shrinking an interval to the extreme observations it contains preserves every draw's selected mass and mean. The range has posterior probability one of joint success. Thus enumeration of observed endpoint pairs suffices. This argument establishes optimality for the exact posterior constraint over the specified actions. It supplies no corresponding optimality result for a simulation-based search.
+
+In the numerical comparison we restrict attention to intervals containing at least 467 of 500 observations. The restriction gives simultaneous content protection (Appendix~\ref{app:scan}). On 768 common posterior draws we select the shortest eligible span with estimated probability at least .99. A separate set of 768 draws must give at least 744 successes. If the check fails, we apply the same check to the shortest span clearing .997 on the original draws. Failure of both checks returns the range. We call this procedure Strict. Conditional on the search draws, the probability of accepting either candidate with true posterior probability below .95 is at most $2\Pr\{\mathrm{Bin}(768,.95)\ge744\}<.02$. This statement concerns numerical error in checking the candidates. The choice of .99 and .997 reflects earlier simulation work.
+
+\subsection{Protection over a class of populations}
+Let $\mathcal F$ consist of continuous laws with finite, positive variance. Put $H_m=[X_{(m+1)},X_{(n-m)}]$, $2m+2\le n$, and define
+\[
+ B_j(t)=\Pr\{\mathrm{Bin}(n,t)\le j\},\quad
+ a=\eta^2/(1+\eta^2),\quad g(t)=\eta^2(1-t)^2/t .
+\]
+\begin{theorem}\label{th:rank}
+Suppose $\eta>0$, $a<s\le b$, $s+b\le1$ and $g(s)+g(b)>1$. Every rule whose interval contains $H_m$ almost surely satisfies
+\begin{equation}\label{eq:lower}
+ \inf_{F\in\mathcal F}J_F(D)\ge
+ 1-B_{2m+1}(1-c)-\max\{2B_m(s), B_m(a)+B_m(b)\}.
+\end{equation}
+For any rule with almost surely finite endpoints the infimum is at most $1-B_0(a)$. For a rule contained in $H_m$ almost surely the upper bound is $1-B_m(a)$.
+\end{theorem}
+\begin{proof}
+Standardize the population to mean zero and variance one for the lower bound. The content of $H_m$ is a uniform spacing with distribution $\mathrm{Beta}(n-2m-1,2m+2)$. Its probability of falling short is $B_{2m+1}(1-c)$.
+
+A retained mean below $-\eta$ implies that removing the upper tail alone at the same upper endpoint yields a mean below $-\eta$. Restoring the omitted lower values can only decrease the mean. Let $r$ be the infimum of the upper tail masses giving this failure and let $l$ denote the corresponding lower tail threshold for means above $\eta$. Assign a threshold of one when failure is impossible. By \eqref{eq:cs}, $r,l\ge a$. If $r+l<1$, the upper tail at $r$ carries first moment at least $\eta(1-r)$ by continuity of the integrated quantile. The lower tail at $l$ carries first moment at most $-\eta(1-l)$. Cauchy--Schwarz on the two disjoint tails gives $g(r)+g(l)\le1$.
+
+The two directional failure probabilities are bounded by $B_m(r)$ and $B_m(l)$, since failure requires at most $m$ observations in the respective tail. Either both thresholds exceed or equal $s$, or the smaller is below $s$ and the larger must exceed $b$. The latter follows from monotonicity of $g$ if the tails are disjoint, and from $s+b\le1$ otherwise. A union bound proves \eqref{eq:lower}.
+
+For the converse take a mixture of uniforms on $[0,1]$ and $[M,M+1]$ with upper weight $r>a$. The standardized distance from any body mean to the population mean tends to $\sqrt{r/(1-r)}>\eta$ as $M\to\infty$. Conditional on seeing no upper observations the data distribution is independent of $M$, so a finite upper endpoint misses the upper component with probability tending to one. For intervals inside $H_m$ the component is missed whenever at most $m$ observations come from it. Take $M\to\infty$ and then $r\downarrow a$.
+\end{proof}
+
+At $c=.90$ and $\eta=.10$, take $s=.013$ and $b=.037$. The upper bound at $n=301$ is .949966. At $n=302$ the range has lower bound .950450. Monotonicity of $1-B_0(a)$ gives the exact minimum sample size for uniform 95\% protection among finite intervals. At $n=500$, $H_1$ has lower bound .958556, whereas even the upper bound for $H_2$ is .872386. The result leaves open how short an adaptive procedure can be at a particular population.
+
+\section{Numerical study}
+\subsection{Design}
+We generated fresh data for each replication and fitted every procedure anew. A common independent multiplier with log uniform on $[-2,2]$ changed the units within each replication. We removed it for evaluation. Population content and first moments were calculated by integration under the generating law. The comparisons condition on earlier choices of procedures and tuning constants. The simulation specification was recorded locally before generating the evaluation samples.
+
+For functional estimation we used 2,000 samples at each of $n=100,500,1500$ from each of eight laws. These were standard normal, uniform on $[0,1]$, a mixture of uniforms on $[0,1]$ and $[3,4]$ with upper weight .06, four mean-one lognormals and a reflection of the lognormal with log standard deviation .50 about zero. The four log standard deviations were .15, the value giving first contact with the constraint at $\eta=.10$, .50 and 1.25. For each sample we used 1,000 posterior draws and twelve allowances between zero and one. We report pointwise equal-tail intervals. We omit endpoint errors where several pairs minimize width.
+
+For protection we used 12,000 samples of size 500 from each of 15 positive laws. The primary comparisons used $c=.90$ and $\eta=.10$. Alongside Strict we evaluated the range, $H_1$, the fixed ranks $[17,484]$ and a previously fitted randomized rule called Dense. Dense uses the sample standard deviation of log observations and the largest absolute standardized observation to select one of six probability vectors. Each mixes the range and 33 empirical choices based on 467 observations' worth of mass with allowances from 0 to .10. We integrate over the action probabilities within each sample. Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
+
+For each of these five procedures and each law we inverted the bounded-variable Chernoff inequality. For an observed rate $\bar J>0$ the lower limit $p$ solves
+\[
+ R\{\bar J\log(\bar J/p)+(1-\bar J)\log[(1-\bar J)/(1-p)]\}=\log(75/.025),\quad p<\bar J .
+\]
+Convexity bounds the moment generating function of a variable in $[0,1]$ by that of a Bernoulli variable of the same mean. This also covers integrated Dense outcomes. For each law we computed a one-sided paired $t$ upper limit at level $1-.025/15$ for the mean width difference, Strict less Dense, in population standard deviations. We required both lower limits to reach .95 and the upper limit to be negative. The width comparison uses a large-sample approximation. The two rates can differ appreciably even when both reach the required level.
+\input{findings}
+
+\section{Grain sizes in two sand inventories}\label{sec:sand}
+We used the Hamburg and Ottawa files from the Sand Atlas \citep{sand}. The inventories contain 8,037 and 3,367 particles. For volume $V_i$ the equivalent spherical diameter is $(6V_i/\pi)^{1/3}$. We considered two ways of drawing a particle from the inventory, uniformly and with probability proportional to its volume. Each choice defines its own reference mean diameter.
+
+We required 80\% retention and allowed a change of 10\um{} in the corresponding mean. Both values serve as illustrations. We grouped identical diameters and enumerated all contiguous groups meeting the mass requirement. Table~\ref{tab:sand} gives the shortest feasible bands. All grains on either boundary were included.
+
+\begin{table}[ht]
+\centering\small
+\caption{Diameter bands in micrometers. The last column gives the increase in width over the shortest band with the same retention requirement alone. Fractions refer to the complete inventory.}\label{tab:sand}
+\begin{tabular}{llrrrrr}\toprule
+Inventory & Weight & Lower & Upper & Count (\%) & Volume (\%) & Increase\\\midrule
+Hamburg & Equal &205.14&750.12&80.00&62.07&34.16\\
+ & Volume &447.71&905.38&44.62&80.00&5.51\\
+Ottawa & Equal &450.87&561.44&80.01&83.09&3.10\\
+ & Volume &476.13&568.74&73.48&80.00&0.00\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.94\linewidth]{inventory.pdf}
+\caption{Additional width at six allowances for the two inventories. Free removes the mean constraint. Points are equally spaced for legibility. Number weights give equal mass to individual particles.}
+\end{figure}
+
+In Hamburg the shortest volume band changes the volume-weighted mean by 24.29\um{}. Moving both endpoints down lowers the change to 9.62\um{} at a cost of 5.51\um{} in width. In Ottawa the shortest volume band already changes the mean by only 8.38\um{}. The two inventories therefore give different answers to the same design question. Neither provides replication across production lots. The calculation describes selection by equivalent diameter within each file. Actual sieving and inference for a new lot would require additional information.
+\input{discussion}
+\appendix
+\section{Content after searching over spans}\label{app:scan}
+Transform the observations to uniforms. A span of $k$ observations has content below $c$ if and only if some window of length $c$ can contain at least $k$ observations with room to spare, up to null events. Put $h=n-k+1$ and $d=1-c\le1/2$. As the start moves from 0 to $d$, the omitted count changes only at observations in $[0,d]$ or $[c,1]$. Conditional on the total number $M$ in the two tails, the ordered changes are independent fair signs, positive on the left and negative on the right. This follows by translating the right tail by $-c$ and ordering the pooled points.
+
+Given $M=m$ and $j$ negative steps, the path starts at $j$ and ends at $m-j$. To stay at or above $h$ requires $h\le j\le m-h$. Of the $\binom mj$ paths, reflection up to the first visit to $h-1$ removes $\binom m{h-1}$ paths, since the reflected start is $2(h-1)-j$. The probability that every span succeeds is therefore
+\[
+ \sum_{m=2h}^n \Pr(M=m)2^{-m}
+ \sum_{j=h}^{m-h}\left\{\binom mj-\binom m{h-1}\right\},
+ \qquad M\sim\mathrm{Bin}(n,2d).
+\]
+At $n=500$, $c=.90$, this gives .934270 for $k=466$ and .955251 for $k=467$. An interval containing an eligible span inherits its content. The retained mean lacks this monotonicity under general enlargement.
+
+\section{Population calculations}\label{app:laws}
+For $X=\exp(hZ-h^2/2)$, $Z$ standard normal, completing the square gives $\int_0^u Q(t)\,dt=\Phi(\Phi^{-1}(u)-h)$. Equating the two endpoint densities yields normal scores $-h\pm z$ with $\Phi(z-h)-\Phi(-z-h)=c$. Solving $[\{\Phi(z-2h)-\Phi(-z-2h)\}/c-1]/\sqrt{\exp(h^2)-1}=-.10$ gives the contact value $h=0.184241$ to six decimals. For the two uniforms a window ending at probability .94 has mean $.49/.94$. The allowance where it first becomes feasible is $(.68-.49/.94)/\sqrt{1/12+9(.94)(.06)}$. At this allowance the upper endpoint can move from 3 to 1.
+
+The protection experiment used mean-one lognormals with $h=.90,1.25,1.60$, a unit exponential and a gamma with shape 2 and scale 1. For Stretch we added twice the positive excess above the 99th percentile to a lognormal with $h=1.25$, then divided by its new mean. For Shift100, Shift20, Shift12 and Shift50p013 we added independent Bernoulli shifts to a unit exponential, with (probability, shift) equal to $(.015,100),(.015,20),(.012,100),(.013,50)$, respectively. Below, Above, Overlap and Diffuse replace a unit exponential conditioned to be below 10 by $a+bE$, where $E$ is an independent unit exponential, with $(p,a,b)$ equal to $(.010,100,1),(.014,100,1),(.020,6,1),(.015,40,10)$. Finally Mixture combines lognormals with arithmetic means 1 and 4 and log standard deviations .5 and .7 in proportions .85 and .15, then divides by 1.45.
+
+\begin{thebibliography}{99}
+\bibitem[Beiglb\"ock and Juillet(2016)]{shadow} Beiglb\"ock, M. and Juillet, N. (2016). On a problem of optimal transport under marginal martingale constraints. \emph{Annals of Probability}, 44, 42--106.
+\bibitem[Brehmer and Gneiting(2021)]{brehmer} Brehmer, J. R. and Gneiting, T. (2021). Scoring interval forecasts. \emph{Bernoulli}, 27, 1993--2010.
+\bibitem[Di Bucchianico et al.(2001)]{smallest} Di Bucchianico, A., Einmahl, J. H. J. and Mushkudiani, N. A. (2001). Smallest nonparametric tolerance regions. \emph{Annals of Statistics}, 29, 1320--1343.
+\bibitem[Frey(2010)]{frey} Frey, J. (2010). Data-driven nonparametric tolerance sets. \emph{Journal of Nonparametric Statistics}, 22. \doi{10.1080/10485250903248668}.
+\bibitem[Kim and Pollard(1990)]{kim} Kim, J. and Pollard, D. (1990). Cube root asymptotics. \emph{Annals of Statistics}, 18, 191--219.
+\bibitem[Koshevoy and Mosler(1997)]{koshevoy} Koshevoy, G. and Mosler, K. (1997). Zonoid trimming for multivariate distributions. \emph{Annals of Statistics}, 25, 1998--2017.
+\bibitem[Lyddon et al.(2019)]{lyddon} Lyddon, S. P., Holmes, C. C. and Walker, S. G. (2019). General Bayesian updating and the loss-likelihood bootstrap. \emph{Biometrika}, 106, 465--478.
+\bibitem[Pouplin et al.(2024)]{rqr} Pouplin, T., Jeffares, A., Seedat, N. and van der Schaar, M. (2024). Relaxed quantile regression: Prediction intervals for asymmetric noise. \emph{Proceedings of Machine Learning Research}, 235, 40951--40981.
+\bibitem[Pourmohamad et al.(2026)]{pour} Pourmohamad, T., Richardson, R. and Sans\'o, B. (2026). Calibrated Bayesian nonparametric tolerance intervals. \emph{Technometrics}. \doi{10.1080/00401706.2026.2699103}.
+\bibitem[Rubin(1981)]{rubin} Rubin, D. B. (1981). The Bayesian bootstrap. \emph{Annals of Statistics}, 9, 130--134.
+\bibitem[Vego and Marks(2025)]{sand} Vego, I. and Marks, B. (2025). The Sand Atlas. \emph{Geoscience Data Journal}, 12, e70008. \doi{10.1002/gdj3.70008}.
+\bibitem[Wilks(1941)]{wilks} Wilks, S. S. (1941). Determination of sample sizes for setting tolerance limits. \emph{Annals of Mathematical Statistics}, 12, 91--96.
+\end{thebibliography}
+\end{document}

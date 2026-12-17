@@ -1,0 +1,50 @@
+\subsection{Estimation of width and its increase}
+For the lognormal with log standard deviation 1.25, a shortest interval of mass .90 changes the mean by $-.222$ standard deviations. Its width is 2.269 in the original units. Restricting the change to .10 standard deviations increases the width to 4.598. Requiring exact mean preservation increases it further to 11.168 (Figure~\ref{fig:curve}). At $n=500$ the empirical constrained solution had mean absolute width error .360 in standard deviation units. The corresponding errors were 1.210 for the unrestricted solution and 4.662 for exact mean preservation. Both alternatives target different intervals. The negative boundary gave the same error to three decimal places. The positive boundary was unattainable in all 2,000 samples.
+
+\begin{table}[ht]
+\centering\small
+\caption{Results for $n=500$ and $\eta=.10$. Errors are mean absolute errors in population standard deviations. Columns headed by $L,U,W$ give empirical coverage of 95\% marginal posterior intervals. The last column averages the posterior probability of a positive increase in width. The uniform law has several minimizing intervals.}\label{tab:func}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{2}{c}{Width error}&\multicolumn{3}{c}{Coverage}&\\
+Law & Empirical & Posterior median & $L$ & $U$ & $W$ & $\Pr(P_F>0\mid x)$\\\midrule
+Normal & 0.1195 & 0.1320 & 0.9640 & 0.9530 & 0.8700 & 0.1072\\
+Mild & 0.1105 & 0.1178 & 0.8400 & 0.9645 & 0.9130 & 0.3744\\
+Contact & 0.1113 & 0.1161 & 0.7595 & 0.9450 & 0.9160 & 0.4713\\
+Active & 0.1503 & 0.1483 & 0.9355 & 0.9430 & 0.9535 & 0.9938\\
+Reflected & 0.1497 & 0.1472 & 0.9450 & 0.9355 & 0.9485 & 0.9942\\
+Heavy & 0.3601 & 0.3470 & 0.9380 & 0.9445 & 0.9445 & 0.9998\\
+Gap & 0.1276 & 0.1285 & 0.9405 & 0.9450 & 0.9420 & 0.9960\\
+Uniform & 0.0518 & 0.0638 & -- & -- & 0.7380 & 0.6078\\
+\bottomrule\end{tabular}
+\end{table}
+
+The posterior median of width and the empirical width usually gave similar errors (Table~\ref{tab:func}). For the normal law both lost accuracy relative to equal tails, whose error was .105. Under reflection of the lognormal with log standard deviation .50, the preferred signed boundary reversed. On the original scale the negative boundary had error .150 and the positive boundary 2.514. Under reflection the errors were 2.546 and .150, respectively, among reports. One negative boundary was infeasible after reflection.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{coverage.pdf}
+\caption{Repeated-sample coverage at allowance .10. Each point uses 2,000 samples. Horizontal bars extend 1.96 Monte Carlo standard errors on each side. The dashed lines mark .95. Mild, Contact, Active and Heavy denote log standard deviations .15, .184241, .50 and 1.25, respectively.}\label{fig:coverage}
+\end{figure}
+
+Coverage of width for the .50 lognormal rose from .942 at $n=100$ to .956 at $n=1500$. Coverage for the normal law was .879 and .878 at these sizes. For the uniform law it was .726 and .722 (Figure~\ref{fig:coverage}). At contact, even though the population width is unique, the interval for the lower endpoint covered only .7595 of the time at $n=500$. The average posterior probability of an increase in width was .471 there. High coverage for the increase itself is easy to obtain when its true value is zero and the posterior assigns appreciable probability to zero. Under the uniform law, many starts attain the same population width while random weights usually distinguish among them.
+
+The two-uniform mixture illustrates a separate difficulty. At $n=1500$, coverage of width was .9445 at allowance .20 and .8730 at .25. The population optimum drops from 2.981 to .957 between those allowances. None of the grid points coincides with the discontinuity. These results concern points on each side.
+
+\subsection{Joint protection}
+Every primary procedure returned an interval for every sample. Strict and Dense cleared the lower probability limit of .95 for all 15 laws. Figure~\ref{fig:comparison} gives all paired width comparisons. We specified Stretch and Below in advance as favorable and adverse cases, respectively.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{comparison.pdf}
+\caption{Joint protection at $n=500$. Segments run from estimates to one-sided limits adjusted across the respective families. On the right, filled circles indicate smaller mean width for Strict under the prespecified criterion. The bottom five laws were added to examine performance beyond the original ten. Population definitions are in Appendix~\ref{app:laws}.}\label{fig:comparison}
+\end{figure}
+
+On Stretch the two joint success rates were .9929 and .9915 for Strict and Dense. Their mean widths were 5.716 and 6.206 in population standard deviations. The paired difference was $-.491$ (Monte Carlo standard error .064) with upper limit $-.303$. Median widths were much closer, 4.338 and 4.373. The 120 largest absolute differences contributed $-.439$ to the mean difference. Thus the advantage in expectation depended heavily on a small fraction of samples.
+
+The three other differences meeting the criterion occurred on LN090, Gamma2 and Mixture. In all three cases Strict gave up roughly one percentage point of joint success. For LN160 its mean width exceeded that of Dense by 1.362 standard deviations. Increasing lognormal dispersion alone did not predict a gain from Strict.
+
+On Below, Strict and Dense had mean widths 9.695 and 9.690. Joint success was .9620 and .9823, respectively, giving a paired difference of $-.0203$ (standard error .00135). Among the 1,504 samples containing at most two upper-component observations, success fell to .731 for Strict and .894 for Dense. At three or more such observations both procedures succeeded in more than .99 of the samples. These strata use the generating component indicators. They explain an unconditional result and provide no conditional guarantee.
+
+An exploratory breakdown of the first stratum locates most of the difference in 399 samples with exactly one upper observation. Strict reached the upper component twice and Dense never reached it, yet joint success was .198 and .822. Under Below the mean of the lower component is .999546, just below the smallest acceptable retained mean, .999569. A small change in which lower observations are excluded can determine success even when neither band reaches the remote component.
+
+The posterior weight helps explain the change between one and two remote observations. With $k$ such observations, $0<k<n$, their combined bootstrap weight $V$ has a $\mathrm{Beta}(k,n-k)$ distribution. Move the upper component arbitrarily far away with the sample within each component held fixed. For the interval containing the entire observed lower component alone, posterior content is $1-V$ and the absolute standardized shift converges almost surely to $\sqrt{V/(1-V)}$. By bounded convergence its posterior success probability tends to $\Pr(V\le1/101)$, or .9930 at $k=1$ and .9582 at $k=2$. Only the first clears .99. This limiting calculation concerns a specified interval. At finite separation the within-component means and the choice of endpoints also enter the decision.
+
+Fixed ranks 17 and 484 attained the content requirement on .9947 of the Below samples, yet joint success was only .0083. Trimming one observation at each end gave joint success .9695 and mean width 9.747. Here the cost of using the distribution-free rule in Theorem~\ref{th:rank} in place of Strict was about .052 standard deviations in mean width.
