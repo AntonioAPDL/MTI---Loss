@@ -1,6 +1,8 @@
 # Short intervals with a constraint on the retained mean
 
-Local successor to the Stage 16 manuscript. The original paper history ends at 4fe22b78d3dba5e1803be04ee843f7f700d9bb5e. The next commit puts the unchanged manuscript under paper/ alongside run16/. There is no upstream configured for this handoff. Legacy RQR-GIBBS and MTI-EXTENSIONS are separate projects.
+Successor to the Stage 16 manuscript, maintained on `main` at [AntonioAPDL/MTI---Loss](https://github.com/AntonioAPDL/MTI---Loss). The original paper history ends at `4fe22b78d3dba5e1803be04ee843f7f700d9bb5e`; the following organization commit places the manuscript under `paper/` alongside `run16/`. Legacy RQR-GIBBS and MTI-EXTENSIONS are separate projects.
+
+The initial GitHub/Overleaf import is preserved in the history, including its root `main.tex` template. The revised manuscript entry point is `paper/manuscript.tex`, and the supplement entry point is `paper/supplement.tex`; use the build command below for both documents.
 
 The current working revision is the main paper and consolidates worthwhile
 interval-target material from the earlier tolerance draft, which the author
