@@ -1,0 +1,30 @@
+0 2280 3
+100 2280 35
+200 2280 65
+300 2280 97
+400 2280 132
+500 2280 162
+600 2280 193
+700 2280 218
+800 2280 245
+900 2280 271
+1000 2280 302
+1100 2280 339
+1200 2280 363
+1300 2280 394
+1400 2280 420
+1500 2280 448
+1600 2280 477
+1700 2280 505
+1800 2280 533
+1900 2280 561
+2000 2280 589
+2100 2280 617
+2200 2280 642
+N          228000
+rows      2252258
+errors          0
+dtype: int64
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:2015: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+tables 2016 1062 135 15 486 0

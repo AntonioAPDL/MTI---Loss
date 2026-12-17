@@ -1,0 +1,4 @@
+66 small symmetric scan probabilities by exhaustive walks
+synthetic nonreporting and mixture passed
+9 numerical derivatives verified
+all cell index 0 replays passed, original Dense for 10, Strict for 15, release.path for 24. All primary pair means confirmed.
