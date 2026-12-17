@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage[breaklinks,hidelinks]{hyperref}
+\hypersetup{pdftitle={Short intervals with a constraint on the retained mean},pdfauthor={}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Short intervals with a constraint on the retained mean}
+\fancyhead[R]{\small Working paper}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.09}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\um}{\ensuremath{\,\mu\mathrm m}}
+\newtheorem{prop}{Proposition}
+\newtheorem{theorem}{Theorem}
+\title{\bfseries Short intervals with a constraint on the retained mean}
+\author{}\date{Working paper \quad 17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\noindent\textit{Keywords:} Bayesian bootstrap, interval estimation, order statistics, tolerance intervals, trimming.
+\section{Introduction}
+A size band that retains 80\% of the grains in a sample of sand can discard considerably more than 20\% of the material. In a sample from Hamburg, the shortest band retaining 80\% of the grains and changing their mean diameter by at most 10\um{} retains only 62\% of the solid volume. Even after the analyst defines yield by volume, a second choice remains. How much wider must the band be to keep the mean diameter of the retained material close to that of the original sample?
+
+Write $F$ for the distribution of the quantity used to select observations. In the example, $F$ can give equal weight to each grain, or weight each diameter by the volume of its grain. Let $\mu$ and $\sigma$ denote the mean and standard deviation under the chosen law. For $I=[L,U]$, write $p(I)=\Pr_F(X\in I)$ and, for $p(I)>0$, $m(I)=\E_F(X\mid X\in I)$. We study
+\begin{equation}\label{eq:target}
+ W_F(\eta)=\inf\{U-L:p(I)\ge c,\ |m(I)-\mu|\le\eta\sigma\},
+ \qquad 0<c<1,\quad\eta\ge0.
+\end{equation}
+An allowance $e$ in measurement units replaces $\eta\sigma$ when the application specifies an absolute tolerance. In either formulation the same population defines the mass, the reference mean and the retained mean.
+
+Classical tolerance intervals attach a confidence statement to population content \citep{wilks}. The search for small tolerance regions, including data-dependent sets, has a substantial literature \citep{smallest,frey}. A recent Bayesian construction calibrates uncertainty about tolerance limits using a quantile loss \citep{pour}. Our question concerns the distribution inside the reported interval as well. A loss that treats two reports of equal mass as equivalent can obscure a large difference in the retained means.
+
+The residual-product loss of \citet{rqr} provides a useful starting point. Its two first-order conditions have a simple interpretation for an unrestricted pair of endpoints. One fixes the content and the other fixes the retained mean. We vary the second condition by adding a linear term and refer to the resulting intervals as mean-tilted intervals (MTIs). The tilt is a displacement in the original units. We minimize width over the allowable displacements. This separation is relevant because the shortest interval itself need not be elicitable on broad classes of distributions \citep{brehmer}.
+
+We use the Bayesian bootstrap \citep{rubin} to estimate the full function in \eqref{eq:target}. In particular, the same posterior draw gives the two widths whose difference measures the cost of the constraint. A different question arises when one interval must be chosen before the unknown population is observed. We give sample-size bounds for simultaneous protection of content and retained mean. For one configuration the bounds agree at the smallest feasible sample size. We also assess how often a posterior decision satisfies the two requirements on repeated samples.
+
+\section{Intervals indexed by the retained mean}
+\subsection{A loss for a specified shift}
+Let $s=L+U$, $v=LU$, and $\rho_c(z)=cz+(-z)_+$. For a fixed signed shift $\delta$, consider
+\begin{equation}\label{eq:loss}
+ \ell_{c,\delta}(x;s,v)=\rho_c(x^2-sx+v)-\rho_c(x^2)-c\delta(s-2x).
+\end{equation}
+At $\delta=0$ the first term is exactly the loss in equation (1) of \citet{rqr}. The subtraction makes risk differences integrable under a finite first moment. We assume throughout that $0<\sigma^2<\infty$ when using standardized displacements.
+
+\begin{prop}\label{prop:loss}
+For distinct finite roots with zero probability at each root, a pair minimizes expected loss over the open distinct-root domain if and only if
+\[
+ p([L,U])=c,\qquad m([L,U])=\mu+\delta.
+\]
+\end{prop}
+\begin{proof}
+The risk is convex in $(s,v)$ on the entire coefficient plane. The distinct-root region $s^2>4v$ is open. Write $A=\ind\{L\le X\le U\}$. The check loss is Lipschitz, so a constant times $1+|X|$ bounds the difference quotients locally. Differentiation gives $R_v=c-\E A$ and $R_s=\E(XA)-c(\mu+\delta)$. A minimum in the open region has zero gradient. Conversely, a zero gradient minimizes the convex extension, hence also its restriction.
+\end{proof}
+
+The proposition does not assert that every displacement is attainable. Nor does it prescribe how to compare minima taken at different values of $\delta$. Adding a function of $\delta$ alone changes the latter comparison without changing a single fitted interval. Width in \eqref{eq:target} supplies that comparison.
+
+\subsection{The width curve}
+For a continuous strictly increasing quantile function $Q$ on $(0,1)$ put
+\begin{equation}\label{eq:slide}
+ M(u)=c^{-1}\int_u^{u+c} Q(t)\,dt,\qquad
+ w(u)=Q(u+c)-Q(u),\qquad 0\le u\le1-c,
+\end{equation}
+with endpoint values interpreted by limits. The extreme values of $M$ are the endpoints of the univariate zonoid trimmed region \citep{koshevoy}. The representation of a specified mass and barycenter by a quantile slice also appears in the shadow of an atom in martingale transport \citep[Example 4.7]{shadow}. Here we compare the lengths of the supports of these slices.
+
+\begin{prop}\label{prop:profile}
+Under these conditions $W_F(\eta)$ is the minimum of $w$ over the closed interval of starts satisfying $|M(u)-\mu|\le\eta\sigma$. The interval contains the unique solution of $M(u)=\mu$.
+\end{prop}
+\begin{proof}
+The first and last windows of mass $c$ have means on opposite sides of $\mu$. Between the extremes $M$ is continuous with $M'(u)=w(u)/c>0$. Now take any interval of mass greater than $c$. Its first and last subwindows of mass $c$ bracket its conditional mean. A window between them has the same mean, lies inside the original interval and is weakly shorter. Minimizing over exact mass therefore suffices. The extended width is lower semicontinuous on a compact feasible set, and the zero-shift solution has finite width.
+\end{proof}
+
+Where the density $f$ is positive and continuous at both endpoints,
+\[
+ w'(u)=1/f\{Q(u+c)\}-1/f\{Q(u)\}.
+\]
+On a differentiable branch where $M(u)=\mu+\tau\eta\sigma$, $\tau\in\{-1,1\}$, the derivative of the optimal width with respect to $\eta$ is $\tau c\sigma w'(u)/w(u)$. A strict interior optimum remains feasible over a neighborhood of allowances and its width is locally constant there. For distributions with gaps we use tight endpoints and consider the one-sided limits at a gap. The width can jump even when the window mean is continuous.
+
+Define $P_F(\eta)=W_F(\eta)-W_F(\infty)$. If $p=p(I)<1$, the omitted mean differs from $\mu$ by $-p\{m(I)-\mu\}/(1-p)$. The between-group variance gives
+\begin{equation}\label{eq:cs}
+ |m(I)-\mu|/\sigma\le\sqrt{(1-p)/p}.
+\end{equation}
+Thus $P_F(\eta)=0$ for $\eta\ge\sqrt{(1-c)/c}$. The threshold is sufficient and can be quite conservative for a particular law.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\linewidth]{curve.pdf}
+\caption{Population widths for 90\% retention. The left panel compares three windows under a mean-one lognormal distribution with log standard deviation 1.25. The other panels show how the optimal width changes with the allowance. A break in the right panel occurs when the main component alone becomes feasible.}\label{fig:curve}
+\end{figure}
+
+\section{Estimation under random probability weights}
+\subsection{Optimizing a discrete distribution}
+Let $x_1<\cdots<x_n$ be the distinct observations, $w_i>0$ their masses summing to one, $C_i=\sum_{j\le i}w_j$ and $H_i=\sum_{j\le i}w_jx_j$, with $C_0=H_0=0$. Linear interpolation through $(C_i,H_i)$ gives the integrated quantile $H$. The mass-$c$ window has mean $\{H(u+c)-H(u)\}/c$. Its support is the smallest closed interval containing the observations assigned positive mass.
+
+For each candidate endpoint pair $(x_i,x_j)$ intersect $[C_{i-1},C_i]$ with $[C_{j-1}-c,C_j-c]$. The window mean is affine on that intersection, so two evaluations determine the attainable shifts. Retain the pair if the range of shifts meets the prescribed band. At a breakpoint a vanishing endpoint mass may allow a smaller support. Evaluate tight breakpoint windows explicitly, including the case $C_j-C_{i-1}=c$. Merge the two ordered lists of breakpoints to scan the whole family in linear time after sorting. A fixed grid of $K$ allowances takes $O(Kn)$ operations per draw. Among tied widths we choose the lower left endpoint.
+
+The fractional end masses give the two subgradient equations for \eqref{eq:loss}. For the fitted discrete distribution an interval with both ends included may have greater content and a different retained mean. We use the closed interval for every reporting decision and re-evaluate its mass and mean. When whole units must be retained, as in Section~\ref{sec:sand}, we optimize the whole-unit criterion directly.
+
+\subsection{Posterior paths}
+For a fixed absolute shift, integration of expected loss over a posterior on $F$ gives the risk under the posterior predictive law. Under the Bayesian bootstrap the predictive law is the empirical distribution. For a signed standardized shift $t$, replacing $\delta$ by $t\sigma_F$ in each draw instead yields the coefficient $t\E(\sigma_F\mid x)$, which can differ from $t$ times the predictive standard deviation.
+
+To study the optimizer itself we sample $w_i=E_i/\sum_j E_j$ with independent unit exponential $E_i$. This is the Bayesian bootstrap applied to a loss-defined functional \citep{rubin,lyddon}. Within a draw we calculate the weighted mean and standard deviation and use the same weights at every allowance. In particular, we form $P_F(\eta)$ before taking quantiles. The difference between marginal medians need not equal the median paired difference. The median of the widths need not equal the width of the pair of marginal median endpoints either.
+
+The same tight support can admit a range of shifts under different allocations of the end masses. We retain this range and the indicator that the constraint increases width. A rule choosing the attainable shift closest to zero can exclude a true boundary value from every equal-tail interval. We do not use that convention for inference on a unique tilt.
+
+\subsection{Local behavior}
+For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\mu-t\sigma)=0$. At a regular solution, with $A=\ind\{L\le x\le U\}$, the derivative under point contamination and the endpoint Jacobian are
+\begin{align*}
+ \psi(x)&=\begin{pmatrix}A-c\\ A(x-m)/c-(x-\mu)-t\{(x-\mu)^2-\sigma^2\}/(2\sigma)\end{pmatrix},\\
+ J&=\begin{pmatrix}-f(L)&f(U)\\ (m-L)f(L)/c&(U-m)f(U)/c\end{pmatrix}.
+\end{align*}
+These follow by the quotient rule for the retained mean and differentiation of the second central moment. Since $\det J=-(U-L)f(L)f(U)/c$, the influence function is $-J^{-1}\psi$ at positive endpoint densities. The standardized version generally needs a fourth moment for a finite influence variance. For a fixed absolute shift the last term drops out.
+
+A regular expansion for a fixed shift does not settle inference for the minimizing start. At a smooth interior shortest window with common endpoint density $f_0$, the first-order perturbation of the width at that start is $(c-A)/f_0$. The optimizing location itself can have cube-root fluctuations \citep{kim}. When the constraint just touches the unconstrained solution, a linear expansion based on a strictly binding boundary is inappropriate. We examine the repeated-sampling behavior of pointwise posterior limits separately in these regimes.

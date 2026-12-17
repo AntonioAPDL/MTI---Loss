@@ -1,0 +1,13 @@
+*.log
+*.aux
+*.out
+*.fmt
+*.map
+*.fls
+*.fdb_latexmk
+__pycache__/
+inventory/*-00000*.csv
+qa
+texenv
+Article.pdf
+*.synctex*

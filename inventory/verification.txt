@@ -1,0 +1,10 @@
+hamburg-0000004 All 8 volume-weighted whole-grain optima agree with exhaustive search.
+content verified 1900 decisions
+nested verified 1900 decisions
+randomized verified 1900 decisions
+wilks verified 1900 decisions
+ottawa-0000009 All 8 volume-weighted whole-grain optima agree with exhaustive search.
+content verified 1900 decisions
+nested verified 1900 decisions
+randomized verified 1900 decisions
+wilks verified 1900 decisions
