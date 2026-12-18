@@ -95,9 +95,9 @@ if __name__=='__main__':
     elif stage=='root-detail':
         from .failure_audit import detail
         detail()
-    elif stage=='failure-recheck':
+    elif stage.startswith('failure-recheck'):
         from .failure_audit import recheck
-        recheck()
+        recheck(stage)
     elif stage=='native-failures':
         from .failure_audit import run as audit_failures
         audit_failures()

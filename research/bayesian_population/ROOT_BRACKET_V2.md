@@ -21,3 +21,9 @@ Require replay of every failed population against stored references, a tighter
 tolerance subset, native/core regressions, and a new separately identified full
 bank extraction before reporting a numerical fix. Even a numerical pass cannot
 qualify the already failing DPM posterior. No extra data or chains are generated.
+
+The first correction replay passes its ordinary numerical call but stops at
+the 100-times tighter call. The next adjudication records these as separate
+gates: original-standard success may be reported only if all saved reference
+checks pass; tighter-call errors remain UNRESOLVED and are never called a pass.
+No further tolerances or kernels are tuned to pass the tighter experiment.

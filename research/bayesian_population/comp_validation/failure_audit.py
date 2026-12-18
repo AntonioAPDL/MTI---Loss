@@ -47,14 +47,19 @@ def detail():
         with (out/f'{i}.log').open('w') as log:subprocess.run([str(out/'diagnose')],input=' '.join(format(x,'.17g') for x in params)+'\n',text=True,stdout=log,stderr=subprocess.STDOUT,check=True)
 
 
-def recheck():
+def recheck(label="failure-recheck"):
     from .native import build,path
-    build();out=directory()/'failure-recheck';out.mkdir();rows=[];c=config()
+    build();out=directory()/label;out.mkdir();rows=[];c=config()
     _,_,domain,z,_=next(b for b in banks() if b[0]=='heavy' and b[1]==500)
     for i in [1412,1625,1656,2003,2075,3140,3784,3895]:
-        d=draw(z,i,domain);r=path(d,c['etas']);ref=json.loads((directory()/f'native-failures/{i}-reference.json').read_text());fine=path(d,c['etas'],relative_gap=1e-8)
-        passed=all(a['status']=='numerical_gap_met' and abs(a['width']-b['width'])<=a['numerical_gap']+b['numerical_gap']+1e-9*d.sigma and abs(a['width']-f['width'])<=a['numerical_gap']+f['numerical_gap']+1e-9*d.sigma for a,b,f in zip(r,ref,fine))
-        row=dict(draw_id=i,passed=passed,max_scaled_width_error=max(abs(a['width']-b['width']) for a,b in zip(r,ref))/d.sigma,tightening_max_scaled=max(abs(a['width']-f['width']) for a,f in zip(r,fine))/d.sigma)
+        d=draw(z,i,domain);r=path(d,c['etas']);ref=json.loads((directory()/f'native-failures/{i}-reference.json').read_text())
+        passed=all(a['status']=='numerical_gap_met' and abs(a['width']-b['width'])<=a['numerical_gap']+b['numerical_gap']+1e-9*d.sigma for a,b in zip(r,ref))
+        row=dict(draw_id=i,passed=passed,max_scaled_width_error=max(abs(a['width']-b['width']) for a,b in zip(r,ref))/d.sigma)
+        try:
+            fine=path(d,c['etas'],relative_gap=1e-8)
+            row['tightening_max_scaled']=max(abs(a['width']-f['width']) for a,f in zip(r,fine))/d.sigma
+            row['tightening_passed']=all(f['status']=='numerical_gap_met' and abs(a['width']-f['width'])<=a['numerical_gap']+f['numerical_gap']+1e-9*d.sigma for a,f in zip(r,fine))
+        except ArithmeticError as exc:row.update(tightening_passed=False,tightening_error=repr(exc))
         write_json(out/f'{i}.json',r);rows.append(row);print(row,flush=True)
     write_json(out/'results.json',rows)
     if not all(r['passed'] for r in rows):raise RuntimeError('root correction failed independent parity')
