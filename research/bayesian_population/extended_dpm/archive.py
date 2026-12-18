@@ -6,6 +6,13 @@ from .controller import charge
 from ..storage import sha,write_json,canonical
 
 
+def streaming_sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda:f.read(1024**2),b''):h.update(block)
+    return h.hexdigest()
+
+
 def run():
     lock=(OUT/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     listing=subprocess.check_output(['ps','-u',str(os.getuid()),'-o','args='],text=True)
@@ -21,13 +28,16 @@ def run():
             files['work/'+str(p.relative_to(OUT))]=p
     for fixture in ['normal100','normal500','heavy100','heavy500']:
         p=WORK/f'pv2/dpm-{fixture}/parameters.npz';files[f'inputs/pv2/dpm-{fixture}/parameters.npz']=p
+        p=WORK/f'pv2/dpm-{fixture}/summary.json';files[f'inputs/pv2/dpm-{fixture}/summary.json']=p
+    for relative in ['cv1/posterior/repeat-normal-100-K20/parameters.npz','cv1/posterior/repeat-normal-100-K20-result.json']:
+        files['inputs/'+relative]=WORK/relative
     # Include source for both old validated numerical engines and the new stage,
     # avoiding a dependency on binary caches or an unrecorded local checkout.
     for base in [ROOT/'research/bayesian_population',ROOT/'run16']:
         for p in sorted(base.rglob('*')):
-            if p.is_file() and p.suffix in ['.py','.R','.cpp','.hpp','.h','.json','.md','.txt','.lock','.sh','.csv','.tex'] and '__pycache__' not in p.parts:
+            if p.is_file() and p.suffix in ['.py','.R','.cpp','.hpp','.h','.json','.md','.txt','.lock','.sh','.csv','.tex','.sha'] and '__pycache__' not in p.parts:
                 files['source/'+str(p.relative_to(ROOT))]=p
-    manifest=dict(schema='mti-extended-dpm-archive/1',source_commit=commit,config_sha256=sha(CONFIG),files={name:dict(sha256=sha(p),bytes=p.stat().st_size,mode=p.stat().st_mode&511) for name,p in files.items()},incomplete_artifacts='Preserved .working/.part files and failed attempts are evidence; never treat them as completed chains.',excluded='compiled shared objects and Python bytecode; explicit reproducible builds required')
+    manifest=dict(schema='mti-extended-dpm-archive/1',source_commit=commit,config_sha256=sha(CONFIG),files={name:dict(sha256=streaming_sha(p),bytes=p.stat().st_size,mode=p.stat().st_mode&511) for name,p in files.items()},incomplete_artifacts='Preserved .working/.part files and failed attempts are evidence; never treat them as completed chains.',excluded='compiled shared objects and Python bytecode; explicit reproducible builds required')
     root='mti-extended-dpm-v1/';part=dest.with_suffix('.gz.part')
     with tarfile.open(part,'w:gz',compresslevel=3) as tar:
         for name,p in files.items():
@@ -41,8 +51,8 @@ def run():
             h=hashlib.sha256();f=tar.extractfile(root+name)
             for block in iter(lambda:f.read(1024**2),b''):h.update(block)
             if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
-    os.rename(part,dest);digest=sha(dest);used=time.process_time()-start
-    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),all_members_verified=True,source_commit=commit,CPU_seconds=used)
+    os.rename(part,dest);digest=streaming_sha(dest);used=time.process_time()-start
+    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),all_members_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     write_json(OUT/'archive-receipt.json',rec);charge(dict(key='replication-archive-and-readback',exit_code=0,CPU_seconds=used+1));print(json.dumps(rec,indent=2));return rec
 
 
