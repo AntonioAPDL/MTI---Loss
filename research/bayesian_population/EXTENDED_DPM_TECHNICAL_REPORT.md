@@ -97,6 +97,12 @@ not pass the complete numerical/functional gate. Consequently no configuration
 qualified for full functional inference across all four registered fixtures.
 Near-zero prices also expose unresolved rare-event or numerical variation;
 roundoff is not counted as substantive price uncertainty.
+When a true tilt lies on the same active boundary, a stored credible interval
+whose width is only root-tolerance noise may include or exclude that truth by
+roundoff alone. Its raw coverage flag is retained for reproducibility but is
+uninterpreted as a statistical calibration result. The same caution applies to
+unqualified descriptive BB/DP optimizer UQ; none is promoted by a favorable
+coverage fraction.
 
 A later, explicitly post-gate audit identifies another limitation in all six
 heavy-tail cohorts. Their primary tilt traces remain at−.1 within about2e-13,
