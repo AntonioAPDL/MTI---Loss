@@ -83,6 +83,9 @@ def collect(destination):
     (out/'stage_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     oracles=read('regression-oracles.json');table('oracle_checks.csv',oracles)
     (out/'lineage.json').write_text(json.dumps(dict(schema='mti-cv1-evidence/1',sources=lineage,config=config(),scientific_R=0,confirmation_lock=False),indent=2)+'\n')
+    from .cost_tables import write_cost_tables
+    from .release_tables import write_release_tables
+    write_cost_tables(out);write_release_tables(out)
     return out
 
 
