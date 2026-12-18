@@ -116,7 +116,15 @@ def replay_pair(x,domain,p,controls,seed,chain_dest,c,i):
     return s.population(identity['reconstruction_seed'],int(i))[0],s.population(identity['reconstruction_seed'],int(i),True)[0]
 
 
-def functionals(parts,domain,p,sd,dest,refined_population):
+def endpoint_resolution(values,x):
+    a=np.asarray(values).reshape(-1,9);sd=float(np.std(x,ddof=1));result={}
+    for k,name in [(0,'L'),(1,'U')]:
+        v=a[:,k];indices=np.searchsorted(x,v);distance=np.minimum(abs(v-x[np.clip(indices,0,len(x)-1)]),abs(v-x[np.clip(indices-1,0,len(x)-1)]))
+        result[name+'_unique_fraction']=len(np.unique(v))/len(v);result[name+'_near_observation_fraction']=float(np.mean(distance<=1e-10*sd))
+    return dict(result,scope='descriptive stored-draw resolution only; not a stability or UQ certificate')
+
+
+def functionals(parts,domain,p,sd,dest,refined_population,observations):
     dest.mkdir(exist_ok=True);arrays=[];errors=[];bound_arrays=[];start=time.process_time()
     for c,(z,meta) in enumerate(parts):
         rows=[];bounds0=[];refine_ids=set(map(int,np.linspace(0,len(z['draw_ids'])-1,16,dtype=int)))
@@ -144,7 +152,7 @@ def functionals(parts,domain,p,sd,dest,refined_population):
         subprocess.run(['Rscript',str(Path(__file__).with_name('quantile_mcse.R')),str(dest/'rank/raw/diagnostic_input.csv'),str(dest/'quantile_mcse.csv')],check=True,capture_output=True,text=True)
         q=pd.read_csv(dest/'quantile_mcse.csv');credible=bool(np.isfinite(q.mcse).all() and all(3.92*r.mcse<=.1*(1 if r.variable in ['tilt','free_tilt'] else sd) for r in q.itertuples()))
         positive=np.sum(a[:,:,4]-bb>0,axis=1).astype(int).tolist();quantile=np.quantile(a.reshape(-1,9),[.025,.5,.975],axis=0).tolist()
-        result.update(available=True,qualified=bool(gate['passed'] and precise and credible and all(n>0 for n in positive)),rank=gate,mean_precision=precise,credible_precision=credible,positive_price_counts=positive,quantiles=quantile,fields=names,mean=np.mean(a,axis=(0,1)).tolist())
+        result.update(available=True,qualified=bool(gate['passed'] and precise and credible and all(n>0 for n in positive)),rank=gate,mean_precision=precise,credible_precision=credible,positive_price_counts=positive,quantiles=quantile,fields=names,mean=np.mean(a,axis=(0,1)).tolist(),endpoint_resolution=endpoint_resolution(a,observations))
     write_json(dest/'summary.json',result);return result
 
 
@@ -171,7 +179,7 @@ def dpm_predict(x,domain,controls,seeds,dest):
     p=prior(controls['prior'],domain);dest.mkdir(exist_ok=True);start=time.process_time();parts,gate=bank(x,domain,controls,int(seeds['dpm_search']),dest/'search')
     result=dict(model='DPM',available=True,interval_applicable=bool(controls['decision_qualified']),posterior_approved=False,fallback=bool(controls['decision_qualified']),interval=x[[0,-1]].tolist() if controls['decision_qualified'] else None,status='unqualified_search_posterior',search_gate=gate,functional=dict(available=False,qualified=False,reason='population gate failed'),scope='decision research' if controls['decision_qualified'] else 'functional research only')
     if gate['passed']:
-        try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional',lambda c,i:replay_pair(x,domain,p,controls,int(seeds['dpm_search']),dest/'search'/f'chain{c}',c,i))
+        try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional',lambda c,i:replay_pair(x,domain,p,controls,int(seeds['dpm_search']),dest/'search'/f'chain{c}',c,i),x)
         except (ArithmeticError,ValueError) as exc:f=dict(available=False,qualified=False,error=repr(exc),scope='functional numerical failure; decision target evaluated separately')
         f['qualified']=bool(f['qualified'] and controls['functional_qualified']);result['functional']=f
         if not controls['decision_qualified']:result['status']='functional_only'
@@ -223,7 +231,7 @@ def iid_predict(x,domain,seeds,dest):
         for draw in draws:
             eta,free=IntegerSweep(draw).path([.1,float('inf')]);rows.append([eta['L'],eta['U'],eta['width'],eta['displacement']/draw.sigma,eta['price'],free['L'],free['U'],free['width'],free['displacement']/draw.sigma])
         values=np.asarray(rows);np.savez_compressed(d/'functional.npz',values=values)
-        f=dict(available=True,qualified=False,scope='descriptive; previously unqualified full BB/DP optimizer UQ is not promoted',quantiles=np.quantile(values,[.025,.5,.975],axis=0).tolist(),mean=values.mean(axis=0).tolist(),fields=['L','U','width','tilt','price','free_L','free_U','free_width','free_tilt'])
+        f=dict(available=True,qualified=False,scope='descriptive; previously unqualified full BB/DP optimizer UQ is not promoted',quantiles=np.quantile(values,[.025,.5,.975],axis=0).tolist(),mean=values.mean(axis=0).tolist(),fields=['L','U','width','tilt','price','free_L','free_U','free_width','free_tilt'],endpoint_resolution=endpoint_resolution(values,x))
         result.append(dict(model=model,available=True,interval=decision['interval'],posterior_approved=decision['posterior_approved'],fallback=decision['fallback'],status=decision['status'],functional=f,CPU_seconds=time.process_time()-start))
     return result
 

@@ -75,3 +75,8 @@ controller requires a complete16-case reservation before beginning a cell, so
 expansion may stop conservatively even when a mean-cost forecast is affordable.
 Resume verifies the original source/protocol lock and completed cell seals;
 it never creates replacement datasets or selects favorable restarts.
+
+Describe endpoint discreteness by the fraction of unique stored lower/upper
+endpoints and the fraction within1e-10 sample SD of an observation. This is a
+descriptive test of endpoint jumps, not evidence of better inference or qualified
+credible coverage. Retain each method's distinct draw count and qualification flag.

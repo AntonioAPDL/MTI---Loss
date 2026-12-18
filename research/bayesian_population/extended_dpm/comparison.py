@@ -52,6 +52,7 @@ def score_prediction(prediction,law,metadata):
             row.update(L=I[0],U=I[1],normalized_width=(I[1]-I[0])/(mult*sd),true_content=mass,true_standardized_displacement=delta/sd if delta is not None else None,content_success=mass>=.9,mean_success=delta is not None and abs(delta)<=.1*sd,joint_success=mass>=.9 and delta is not None and abs(delta)<=.1*sd)
         else:row.update(available=False,joint_success=None if not row['interval_applicable'] else False,content_success=None if not row['interval_applicable'] else False,mean_success=None if not row['interval_applicable'] else False)
         f=model.get('functional',{})
+        row.update({k:v for k,v in f.get('endpoint_resolution',{}).items() if k!='scope'})
         if f.get('available') and o:
             q=np.asarray(f['quantiles']);target=np.array([o['L']*mult,o['U']*mult,o['W']*mult,o['displacement']/o['sd']]);scale=np.array([mult*o['sd']]*3+[1.])
             row.update(functional_oracle_available=True,L_error=(q[1,0]-target[0])/scale[0],U_error=(q[1,1]-target[1])/scale[1],width_error=(q[1,2]-target[2])/scale[2],tilt_error=q[1,3]-target[3],price_error=(q[1,4]-o['price']*mult)/scale[2],L_credible_cover=bool(q[0,0]<=target[0]<=q[2,0]),U_credible_cover=bool(q[0,1]<=target[1]<=q[2,1]),width_credible_cover=bool(q[0,2]<=target[2]<=q[2,2]),tilt_credible_cover=bool(q[0,3]<=target[3]<=q[2,3]),price_credible_cover=bool(q[0,4]<=o['price']*mult<=q[2,4]),functional_scope='qualified only if flagged; BB/DP/descriptive failures are not promoted')
