@@ -18,6 +18,17 @@ A running controller or a successful software test is not scientific qualificati
   these frozen scientific sources. Exact full hashes are in Git/receipts.
 
 The main manuscript, Stage16 and the two companion repositories remain protected.
+The read-only companion checkouts are:
+
+| Checkout | Preserved HEAD |
+|---|---|
+| `/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/RQR-GIBBS` | `150a7b7d8da2ebba61fed66674c8a044e550c33d` |
+| `/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-EXTENSIONS` | `488d072507f977362ba6c2890e02692e81df9d72` |
+
+Their clean-tree and exact-HEAD checks are recorded in release-checks.json.
+They are not runtime dependencies of the new samplers. A fresh scientific replay
+without those checkouts must describe the original-server protection audit as
+historical evidence, rather than claiming to have rerun that companion check.
 No original development/confirmation schedule is reopened. New scientific streams
 use entropy18379305412760689117, phase6, law/n/replicate coordinates in the unchanged
 generator. Fit seeds use separate coordinates beginning(6,1000,ordinal,purpose).
