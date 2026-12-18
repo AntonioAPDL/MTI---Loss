@@ -25,3 +25,7 @@ cpu_seconds,exit_code,peak_child_KiB,sampled_peak_process_tree_KiB,stage,wall_se
 4.327891,0,135936,224832,frozen-build,5.322506934404373,
 327.53785300000004,0,192512,320544,pilot-operational,418.31178468093276,
 1.401702,0,135696,125240,report,1.409420806914568,
+15.568757999999999,0,138168,221956,tests-integration,18.93195027858019,
+56.680392,0,185916,272136,regression-integration,74.76925180107355,
+120,0,,,delivery-overhead-conservative,0,"Conservative additional charge for governor-parent CPU, shell inspections, documentation/export and final verification; not exact metering. Setup already conservatively charged60."
+23.352656,0,548840,548840,archive,25.294709879904985,

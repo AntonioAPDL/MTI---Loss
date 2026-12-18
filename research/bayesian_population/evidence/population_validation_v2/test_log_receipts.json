@@ -1,0 +1,16 @@
+[
+  {
+    "raw_log": "tests-integration.log",
+    "raw_sha256": "8b5f114b9e9c66a76ed5cd8b6a132716e12e68fb1d21cb81fe0d0d523279443d",
+    "display_log": "tests-integration.sanitized.log",
+    "display_sha256": "8b5f114b9e9c66a76ed5cd8b6a132716e12e68fb1d21cb81fe0d0d523279443d",
+    "redactions": "repository/work/environment prefixes only"
+  },
+  {
+    "raw_log": "regression-integration.log",
+    "raw_sha256": "c1b5e6e80875421dd6ef66f43f6353d7f8b7fea180e258c47d898c72077ed028",
+    "display_log": "regression-integration.sanitized.log",
+    "display_sha256": "f23ec4339fc9a8ae2936ffb369945b0a0100494fc27cdd4bc56e71f05d7e37b6",
+    "redactions": "repository/work/environment prefixes only"
+  }
+]

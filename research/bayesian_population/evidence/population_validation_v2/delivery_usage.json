@@ -1,0 +1,15 @@
+{
+  "archive_bytes": 415779903,
+  "archive_ledger_cutoff": "archive contains ledger before packaging; this receipt includes completed packaging",
+  "cap_CPU_hours": 16,
+  "charged_CPU_hours": 0.44278551472222216,
+  "charged_CPU_seconds": 1594.0278529999998,
+  "conservative_CPU_seconds": 180,
+  "failed_stage_count": 1,
+  "maximum_sampled_process_tree_KiB": 548840,
+  "maximum_sampled_process_tree_MiB": 535.9765625,
+  "measured_governed_CPU_seconds": 1414.0278529999998,
+  "new_raw_scratch_bytes": 425966676,
+  "parallel": false,
+  "usage_stages": 30
+}

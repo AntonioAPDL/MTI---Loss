@@ -2,4 +2,6 @@ suite,tests,status,raw_log,sha256
 tests,16,PASS,tests.log,baac675e4213f99f66ab0b61a0a708b913ce24d34f50d1823865f368c0070db2
 tests-final,21,PASS,tests-final.log,c589a11e8d6c75b68166d17c13997e5227e76331b3fee4081c1de9cf7ddea4f9
 tests-prepilot,22,PASS,tests-prepilot.log,0068e385ea68e1bf94a558f402be38e5c36bc0512045e0b1de931e891e44607d
+tests-integration,22,PASS,tests-integration.log,8b5f114b9e9c66a76ed5cd8b6a132716e12e68fb1d21cb81fe0d0d523279443d
 regression original21+cv1_21;oracles14,21 original;21 cv1;14 oracles,PASS,regression.log,65c1dca468ead25b165b366800d7cb924e2a04e4168ca589e2e20079684bb899
+regression-integration original21+cv1_21;oracles14,21 original;21 cv1;14 oracles,PASS,regression-integration.log,c1b5e6e80875421dd6ef66f43f6353d7f8b7fea180e258c47d898c72077ed028

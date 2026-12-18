@@ -1,0 +1,41 @@
+{
+  "DPM_qualified": false,
+  "RB_approval_enabled": false,
+  "actual_parallel_execution": false,
+  "all_tests_passed": true,
+  "archive_all_members_readback_verified": true,
+  "companions": [
+    {
+      "clean": true,
+      "head": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+      "repository": "RQR-GIBBS"
+    },
+    {
+      "clean": true,
+      "head": "488d072507f977362ba6c2890e02692e81df9d72",
+      "repository": "MTI-EXTENSIONS"
+    }
+  ],
+  "current_scientific_and_reporting_sources_equal_to_tested_candidate": true,
+  "defaults_promoted": false,
+  "final_remote_refs": "verified after the containing receipt commit; final reply/local handoff record exact SHAs",
+  "frozen_manifest_passed": true,
+  "functional_pilot_R": 0,
+  "independent_operational_pilot_R": 24,
+  "initial_main": "9b9f1ebbb7038861877cafc4518dcf9d85688d5e",
+  "manuscript_changed": false,
+  "original_confirmation_R": 0,
+  "original_development_R": 0,
+  "pilot_execution_commit": "54db1dab5488306e8b26cbafa3f58447f26db95e",
+  "protected_bytes_modes": 105,
+  "protocol_commit": "91f4603bfa0000cdb35a9825b1c5f03460d4a6e7",
+  "scope": "research/bayesian_population only",
+  "status": "PASS safe engineering/pilot release",
+  "tested_integration_commit": "f6a4c0ceb06986203f09256ff0f84807aeda3f0b",
+  "tests": {
+    "cv1": 21,
+    "independent_oracles": 14,
+    "original": 21,
+    "v2": 22
+  }
+}

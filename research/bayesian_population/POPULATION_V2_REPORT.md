@@ -191,7 +191,7 @@ pinned Git export, never on the closed Stage16 schedule or protected tree.
 
 ## Resources, release and next step
 
-At this export charged CPU=1378.426s (0.382896h), cap16h; final
+At this export charged CPU=1594.028s (0.442786h), cap16h; final
 archive/delivery usage is a separate receipt because packaging cannot include
 its own completed ledger entry. Serial, one thread; no allocation or actual
 multi-process execution. Process-tree CPU/RSS and new scratch caps are enforced.
