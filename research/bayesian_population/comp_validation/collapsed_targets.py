@@ -6,6 +6,7 @@ from .blocks import schedule,run as blocks,aggregate
 from .runner import draw
 from ..storage import write_json,sha,verify
 from ..diagnostics import assess
+from .proofs import assess_targets,universal_zero_price
 from ..decisions import observed_menu,joint_probability
 
 
@@ -26,9 +27,9 @@ def run(cohort):
         values.append(arrays[:,i,:5]);names += [f'{name}_eta{eta}' for name in ['L','U','W','delta','Price']]
         values.append((arrays[:,i,3]/z['trace'][...,1].ravel())[:,None]);names.append(f'tilt_eta{eta}')
     values.append(arrays[:,0,8:9]);names.append('W_unconstrained')
-    quality=assess(np.concatenate(values,axis=1).reshape(4,1000,-1),names,out/'diagnostics',includes_functionals=True)
+    quality=assess_targets(np.concatenate(values,axis=1).reshape(4,1000,-1),names,out/'diagnostics',includes_functionals=True)
     numeric=bool(np.all(statuses=='numerical_gap_met'))
-    flat_prices=[eta for i,eta in enumerate(c['etas']) if np.max(abs(arrays[:,i,4]))<=10*np.max(arrays[:,i,5])]
+    flat_prices=[eta for i,eta in enumerate(c['etas']) if not universal_zero_price(.9,eta) and np.max(abs(arrays[:,i,4]))<=10*np.max(arrays[:,i,5])]
     # Full fixed-action diagnostics preserve chains and chronological order.
     menu=observed_menu(z['data']);indices=sorted(set([0,len(menu)//2,len(menu)-1]));pairs=menu[indices]
     populations=[draw(z,i,meta['domain']) for i in range(4000)];prob=joint_probability(populations,pairs,chains=4)

@@ -40,6 +40,7 @@
   "release": "Engineering-only main release if protected scope, core correctness and explicit experimental fail-closed gates pass",
   "amendments": [
     "PRIOR_SENSITIVITY_V1.md",
-    "COLLAPSED_BLOCK_V1.md"
+    "COLLAPSED_BLOCK_V1.md",
+    "DETERMINISTIC_TARGETS_V1.md"
   ]
 }

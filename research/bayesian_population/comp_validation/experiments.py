@@ -38,7 +38,7 @@ def compare():
 def fullpaths():
     from .blocks import schedule,run as run_blocks,aggregate
     from ..native import workdir
-    from ..diagnostics import assess
+    from .proofs import assess_targets as assess
     from ..storage import verify,sha
     c=config();out=directory()/'fullpaths';out.mkdir();rows=[]
     comparison=json.loads((directory()/'compare/results.json').read_text())

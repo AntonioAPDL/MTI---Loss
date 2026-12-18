@@ -185,3 +185,17 @@ search located classical shortest-interval/equal-density treatments, not a
 priority proof for a novel MTI shape theorem. The equal-density stationarity
 is derived above; no new shortest-interval or BNP priority claim is made.
 The separate main-paper source retains its verified residual-product attribution.
+
+## Universal inactive allowances and defined constants
+
+For any retained fraction a(Y) in [0,1] with mean p, the centered covariance
+identity p*delta=E[(Y-mu)(a-p)] and Cauchy--Schwarz give
+p^2*delta^2<=sigma^2*Var(a)<=sigma^2*p*(1-p). This covers both fractional
+retention and closed indicators. Hence abs(delta)/sigma<=sqrt((1-p)/p), and
+eta^2*c>=1-c makes the mean restriction redundant for all content-feasible
+selections. Price is then identically zero, regardless of density shape. At
+zero allowance, the target displacement and standardized tilt are identically
+zero by definition. Those constants have no Rhat/ESS, but numerical residuals
+must still pass. DETERMINISTIC_TARGETS_V1.md records the explicit diagnostic
+exception; empirical constants at smaller eta and fixed-action rare indicators
+remain unresolved. No finite-sample protection follows merely from this bound.

@@ -274,4 +274,16 @@ class CollapsedBlockTests(unittest.TestCase):
         b=dpm(x,draws=10,warmup=5,chains=4,K=1,seed=12,prior=fixed,global_update='collapsed')
         np.testing.assert_array_equal(a['variance'],b['variance']);np.testing.assert_array_equal(a['location'],b['location'])
 
+class DeterministicTargetTests(unittest.TestCase):
+    def test_covariance_bound_and_proof_exceptions(self):
+        from .proofs import universal_zero_price,deterministic_target
+        self.assertTrue(universal_zero_price(.9,.4));self.assertTrue(universal_zero_price(.9,1));self.assertFalse(universal_zero_price(.9,.3))
+        self.assertIsNone(deterministic_target('Price_eta0.1'));self.assertIsNotNone(deterministic_target('Price_eta0.4'))
+        self.assertIsNotNone(deterministic_target('tilt_eta0'));self.assertIsNone(deterministic_target('joint_1'))
+        d=WeightedDraw([0,0,0,100],[3,3,3,1]);r=ExactSweep(d,.9).path([.4,1,np.inf])
+        self.assertTrue(all(a['price']==0 for a in r))
+        # Sharp indicator example: p=.9, two-point law approaches equality.
+        exact=ExactSweep(d,.9);delta=abs(float(exact.displacement(0)));sd=math.sqrt(float(exact.var))
+        self.assertAlmostEqual(delta/sd,math.sqrt((1-.9)/.9),places=12)
+
 if __name__=='__main__':unittest.main(verbosity=2)
