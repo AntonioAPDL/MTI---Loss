@@ -16,12 +16,14 @@
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thetable}{S\arabic{table}}
+\newtheorem{proposition}{Proposition}[section]
 \title{Supplement to \emph{Short intervals with a constraint on the retained mean}}
-\author{}\date{Working paper \quad 17 December 2026}
+\author{}\date{Working paper \quad 18 December 2026}
 \begin{document}
 \maketitle
 \noindent This supplement gives the full contact-inference and joint-protection
-proofs, consolidated fixed-shift geometry and computation, population laws,
+proofs, deterministic value-stability results and counterexamples,
+consolidated fixed-shift geometry and computation, population laws,
 the frozen policy, and numerical tables. It uses $c$ for retained mass,
 $\delta$ for signed displacement in measurement units, and $\eta$ for
 a nonnegative allowance in population SD units. The exact-contact result
@@ -31,7 +33,9 @@ The proofs and deterministic checks are distinct from the closed empirical
 evaluation. No additional stochastic experiment accompanies this revision.
 \tableofcontents
 \input{supp-contact}
+\input{supp-minimax}
 \input{supp-rank}
+\input{supp-stability}
 \input{supp-legacy}
 \input{supp-laws}
 \input{supp-policy}

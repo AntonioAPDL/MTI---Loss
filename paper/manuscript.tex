@@ -21,7 +21,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
 \title{\bfseries Short intervals with a constraint on the retained mean}
-\author{}\date{Working paper \quad 17 December 2026}
+\author{}\date{Working paper \quad 18 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -31,20 +31,40 @@
 \section{Introduction}
 A size band can retain 80\% of the grains in a sand inventory while retaining only 62\% of its solid volume. Defining yield by volume resolves that discrepancy but leaves a second decision: how much wider must the band be to preserve the mean diameter of the retained material? At an illustrative allowance of 10\um{}, the Hamburg inventory requires 5.51\um{} of additional width, whereas an Ottawa inventory requires none. The contrast concerns the objective of selection within two measured inventories, rather than validation of physical sieving.
 
-Write $F$ for the distribution of the quantity used to select observations. In the example, $F$ can give equal weight to each grain, or weight each diameter by the volume of its grain. Let $\mu$ and $\sigma$ denote the mean and standard deviation under the chosen law. For $I=[L,U]$, write $p(I)=\Pr_F(X\in I)$ and, for $p(I)>0$, $m(I)=\E_F(X\mid X\in I)$. We study
+Write $F$ for the distribution of the quantity used to select observations. In the example, $F$ can give equal weight to each grain, or weight each diameter by the volume of its grain. Let $\mu$ and $\sigma$ denote the mean and standard deviation under the chosen law, with $0<\sigma^2<\infty$. For $I=[L,U]$, write $p(I)=\Pr_F(X\in I)$ and, for $p(I)>0$, $m(I)=\E_F(X\mid X\in I)$. We study
 \begin{equation}\label{eq:target}
  W_F(\eta)=\inf\{U-L:p(I)\ge c,\ |m(I)-\mu|\le\eta\sigma\},
  \qquad 0<c<1,\quad\eta\ge0.
 \end{equation}
-An absolute allowance $\epsilon$ in measurement units replaces $\eta\sigma$ when the application specifies an absolute tolerance. An interval retaining zero mass is infeasible. In either formulation the same population defines the mass, the reference mean and the retained mean.
+Write $W_F(\infty)$ for the free minimum width and $P_F(\eta)=W_F(\eta)-W_F(\infty)$ for the paired width price. The optimal set can contain several intervals; a selected optimizer is a further, distinct target. The signed displacement is $\delta=m(I)-\mu$ in measurement units and $d_F(I)=\delta/\sigma$ in standardized units. An absolute allowance $\epsilon$ in measurement units replaces $\eta\sigma$ when the application specifies an absolute tolerance. An interval retaining zero mass is infeasible. In either formulation the same population defines the mass, the reference mean and the retained mean.
 
-Classical tolerance intervals attach a confidence statement to population content \citep{wilks}. The search for small tolerance regions, including data-dependent sets, has a substantial literature \citep{smallest,frey}. A recent Bayesian construction calibrates uncertainty about tolerance limits using a quantile loss \citep{pour}. Our question concerns the distribution inside the reported interval as well. Content alone does not bound the change in the retained mean. We therefore treat content and displacement as separate requirements, without interpreting content-only methods as designed for the joint objective.
+Classical tolerance intervals attach a confidence statement to population content \citep{wilks}. The search for small tolerance regions, including data-dependent sets, has a substantial literature \citep{smallest,frey}. A recent Bayesian construction calibrates uncertainty about tolerance limits using a quantile loss \citep{pour}. Our question concerns the distribution inside the reported interval as well. Content bounds standardized displacement by $|m(I)-\mu|/\sigma\le\sqrt{(1-p(I))/p(I)}$ (equation~\ref{eq:cs}), but that bound need not meet a tighter scientific allowance. Without scale information there is no corresponding uniform bound in measurement units. We therefore treat content and displacement as separate requirements, without interpreting content-only methods as designed for the joint objective.
 
 The residual-product loss of \citet{rqr} provides a useful starting point. Its two first-order conditions have a simple interpretation for an unrestricted pair of endpoints. One fixes the content and the other fixes the retained mean. We vary the second condition by adding a linear term and refer to the resulting intervals as mean-tilted intervals (MTIs). The tilt is a displacement in the original units. We minimize width over the allowable displacements. This separation is relevant because the shortest interval itself need not be elicitable on broad classes of distributions \citep{brehmer}.
 
-The fixed-content MPI/MTI target and fixed-tilt computations consolidate the preliminary tolerance manuscript of \citet{legacy}, which the present article supersedes. Regression and dynamic endpoint modeling remain in the separate companion \citep{extensions}. The outer width criterion lets us distinguish the characterization of a specified shift from choosing a shift to minimize width.
+This article supersedes our preliminary tolerance treatment \citep{legacy}; regression and dynamic models are studied separately \citep{extensions}.
 
-We use the Bayesian bootstrap \citep{rubin} to estimate the full function in \eqref{eq:target}. In particular, the same posterior draw gives the two widths whose difference measures the cost of the constraint. A different question arises when one interval must be chosen before the unknown population is observed. We give sample-size bounds for simultaneous protection of content and retained mean. For one configuration the bounds agree at the smallest feasible sample size. At a smooth positive first contact, we derive quadratic growth of the width price and different limiting behavior for optimal width and selected endpoints. We also assess how often a posterior reporting decision satisfies the two requirements on repeated samples. The empirical comparisons retain their adverse cases; the functional and finite-sample results do not depend on finding a general width advantage for that decision rule.
+The article connects population geometry, uncertainty about an optimized
+interval, and reliability of a single report. A tilted residual-product loss
+characterizes a specified retained mean; comparing widths over admissible
+shifts gives a one-dimensional population functional and an exact fractional
+empirical counterpart. The Bayesian bootstrap \citep{rubin} induces a posterior
+on that functional by weighted optimization. At smooth positive first contact,
+selected endpoints have a directional cube-root limit, width has a root-$n$
+limit, and its paired increase has a non-Gaussian limit. The classical shorth
+already separates the rates of length and location \citep{grubel,kim}; here the
+retained-mean constraint creates a half-line argmin and directional endpoint
+percentile failure. A separate deterministic stability result explains why
+width and price accuracy need not imply optimizer or contact accuracy.
+
+For the reporting problem we characterize exact unrestricted minimax joint
+reliability, and retain complementary bounds for observed-rank procedures.
+The unrestricted equality is an existence benchmark, with no width-efficiency
+claim. Its proof combines classical tolerance and remote-contamination ideas
+\citep{wilks,robbins,bahadur,romano}. The empirical study assesses the
+reliability--width tradeoff without equating posterior feasibility with uniform
+sampling protection. Adverse cases remain part of that evidence; no model-based
+extension or universal width advantage is needed for the article's conclusions.
 
 \section{Intervals indexed by the retained mean}
 \subsection{A loss for a specified shift}
@@ -55,13 +75,13 @@ Let $s=L+U$, $v=LU$, and $\rho_c(z)=cz+(-z)_+$. For a fixed signed shift $\delta
 At $\delta=0$ the first term is exactly the loss in equation (1) of \citet{rqr}. The subtraction makes risk differences integrable under a finite first moment. We assume throughout that $0<\sigma^2<\infty$ when using standardized displacements.
 
 \begin{prop}\label{prop:loss}
-For distinct finite roots with zero probability at each root, a pair minimizes expected loss over the open distinct-root domain if and only if
+Let $0<c<1$, $\delta\in\R$ and $\E|X|<\infty$. For distinct finite roots with zero probability at each root, a pair minimizes expected loss over the open distinct-root domain if and only if
 \[
  p([L,U])=c,\qquad m([L,U])=\mu+\delta.
 \]
 \end{prop}
 \begin{proof}
-The risk is convex in $(s,v)$ on the entire coefficient plane. The distinct-root region $s^2>4v$ is open. Write $A=\ind\{L\le X\le U\}$. The check loss is Lipschitz, so a constant times $1+|X|$ bounds the difference quotients locally. Differentiation gives $R_v=c-\E A$ and $R_s=\E(XA)-c(\mu+\delta)$. A minimum in the open region has zero gradient. Conversely, a zero gradient minimizes the convex extension, hence also its restriction.
+Since $|\rho_c(x^2-sx+v)-\rho_c(x^2)|\le |sx-v|$, the centered risk is finite under a first moment. It is convex in $(s,v)$ on the entire coefficient plane. The distinct-root region $s^2>4v$ is open but is not convex. Write $A=\ind\{L\le X\le U\}$. The check loss is Lipschitz, so a constant times $1+|X|$ bounds the difference quotients locally. Differentiation gives $R_v=c-\E A$ and $R_s=\E(XA)-c(\mu+\delta)$. A minimum in the open region has zero gradient. Conversely, a zero gradient minimizes the convex extension, hence also its restriction.
 \end{proof}
 
 At $\delta=0$ this is the mean-preserving interval (MPI). In midpoint and half-width coordinates $m_0=(L+U)/2$, $h_0=(U-L)/2$, the tilt term is $-2c\delta(m_0-x)$; $m_0$ is a geometric midpoint, distinct from the retained mean $m(I)$. The proposition does not assert that every displacement is attainable. Nor does it prescribe how to compare minima taken at different values of $\delta$. Adding a function of $\delta$ alone changes the latter comparison without changing a single fitted interval. Width in \eqref{eq:target} supplies that comparison. Adding a width penalty to the original loss generally changes both score equations instead; the supplement derives that distinction for the quadratic regularization in \citet{rqr}.
@@ -112,7 +132,7 @@ For a continuous strictly increasing quantile function $Q$ on $(0,1)$ put
 with endpoint values interpreted by limits. The extreme values of $M$ are the endpoints of the univariate zonoid trimmed region \citep{koshevoy}. The representation of a specified mass and barycenter by a quantile slice also appears in the shadow of an atom in martingale transport \citep[Example 4.7]{shadow}. Here we compare the lengths of the supports of these slices.
 
 \begin{prop}\label{prop:profile}
-Under these conditions $W_F(\eta)$ is the minimum of $w$ over the closed interval of starts satisfying $|M(u)-\mu|\le\eta\sigma$. The feasible set contains the unique solution of $M(u)=\mu$.
+Assume also $\E|X|<\infty$, and $0<\sigma^2<\infty$ for the standardized constraint. Then $W_F(\eta)$ is the minimum of $w$ over the closed interval of starts satisfying $|M(u)-\mu|\le\eta\sigma$. The feasible set is a compact interval and contains the unique interior solution of $M(u)=\mu$.
 \end{prop}
 \begin{proof}
 The first and last windows of mass $c$ have means on opposite sides of $\mu$. Between the extremes $M$ is continuous with $M'(u)=w(u)/c>0$. Now take any interval of mass greater than $c$. Its first and last subwindows of mass $c$ bracket its conditional mean. A window between them has the same mean, lies inside the original interval and is weakly shorter. Minimizing over exact mass therefore suffices. The extended width is lower semicontinuous on a compact feasible set, and the zero-shift solution has finite width.
@@ -154,7 +174,7 @@ Let $x_1<\cdots<x_n$ be the distinct observations, $w_i>0$ their masses summing 
 
 For each candidate endpoint pair $(x_i,x_j)$ intersect $[C_{i-1},C_i]$ with $[C_{j-1}-c,C_j-c]$. The window mean is affine on that intersection, so two evaluations determine the attainable shifts. Retain the pair if the range of shifts meets the prescribed band. At a breakpoint a vanishing endpoint mass may allow a smaller support. Evaluate tight breakpoint windows explicitly, including the case $C_j-C_{i-1}=c$. Merge the two ordered lists of breakpoints to scan the whole family in linear time after sorting. Sorting costs $O(n\log n)$ initially; a fixed grid of $K$ allowances then takes $O(Kn)$ operations per weighted draw. Among tied widths we choose the lower left endpoint.
 
-The fractional end masses give the two subgradient equations for \eqref{eq:loss}. For the fitted discrete distribution an interval with both ends included may have greater content and a different retained mean. We use the closed interval for every reporting decision and re-evaluate its mass and mean. When whole units must be retained, as in Section~\ref{sec:sand}, we optimize the whole-unit criterion directly.
+The fractional end masses give the two subgradient equations for \eqref{eq:loss}, using the same allocation in both scores. A feasible single-support-point selection can have zero width; it belongs to the discrete problem, not the distinct-root proposition. For the fitted discrete distribution an interval with both ends included may have greater content and a different retained mean. We use the closed interval for every reporting decision and re-evaluate its mass and mean. When whole units must be retained, as in Section~\ref{sec:sand}, we optimize the whole-unit criterion directly.
 
 \subsection{Posterior paths}
 For a fixed absolute shift, a Bayes action minimizes posterior expected loss. Integrating the risk over a posterior on $F$ gives the risk under its posterior predictive law. Under the Bayesian bootstrap the predictive law is the empirical distribution. For a signed standardized shift $t$, replacing $\delta$ by $t\sigma_F$ in each draw instead yields the coefficient $t\E(\sigma_F\mid x)$, which can differ from $t$ times the predictive standard deviation.
@@ -164,16 +184,38 @@ To study the optimizer itself we sample $w_i=E_i/\sum_j E_j$ with independent un
 The same tight support can admit a range of shifts under different allocations of the end masses. We retain this range and the indicator that the constraint increases width. A rule choosing the attainable shift closest to zero can exclude a true boundary value from every equal-tail interval. We do not use that convention for inference on a unique tilt.
 
 \subsection{Local behavior}
-For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\mu-t\sigma)=0$. At a regular solution, with $A=\ind\{L\le x\le U\}$, the derivative under point contamination and the endpoint Jacobian are
+For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\mu-t\sigma)=0$. At a regular differentiable solution, for $F$-almost every contamination point away from the endpoints (or along paths preserving differentiability), put $A=\ind\{L\le x\le U\}$. The score derivative and endpoint Jacobian are
 \begin{align*}
  \psi(x)&=\begin{pmatrix}A-c\\ A(x-m)/c-(x-\mu)-t\{(x-\mu)^2-\sigma^2\}/(2\sigma)\end{pmatrix},\\
  J&=\begin{pmatrix}-f(L)&f(U)\\ (m-L)f(L)/c&(U-m)f(U)/c\end{pmatrix}.
 \end{align*}
-These follow by the quotient rule for the retained mean and differentiation of the second central moment. Since $\det J=-(U-L)f(L)f(U)/c$, the influence function is $-J^{-1}\psi$ at positive endpoint densities. The standardized version generally needs a fourth moment for a finite influence variance. For a fixed absolute shift the last term drops out.
+These follow by the quotient rule for the retained mean and differentiation of the second central moment. Since $\det J=-(U-L)f(L)f(U)/c$, the influence function is $-J^{-1}\psi$ at positive endpoint densities. The standardized version generally needs a fourth moment for a finite influence variance. For a fixed absolute shift, or $t=0$, the last term drops out. Point contamination at an endpoint can introduce an atom and need not have this differentiable exact-content expansion.
 
 A regular expansion for a fixed shift does not settle inference for a width-minimizing start. We treat the touching constraint separately.
 
 \input{contact-inference}
+
+\subsection{Stable values and unstable selected intervals}
+The distinction is not confined to rates at a smooth contact. Let
+$e=W_2(F,G)=\|Q_F-Q_G\|_2$ and $B_c=\sqrt{(1-c)/c}$.
+Centering is an $L^2$ projection, giving mean and SD errors at most $e$,
+and the fractional window displacements satisfy
+\[
+ \sup_u|d_F(u)-d_G(u)|\le
+ \frac{2B_ce}{\max(\sigma_F,\sigma_G)}.
+\]
+On a compact start domain, uniform endpoint-quantile convergence and feasible
+recovery then give convergence of constrained width and paired price. Endpoint
+consistency additionally needs an isolated unique optimum. The supplement
+proves these implications and treats support-boundary localization. An explicit
+increasing-density perturbation of the uniform law has convergent width and
+price but discontinuous critical allowance and zero-price indicator; tied
+optimizers obstruct stronger conclusions. Weak or density convergence alone
+also misses remote moment contributions. Consequently posterior $W_2$
+concentration transfers only conditionally on these deterministic hypotheses
+\citep{chae}; no such concentration, calibrated credible sets or regular contact
+inference follows for an arbitrary population prior.
+
 
 \section{Choosing a single interval}\label{sec:choice}
 Suppose that the interval will be applied to a population from which we have an independent sample of size $n$. Write $S_F(I)$ for the event in \eqref{eq:target} that both inequalities hold, with zero mass counted as failure. We distinguish the two probabilities
@@ -189,7 +231,63 @@ One can minimize length subject to $q_x(I)\ge q_0$. Under the Bayesian bootstrap
 In the numerical comparison we restrict attention to intervals containing at least 467 of 500 observations. The restriction gives simultaneous content protection (see the supplement's content-scan derivation). On 768 common posterior draws we select the shortest eligible span with estimated probability at least .99. A separate set of 768 draws must give at least 744 successes. If the check fails, we apply the same check to the shortest span clearing .997 on the original draws. Failure of both checks returns the range. We call this checked posterior search Strict. Conditional on the search draws, the probability of accepting either candidate with true posterior probability below .95 is at most $2\Pr\{\mathrm{Bin}(768,.95)\ge744\}<.02$. This statement concerns numerical error in checking the candidates. The choice of .99 and .997 reflects earlier simulation work. Both candidates are determined by the search bank alone; the check bank is independent of that bank. Although the check draws are shared across candidates, a union bound does not require independent acceptance events. The range fallback has posterior success probability one on observed support, not uniform population mean protection.
 
 \subsection{Protection over a class of populations}
-Let $\mathcal F$ consist of all continuous laws on $\R$ with finite, positive variance, including laws with support gaps. A procedure uses $n$ iid observations and may use independent auxiliary randomization; it has no access to the unknown population mean, variance or support. Its output is a measurable interval. We require almost surely finite endpoints under every $F\in\mathcal F$ when asserting the impossibility bound. Abstention or zero retained mass counts as failure. Put $H_m=[X_{(m+1)},X_{(n-m)}]$, $2m+2\le n$, and define
+Let $\mathcal F$ consist of all continuous laws on $\R$ with finite, positive variance, including laws with support gaps. A procedure uses $n$ iid observations and may use independent auxiliary randomization; it has no access to the unknown population mean, variance or support. Its output is a measurable interval. We require almost surely finite endpoints under every $F\in\mathcal F$ when asserting the impossibility bound. Abstention, reversed endpoints or zero retained mass counts as failure.
+
+\begin{theorem}[Sharp unrestricted joint reliability]\label{th:sharp-joint}
+For $n\ge1$, $0<c<1$ and $\eta\ge0$, over the preceding finite reporting rules,
+\begin{equation}\label{eq:sharp-joint}
+ \sup_D\inf_{F\in\mathcal F}J_F(D)=1-\rho^n,
+ \qquad \rho=\max\{c,(1+\eta^2)^{-1}\}.
+\end{equation}
+For $\eta>0$ a fixed-anchor interval attains this value. For $\eta=0$ it is zero.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:cs}, content at least $\rho$ suffices for joint success.
+Fix $z\in\R$ independently of the data, set $R_n=\max_i|X_i-z|$,
+and report $[z-R_n,z+R_n]$. Under an atomless $F$, the CDF $H$ of
+$|X-z|$ is continuous, even with support gaps. Hence $H(R_n)$ is the
+maximum of $n$ independent uniforms and exceeds or equals $\rho$ with
+probability $1-\rho^n$. This is a sufficient event, not the exact joint
+success probability for each $F$. For $\eta=0$ nonnegativity suffices.
+
+For the upper bound fix a rule, including its independent randomization,
+and $0<e<1$. Take
+$F_{M,e}=(1-e)\operatorname{Unif}(0,1)+e\operatorname{Unif}(M,M+1)$.
+Conditional on all observations coming from the body, sample and auxiliary
+randomization have a law independent of $M$. Their reported endpoints are
+finite almost surely because the uniform body itself belongs to $\mathcal F$.
+For almost every such outcome they eventually exclude the remote support.
+Positive retained mass is at most $1-e$ and its mean is in $[0,1]$, whereas
+\[
+ \mu_{M,e}=\tfrac12+eM,\qquad
+ \sigma_{M,e}^2=\tfrac1{12}+e(1-e)M^2.
+\]
+Thus standardized signed displacement tends to $-\sqrt{e/(1-e)}$.
+Content eventually fails if $e>1-c$; the mean constraint eventually fails
+if $e>\eta^2/(1+\eta^2)$. At least one strict obstruction applies for
+every $e>1-\rho$. Zero mass and abstention already fail. Dominated convergence
+on this fixed conditional outcome space gives conditional failure tending to
+one. Its conditioning event has probability $(1-e)^n$, so
+$\inf_F J_F(D)\le1-(1-e)^n$. Let $e\downarrow1-\rho$ after the
+separation limit, then take the supremum over rules. No uniform bound on
+random endpoints or interchange of that supremum and limit is used.
+\end{proof}
+
+For $\eta>0$, uniform reliability $1-\alpha$ is therefore attainable exactly when
+\begin{equation}\label{eq:sample-threshold}
+ n\ge\left\lceil\frac{\log(1/\alpha)}
+ {\min\{-\log c,\log(1+\eta^2)\}}\right\rceil,\qquad 0<\alpha<1.
+\end{equation}
+At fixed $c,\alpha$ this grows as $\log(1/\alpha)/\eta^2$ when
+$\eta\downarrow0$; exact mean preservation has no positive uniform finite-sample
+reliability. The supplement proves the corresponding smooth-density and
+absolute-tolerance statements. A known bounded support changes the problem.
+The anchor rule is not translation equivariant and can be arbitrarily wide
+relative to SD. A separately learned anchor uses only the independent calibration
+sample size in its guarantee. Equation~\eqref{eq:sharp-joint} does not optimize
+width at that reliability or give sharpness under observed-endpoint restrictions.
+
+For such restrictions put $H_m=[X_{(m+1)},X_{(n-m)}]$, $2m+2\le n$, and define
 \[
  B_j(t)=\Pr\{\mathrm{Bin}(n,t)\le j\},\quad
  a=\eta^2/(1+\eta^2),\quad g(t)=\eta^2(1-t)^2/t .
@@ -210,10 +308,10 @@ The content of $H_m$ is a beta spacing. Mean failure of an enclosing band implie
 At $c=.90$, $\eta=.10$, the exact minimum sample size for a finite interval procedure with joint success at least $.95$ for every $F\in\mathcal F$ is $302$.
 \end{corollary}
 \begin{proof}
-Use $s=.013$, $b=.037$. At $n=301$ the all-finite-rule upper bound is $.949965854008$, strictly below $.95$; it is increasing in $n$. At $302$ the range lower bound is $.950449887858$. These comparisons use exact rational evaluations before rounding.
+Theorem~\ref{th:sharp-joint} gives $\rho=100/101$. Exact rational powers give $1-\rho^{301}=.949965854008<.95$ and $1-\rho^{302}=.950461241592>.95$. For the range itself, Theorem~\ref{th:rank} with $s=.013$, $b=.037$ gives the separate lower bound $.950449887858$ at $302$. These are existence and action-specific statements, respectively.
 \end{proof}
 
-At $n=500$, $H_1$ has lower bound $.958555611472$, whereas even the upper bound for a rule contained in $H_2$ is $.872386225051$. The result neither makes the range width-optimal nor determines sharp thresholds for every configuration. It concerns standardized population displacement under iid continuity, not the finite weighted inventories in Section~\ref{sec:sand}.
+At $n=500$, $H_1$ has lower bound $.958555611472$, whereas even the upper bound for a rule contained in $H_2$ is $.872386225051$. These observed-rank bounds neither make the range width-optimal nor establish sharpness within every endpoint-restricted class. It concerns standardized population displacement under iid continuity, not the finite weighted inventories in Section~\ref{sec:sand}.
 
 \section{Numerical study}
 \subsection{Design}

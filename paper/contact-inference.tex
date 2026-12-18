@@ -1,6 +1,8 @@
 \subsection{Endpoint and width uncertainty at contact}\label{sec:contact-inference}
-The first-contact geometry also separates the rates of endpoint and width
-estimation. The following result concerns exact fractional optimization,
+The unconstrained shorth has classical root-$n$ length and cube-root location
+asymptotics \citep{grubel,kim}; related concentration-length profiles are studied
+by \citet{einmahl}. We consider how the retained-mean constraint changes this
+distinction at first contact. The following result concerns exact fractional optimization,
 with an allowance exactly equal to the population contact value.
 
 \begin{theorem}[Inference at a smooth positive contact]\label{th:contact}
@@ -9,7 +11,9 @@ continuously differentiable density on an open neighborhood of
 $[L_0,U_0]$. For iid observations give each value mass
 $A_i/\sum_j A_j$, where either all $A_i=1$, or the $A_i$ are independent
 unit exponentials independent of the data. Put $\nu=\E A_i^2$ ($1$ or $2$).
-Use this law's mean and SD in the fractional constraint. Let
+Use this law's mean and population-divisor SD in the fractional constraint.
+Use tight support endpoints, and choose the smallest start in its closure if a
+minimizing support admits multiple fractional starts. Let
 $\widehat u_n,\widehat u_n^0$ be constrained and free minimizing starts,
 $W_n,W_n^0$ their tight-support widths, and $P_n=W_n-W_n^0$.
 For two-sided standard Brownian motion $B$, define

@@ -3,10 +3,16 @@ This section proves the contact inference theorem of the main article; the argum
 use the simulation outputs. We retain its notation $u_0,L_0,U_0,K,D,r$
 and $\eta_0>0$. Write $I_0=[L_0,U_0]$. All probability orders initially
 refer to the joint law of observations and marks. For empirical weights
-the marks are constant. The assumptions give positive bounded density
+the marks are constant. Starts are selected measurably by the smallest start
+in the closure of each minimizing support's admissible starts, after the main
+article's lower-endpoint tie rule. The assumptions give positive bounded density
 and bounded quantile derivatives on slightly enlarged compact
 neighborhoods of the two endpoint probabilities, and a Lipschitz
-quantile on a compact neighborhood of $[u_0,u_0+c]$.
+quantile on a compact neighborhood of $[u_0,u_0+c]$. Empirical suprema
+are measurable: use rational starts and one-sided limits, together with the
+finite cumulative-weight breakpoints and their $c$-translates. Feasible
+boundaries are roots of continuous piecewise-affine functions; finite support
+comparison and the stated closure selector give measurable minimizing starts.
 
 \subsection{A marked quantile bound}
 Set $V_i=F(X_i)$, $\bar A_n=n^{-1}\sum_i A_i$, and
@@ -71,6 +77,9 @@ integrated-quantile error is $O_p(n^{-1/2})$ by uniform central quantile
 control. Finite fourth moment and independence of the marks give that
 order also for the weighted first and second moments, hence for the SD.
 Consequently $\sup|d_n^A-d|=O_p(n^{-1/2})$ there.
+The maximum atom is $O_p(\log n/n)=o_p(1)$, so one support point cannot
+supply mass $c$ with probability tending to one. This excludes the zero-width
+degeneracy from the local distinct-endpoint calculation.
 The integrated empirical quantile is continuous and piecewise affine;
 almost everywhere
 \[
@@ -104,6 +113,15 @@ To strengthen this to a rate, put $a(p)=1/f\{Q(p)\}$ and use
  &+a(u_0)\{e_n(u_0+v)-e_n(u_0)\}
  +O_p(|v|n^{-1/2})+o_p(n^{-2/3}).\label{eq:local-objective}
 \end{align}
+To be explicit about the moving comparator, on $|b_n-u_0|\le Cn^{-1/2}$
+the deterministic width difference is $O(n^{-1})$, the increment bound
+is $O_p(n^{-3/4}\sqrt{\log n}+n^{-1}(\log n)^2)$, and the
+smooth-coefficient term is $O_p(n^{-1})$. Together with the uniform
+Bahadur remainder these give
+$w_n^A(b_n)-w_n^A(u_0)=o_p(n^{-2/3})$. Taking $C$ large handles
+the tight random boundary. This is the feasible comparator used below,
+not the potentially infeasible fixed start.
+
 For the unnormalized centered marked process at a fixed probability
 $p$, the expected supremum of increments over $|v|\le\rho$ is bounded
 by a constant times $\sqrt{\rho/n}$. Symmetrization restricts the
@@ -114,9 +132,7 @@ Normalization adds $O_p(\rho n^{-1/2})$ on $\bar A_n$ bounded away
 from zero. Include both fixed endpoint probabilities.
 
 The deterministic drift is at least $kv^2$ locally, for a $k>0$.
-At $b_n-u_0=O_p(n^{-1/2})$, \eqref{eq:modulus} and
-\eqref{eq:local-objective} show that the comparison objective differs
-from $w_n^A(u_0)$ by $o_p(n^{-2/3})$. For shells with radii
+Using the moving-comparator bound above, consider shells with radii
 $\rho_j=2^j M n^{-1/3}$ inside the consistency neighborhood, the
 increment maximal bound and Markov's inequality bound the chance of
 offsetting $k\rho_j^2$ by $C(2^jM)^{-3/2}$. Their sum is
@@ -142,8 +158,15 @@ at the two separated probabilities and on their two sides are
 independent compound Poisson increments. On an interval of length
 $|t|n^{-1/3}$, their rate is $n^{2/3}|t|$; centering and multiplying
 the marked sums by $n^{-1/3}$ yields variance $\nu|t|$. Exponential
-moments give the martingale Lindeberg condition and tightness on
-bounded $t$ intervals, hence the Brownian functional limit. Couple the
+moments imply that the maximal scaled jump vanishes: it is bounded by
+$O_p(n^{-1/3}\log n)$. The centered increment over a probability-coordinate
+length $h$ has variance $\nu h$ and fourth cumulant
+$n^{-2/3}\E(A_i^4)h$. Expanding its compound-Poisson characteristic
+exponent gives $-\nu h\theta^2/2+o(1)$ for fixed $h,\theta$; disjoint
+increments are independent. The martingale tightness criterion follows from
+the same conditional second-moment bound at bounded stopping times and
+vanishing jumps. Thus finite-dimensional convergence and tightness give
+the Brownian functional limit on bounded intervals. Couple the
 first $N$ and first $n$ iid marked points. Since
 $\E|N-n|=O(\sqrt n)$, the expected extra or omitted marks in these
 local intervals are $O(n^{1/6})$; multiplying by $n^{-1/3}$ makes
@@ -196,13 +219,17 @@ $\Pr(P_n>0)\to1/2$, because weak convergence to a law with an atom
 does not suffice. Distinct positive sample support widths are almost
 surely unequal: condition on all observations except one in any
 nontrivial endpoint-difference equality, and use its atomless law.
-Every free minimizing support thus is the same pair, though its
-starts may range over an interval of length at most the largest
-normalized endpoint mass. That range is $O_p(\log n/n)$.
+On the event of distinct observations and a positive free width (whose
+probability tends to one), every free minimizing support is therefore the same
+pair. It may represent several fractional starts, but all lie in the
+intersection of two endpoint-jump intervals; its diameter is at most the
+largest normalized atom, $O_p(\log n/n)$. Endpoint openness at zero assigned
+mass changes only its closure and not this bound.
 Positive price is equivalent to infeasibility of this free support.
 The negligible range of its starts and $b_n-u_0=O_p(n^{-1/2})$ reduce
-that event to the sign of the free cube-root start. Its limiting sign
-is fair and nonzero. This proves the assertion, and also that the
+that event to the sign of the free cube-root start. Indeed the free start and the vanishing boundary/tie corrections converge
+jointly on the cube-root scale, and the limiting $T_0$ has no atom at zero.
+The sign event is therefore a continuity event with probability one half. This proves the assertion, and also that the
 sampling average posterior probability of positive price tends to
 one half for exponential weights. No datasetwise constant posterior
 probability is asserted.
@@ -225,7 +252,8 @@ The bracket is $F_n^A(I_0)$ almost surely. If $C_i=\ind\{X_i\in I_0\}$,
  \sqrt n\{F_n^A(I_0)-c\}
  =\frac{n^{-1/2}\sum_i A_i(C_i-c)}{\bar A_n}.
 \]
-The iid central limit theorem gives variance $\nu c(1-c)$.
+The iid central limit theorem gives variance $\nu c(1-c)$. For $\nu=2$ this is a joint
+sampling-and-mark limit, not the conditional posterior variance.
 This proves the stated width expansion and limit, also for the free
 width. Location errors move both endpoints in the same direction;
 their first-order contribution to width cancels.

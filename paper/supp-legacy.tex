@@ -1,9 +1,6 @@
 \section{Fixed-shift geometry and computation}\label{supp:legacy}
-The interval-target development below consolidates material from the
-earlier tolerance preprint \citep{legacy}; regression and dynamic
-endpoint models are treated separately in \citet{extensions}.
-No historical fitted objects or validation samples enter the present
-evaluation.
+We retain the main article's distinction between specified-shift characterization
+and outer width optimization. No historical fitted objects enter the evaluation.
 
 \subsection{Admissible shifts and the MPI path}
 Under the continuous strictly increasing quantile assumptions in the
@@ -59,8 +56,9 @@ to one strictly inside and zero strictly outside its roots, satisfying
  \sum_i w_i z_i x_i=c\left(\sum_iw_i x_i+\delta\right).
 \]
 These equations follow by writing the subgradient of the same convex
-coefficient objective in $(s,v)$. They allow fractional allocation
-only at roots. They do not assert that the closed interval containing
+coefficient objective in $(s,v)$. They use a common allocation in both coordinates and allow fractional allocation
+only at roots. A feasible single-point fractional selection may instead have
+zero width and lies outside the distinct-root calculation. They do not assert that the closed interval containing
 all root observations has exact mass $c$ or that same mean. Gaussian
 root penalties add score terms and likewise do not preserve the
 unpenalized identities automatically.
@@ -69,8 +67,7 @@ unpenalized identities automatically.
 The quadratic width penalty in the regularized criterion of \citet{rqr}
 provides a useful contrast with outer minimization. For
 $\E\rho_q\{(X-a)(X-b)\}+\lambda_W(b-a)^2/2$, the coefficient
-coordinates give penalty $\lambda_W(s^2-4v)/2$. The two stationary
-scores therefore imply
+coordinates give penalty $\lambda_W(s^2-4v)/2$. At an interior differentiable stationary point with $p>0$, the scores imply
 \[
  p=q-2\lambda_W,\qquad
  m(I)=\mu+\frac{2\lambda_W}{p}(\mu-m_0),\quad m_0=(a+b)/2.
@@ -166,10 +163,3 @@ conditional uncertainty nor augmentation supplies unobserved tail mass
 or establishes calibrated coverage. Conjugate augmentation can still be
 useful for the structured models in \citet{extensions}; no hybrid
 posterior is used in this article.
-
-The earlier content-only DP check and calibrated MTI-ECM procedure
-remain different reporting decisions in \citet{legacy}. Their
-learning rates, priors, historical validation and batch partitions
-do not calibrate the Bayesian-bootstrap optimum or its joint mean
-constraint. They are retained as context rather than merged into
-the present numerical comparisons.

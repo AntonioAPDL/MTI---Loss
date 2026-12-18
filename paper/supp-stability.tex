@@ -1,0 +1,154 @@
+\section{Value stability and optimizer limitations}\label{supp:stability}
+This section concerns deterministic population-functionals, not an adopted
+population model. All quantile windows use fractional probability mass.
+For atoms, a tight support carrying selected fractional endpoint masses need
+not have the same content or mean when its endpoints are included in full.
+
+\begin{proposition}[Transport bounds]\label{prop:transport}
+Let $F,G$ have finite second moments and positive SDs. Put
+$e=W_2(F,G)=\|Q_F-Q_G\|_{L^2(0,1)}$ and $B_c=\sqrt{(1-c)/c}$.
+For the same probability start and $0<c<1$,
+\begin{align*}
+ |\mu_F-\mu_G|&\le e,&|\sigma_F-\sigma_G|&\le e,\\
+ \sup_u|M_F(u)-M_G(u)|&\le e/\sqrt c,&
+ \sup_u|\delta_F(u)-\delta_G(u)|&\le B_ce,\\
+ \sup_u|d_F(u)-d_G(u)|&\le2B_ce/\max(\sigma_F,\sigma_G),&&
+\end{align*}
+where $\delta_F(u)=M_F(u)-\mu_F$ and $d_F=\delta_F/\sigma_F$.
+\end{proposition}
+\begin{proof}
+Integration against $1$ gives the mean bound. Centering is the orthogonal
+projection $Hq=q-\int q$, and $\sigma_F=\|HQ_F\|_2$; contraction and the
+reverse norm inequality give the SD bound. Cauchy--Schwarz against the window
+indicator divided by $c$ gives the retained-mean bound. For displacement use
+$h_u=1_{[u,u+c]}/c-1$, whose norm is $B_c$. Also
+$|\delta_F(u)|\le B_c\sigma_F$. If $\sigma_F\ge\sigma_G$, subtract the
+standardized displacements using denominator $\sigma_F$ first. The numerator
+difference contributes at most $B_ce/\sigma_F$, while the denominator
+difference contributes at most $|d_G|e/\sigma_F\le B_ce/\sigma_F$.
+Interchange $F,G$ for the other case.
+\end{proof}
+These are quantile-coupling and projection inequalities, not new general
+transport results. They give no uniform standardized control if both SDs
+approach zero, and give no supremum control of arbitrary extreme quantiles.
+
+\begin{proposition}[Compact value and outer-optimizer consistency]
+\label{prop:stable-values}
+Suppose $W_2(F_j,F)\to0$, $\sigma_F>0$, and $K=[a,b]\subset[0,1-c]$
+is compact. Assume $Q_j\to Q$ uniformly on $K\cup(K+c)$, with finite
+continuous $Q$ there, and $M$ continuous and strictly increasing on $K$.
+Each integrated $M_j$ is continuous. For $\eta>0$, assume $K$ contains a
+strictly feasible point. For $\eta=0$, instead assume a unique interior root
+$M(u_*)=\mu_F$ with strict signs on either side. Then constrained minimum
+values on $K$ converge, as do free minimum values and their paired differences.
+Every cluster point of feasible $\epsilon_j$-minimizers, $\epsilon_j\downarrow0$,
+is optimal for the limiting problem. If that optimum is unique, starts and
+selected endpoints converge. No inner convergence of optimal sets is asserted.
+\end{proposition}
+\begin{proof}
+The transport bounds and positive limiting SD imply uniform convergence of
+$d_j$ to $d$; the quantile assumption implies uniform convergence of $w_j$ to
+$w$. The feasible sets $A_j=\{u\in K:|d_j(u)|\le\eta\}$ have outer limit
+contained in $A=\{u\in K:|d(u)|\le\eta\}$.
+For $\eta>0$, move any boundary point of $A$ toward the strictly feasible
+point. Continuity and strict monotonicity make these intermediate points
+strictly feasible, so each eventually belongs to $A_j$. A diagonal choice
+gives a recovery sequence for every point of $A$. For $\eta=0$, continuity
+of $M_j-\mu_j$ and the strict sign bracket give roots by the intermediate
+value theorem; uniform convergence forces all their cluster points to be
+$u_*$. This supplies recovery without a strictly feasible point.
+
+Recovery of a limiting optimum bounds the limsup of minimum values above by
+that optimum. Compactness supplies a convergent subsequence of any near-minimizers
+realizing the liminf; outer feasibility and uniform objective convergence bound
+it below by the same value. They also show its limit is optimal. Uniqueness
+gives convergence of the full sequence; continuity of $Q$ and uniform endpoint
+convergence give the selected endpoint conclusion. The free problem uses the
+constant recovery sequence, and subtraction gives the paired price statement.
+Approximate minimizers avoid imposing attainment on a discontinuous empirical
+support objective; its tight endpoint convention is retained throughout.
+\end{proof}
+
+An alternative value argument maps feasible points in either direction once
+$A_j\to A$ in Hausdorff distance on compact $K$; outer feasibility and the
+recovery property imply this set convergence. Uniform objective convergence
+then sandwiches the two values. A positive objective gap outside each
+neighborhood of the limiting argmin set gives the same outer conclusion.
+It does not imply Hausdorff convergence of argmin sets or continuity of an
+arbitrary selector. A quantitative location bound additionally requires verified
+feasible-set perturbation, growth and global separation, not estimated grid
+curvature or a small width difference.
+
+\paragraph{Interior quantiles and global localization.}
+Weak convergence gives pointwise quantile convergence where the limit quantile
+is continuous and strictly increasing. On a compact interior probability
+interval, use a finite mesh with small oscillation of $Q$; monotonicity traps
+each $Q_j$ between its mesh endpoint values. This proves uniform convergence
+there without a density lower bound. For a full-real-support limit,
+$Q(0)=-\infty,Q(1)=\infty$, widths for starts $u_j\to0$ diverge: the lower
+endpoint tends to $-\infty$ while the upper tends to $Q(c)$; the analogous
+statement holds at $1-c$. A finite feasible recovery incumbent localizes
+global near-minimizers inside a common $K$, which must also contain the
+feasibility recovery paths. This supplies a global sufficient case.
+For a known common lower endpoint $o$, with all approximating laws supported
+in $[o,\infty)$ and $Q(0)=o$ continuous, the lower bound and weak convergence
+in each $(o,o+\varepsilon)$ trap quantiles uniformly down to probability zero.
+A lower-boundary optimum is allowed; remaining upper-tail coercivity and
+feasible recovery are still needed. Common finite upper/lower support bounds
+and continuous strictly increasing limit quantiles control both ends similarly.
+Without these controls, $W_2$ alone is insufficient at probability endpoints.
+At an artificial boundary with $\eta=0$, a strict root bracket can fail and
+must be replaced by an explicit recovery condition. Gaps, zero variance and
+literal whole-atom reporting fall outside these sufficient hypotheses.
+
+\paragraph{A regular continuous-law counterexample.}
+Let $F_0$ be uniform on $[0,1]$, and let $F_e$ have density
+$1+e(2x-1)$ there, $0<e<1$. Direct integration and inversion give
+\[
+ Q_e(t)=\frac{2t}{1-e+\sqrt{(1-e)^2+4et}},\qquad
+ \mu_e=\tfrac12+e/6,\qquad \sigma_e^2=\tfrac1{12}-e^2/36.
+\]
+Its quantiles converge uniformly to $Q_0(t)=t$, hence $W_2\to0$.
+Increasing density makes $Q_e$ strictly concave, so $w_e(u)$ is strictly
+decreasing and its unique free minimizing start is $1-c$. In the limit every
+$u\in[0,1-c]$ is freely optimal. Define the critical allowance as the minimum
+of $|d|$ over the free optimal set. It is zero for $F_0$, but tends to
+$\sqrt3(1-c)>0$ for $F_e$. A leftmost free selector has signed standardized
+tilt $-\sqrt3(1-c)$ at $F_0$ and tends to $+\sqrt3(1-c)$ along $F_e$.
+For fixed $0<\eta<\sqrt3(1-c)$, the unique free optimum is infeasible for
+small positive $e$, so price is strictly positive; compact value consistency
+nevertheless makes price tend to zero. At $F_0$ price is exactly zero.
+Thus a zero-price indicator and contact allowance need not be continuous even
+when width and price are. No added simulation or figure is needed for this
+counterexample.
+
+\paragraph{Density convergence without moment control.}
+Take $F_e=(1-e)\operatorname{Exp}(1)+e\{M+\operatorname{Exp}(1)\}$.
+It has a continuous CDF, total variation distance at most $e$ to the body,
+mean $1+eM$ and variance $1+e(1-e)M^2$. For $M=e^{-1/2}$, variance tends
+to 2 rather than 1; for $M=e^{-1}$, mean equals 2 and SD diverges. In the
+latter case, the shortest body window of mass $c$ is eventually mean-feasible
+for each fixed $\eta>0$, and price tends to zero. The uncontaminated exponential
+has strictly positive price at $c=.9,\eta=.1$, since its free window's
+displacement magnitude is $-(1-c)\log(1-c)/c=.25584\ldots$.
+To verify the global comparison, below $M$ use
+$Q_e(t)=-\log\{1-t/(1-e)\}$ and integrate it using
+$A(t)=(1-t)\log(1-t)-(1-t)$, $A(1)=0$.
+The body width increases with start. For any bounded candidate width $D<M$,
+an interval reaching $M$ has mass at most
+$e+(1-e)\exp\{-(M-D)\}<c$ eventually, excluding a remote competitor.
+For $M=e^{-1/2}$ the body-window constraint instead approaches raw allowance
+$\eta\sqrt2$, which also differs from the original problem. This is a
+continuity counterexample, distinct from the main minimax reporting argument.
+
+\paragraph{Conditional posterior implication.}
+A separately established posterior concentration theorem in $W_2$, together
+with the variance, quantile, localization and feasible-recovery hypotheses
+holding with the requisite posterior probability, transfers concentration to
+width and paired price. A unique isolated optimum adds endpoint consistency.
+For example, \citet[Theorems 2.1--2.2]{chae} require KL support and appropriate
+posterior moment control; moments finite for each population draw do not
+establish those hypotheses. No such result is proved here for a new population
+prior. Neither the deterministic mapping argument nor posterior concentration
+alone gives a rate, a Bernstein--von Mises theorem, calibrated frequentist
+credible sets, or consistency of the discontinuous contact events above.
