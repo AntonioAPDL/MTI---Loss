@@ -85,3 +85,58 @@ Raw arrays and archives are not tracked. Public compact tables refer to exact
 raw record names and hashes, not private server paths. Unqualified posterior
 output remains diagnostic even when finite-law solver status is exact. The
 original production and confirmation CLI remain closed.
+
+The completed v2 stage also uses these explicit commands (same governor):
+
+```bash
+python -m research.bayesian_population.population_validation_v2.runner identities-r2 --execute
+python -m research.bayesian_population.population_validation_v2.runner identity-secondary --execute
+python -m research.bayesian_population.population_validation_v2.runner full-bb --execute
+python -m research.bayesian_population.population_validation_v2.runner current-parity --execute
+python -m research.bayesian_population.population_validation_v2.runner dpm-extension --execute
+python -m research.bayesian_population.population_validation_v2.runner dpm-targets --execute
+python -m research.bayesian_population.population_validation_v2.runner tests-prepilot --execute
+python -m research.bayesian_population.population_validation_v2.runner frozen-build --execute
+python -m research.bayesian_population.population_validation_v2.runner pilot-operational
+# Execute only with existing passing gates, written GO and the prospective reduced tier.
+python -m research.bayesian_population.population_validation_v2.runner pilot-operational --execute
+python -m research.bayesian_population.population_validation_v2.runner report --execute
+python -m research.bayesian_population.population_validation_v2.runner archive --execute
+```
+
+`dpm-extension` only executes the one allowed extension for eligible near-gate
+cohorts; `dpm-targets` refuses failed state/terminal cohorts. There are no surviving
+cohorts in this delivery. `frozen-build` creates a disposable Git export and builds
+its unchanged sources, never modifies protected run16 or executes its study
+schedule. It supplies the cheap Strict/Dense/Trim1/Range pilot references.
+`report` only reads completed artifacts and regenerates compact tables/Markdown;
+it never fills missing fits. `archive` refuses an existing delivery filename and
+readback-verifies every payload. Replays need a fresh output directory.
+
+The public data-only sampler also accepts explicit `base=Base(...)` and
+`concentration=...` for declared prior/unit transformations, with strict domain
+checks. Primary defaults remain fixed. `closed.ClosedBounds(draw).event(L,U)`
+returns exact finite-input lower/upper joint indicators with omitted-moment
+intervals. Each primary posterior approval is independently checked with this
+engine; inability to reproduce acceptance is an unavailable prediction, not a
+silently approved action. RB remains diagnostic.
+
+Saved weighted banks can be extracted/resumed without refitting:
+
+```python
+from pathlib import Path
+from research.bayesian_population.population_validation_v2.shards import schedule, execute, aggregate
+fit = Path('inputs/pv2/refinement/normal500/coarse/draws.npz')
+output = Path('new-output/weighted-blocks')
+etas = [0,.1,float('inf')]
+jobs = schedule(fit, draws=4, chunk=2)
+for job in jobs:
+    execute(job,fit,output,etas,resume=True,workers=1)
+rows = aggregate(jobs,output,etas)
+```
+
+These exact operations run in the deterministic suite, including1/2/4 groupings,
+shuffled ordering, interrupted quarantine and stale/corrupt/duplicate/missing
+rejection. Execution never substitutes a fresh fit for missing input. Actual
+workers>1 are disabled without a new facility authorization; this delivery has
+none. The original continuous block/chain APIs remain in VALIDATION_API.md.

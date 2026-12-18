@@ -214,3 +214,39 @@ Primary sources checked on17 December2026 (no claim of new MTI theorem):
 - Vehtari et al. (2021), rank normalization/folding/localization,
   https://doi.org/10.1214/20-BA1221 . Actual R posterior diagnostics retained;
   no diagnostic threshold relaxation after outcomes.
+
+## Exact closed-action enclosures and small-concentration representation
+
+`population_validation_v2/closed.py` computes finite normalized input moments with
+integer prefixes and rational intervals. Center at a stored atom a. With omitted
+physical first/second moment bounds m1,m2, the centered omitted bounds are
+m1+r|a| and m2+2|a|m1+r a². Multiply retained mass/moments by1-r, then add signed
+first-moment and nonnegative second-moment intervals. The retained conditional
+mean is enclosed by the four signed numerator/positive denominator quotients;
+subtract the global mean interval. Global variance subtracts the appropriate
+maximum/minimum squared mean. Compare squared displacement directly with eta²
+variance. If the lower retained mass is0, do not divide by a tiny surrogate:
+return unresolved upper success when content remains possible. This is an
+exact-arithmetic enclosure for the finite retained law plus the specified
+residual good event; the DP sampler's floating representation and probabilistic
+residual approximation are still separate. Each approved primary pilot action
+must also pass this independent exact finite-input candidate recheck with the
+unchanged binomial threshold. The search policy is unchanged.
+
+Tiny conditional prior concentrations can round a Beta(1,alpha) stick to1 even
+while a useful residual bound is needed. V2 uses 1-V=U^(1/alpha) in log coordinates
+for alpha<.5, with independent uniform stream2. It keeps a positive representable
+UPPER bound on omitted mass, including the smallest subnormal when exp(log r)
+underflows; log r is retained. No positive atom is dropped by an epsilon, and
+underflow is not falsely reported as exact zero. Historical and primary alpha1
+streams are unchanged. Restricted-base probabilities compute inside and outside
+tails separately, avoiding 1-h cancellation; nonempty but unrepresentable base
+probabilities are unresolved. This numerical representation remains an
+approximate sampler, not a formal bit-level infinite-DP certificate.
+
+The .02 numerical acceptance risk is PER dataset/model decision. Reusing global
+residual events within a bank avoids multiplying by menu size. There is no
+simultaneous .02 certificate across all pilot decisions; a union across datasets
+is separate. Pilot confidence intervals are exploratory and pointwise. A future
+confirmation design must specify its scientific family and numerical risk
+allocation prospectively. These qualifications do not change the frozen policy.
