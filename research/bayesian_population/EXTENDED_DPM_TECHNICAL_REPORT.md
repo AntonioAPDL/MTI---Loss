@@ -72,12 +72,25 @@ Complete extraction, diagnostics and checking cost extra and are charged separat
 
 ## Separate inferential gates
 
-Six heavy-tail cohorts passed the full functional gate: fixed-prior blocked
+Six heavy-tail cohorts met the original numerical/rank functional flags: fixed-prior blocked
 K20/K40 at n100, and collapsed/splitmerge at n100 and n500. Normal cohorts did
 not pass the complete numerical/functional gate. Consequently no configuration
 qualified for full functional inference across all four registered fixtures.
 Near-zero prices also expose unresolved rare-event or numerical variation;
 roundoff is not counted as substantive price uncertainty.
+
+A later, explicitly post-gate audit identifies another limitation in all six
+heavy-tail cohorts. Their primary tilt traces remain at−.1 within about2e-13,
+matching the optimizer's standardized root-residual tolerance. Rank/ESS on that
+residual variation is not evidence of resolved stochastic tilt information.
+Unobserved departures from the boundary remain unresolved; they are not proved
+impossible by observing none. Thus none of the six receives an interpreted full
+functional qualification. The original six flags and all draws remain unchanged;
+the audit is a separate sidecar. Other endpoint/width/price checks retain their
+individual meaning. The scientific method was already registered as decision-only
+because the global functional gate failed, so this correction changes neither
+selection, seeds, fitting, decisions nor comparisons. Fixed-interval feasibility
+uses population CDF/moments directly and has its own stochastic indicator checks.
 
 The normal failures have an interpretable numerical component. Replaying saved
 populations gives essentially identical reconstructed means/SDs, but tightening

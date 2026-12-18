@@ -35,6 +35,9 @@ data hashes are stored for every case; generating metadata never enter the fitte
 
 Population/state qualification, numerical/truncation accuracy, full functional
 precision, fixed-action probability precision and statistical adequacy are distinct.
+The post-gate boundary audit also prevents calling solver-tolerance variation
+around active tilt−.1 qualified stochastic information. Six original heavy-tail
+functional flags remain in the evidence, with zero interpreted full passes.
 No configuration passed the global full-functional gate. Fixed-global collapsed
 and split/merge passed all four decision fixtures; efficiency selected split/merge.
 The independent exploratory panel evaluates that frozen decision policy including

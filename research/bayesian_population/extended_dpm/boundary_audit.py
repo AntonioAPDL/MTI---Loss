@@ -23,7 +23,7 @@ def run(label='functional-boundary-audit',include_cases=True):
         arrays=[]
         for c in range(4):
             with np.load(OUT/'targets'/f'targets-{group}-c{c}-B{r["draws"]}'/'values.npz') as z:arrays.append(z['values'])
-        audit=inspect(np.stack(arrays));rows.append(dict(group=group,registered_gate_pass=r['passed'],interpreted_full_functional_pass=bool(r['passed'] and not audit['numerically_boundary_locked']),**audit))
+        audit=inspect(np.stack(arrays));rows.append(dict(group=group,draws=r['draws'],registered_gate_pass=r['passed'],interpreted_full_functional_pass=bool(r['passed'] and not audit['numerically_boundary_locked']),**audit))
     cases=[]
     if include_cases:
         for p in sorted((OUT/'scientific/cases').glob('*/prediction/DPM/functional/values.npz')):

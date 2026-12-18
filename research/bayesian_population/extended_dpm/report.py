@@ -23,6 +23,12 @@ def latest_states():
 
 
 def export(label='report'):
+    if not (OUT/'scientific/manifest.json').exists() and not list((OUT/'scientific').glob('*NOT_RUN.json')):raise RuntimeError('final evidence export requires a sealed study or explicit NOT RUN decision')
+    audit_path=OUT/'functional-boundary-audit.json'
+    if not audit_path.exists():
+        from .boundary_audit import run as boundary_audit
+        boundary_audit()
+    audit=json.loads(audit_path.read_text());boundary={(r['group'],r['draws']):r for r in audit['engineering']}
     start=time.process_time();dest=OUT/label;dest.mkdir(exist_ok=False);fig=dest/'figures';fig.mkdir()
     states=[];variables=[]
     for r,v in state_rows():states.append(r);variables+=v
@@ -60,6 +66,7 @@ def export(label='report'):
         for q in parts:
             failures+=json.loads(q.read_text())['numerical_failures'];refinements+=json.loads((q.parent/'refinement.json').read_text())
         row.update(numerical_error_entries=failures,refinements_completed=len(refinements),refinements_failed=sum(not q['passed'] for q in refinements));targets.append(row)
+        ba=boundary.get((r['group'],r['draws']),{});row.update(post_gate_boundary_locked=ba.get('numerically_boundary_locked'),interpreted_full_functional_pass=ba.get('interpreted_full_functional_pass'))
         if r['rank_gate']:targetvariables.extend(dict(group=r['group'],draws=r['draws'],**v) for v in r['rank_gate']['variables'])
     pd.DataFrame(targets).to_csv(dest/'functional_gates.csv',index=False);pd.DataFrame(targetvariables).to_csv(dest/'functional_diagnostics.csv',index=False)
     closed=[];attempts=[]
@@ -108,6 +115,7 @@ def export(label='report'):
     pd.DataFrame(unit_efficiency).to_csv(dest/'unit_corrected_efficiency.csv',index=False)
     decision=dict(state_population_cohorts=len(latest),state_population_raw_pass=sum(r['passed'] for r,_ in latest.values()),unit_corrected_pass=sum(r['passed'] for r in unitlatest.values()),independent_qualification_pass=sum(r['passed'] for r in unitlatest.values() if r['phase']=='qualification'),functional_cohorts=len(latest_targets),functional_pass=sum(r['passed'] for r in latest_targets.values()),charged_CPU_seconds=float(use.CPU_seconds.sum()),budget_seconds=config()['cpu_cap_seconds'],source_map=source,export_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scientific_default_promoted=False)
     decision.update(closed_cohorts=len(closed),closed_probability_qualified=sum(r['probability_qualified'] for r in closed),closed_posterior_approved=sum(r['posterior_approved'] for r in closed))
+    decision.update(registered_functional_passes=audit['registered_engineering_passes'],interpreted_full_functional_passes=audit['interpreted_engineering_full_passes'],functional_pass_scope='original registered flags retained; boundary-noise audit prevents claiming stochastic tilt qualification from solver residuals',boundary_audit_sha256=sha(audit_path))
     scientific_summary=OUT/'scientific/summary.json'
     decision.update(scientific_datasets=json.loads(scientific_summary.read_text())['datasets'] if scientific_summary.exists() else 0,resource_snapshot='before this export and final packaging; final-resource.json records the completion total')
     write_json(dest/'decision.json',decision)
