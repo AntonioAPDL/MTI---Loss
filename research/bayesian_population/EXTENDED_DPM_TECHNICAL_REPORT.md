@@ -177,6 +177,12 @@ allocation sweeps. It does not substitute for a sanitizer proof. The earlier
 verification summary faithfully retains the unavailable build failure.
 
 Every one of325 previously tracked files retains its baseline bytes and mode.
+The final release audit also links every method's score to its sealed prediction
+and frozen/generic reference, verifies registered observation bytes, domain,
+controls, sources and seeds, and checks the recorded BB/DP model-purpose stream
+recipe and uniqueness. Every case must retain all seven method records, including
+unavailable comparators and backups. These are identity and reproducibility
+checks, not a proof of model adequacy or of statistical independence of RNGs.
 All three historical replication archives passed compressed-member readback and
 whole SHA256 verification. The two companions remain unchanged. The second
 failed attempt's1024 completed chunks match same-seed replayed parameter arrays
