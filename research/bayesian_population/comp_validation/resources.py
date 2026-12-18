@@ -9,6 +9,8 @@ ROOT=Path(__file__).resolve().parents[3]
 def config():
     return json.loads((ROOT/'research/bayesian_population/computational-validation-v1.json').read_text())
 
+def inputs():return Path(os.environ.get('MTI_BP_INPUTS',str(workdir()))).resolve()
+
 def directory():
     p=workdir()/'cv1';p.mkdir(parents=True,exist_ok=True);return p
 
@@ -23,7 +25,8 @@ def run(stage):
     limit=min(c['invocation_cpu_seconds'],int(c['cpu_cap_seconds']-used))
     def limits():
         resource.setrlimit(resource.RLIMIT_CPU,(limit,limit+1))
-        resource.setrlimit(resource.RLIMIT_AS,(c['max_RSS_MiB']*1024**2,)*2)
+        # ASan reserves a large virtual shadow; physical RSS is monitored below.
+        if stage!='sanitizers':resource.setrlimit(resource.RLIMIT_AS,(c['max_RSS_MiB']*1024**2,)*2)
         os.setsid()
     env=os.environ.copy()
     for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:env[name]='1'
@@ -33,7 +36,14 @@ def run(stage):
     before=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.monotonic()
     with (w/(stage+'.log')).open('x') as log:
         p=subprocess.Popen([sys.executable,'-m','research.bayesian_population.comp_validation.runner',stage,'--worker'],cwd=ROOT,env=env,preexec_fn=limits,stdout=log,stderr=subprocess.STDOUT)
-        try:rc=p.wait(timeout=c['invocation_wall_seconds'])
+        try:
+            while True:
+                elapsed=time.monotonic()-start
+                if elapsed>=c['invocation_wall_seconds']:raise subprocess.TimeoutExpired(p.args,elapsed)
+                rss,active_cpu=process_tree_usage(p.pid)
+                if rss>c['max_RSS_MiB']*1024 or active_cpu>=max(1,limit-3):raise subprocess.TimeoutExpired(p.args,elapsed)
+                try:rc=p.wait(timeout=min(.5,c['invocation_wall_seconds']-elapsed));break
+                except subprocess.TimeoutExpired:continue
         except subprocess.TimeoutExpired:
             import signal
             os.killpg(p.pid,signal.SIGTERM)
@@ -49,3 +59,25 @@ def run(stage):
     if rc:raise RuntimeError('bounded stage failed; preserve log: '+stage)
 
 def shutil_size(root):return sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
+
+
+def process_tree_rss(pid):
+    try:
+        status=Path(f'/proc/{pid}/status').read_text().splitlines()
+        own=sum(int(line.split()[1]) for line in status if line.startswith('VmRSS:'))
+        children=Path(f'/proc/{pid}/task/{pid}/children').read_text().split()
+        return own+sum(process_tree_rss(int(child)) for child in children)
+    except (FileNotFoundError,ProcessLookupError):return 0
+
+
+def process_tree_usage(pid):
+    try:
+        status=Path(f'/proc/{pid}/status').read_text().splitlines()
+        rss=sum(int(line.split()[1]) for line in status if line.startswith('VmRSS:'))
+        stat=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()
+        cpu=sum(float(stat[j]) for j in [11,12,13,14])/os.sysconf('SC_CLK_TCK')
+        children=Path(f'/proc/{pid}/task/{pid}/children').read_text().split()
+        for child in children:
+            r,c=process_tree_usage(int(child));rss+=r;cpu+=c
+        return rss,cpu
+    except (FileNotFoundError,ProcessLookupError):return 0,0.

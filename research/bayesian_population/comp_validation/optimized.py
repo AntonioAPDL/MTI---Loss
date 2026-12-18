@@ -34,11 +34,12 @@ class CachedSolver:
     def __init__(self,draw,c=.9,gap=1e-6,cap=65536):
         if not isinstance(draw,MixtureDraw) or not 0<c<1 or gap<=0 or cap<3:raise ValueError('invalid continuous problem')
         draw=MixtureDraw(draw.weights.copy(),draw.loc.copy(),draw.variance.copy(),draw.domain,draw.offset,draw.scale,draw.metadata)
-        self.draw=draw;self.c=c;self.tol=gap*draw.sigma;self.cap=cap;self.cache={};self.hits=0;self.pruned=0;self.u_mode=None
+        self.draw=draw;self.c=c;self.tol=gap*draw.sigma;self.cap=cap;self.cache={};self.hits=0;self.pruned=0;self.u_mode=None;self.root_error=0.;self.budget_start=len(self.cache)
 
     def node(self,u):
         u=float(u)
         if u in self.cache:self.hits+=1;return self.cache[u]
+        if len(self.cache)-self.budget_start>=self.cap:raise ArithmeticError('evaluation budget exhausted')
         L,U=self.draw.quantile(np.array([u,min(1,u+self.c)]));v=(float(L),float(U),float(U-L))
         self.cache[u]=v;return v
 
@@ -52,7 +53,12 @@ class CachedSolver:
         u=(a+b)/2
         for _ in range(100):
             delta=self.disp(u)-target
-            if abs(delta)<=2e-13*self.draw.sigma:return u
+            if abs(delta)<=2e-13*self.draw.sigma:
+                left,right=max(a,u-1e-13),min(b,u+1e-13)
+                if left<right and self.disp(left)<=target and self.disp(right)>=target:
+                    A,B=self.node(left),self.node(right);variation=B[1]-A[1]+B[0]-A[0]+1e-12*self.draw.sigma
+                    if variation<=self.tol*.05:
+                        self.root_error=max(self.root_error,variation);return u
             if delta<0:a=u
             else:b=u
             width=self.node(u)[2];p=u-self.c*delta/width
@@ -70,6 +76,7 @@ class CachedSolver:
         return basic
 
     def solve(self,eta):
+        self.root_error=0.;self.budget_start=len(self.cache)
         allow=allowance_value(self.draw,eta,None,self.c);end=1-self.c
         if math.isinf(allow):a,b=0.,end
         else:a,b=self.root(-allow),self.root(allow)
@@ -87,14 +94,15 @@ class CachedSolver:
             us=np.linspace(a,b,17);vals=[self.node(u)[2] for u in us];i=int(np.argmin(vals));best=vals[i];start=float(us[i])
             heap=[(self.bound(float(l),float(r)),float(l),float(r)) for l,r in zip(us,us[1:])];heapq.heapify(heap)
             attempts=0
-            while heap and best-heap[0][0]>self.tol and attempts<self.cap:
+            while heap and best-heap[0][0]>.8*self.tol and attempts<self.cap:
                 lower,l,r=heapq.heappop(heap)
-                if lower>=best-self.tol:continue
+                if lower>=best-.8*self.tol:continue
                 mid=(l+r)/2;value=self.node(mid)[2]
                 if value<best:best=value;start=mid
                 for aa,bb in [(l,mid),(mid,r)]:heapq.heappush(heap,(self.bound(aa,bb),aa,bb))
                 attempts+=1
             gap=max(0,best-heap[0][0]) if heap else self.tol
+        gap+=self.root_error
         L,U,width=self.node(start);d=self.disp(start);closed=self.draw.closed_interval_stats(L,U)
         if not math.isfinite(width) or abs(d)>allow+1e-8*self.draw.sigma:raise ArithmeticError('candidate infeasible')
         return dict(eta=float(eta),L=L,U=U,width=width,start=start,displacement=d,mass=self.c,mean=self.draw.mu+d,

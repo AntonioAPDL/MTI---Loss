@@ -7,7 +7,7 @@ from ..native import workdir
 from ..functional import path as legacy_path
 from ..engines import bb,generator
 from ..storage import sha,write_json
-from .resources import directory,config
+from .resources import directory,config,inputs
 from .weighted import ExactSweep
 
 
@@ -25,7 +25,7 @@ def restore(bank,j,model='DP'):
 
 
 def run():
-    c=config();w=workdir();out=directory()/'dp';out.mkdir();base=w/'engineering-rehearsal-release'
+    c=config();w=inputs();out=directory()/'dp';out.mkdir();base=w/'engineering-rehearsal-release'
     primary=dict(np.load(base/'DP/draws.npz'));fine=dict(np.load(base/'DP/refinement/draws.npz'));etas=c['etas']+[np.inf]
     rows=[];orig=np.load(base/'DP/path.npz');cols=orig['columns'].tolist();old=orig['values'].reshape(1000,12,-1)
     exact_arrays=[];refined_arrays=[];start=time.perf_counter();cpu=time.process_time()

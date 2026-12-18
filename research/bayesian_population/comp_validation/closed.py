@@ -47,6 +47,7 @@ def evaluate(draw,intervals,c=.9,eta=.1):
 
 
 def probability(draws,intervals,c=.9,eta=.1,chains=None):
+    if chains is not None and (not isinstance(chains,int) or chains<1):raise ValueError('positive chain count required')
     if not draws:raise ValueError('nonempty bank required')
     if chains is None and any(d.metadata.get('model')=='DPM' for d in draws):raise ValueError('dependent draw chains required')
     lower=[];upper=[];ambiguous=[]

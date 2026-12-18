@@ -147,7 +147,10 @@ class MixtureDraw:
                 error=np.where(t>.5,(1-t)-ndtr(-zz)@self.weights,
                                ndtr(zz)@self.weights-t)
                 density=(np.exp(-zz*zz/2)/(self.sd*np.sqrt(2*np.pi)))@self.weights
-                step=np.divide(error,density,out=np.full_like(error,np.inf),where=density>0)
+                # An overflowing Newton step selects the existing bracketed
+                # fallback; it is not an accepted infinite endpoint.
+                with np.errstate(over='ignore',invalid='ignore',divide='ignore'):
+                    step=np.divide(error,density,out=np.full_like(error,np.inf),where=density>0)
                 done |= (abs(step)<=2e-13*(1+abs(val))) & (abs(error)<=2e-14)
                 if done.all():break
                 low=np.where((error<0)&~done,val,low)

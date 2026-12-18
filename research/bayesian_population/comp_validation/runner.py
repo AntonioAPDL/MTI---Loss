@@ -1,7 +1,7 @@
 """Explicit bounded engineering stages; no study generator or confirmation."""
 import sys,json,time,cProfile,pstats
 import numpy as np
-from .resources import directory,config,run
+from .resources import directory,config,run,inputs
 from ..native import workdir
 from ..distributions import MixtureDraw
 from ..functional import path as reference_path
@@ -10,7 +10,7 @@ from ..storage import write_json,sha
 def banks():
     for law,domain in [('normal','real'),('heavy','positive')]:
         for n in [100,500]:
-            p=workdir()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz'
+            p=inputs()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz'
             loaded=np.load(p);z={k:loaded[k] for k in loaded.files};yield law,n,domain,z,sha(p)
 
 def draw(z,i,domain):
@@ -43,8 +43,19 @@ if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[2]=='--execute':run(stage)
     elif '--worker' not in sys.argv:
         print(json.dumps(dict(stage=stage,execution='dry run; add --execute',resources=config()),indent=2))
+    elif stage=='build':
+        from .native import build as native_build
+        from ..native import build as frozen_build
+        print(frozen_build());print(native_build())
+    elif stage=='blocks':
+        from .blocks import run as run_blocks
+        plan=json.loads((directory()/'block-plan.json').read_text())
+        print(run_blocks(plan['jobs'],plan['fit'],plan['domain'],directory()/'planned-blocks',plan['etas'],workers=plan['workers'],resume=True,execute_requested=True))
+    elif stage=='report':
+        from .report import generate
+        print(generate())
     elif stage=='baseline':baseline()
-    elif stage=='tests':
+    elif stage.startswith('tests'):
         import unittest
         from . import tests
         result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(tests))
@@ -52,6 +63,32 @@ if __name__=='__main__':
     elif stage=='compare':
         from .experiments import compare
         compare()
+    elif stage=='parity':
+        from .experiments import final_parity
+        final_parity()
+    elif stage=='ubsan':
+        from .safety import run as check_sanitizers
+        check_sanitizers('undefined')
+    elif stage=='sanitizers':
+        from .safety import run as check_sanitizers
+        check_sanitizers()
+    elif stage=='regression':
+        import subprocess
+        subprocess.run([sys.executable,'-m','research.bayesian_population.tests'],check=True)
+        from ..check_oracles import run as oracle_checks
+        write_json(directory()/'regression-oracles.json',oracle_checks())
+    elif stage=='positive-dp':
+        from .positive_dp import run as positive_dp
+        positive_dp()
+    elif stage=='sensitivity':
+        from .sensitivity import run as sensitivity_check
+        sensitivity_check()
+    elif stage=='prior':
+        from .prior_audit import run as prior_check
+        prior_check()
+    elif stage=='operational':
+        from .operational import run as operational_check
+        operational_check()
     elif stage=='ties':
         from .ties import run as adjudicate
         adjudicate()

@@ -49,13 +49,13 @@ def execute(job,fit_path,domain,output,etas,resume=False):
             rows.append(np.full((len(etas),10),np.nan));statuses.append(['failed_numeric']*len(etas));errors.append(dict(draw_id=i,error=repr(exc)));continue
         rows.append([[a[k] for k in ['L','U','width','displacement','price','numerical_gap','closed_mass','closed_displacement','free_width','quantile_width_enclosure']] for a in r])
         statuses.append([a['status'] for a in r])
-    np.savez_compressed(dest/'path.npz',values=np.asarray(rows),status=np.asarray(statuses),draw_ids=np.arange(job['start'],job['stop']))
+    np.savez_compressed(dest/'path.npz',values=np.asarray(rows),status=np.asarray(statuses),draw_ids=np.arange(job['start'],job['stop']),chain_ids=np.arange(job['start'],job['stop'])//z['weights'].shape[1],within_chain=np.arange(job['start'],job['stop'])%z['weights'].shape[1],columns=np.array(['L','U','width','displacement','price','numerical_gap','closed_mass','closed_displacement','free_width','quantile_width_enclosure']))
     write_json(dest/'errors.json',errors)
-    seal(dest,dict(fingerprint=fingerprint,model=model,rows=len(rows)*len(etas),seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,status='complete_numeric' if all(s=='numerical_gap_met' for ss in statuses for s in ss) else 'unresolved_numeric',scientific_qualification=False))
+    seal(dest,dict(schema='mti-cv1-path-block/1',fingerprint=fingerprint,model=model,rows=len(rows)*len(etas),seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,status='complete_numeric' if all(s=='numerical_gap_met' for ss in statuses for s in ss) else 'unresolved_numeric',scientific_qualification=False))
     verify(dest);return dest
 
 
-def aggregate(jobs,output):
+def aggregate(jobs,output,allow_historical=False):
     # Never fits, repairs missing shards, or changes grouping.
     rows=[];missing=[];seen=set()
     for job in sorted(jobs,key=lambda j:j['start']):
@@ -65,6 +65,7 @@ def aggregate(jobs,output):
         if not (dest/'manifest.json').exists():missing.append(job['key']);continue
         m=verify(dest)
         if m['metadata']['model']['job']!=job:raise RuntimeError('shard job mismatch')
+        if not allow_historical and (m['metadata']['model']['sources']!=sources() or m['metadata']['model']['native']!=identity()):raise RuntimeError('stale code/binary block aggregation')
         rows.append(dest)
     return dict(paths=rows,missing=missing,complete=not missing,draws=len(seen))
 

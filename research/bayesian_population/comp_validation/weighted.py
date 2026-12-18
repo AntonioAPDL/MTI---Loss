@@ -16,7 +16,7 @@ def rational(value):return R(float(value))
 
 class ExactSweep:
     def __init__(self,draw,c=.9):
-        if not isinstance(draw,WeightedDraw) or not 0<c<1:raise ValueError('weighted law and valid content required')
+        if (not isinstance(draw,WeightedDraw) or not 0<c<1 or not np.isfinite(draw.x).all() or not np.isfinite(draw.w).all() or np.any(draw.w<=0) or np.any(np.diff(draw.x)<=0) or not np.isfinite(draw.sigma) or draw.sigma<=0):raise ValueError('valid nondegenerate weighted law and content required')
         self.draw=draw;self.c=rational(c);self.x=[rational(x) for x in draw.x]
         ww=[rational(v) for v in draw.w];total=sum(ww);self.w=[v/total for v in ww]
         self.P=[R(0)];self.H=[R(0)];anchor=self.x[0];self.z=[x-anchor for x in self.x]
@@ -85,7 +85,7 @@ class ExactSweep:
                 start=float(u),start_rational=str(u),mass=c,mean=float(self.x[0]+self.mu+disp),displacement=float(disp),
                 standardized_displacement=float(disp)/sd,closed_mass=float(exact_closed),closed_displacement=float(closed_d),
                 status='exact_rational_finite_law',allowance_type='absolute' if absolute else 'standardized',numerical_gap=0.,support_ids=[i,j],tie=len(supports)>1,
-                tied_support_ids=[list(s) for s in supports],attainable_optimal_cells=[dict(start=[str(r[3]),str(r[4])],displacement=[str(r[5]),str(r[6])],open=r[7]) for r in selected],
+                tied_support_ids=[list(s) for s in supports],optimal_cell_constraints=[dict(start=[str(r[3]),str(r[4])],unrestricted_displacement=[str(r[5]),str(r[6])],open=r[7],allowed_squared=None if bound is None else str(bound),intersection_required=True) for r in selected],
                 evaluations=len(self.candidates),posterior_draw=self.draw.metadata,
                 note='exact given finite input masses; DP truncation remains a separate approximation'))
         free=next((r for r in out if math.isinf(r['allowance_value'])),None)

@@ -5,13 +5,13 @@ from fractions import Fraction as R
 from ..native import workdir
 from ..functional import path as legacy
 from ..storage import write_json
-from .resources import directory,config
+from .resources import directory,config,inputs
 from .dp_diagnostic import restore
 from .weighted import ExactSweep,pair_oracle
 
 
 def run():
-    w=workdir();out=directory()/'ties';out.mkdir();base=w/'engineering-rehearsal-release';etas=config()['etas'];records=[]
+    w=inputs();out=directory()/'ties';out.mkdir();base=w/'engineering-rehearsal-release';etas=config()['etas'];records=[]
     for model in ['BB','DP']:
         bank=dict(np.load(base/model/'draws.npz'));saved=np.load(base/model/'path.npz');columns=saved['columns'].tolist();old=saved['values'].reshape(1000,12,-1)
         maxima={key:0. for key in ['L','U','width','price']};worst=[]

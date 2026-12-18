@@ -41,6 +41,7 @@ def feasibility_bounds(draw,lower,upper,c,eta):
 
 def batch_mcse(values,chains):
     """Conservative batching approximation, not a finite-sample certificate."""
+    if not isinstance(chains,int) or chains<1:raise ValueError('positive chain count required')
     v=np.asarray(values,float)
     if len(v)%chains or len(v)//chains<16:raise ValueError('insufficient balanced chain draws')
     a=v.reshape(chains,-1,*v.shape[1:]);n=a.shape[1]
@@ -52,6 +53,7 @@ def batch_mcse(values,chains):
 
 
 def joint_probability(draws,intervals,c=.9,eta=.1,chains=None):
+    if chains is not None and (not isinstance(chains,int) or chains<1):raise ValueError('positive chain count required')
     if chains is None and any(d.metadata.get('model')=='DPM' for d in draws):
         raise ValueError('dependent DPM draws require explicit chain diagnostics; iid MC error is invalid')
     intervals=np.asarray(intervals,float)

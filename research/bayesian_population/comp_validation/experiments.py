@@ -1,7 +1,7 @@
 """Common-bank engineering measurements; no scientific scoring."""
 import json,time
 import numpy as np
-from .resources import directory,config
+from .resources import directory,config,inputs
 from .runner import banks,draw,ids
 from .native import build,path as native_path
 from .optimized import CachedSolver
@@ -45,7 +45,7 @@ def fullpaths():
     if any(not r.get('agreement_passed',False) or r.get('unresolved',1)>0 for r in comparison):
         raise RuntimeError('matched numerical comparison not passed; no full expansion')
     for law,n,domain,z,fit_hash in banks():
-        fit_path=workdir()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz'
+        fit_path=inputs()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz'
         qualified=law=='normal' and n==500 # verified archived state + terminal cohort only
         numerics_only=not qualified
         stages=[64,256]+([4000] if n==500 else [])
@@ -79,3 +79,25 @@ def fullpaths():
                 gate.update(state_prequalified=qualified,terminal_max=float(z['weights'][...,-1].max()),numerical_only=numerics_only)
                 write_json(out/f'{law}-{n}-target-quality.json',gate)
     write_json(out/'results.json',rows)
+
+
+def final_parity():
+    build();out=directory()/'final-parity';out.mkdir();c=config();rows=[]
+    for law,n,domain,z,digest in banks():
+        bank_ids=ids(z)
+        for j,i in enumerate(bank_ids):
+            d=draw(z,i,domain);reference=json.loads((directory()/f'compare/{law}-{n}-{i}-reference.json').read_text())
+            start=time.perf_counter();cpu=time.process_time();r=native_path(d,c['etas'])
+            error=max(abs(a['width']-b['width'])/d.sigma for a,b in zip(reference,r))
+            passed=all(abs(a['width']-b['width'])<=a['numerical_gap']+b['numerical_gap']+1e-9*d.sigma for a,b in zip(reference,r))
+            tight=None
+            if j in [0,len(bank_ids)-1]:
+                fine=native_path(d,c['etas'],relative_gap=1e-8)
+                tight=max(abs(a['width']-b['width'])/d.sigma for a,b in zip(r,fine))
+                passed=passed and all(abs(a['width']-b['width'])<=a['numerical_gap']+b['numerical_gap']+1e-9*d.sigma for a,b in zip(r,fine))
+            rows.append(dict(law=law,n=n,id=i,passed=passed,max_scaled_width_error=error,tightening_max_scaled=tight,wall_seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu,
+                             endpoint_max_scaled=max(max(abs(a['L']-b['L']),abs(a['U']-b['U'])) for a,b in zip(reference,r))/d.sigma,
+                             unresolved=sum(a['status']!='numerical_gap_met' for a in r)))
+        print(dict(law=law,n=n,draws=len(bank_ids),passed=all(r['passed'] for r in rows)),flush=True)
+    write_json(out/'results.json',rows)
+    if not all(r['passed'] and r['unresolved']==0 for r in rows):raise RuntimeError('final native equivalence unresolved')

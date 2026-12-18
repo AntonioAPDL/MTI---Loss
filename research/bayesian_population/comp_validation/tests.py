@@ -78,6 +78,7 @@ class GeometryTests(unittest.TestCase):
         for args in [dict(c=0),dict(c=1),dict(relative_gap=0),dict(max_evaluations=0)]:
             with self.assertRaises(ValueError):path(d,[.1],**args)
         with self.assertRaises(ValueError):path(d,[-.1])
+        with self.assertRaises(ArithmeticError):path(d,[.1],max_evaluations=3)
 
     def test_polynomial_counterexample(self):
         c=.4;u=np.linspace(0,1-c,1001);Q=lambda p:2*p+p*p/2-p**3/6
@@ -151,6 +152,11 @@ class BridgeTests(unittest.TestCase):
         a=dpm([-1.,0.,1.],draws=12,warmup=8,chains=4,K=2,seed=231,prior=Prior())
         b=dpm([-1.,0.,1.],draws=12,warmup=8,chains=4,K=2,seed=231,prior=Prior(),diagnostic_state=True)
         for key in ['weights','location','variance','trace']:np.testing.assert_array_equal(a[key],b[key])
+        x=np.exp(np.linspace(-.7,.7,15));prior=Prior(global_sd=0)
+        first=dpm(x,draws=8,warmup=5,chains=4,K=1,seed=562,domain='positive',prior=prior)
+        second=dpm(-5+3*x,draws=8,warmup=5,chains=4,K=1,seed=562,domain='positive',prior=prior.transformed(-5,3))
+        np.testing.assert_allclose(first['location'],second['location'],atol=1e-13)
+        np.testing.assert_allclose(first['variance'],second['variance'],atol=1e-13)
         self.assertEqual(b['sampler_states'].shape,(4,12,5))
         self.assertTrue(np.all(b['allocation_counts'].sum(axis=2)==3))
 
@@ -176,9 +182,51 @@ class BridgeTests(unittest.TestCase):
             self.assertTrue(recovered['complete']);self.assertTrue(list((root/'c').glob('interrupted-*')))
             with self.assertRaises(RuntimeError):run(ids,fit,'positive',root/'a',[0,.1],execute_requested=True)
             with self.assertRaises(RuntimeError):run(ids,fit,'real',root/'d',[0,.1],workers=2,execute_requested=True)
+            for workers in [2,4]:
+                order=[j for worker in range(workers) for j in ids[worker::workers]]
+                simulated=run(order,fit,'real',root/f'emulated-{workers}',[0,.1],execute_requested=True)
+                for a,b in zip(one['paths'],simulated['paths']):np.testing.assert_array_equal(np.load(a/'path.npz')['values'],np.load(b/'path.npz')['values'])
             four=schedule('fixture',sha(fit),16,8)
             final=run(four,fit,'real',root/'e',[0,.1],execute_requested=True)
             x=np.concatenate([np.load(p/'path.npz')['values'] for p in one['paths']]);y=np.concatenate([np.load(p/'path.npz')['values'] for p in final['paths']])
             np.testing.assert_array_equal(x,y)
+
+class DecisionAndAPITests(unittest.TestCase):
+    def test_full_closed_menu_cache_and_same_draw_events(self):
+        from .closed import evaluate,probability
+        from ..decisions import joint_probability,observed_menu
+        from ..engines import bb,direct_dp
+        x=np.exp(np.linspace(-2,2,500));menu=observed_menu(x)
+        for d in [bb(x,1,51)[0],direct_dp(x,1,52,domain='positive')[0],MixtureDraw([.3,.7],[0,1],[.3,.7],'positive')]:
+            cached=evaluate(d,menu);s=d.closed_interval_stats(menu[:,0],menu[:,1])
+            np.testing.assert_allclose(cached['mass'],s['mass'],atol=3e-15)
+            np.testing.assert_allclose(cached['displacement'],s['displacement'],atol=1e-11*d.sigma)
+            truth=(s['mass']>=.9)&(abs(s['displacement'])<=.1*d.sigma)
+            self.assertTrue(np.all(~cached['lower']|truth));self.assertTrue(np.all(cached['upper']|~truth))
+        a=WeightedDraw([.1,100],[.99,.01]);b=WeightedDraw([-5,.1,5.2],[.1,.8,.1])
+        q=probability([a,b],np.array([[0,.2]]));self.assertEqual(q['upper'][0],0)
+        for fn in [joint_probability,probability]:
+            with self.assertRaises(ValueError):fn([a,b],[[0,1]],chains=0)
+            with self.assertRaises(ValueError):fn([a,b],[[0,1]],chains=-1)
+
+    def test_absolute_fixed_shift_and_prices(self):
+        from .api import solve,fixed_shift,path as explicit_path
+        d=WeightedDraw([0,1,5],[2,3,1]);r=solve(d,eta=None,epsilon=.1,backend='rational')
+        self.assertEqual(r['allowance_type'],'absolute');self.assertIsNone(r['eta']);self.assertLessEqual(abs(r['displacement']),.1)
+        s=fixed_shift(d,0,.7);self.assertAlmostEqual(s['displacement'],0)
+        with self.assertRaises(ValueError):fixed_shift(d,100,.7)
+        with self.assertRaises(ValueError):solve(d,eta=.1,epsilon=.1,backend='rational')
+        paths=explicit_path(d,[0,.1,1],backend='rational')
+        self.assertTrue(all('price' in r and r['price']>=0 for r in paths))
+        x=MixtureDraw([1],[0],[1]);s=fixed_shift(x,.1);self.assertLess(abs(s['displacement']-.1),1e-10)
+        with self.assertRaises(ValueError):fixed_shift(x,100)
+
+    def test_uniform_exponential_gamma_geometry(self):
+        from scipy.stats import expon,gamma
+        for distribution in [expon(),gamma(2)]:
+            c=.9;u=np.linspace(1e-7,1-c-1e-7,20001);w=distribution.ppf(u+c)-distribution.ppf(u)
+            best=int(np.argmin(w))
+            self.assertTrue(np.all(np.diff(w[:best+1])<=1e-10));self.assertTrue(np.all(np.diff(w[best:])>=-1e-10))
+        c=.7;u=np.linspace(0,1-c,101);w=(u+c)-u;np.testing.assert_allclose(w,c,atol=1e-15)
 
 if __name__=='__main__':unittest.main(verbosity=2)

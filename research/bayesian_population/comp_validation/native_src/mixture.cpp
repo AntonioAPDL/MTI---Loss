@@ -6,6 +6,7 @@
 #include <map>
 #include <queue>
 #include <stdexcept>
+#include <string>
 #include <vector>
 using ld=long double;
 static constexpr ld pi=3.141592653589793238462643383279502884L;
@@ -22,8 +23,8 @@ struct Node{Q L,U;ld w,lower,upper;};
 struct Cell{ld lower;double a,b;bool operator<(const Cell& o)const{return lower>o.lower;}};
 class Solver{
  public:
- int K,domain,certificate;double c;ld mu,sd,tol;int cap;long eval=0,hits=0,prunes=0,quantiles=0;
- std::vector<ld>w,m,v,s;std::map<double,Node>cache;bool have_mode=false;double u_mode=0;
+ int K,domain,certificate;double c;ld mu,sd,tol;int cap;long eval=0,hits=0,prunes=0,quantiles=0,budget_start=0;
+ std::vector<ld>w,m,v,s;std::map<double,Node>cache;bool have_mode=false;double u_mode=0;ld root_error=0,mode_error=0;
  Solver(int k,const double*ww,const double*mm,const double*vv,int dd,double cc,double sig,double rel,int budget):K(k),domain(dd),c(cc),sd(sig),tol(rel*sig),cap(budget){
   if(k<1||k>100000||dd<0||dd>1||!(cc>0&&cc<1)||!(sig>0)||!(rel>0)||budget<3)throw std::runtime_error("controls");
   ld total=0;for(int i=0;i<K;++i){if(!std::isfinite(ww[i])||!std::isfinite(mm[i])||!std::isfinite(vv[i])||ww[i]<0||vv[i]<=0)throw std::runtime_error("parameters");total+=ww[i];}
@@ -69,6 +70,7 @@ class Solver{
  }
  Node node(double u){
   auto it=cache.find(u);if(it!=cache.end()){++hits;return it->second;}
+  if(eval-budget_start>=cap)throw std::runtime_error("evaluation budget exhausted");
   Q l=quantile(u),r=quantile(std::min(1.,u+c));Node n{l,r,r.x-l.x,r.lo-l.hi,r.hi-l.lo};cache.emplace(u,n);++eval;return n;
  }
  ld interval(ld L,ld U,int order){
@@ -93,7 +95,14 @@ class Solver{
   if(target<=da)return a;
   if(target>=db)return b;
   double u=(a+b)/2;
-  for(int j=0;j<100;++j){ld d=displacement(u)-target;if(std::abs(d)<=2e-13L*sd)return u;
+  for(int j=0;j<120;++j){ld d=displacement(u)-target;
+   if(std::abs(d)<=2e-13L*sd){
+    double left=std::max(a,u-1e-13),right=std::min(b,u+1e-13);
+    if(left<right&&displacement(left)<=target&&displacement(right)>=target){
+     Node A=node(left),B=node(right);ld variation=B.U.hi-A.U.lo+B.L.hi-A.L.lo;
+     if(variation<=.05L*tol){root_error=std::max(root_error,variation);return u;}
+    }
+   }
    if(d<0)a=u;else b=u;
    ld proposal=u-c*d/node(u).w;
    u=proposal>a&&proposal<b&&std::isfinite(proposal)?double(proposal):(a+b)/2;
@@ -117,32 +126,41 @@ class Solver{
  }
  void solve(double eta,double*out){
   if(std::isnan(eta)||eta<0)throw std::runtime_error("allowance");
-  ld allow=eta*sd;double a=std::isinf(eta)?0:root(-allow),b=std::isinf(eta)?1-c:root(allow),start=a;
+  budget_start=eval;root_error=0;ld allow=eta*sd;double a=std::isinf(eta)?0:root(-allow),b=std::isinf(eta)?1-c:root(allow),start=a;
   ld best=node(a).upper,gap=0;
   if(a!=b&&certificate){
-   if(!have_mode){double l=0,r=1-c;for(int j=0;j<60;++j){double u=(l+r)/2;Node n=node(u);if(density(n.L.x)<density(n.U.x))l=u;else r=u;}u_mode=(l+r)/2;have_mode=true;}
-   start=std::clamp(u_mode,a,b);Node n=node(start);best=n.upper;gap=std::max(0.L,n.upper-n.lower);
+   if(!have_mode){double l=0,r=1-c;for(int j=0;j<60;++j){double u=(l+r)/2;Node n=node(u);if(density(n.L.x)<density(n.U.x))l=u;else r=u;}u_mode=(l+r)/2;Node A=node(l),B=node(r);mode_error=B.U.hi-A.U.lo+B.L.hi-A.L.lo;have_mode=true;}
+   start=std::clamp(u_mode,a,b);Node n=node(start);best=n.upper;gap=std::max(0.L,n.upper-n.lower)+mode_error;
   }else if(a!=b){
    std::priority_queue<Cell>heap;
    for(int j=0;j<=16;++j){double u=a+(b-a)*j/16;Node n=node(u);if(n.upper<best){best=n.upper;start=u;}}
    for(int j=0;j<16;++j){double l=a+(b-a)*j/16,r=a+(b-a)*(j+1)/16;heap.push({bound(l,r),l,r});}
    int count=0;
-   while(!heap.empty()&&best-heap.top().lower>tol&&count<cap){Cell cell=heap.top();heap.pop();if(cell.lower>=best-tol)continue;
+   while(!heap.empty()&&best-heap.top().lower>.8L*tol&&count<cap){Cell cell=heap.top();heap.pop();if(cell.lower>=best-.8L*tol)continue;
     double mid=(cell.a+cell.b)/2;if(mid==cell.a||mid==cell.b)throw std::runtime_error("cell resolution exhausted");
     Node n=node(mid);if(n.upper<best){best=n.upper;start=mid;}
     heap.push({bound(cell.a,mid),cell.a,mid});heap.push({bound(mid,cell.b),mid,cell.b});++count;
    }
    gap=heap.empty()?tol:std::max(0.L,best-heap.top().lower);
   }
-  Node n=node(start);ld d=displacement(start),p=interval(n.L.x,n.U.x,0);
+  gap+=root_error;Node n=node(start);ld d=displacement(start),p=interval(n.L.x,n.U.x,0);
   if(!std::isfinite(n.w)||n.w<0||std::abs(d)>allow+1e-8L*sd)throw std::runtime_error("candidate feasibility");
   ld values[]={n.L.x,n.U.x,n.w,start,d,p,gap,ld(eval),ld(hits),ld(prunes),ld(quantiles),ld(certificate),gap<=tol?0.L:1.L,n.upper-n.lower};
   for(int j=0;j<14;++j){out[j]=double(values[j]);if(!std::isfinite(out[j]))throw std::runtime_error("output overflow");}
  }
 };
+static int error_code(const std::exception& e){
+ std::string msg=e.what();if(msg.find("budget")!=std::string::npos)return 4;if(msg.find("overflow")!=std::string::npos)return 5;
+ if(msg.find("unresolved")!=std::string::npos||msg.find("feasibility")!=std::string::npos)return 3;
+ return 2;
+}
 extern "C" int mti_path_v1(int K,const double*w,const double*m,const double*v,int domain,double c,double sigma,double tolerance,int cap,int E,const double*eta,double*out){
  try{if(!w||!m||!v||!eta||!out||E<1||E>10000)return 2;Solver solver(K,w,m,v,domain,c,sigma,tolerance,cap);for(int j=0;j<E;++j)solver.solve(eta[j],out+14*j);return 0;}
- catch(const std::exception&){return 2;}catch(...){return 3;}
+ catch(const std::exception& e){return error_code(e);}catch(...){return 3;}
+}
+extern "C" int mti_path_v2(int K,const double*w,const double*m,const double*v,int domain,double c,double sigma,double tolerance,int cap,int E,const double*eta,double*out){
+ try{if(!w||!m||!v||!eta||!out||E<1||E>10000)return 2;Solver solver(K,w,m,v,domain,c,sigma,tolerance,cap);for(int j=0;j<E;++j){solver.solve(eta[j],out+16*j);out[16*j+14]=double(solver.root_error);out[16*j+15]=double(solver.mode_error);}return 0;}
+ catch(const std::exception& e){return error_code(e);}catch(...){return 3;}
 }
 extern "C" int mti_queries_v1(int K,const double*w,const double*m,const double*v,int domain,int N,const double*x,double*out){
  try{if(!x||!out||!w||!m||!v||N<1||N>1000000)return 2;Solver solver(K,w,m,v,domain,.9,1,1e-6,65536);
@@ -157,5 +175,17 @@ extern "C" int mti_quantiles_v1(int K,const double*w,const double*m,const double
   return 0;}catch(...){return 2;}
 }
 #ifdef MTI_SELF_TEST
-int main(){double w[]={.4,.6},m[]={-2,2},v[]={.1,.2},eta[]={INFINITY,0,.1},out[42];return mti_path_v1(2,w,m,v,0,.9,2.1,1e-6,65536,3,eta,out);}
+int main(){
+ double w[]={.4,.6},m[]={-2,2},v[]={.1,.2},eta[]={INFINITY,0,.1},a[42],b[48];
+ for(int domain=0;domain<2;++domain){
+  int rc=mti_path_v1(2,w,m,v,domain,.9,2.1,1e-6,65536,3,eta,a);if(rc)return rc;
+  rc=mti_path_v2(2,w,m,v,domain,.9,2.1,1e-6,65536,3,eta,b);if(rc)return rc;
+  for(int j=0;j<3;++j)for(int k=0;k<14;++k)if(a[j*14+k]!=b[j*16+k])return 4;
+  double x[]={-INFINITY,0,1,10,INFINITY},q[]={0,1e-300,.5,1-1e-12,1},values[25],quantiles[20];
+  if(mti_queries_v1(2,w,m,v,domain,5,x,values))return 5;
+  if(mti_quantiles_v1(2,w,m,v,domain,5,q,quantiles))return 6;
+  if(mti_path_v2(0,w,m,v,domain,.9,2.1,1e-6,65536,3,eta,b)==0)return 7;
+ }
+ return 0;
+}
 #endif

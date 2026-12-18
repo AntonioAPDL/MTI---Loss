@@ -175,7 +175,9 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
     Returns parameter arrays [chain,draw,component], actual distribution draws,
     trace and complete controls. No automatic convergence assertion or fallback.
     """
-    x=sample_input(data,domain); p=prior or Prior()
+    # A shifted lognormal's physical support begins at prior.offset, which
+    # may be negative after an authorized affine unit transformation.
+    x=sample_input(data,'real' if domain=='positive' else domain); p=prior or Prior()
     if any(not isinstance(v,int) or v<1 for v in (draws,chains,K)) or warmup<0:
         raise ValueError('invalid MCMC counts')
     z=(x-p.offset)/p.anchor
