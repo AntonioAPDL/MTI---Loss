@@ -34,7 +34,7 @@ def available():
 
 def batch(jobs,workers=16):
     c=config();cpus=physical_cpus();workers=min(workers,c['workers'],len(cpus));out=OUT/'jobs';out.mkdir(exist_ok=True)
-    running={};pending=list(jobs);completed=[];t=time.monotonic();parent_cpu=time.process_time();lastsize=0;failure=False
+    running={};pending=list(jobs);completed=[];t=time.monotonic();parent_cpu=time.process_time();lastsize=0;failure=False;peak_total=0
     env=os.environ.copy()
     for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:env[name]='1'
     env['MTI_BP_WORK']=str(OUT.parent);env['MTI_EDPM_WORK']=str(OUT)
@@ -49,7 +49,7 @@ def batch(jobs,workers=16):
             if available()<c['available_memory_min_GiB']*1024**3:launch=False
             else:launch=os.getloadavg()[0]<c['load_pause']
             while pending and len(running)<workers and launch and not failure:
-                job=dict(pending[0]);key=job.pop('_run_key',job['key']);path=out/(key+'.json');result=path.with_suffix('.result.json')
+                job=dict(pending[0]);key=job.pop('_run_key',job['key']);requested_cpu=job.pop('_requested_cpu',None);path=out/(key+'.json');result=path.with_suffix('.result.json')
                 if result.exists():
                     priorrows=[r for r in records() if r.get('key')==key]
                     if not priorrows or priorrows[-1]['exit_code']!=0:raise RuntimeError('unaccounted or failed previous job')
@@ -57,7 +57,12 @@ def batch(jobs,workers=16):
                 if path.exists():raise RuntimeError('incomplete job: explicit reconciliation/resume required '+key)
                 reserve=job.get('cpu_reserve',7200)
                 if used+reserved+reserve+c['report_reserve_seconds']>c['cpu_cap_seconds']:raise RuntimeError('CPU reservation would exceed authorized budget')
-                busy={r['cpu'] for r in running.values()};cpu=next(x for x in cpus if x not in busy)
+                busy={r['cpu'] for r in running.values()}
+                if requested_cpu is not None:
+                    if requested_cpu not in cpus:raise RuntimeError('original checkpoint CPU is not available')
+                    if requested_cpu in busy:break
+                    cpu=requested_cpu
+                else:cpu=next(x for x in cpus if x not in busy)
                 job['affinity']=cpu;job['cpu_reserve']=reserve;write_json(path,job);log=(out/(key+'.log')).open('x')
                 p=subprocess.Popen([sys.executable,'-m','research.bayesian_population.extended_dpm.worker',str(path)],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
                 running[p.pid]=dict(p=p,log=log,key=key,path=path,reserve=reserve,start=time.monotonic(),cpu=cpu,peak=0,active_cpu=0)
@@ -80,6 +85,7 @@ def batch(jobs,workers=16):
                     row=dict(key=r['key'],exit_code=rc,CPU_seconds=actual,measured_worker_CPU=resultdata.get('CPU_seconds'),reservation_seconds=r['reserve'],wall_seconds=time.monotonic()-r['start'],sampled_peak_tree_KiB=r['peak'],peak_RSS_KiB=resultdata.get('peak_RSS_KiB'),worker_cpu=r['cpu'],time_UTC=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),source_map=source_map())
                     charge(row);completed.append(r['key']);print(json.dumps({k:v for k,v in row.items() if k!='source_map'}),flush=True);del running[pid]
                     if rc:failure=True
+            peak_total=max(peak_total,treeRSS)
             if used+treeCPU+c['report_reserve_seconds']>=c['cpu_cap_seconds'] or treeRSS>c['tree_memory_MiB']*1024:raise RuntimeError('aggregate resource ceiling reached')
             if time.monotonic()-lastsize>60:
                 lastsize=time.monotonic();size=sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())
@@ -94,7 +100,7 @@ def batch(jobs,workers=16):
             r['log'].close();charge(dict(key=r['key'],exit_code=r['p'].returncode,CPU_seconds=r['reserve'],wall_seconds=time.monotonic()-r['start'],reason='controller interruption; full reservation charged'))
         raise
     finally:
-        charge(dict(key='controller-overhead',exit_code=0,CPU_seconds=time.process_time()-parent_cpu+.05,wall_seconds=time.monotonic()-t))
+        charge(dict(key='controller-overhead',exit_code=0,CPU_seconds=time.process_time()-parent_cpu+.05,wall_seconds=time.monotonic()-t,sampled_peak_total_tree_KiB=peak_total))
     return dict(jobs=completed,workers=workers,wall_seconds=time.monotonic()-t)
 
 
@@ -151,7 +157,9 @@ def main():
                 group=r['job'];base=chain_jobs(16000,group['K'],samplers=[group['sampler']])
                 for j in base:
                     if j['fixture']==group['fixture'] and j['prior']==group['prior']:
-                        j['_run_key']=j['key']+'-extend16000';j['cpu_reserve']=10800;jobs.append(j)
+                        j['_run_key']=j['key']+'-extend16000';j['cpu_reserve']=10800
+                        original=json.loads((OUT/'chains'/j['key']/'identity.json').read_text())
+                        j['_requested_cpu']=original['job']['affinity'];jobs.append(j)
         write_json(OUT/'extension-plan.json',dict(eligible=eligible,jobs=jobs,rule='registered maxRhat<=1.03/minESS>=200 at8000; no threshold relaxation'))
         print(batch(jobs,16))
         diagnostics=[]

@@ -23,6 +23,23 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_closed_moment_residual_bounds(self):
+        from ..distributions import MixtureDraw
+        from ..comp_validation.native import build
+        from .closed_decision import bounds
+        build()
+        for domain in ['real','positive']:
+            for offset,scale in [(0.,1.),(-2.,3.)]:
+                r=1e-5;m=np.array([-.4,.8,3.]);v=np.array([.2,.4,.7])
+                tail_second=m[-1]**2+v[-1] if domain=='real' else np.exp(2*m[-1]+2*v[-1])
+                tail_first=np.sqrt(tail_second) if domain=='real' else np.exp(m[-1]+v[-1]/2)
+                coarse=MixtureDraw([.6,.4],m[:2],v[:2],domain,offset,scale,dict(residual_mass=r,first_moment_bound=r*tail_first,second_moment_bound=r*tail_second))
+                true=MixtureDraw([.6*(1-r),.4*(1-r),r],m,v,domain,offset,scale)
+                I=offset+scale*np.array([[-10,10],[-1,2],[0,5],[.2,2],[1,100]])
+                for c,eta in itertools.product([.2,.9],[0,.1,1.]):
+                    lo,hi=bounds(coarse,I,c,eta);s=true.closed_interval_stats(I[:,0],I[:,1]);event=(s['mass']>=c)&(np.abs(s['displacement'])<=eta*true.sigma)
+                    self.assertTrue(np.all(~lo|event));self.assertTrue(np.all(~event|hi))
+
     def test_native_target_and_proposal_parity(self):
         from .fast import build,library,parameters,proposal
         build();h,callbacks=library();rng=generator(142)

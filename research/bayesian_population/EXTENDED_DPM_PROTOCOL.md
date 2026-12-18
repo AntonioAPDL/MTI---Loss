@@ -114,6 +114,21 @@ false-approval guarantee. Constant all-success indicators unresolved. Search
 the unchanged closed-span menu (.99/.997 ladder), Range fallback separately
 reported. No shortest-feasible-interval certificate is claimed.
 
+Prospective decision implementation detail (before any new q evaluation): search
+uses the first1024 retained draws of each of four chains; the independent check
+uses every retained draw. Indicator ESS means dependence-adjusted MEAN ESS,
+min(N,qhat(1-qhat)/MCSE^2), plus rank bulkESS>=1000. MCSE is the larger of the
+R posterior mean MCSE and within/between-chain batch MCSE. Binary quantile-tail
+ESS can be undefined when both tail quantiles equal1; report it and the original
+general scalar-gate result, but use the registered indicator-mean criterion for
+this separate decision target. This changes no continuous model/population or
+functional tailESS requirement. Empirically constant indicators stay unresolved.
+The n100 observed-count guard is ceil(.934n)=94, n500467, identical across methods
+in any new comparison; no mean theorem is inferred from this guard. Explicit
+retained-mass rescaling handles posterior reconstruction normalization; omitted
+raw moments have their own bounds and union risk. No exact floating certificate
+or frequentist reliability guarantee is inferred from approximate MCMC limits.
+
 ## Conditional independent comparison
 
 Only sampler/prior/model configurations qualified for the relevant inferential

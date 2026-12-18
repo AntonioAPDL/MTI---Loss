@@ -37,6 +37,9 @@ def fine_draws(key,ids):
 
 
 def run(job):
+    if job.get('target_stage')=='closed':
+        from .closed_decision import audit
+        return audit(job)
     # Refuse extraction disguised as qualification of a failed state bank.
     state=json.loads((OUT/'diagnostics'/job['state_key']/'summary.json').read_text())
     if not state['passed']:raise RuntimeError('population/state gate blocks full target extraction')

@@ -64,8 +64,12 @@ moments have conditional Markov bounds<=1e-8 with total risk1e-8/draw (half to
 each moment). Use analytic bounded-v envelopes, not optimistic empirical prior
 moments or rounded numerical quadrature: for real kernels E Y^2<=g^2+(1+1/k)u
 and E|Y|<=sqrt(EY^2); positive moments<=exp(jg+j^2(1+1/k)u/2).
-Weights are retained then normalized by the existing MixtureDraw representation;
-normalization error is included by factor2. Coupled100x refinement tests input,
+Weights are retained then normalized by the existing MixtureDraw representation.
+Factor2 allocates the Markov risk between two omitted raw moments. Consumers
+must ALSO account for normalization: either rescale retained moments by1-r and
+add omitted-moment bounds, as the closed-action code does, or add r times the
+retained absolute/second moments to errors about the normalized representation.
+Coupled100x refinement tests input,
 moments and MTI outputs. This supports tested numerical stability, not a theorem
 that endpoint argmins are continuous under moment convergence.
 
