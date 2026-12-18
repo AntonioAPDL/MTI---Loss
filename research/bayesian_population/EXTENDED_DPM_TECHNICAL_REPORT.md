@@ -136,6 +136,18 @@ the immutable job explicitly selected the corrected gate directory. The final
 release audit records both hashes and verifies the actual corrected gate for
 every target; it does not overwrite the original summaries.
 
+The first scientific cell exposed a further transport limitation: four n500
+normal samples stopped in the first allocation sweep. An independent110-digit
+calculation on each saved all-in-one initial partition gives finite log restricted
+IG masses−786.06,−1653.35,−1439.42 and−2153.52, while the float probability
+evaluation is zero. These are representability failures, not zero posterior
+probabilities, evidence of nonconvergence after long chains, or proof of population
+model inadequacy. The registered policy retains the numerical failure and Range
+backup. The implementation and observations are not changed mid-comparison.
+A stable log-domain truncated-Gamma calculation is a specific future engineering
+candidate; it would require independent numerical tests and renewed qualification,
+not a retroactive replacement of unfavorable policy results.
+
 ## Scientific comparison and recommendation
 
 The final comparison findings, answers to the ten scientific questions, resource
