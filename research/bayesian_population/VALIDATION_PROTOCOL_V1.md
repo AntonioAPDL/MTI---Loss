@@ -47,3 +47,8 @@ uses general global search. Finite density grids never certify a shortcut.
 All safe code must preserve manuscript/frozen bytes and modes, companion roots,
 public history and existing default behavior. Only explicit correct experimental
 paths may be published, with original study gates still closed.
+
+The prospective PRIOR_SENSITIVITY_V1 and COLLAPSED_BLOCK_V1 amendments supersede
+the initial conservative restriction on alternative diagnostic fits. The latter
+is a proved invariant conjugate block, not correction of an invalid original
+sampler. Both keep original model/priors/defaults and all scientific gates.

@@ -229,4 +229,44 @@ class DecisionAndAPITests(unittest.TestCase):
             self.assertTrue(np.all(np.diff(w[:best+1])<=1e-10));self.assertTrue(np.all(np.diff(w[best:])>=-1e-10))
         c=.7;u=np.linspace(0,1-c,101);w=(u+c)-u;np.testing.assert_allclose(w,c,atol=1e-15)
 
+class CollapsedBlockTests(unittest.TestCase):
+    def test_global_conditional_independent_integration(self):
+        from scipy.integrate import quad
+        from ..engines import collapsed_global_posterior,Prior
+        p=Prior(center=.1,global_sd=.7);n=np.array([2,0,3]);sums=np.array([.7,0,4.2]);variance=np.array([.3,.2,.8])
+        mean,var=collapsed_global_posterior(n,sums,variance,p)
+        def density(g):
+            value=norm.pdf(g,p.center,p.global_sd)
+            for count,total,v in zip(n,sums,variance):
+                if count:value*=norm.pdf(total/count,g,np.sqrt(v*(1/p.mean_precision+1/count)))
+            return value
+        den=quad(density,-np.inf,np.inf,epsabs=1e-13)[0]
+        reference=quad(lambda g:g*density(g),-np.inf,np.inf,epsabs=1e-13)[0]/den
+        second=quad(lambda g:g*g*density(g),-np.inf,np.inf,epsabs=1e-13)[0]/den
+        self.assertAlmostEqual(mean,reference,places=10);self.assertAlmostEqual(var,second-reference**2,places=10)
+        changed=variance.copy();changed[1]=100
+        self.assertEqual((mean,var),collapsed_global_posterior(n,sums,changed,p))
+
+    def test_random_global_K1_against_marginal_quadrature(self):
+        from scipy.integrate import quad
+        from scipy.stats import invgamma
+        from ..engines import dpm,Prior
+        x=np.array([-.7,.2,.8,1.3]);p=Prior(global_sd=.7);n=len(x);center=x.mean();S=np.sum((x-center)**2)
+        def weight(v):
+            prior_var=p.global_sd**2+v/p.mean_precision
+            return invgamma.pdf(v,p.variance_shape,scale=p.variance_scale)*v**(-(n-1)/2)*np.exp(-S/(2*v))*norm.pdf(center,p.center,np.sqrt(prior_var+v/n))
+        def conditional_mean(v):
+            prior_var=p.global_sd**2+v/p.mean_precision
+            return (x.sum()/v+p.center/prior_var)/(n/v+1/prior_var)
+        den=quad(weight,p.variance_min,p.variance_max,epsabs=1e-11)[0]
+        ev=quad(lambda v:v*weight(v),p.variance_min,p.variance_max,epsabs=1e-11)[0]/den
+        em=quad(lambda v:conditional_mean(v)*weight(v),p.variance_min,p.variance_max,epsabs=1e-11)[0]/den
+        fit=dpm(x,draws=1500,warmup=500,chains=4,K=1,seed=552916,prior=p,global_update='collapsed')
+        self.assertLess(abs(fit['variance'].mean()-ev),.03)
+        self.assertLess(abs(fit['location'].mean()-em),.04)
+        fixed=Prior(global_sd=0)
+        a=dpm(x,draws=10,warmup=5,chains=4,K=1,seed=12,prior=fixed)
+        b=dpm(x,draws=10,warmup=5,chains=4,K=1,seed=12,prior=fixed,global_update='collapsed')
+        np.testing.assert_array_equal(a['variance'],b['variance']);np.testing.assert_array_equal(a['location'],b['location'])
+
 if __name__=='__main__':unittest.main(verbosity=2)

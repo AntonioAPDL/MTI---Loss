@@ -168,8 +168,21 @@ def component_posterior(values, labels, K, global_mean, prior):
     return n,k,m,a,b
 
 
+def collapsed_global_posterior(n,sums,variance,prior):
+    """Gaussian global-location conditional with component locations integrated."""
+    n,sums,variance=[np.asarray(v,float) for v in (n,sums,variance)]
+    if (n.ndim!=1 or sums.shape!=n.shape or variance.shape!=n.shape or np.any(n<0) or np.any(variance<=0) or not all(np.isfinite(v).all() for v in [n,sums,variance])):
+        raise ValueError('valid allocation sufficient statistics required')
+    if prior.global_sd==0:return prior.center,0.
+    k=prior.mean_precision+n
+    precision=1/prior.global_sd**2+np.sum(prior.mean_precision*n/k/variance)
+    canonical=prior.center/prior.global_sd**2+np.sum(prior.mean_precision*sums/k/variance)
+    if not np.isfinite([precision,canonical]).all() or precision<=0:raise ArithmeticError('global conditional exceeds numeric range')
+    return float(canonical/precision),float(1/precision)
+
+
 def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
-        domain='real', prior=None, diagnostic_state=False):
+        domain='real', prior=None, diagnostic_state=False, global_update='conditional'):
     """Finite stick approximation; diagnostics are separate and mandatory for use.
 
     Returns parameter arrays [chain,draw,component], actual distribution draws,
@@ -178,6 +191,7 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
     # A shifted lognormal's physical support begins at prior.offset, which
     # may be negative after an authorized affine unit transformation.
     x=sample_input(data,'real' if domain=='positive' else domain); p=prior or Prior()
+    if global_update not in ('conditional','collapsed'):raise ValueError('unknown global-location update')
     if any(not isinstance(v,int) or v<1 for v in (draws,chains,K)) or warmup<0:
         raise ValueError('invalid MCMC counts')
     z=(x-p.offset)/p.anchor
@@ -201,12 +215,17 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
             if (labels>=K).any():raise ArithmeticError('allocation normalization failure')
             n,k,m,a,b=component_posterior(z,labels,K,global_mean,p)
             variance=truncated_ig(g,a,b,p.variance_min,p.variance_max)
+            if global_update=='collapsed':
+                sums=np.bincount(labels,weights=z,minlength=K)
+                center,global_variance=collapsed_global_posterior(n,sums,variance,p)
+                global_mean=center+(g.normal()*np.sqrt(global_variance) if global_variance>0 else 0.)
+                m=(p.mean_precision*global_mean+sums)/k
             means=m+np.sqrt(variance/k)*g.normal(size=K)
             if K>1:
                 sticks=g.beta(1+n[:-1],p.alpha+np.cumsum(n[::-1])[::-1][1:])
                 if (sticks>=1).any():raise ArithmeticError('numerically degenerate stick')
                 weights=np.r_[sticks,1.]*np.r_[1.,np.cumprod(1-sticks)]
-            if p.global_sd>0:
+            if p.global_sd>0 and global_update=='conditional':
                 precision=1/p.global_sd**2+p.mean_precision*np.sum(1/variance)
                 center=(p.center/p.global_sd**2+p.mean_precision*np.sum(means/variance))/precision
                 global_mean=center+g.normal()/np.sqrt(precision)
@@ -231,4 +250,4 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
                 sampler_states=extra,allocation_counts=allocation_counts,
                 metadata={'model':'DPM','seed':int(seed),'prior':asdict(p),'domain':domain,
                           'K':K,'warmup':warmup,'retained':draws,'chains':chains,
-                          'parameter_sha256':digest,'diagnostics_status':'not yet checked'})
+                          'global_update':global_update,'parameter_sha256':digest,'diagnostics_status':'not yet checked'})

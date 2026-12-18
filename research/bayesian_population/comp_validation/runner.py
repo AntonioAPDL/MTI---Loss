@@ -63,6 +63,12 @@ if __name__=='__main__':
     elif stage=='compare':
         from .experiments import compare
         compare()
+    elif stage.startswith('collapsed-targets-'):
+        from .collapsed_targets import run as check_targets
+        check_targets(stage.removeprefix('collapsed-targets-'))
+    elif stage=='collapsed':
+        from .collapsed import run as collapsed_check
+        collapsed_check()
     elif stage=='parity':
         from .experiments import final_parity
         final_parity()

@@ -70,11 +70,11 @@ def path(draw,etas,c=.9,relative_gap=1e-6,max_evaluations=65536):
     for eta,r in zip(e[1:],output[1:]):
         L,U=draw.offset+draw.scale*r[:2];width=r[2]*draw.scale;gap=r[6]*draw.scale;price=width-free;error=gap+output[0,6]*draw.scale
         if price< -error-1e-10*draw.sigma:raise ArithmeticError('negative price exceeds numeric error')
-        if not np.isfinite([L,U,width]).all() or U<L:raise ArithmeticError('unrepresentable physical endpoints')
+        if not np.isfinite([L,U,width]).all() or U<L or (draw.domain=='positive' and r[3]>0 and L<=draw.offset):raise ArithmeticError('unrepresentable physical endpoints')
         roundoff=abs(float(U-L)-float(width))+abs(float(np.spacing(L)))+abs(float(np.spacing(U)))
         gap+=roundoff;error+=roundoff
         s=draw.closed_interval_stats(L,U)
-        if abs(float(s['displacement']))>eta*draw.sigma+1e-8*draw.sigma or float(s['mass'])<c-1e-10:raise ArithmeticError('independent candidate audit failed')
+        if abs(float(s['displacement']))>eta*draw.sigma+1e-8*draw.sigma or abs(float(s['mass'])-c)>1e-10:raise ArithmeticError('independent candidate audit failed')
         out.append(dict(eta=float(eta),L=float(L),U=float(U),width=float(width),start=float(r[3]),displacement=float(r[4]*draw.scale),mass=c,
             closed_mass=float(s['mass']),closed_displacement=float(s['displacement']),numerical_gap=float(gap),evaluations=int(r[7]),cache_hits=int(r[8]),monotone_prunes=int(r[9]),quantile_calls=int(r[10]),shape_certificate=int(r[11]),
             status='numerical_gap_met' if r[12]==0 and gap<=relative_gap*draw.sigma else 'unresolved_global_gap',quantile_width_enclosure=float(r[13]*draw.scale),

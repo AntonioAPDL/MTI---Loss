@@ -162,7 +162,15 @@ class MixtureDraw:
         if self.domain == 'positive':
             with np.errstate(over='raise'):
                 val = np.exp(val)
-        out[ok] = self.offset+self.scale*val
+        with np.errstate(over='raise',invalid='raise'):
+            out[ok] = self.offset+self.scale*val
+        if not np.isfinite(out[ok]).all() or (self.domain=='positive' and np.any(out[ok]<=self.offset)):
+            raise ArithmeticError('physical quantile not representable')
+        # Rounded physical units must still invert the original distribution.
+        physical_z=self._coordinate(out[ok])
+        zz=(physical_z[:,None]-self.loc)/self.sd
+        residual=np.where(t>.5,(1-t)-ndtr(-zz)@self.weights,ndtr(zz)@self.weights-t)
+        if np.any(abs(residual)>2e-14):raise ArithmeticError('physical quantile inversion unresolved')
         out[pv == 0] = self.offset if self.domain == 'positive' else -np.inf
         out[pv == 1] = np.inf
         return out.reshape(shape)

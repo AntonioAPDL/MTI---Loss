@@ -42,12 +42,14 @@ def fullpaths():
     from ..storage import verify,sha
     c=config();out=directory()/'fullpaths';out.mkdir();rows=[]
     comparison=json.loads((directory()/'compare/results.json').read_text())
+    parity=json.loads((directory()/'final-parity/results.json').read_text())
+    if not all(r['passed'] and r['unresolved']==0 for r in parity):raise RuntimeError('final-backend parity gate unresolved')
     if any(not r.get('agreement_passed',False) or r.get('unresolved',1)>0 for r in comparison):
         raise RuntimeError('matched numerical comparison not passed; no full expansion')
     for law,n,domain,z,fit_hash in banks():
         fit_path=inputs()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz'
         qualified=law=='normal' and n==500 # verified archived state + terminal cohort only
-        numerics_only=not qualified
+        numerics_only=True
         stages=[64,256]+([4000] if n==500 else [])
         dest=out/f'{law}-{n}';started=time.perf_counter();cpu=time.process_time()
         for count in stages:

@@ -104,7 +104,7 @@ class CachedSolver:
             gap=max(0,best-heap[0][0]) if heap else self.tol
         gap+=self.root_error
         L,U,width=self.node(start);d=self.disp(start);closed=self.draw.closed_interval_stats(L,U)
-        if not math.isfinite(width) or abs(d)>allow+1e-8*self.draw.sigma:raise ArithmeticError('candidate infeasible')
+        if not math.isfinite(width) or abs(d)>allow+1e-8*self.draw.sigma or abs(float(closed['mass'])-self.c)>1e-10 or abs(float(closed['displacement']))>allow+1e-8*self.draw.sigma:raise ArithmeticError('candidate infeasible')
         return dict(eta=float(eta),L=L,U=U,width=width,start=start,displacement=d,mass=self.c,mean=self.draw.mu+d,
                     closed_mass=float(closed['mass']),closed_displacement=float(closed['displacement']),
                     numerical_gap=float(gap),status='numerical_gap_met' if gap<=self.tol else 'unresolved_global_gap',
