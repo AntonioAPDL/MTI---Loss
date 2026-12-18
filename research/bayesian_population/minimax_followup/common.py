@@ -27,4 +27,4 @@ def accounting(key):
   failed=True;raise
  finally:
   after=resource.getrusage(resource.RUSAGE_CHILDREN)
-  charge(key,time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,failed=failed,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+  charge(key,time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,failed=failed,peak_RSS_KiB=max(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,after.ru_maxrss),includes_child_peak=True)

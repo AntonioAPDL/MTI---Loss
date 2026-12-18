@@ -1,0 +1,27 @@
+% Separate proposed manuscript text. Not automatically included in any paper.
+% Requires amsmath, amssymb and the manuscript's theorem environment.
+\paragraph{Exact unrestricted reporting benchmark (proposed).}
+The covariance bound in equation~\eqref{eq:cs} implies that content at least
+$\rho=\max\{c,(1+\eta^2)^{-1}\}$ suffices for joint content and retained-mean
+success. Over all measurable, possibly randomized rules reporting finite
+intervals from $n$ iid observations, and all continuous populations of finite
+positive variance, the best worst-case joint reliability is exactly
+\[
+ \sup_D\inf_F J_F(D;c,\eta)=1-\rho^n.
+\]
+To bound it above, condition on all observations arising from the body of
+$(1-e)\operatorname{Unif}(0,1)+e\operatorname{Unif}(M,M+1)$.
+For any fixed rule its finite output eventually excludes the remote component;
+if $e>1-\rho$, either content or mean displacement fails. Dominated convergence,
+then $e\downarrow1-\rho$, gives the bound. This extends the existing mean-driven
+obstruction in Theorem~\ref{th:rank} by also including the content obstruction.
+For a matching construction, choose a finite anchor $a$ independently of the
+observations and report $[a-R_n,a+R_n]$, where $R_n=\max_i|Y_i-a|$.
+The classical one-sided tolerance argument applied to $|Y-a|$ gives content
+at least $\rho$ with probability $1-\rho^n$.
+This equality concerns binary joint success without a width restriction;
+it gives no width optimality or sharpness within observed-endpoint or
+trimmed-range action classes. The exact 302 threshold in Corollary~\ref{cor:302}
+is already established and is consistent with this general characterization.
+% Editorial gate: complete external priority review, particularly original
+% Wilks/Robbins tolerance statements, before any external novelty claim.
