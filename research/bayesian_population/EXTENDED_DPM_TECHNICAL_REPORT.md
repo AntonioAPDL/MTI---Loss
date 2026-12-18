@@ -32,6 +32,16 @@ Properness and finite moments therefore do not establish prior suitability.
 Bounds on component variance, fixed concentration and a smooth kernel remain
 modeling restrictions, particularly for gaps and poorly observed remote tails.
 
+| Prior feature | Original hierarchical | Fixed-global candidate |
+|---|---|---|
+| Global location g | N(0, 2²) for real responses; N(0, 1) on the positive log scale | 0 |
+| Conditional component mean variance | v / 0.25 | v / 2 |
+| Component variance | IG(3, 0.25), restricted to [0.0009, 4] real or [0.0009, 1] positive | IG(3, 0.25), restricted to [0.0009, 1] |
+| Concentration | 1, fixed | 1, fixed |
+
+The candidate changes several prior features together. Its better mixing cannot
+be attributed solely to fixing g; no factorial causal decomposition was run.
+
 Each scientific dataset also receives the generator's independent positive
 multiplier exp(Uniform(-2, 2)). The fitter receives observations and domain only;
 the multiplier and rare-component count are withheld until scoring. The external
