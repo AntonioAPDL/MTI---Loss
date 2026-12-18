@@ -26,7 +26,7 @@ def export(source,dest):
             if binary:lo,hi=binary_interval(int(a.sum()),len(a));kind='exact pointwise binomial95%'
             else:e=np.sqrt(np.log(40)/(2*len(a)));lo,hi=max(0,mean-e),min(1,mean+e);kind='bounded Hoeffding95%'
             row.update({field:mean,field+'_lower':lo,field+'_upper':hi,field+'_uncertainty':kind})
-        for field in ['normalized_width','posterior_approved','fallback','functional_available','functional_qualified','CPU_seconds','L_error','U_error','width_error','tilt_error','price_error','L_credible_cover','U_credible_cover','width_credible_cover','tilt_credible_cover','price_credible_cover','L_unique_fraction','U_unique_fraction','L_near_observation_fraction','U_near_observation_fraction']:
+        for field in ['normalized_width','posterior_approved','fallback','functional_available','functional_qualified','functional_case_gate_passed','posterior_predictive_CDF_discrepancy','CPU_seconds','L_error','U_error','width_error','tilt_error','price_error','L_credible_cover','U_credible_cover','width_credible_cover','tilt_credible_cover','price_credible_cover','L_unique_fraction','U_unique_fraction','L_near_observation_fraction','U_near_observation_fraction']:
             if field in df:
                 a=df[field].dropna().astype(float)
                 if len(a):

@@ -110,8 +110,8 @@ def lock():
     if selection['selected'] is None:
         write_json(out/'NOT_RUN.json',dict(status='NOT RUN',reason='no DPM configuration qualified for an inferential target across all four independently confirmed fixtures',selection=selection,scientific_datasets=0));return None
     from .comparison_fit import sources
-    source_map=sources();source_map.update({n:sha(Path(__file__).with_name(n)) for n in ['comparison.py','comparison_truth.py']});source_map['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
-    record=dict(schema='mti-edpm-independent-exploratory/1',selection=selection,controls=selection['selected']['controls'],entropy=config()['entropy'],phase=6,laws=config()['comparison_laws'],n=config()['comparison_n'],R=16,sources=source_map,protocol_sha256=sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md'),confirmation=False,original_development_R=0,original_confirmation_R=0)
+    source_map=sources();source_map.update({n:sha(Path(__file__).with_name(n)) for n in ['comparison.py','comparison_truth.py','comparison_report.py']});source_map['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
+    record=dict(schema='mti-edpm-independent-exploratory/1',source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),configuration_sha256=sha(Path(__file__).parents[1]/'extended-dpm-v1.json'),selection=selection,controls=selection['selected']['controls'],entropy=config()['entropy'],phase=6,laws=config()['comparison_laws'],n=config()['comparison_n'],R=16,sources=source_map,protocol_sha256=sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md'),confirmation=False,original_development_R=0,original_confirmation_R=0)
     write_json(out/'comparison-lock.json',record);return record
 
 
@@ -127,8 +127,8 @@ def ready():
 
 def validate_sources(record):
     from .comparison_fit import sources
-    actual=sources();actual.update({name:sha(Path(__file__).with_name(name)) for name in ['comparison.py','comparison_truth.py']});actual['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
-    if actual!=record['sources'] or sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md')!=record['protocol_sha256']:raise RuntimeError('scientific sources/protocol changed after lock')
+    actual=sources();actual.update({name:sha(Path(__file__).with_name(name)) for name in ['comparison.py','comparison_truth.py','comparison_report.py']});actual['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
+    if actual!=record['sources'] or sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md')!=record['protocol_sha256'] or sha(Path(__file__).parents[1]/'extended-dpm-v1.json')!=record['configuration_sha256']:raise RuntimeError('scientific sources/protocol/configuration changed after lock')
 
 
 def forecast(record):
