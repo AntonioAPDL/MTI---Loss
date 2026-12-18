@@ -1,5 +1,5 @@
 """Read-only qualification mapping and gated target execution plans."""
-import json
+import json,fcntl
 from pathlib import Path
 import numpy as np
 from .worker import OUT,fixture,config
@@ -10,23 +10,26 @@ from ..storage import write_json
 
 def functional_jobs():
     jobs=[]
-    for group,(row,_) in latest_states().items():
-        if not row['passed']:continue
-        state_key=group+f'-B{row["draws"]}'
+    from .unit_diagnostics import latest
+    for group,summary in latest('qualification').items():
+        row=summary['job']
+        if not summary['passed']:continue
+        state_key=row['key']
         for chain in range(4):
             key=group+f'-c{chain}'
-            jobs.append(dict(kind='targets',key='targets-'+key,chain_key=key,state_key=state_key,fixture=row['fixture'],prior=row['prior'],sampler=row['sampler'],draws=row['draws'],K=row['K'],cpu_reserve=7200))
+            jobs.append(dict(kind='targets',key='targets-'+key+f'-B{row["draws"]}',chain_key=key,state_key=state_key,state_directory='unit-diagnostics',fixture=row['fixture'],prior=row['prior'],sampler=row['sampler'],draws=row['draws'],K=row['K'],cpu_reserve=7200))
     return jobs
 
 
 def truncation():
-    latest=latest_states();rows=[]
+    from .unit_diagnostics import latest as unit_latest
+    groups=unit_latest('diagnosis');rows=[]
     for fixture_name in config()['fixtures']:
         x,_,_=fixture(fixture_name);sd=float(np.std(x,ddof=1))
         for p in config()['priors']:
             a=f'diagnosis-{fixture_name}-{p}-blocked-K20';b=f'diagnosis-{fixture_name}-{p}-blocked-K40'
-            if a not in latest or b not in latest:continue
-            aa,av=latest[a];bb,bv=latest[b];by={r['variable']:r for r in bv};diffs=[]
+            if a not in groups or b not in groups:continue
+            aa=groups[a];bb=groups[b];av=aa['variables'];bv=bb['variables'];by={r['variable']:r for r in bv};diffs=[]
             for v in av:
                 name=v['variable']
                 if name not in ['mu','sigma','Q05','Q50','Q95','CDF_q10','CDF_q50','CDF_q90','density_median','tail_mass','tail_first','tail_second']:continue
@@ -47,13 +50,15 @@ def run_targets():
     for job in jobs:
         group=job['chain_key'].rsplit('-c',1)[0];groups.setdefault(group,[]).append(job['key'])
     for group,keys in groups.items():
-        if (OUT/'target-diagnostics'/group/'summary.json').exists():continue
-        B=next(j['draws'] for j in jobs if j['key']==keys[0]);aggregate(group,keys,B)
+        B=next(j['draws'] for j in jobs if j['key']==keys[0])
+        if (OUT/'target-diagnostics'/(group+f'-B{B}')/'summary.json').exists():continue
+        aggregate(group,keys,B)
     write_json(OUT/'truncation.json',truncation())
 
 
 if __name__=='__main__':
     import sys
+    lock=(OUT/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if sys.argv[1]=='plan':print(json.dumps(functional_jobs(),indent=2))
     elif sys.argv[1]=='targets':run_targets()
     elif sys.argv[1]=='truncation':write_json(OUT/'truncation.json',truncation())

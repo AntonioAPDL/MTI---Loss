@@ -27,6 +27,12 @@ def export(label='report'):
     states=[];variables=[]
     for r,v in state_rows():states.append(r);variables+=v
     pd.DataFrame(states).to_csv(dest/'cohorts.csv',index=False);pd.DataFrame(variables).to_csv(dest/'diagnostics.csv',index=False)
+    unitrows=[];unitvariables=[]
+    for p in sorted((OUT/'unit-diagnostics').glob('*/summary.json')):
+        r=json.loads(p.read_text());j=r['job'];group=j['key'].rsplit('-B',1)[0]
+        common=dict(group=group,phase=group.split('-',1)[0],fixture=j['fixture'],prior=j['prior'],sampler=j['sampler'],K=j['K'],draws=j['draws'],raw_passed=r['raw_passed'],state_gate=r['state_gate'],precision_passed=r['precision_passed'],terminal_passed=r['terminal_passed'],passed=r['passed'])
+        unitrows.append(common);unitvariables.extend(dict(common,**v) for v in r['variables'])
+    pd.DataFrame(unitrows).to_csv(dest/'unit_corrected_cohorts.csv',index=False);pd.DataFrame(unitvariables).to_csv(dest/'unit_corrected_diagnostics.csv',index=False)
     latest=latest_states();verdicts=[];chains=[];efficiency=[]
     model_names=set(MODEL_NAMES)
     for group,(r,v) in latest.items():
@@ -48,7 +54,7 @@ def export(label='report'):
     targets=[];targetvariables=[]
     for p in sorted((OUT/'target-diagnostics').glob('*/summary.json')):
         r=json.loads(p.read_text());targets.append({k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','passed']})
-        if r['rank_gate']:targetvariables.extend(dict(group=r['group'],**v) for v in r['rank_gate']['variables'])
+        if r['rank_gate']:targetvariables.extend(dict(group=r['group'],draws=r['draws'],**v) for v in r['rank_gate']['variables'])
     pd.DataFrame(targets).to_csv(dest/'functional_gates.csv',index=False);pd.DataFrame(targetvariables).to_csv(dest/'functional_diagnostics.csv',index=False)
     priors=json.loads((OUT/'prior/summary.json').read_text());priorrows=[]
     for p in priors:
@@ -58,7 +64,13 @@ def export(label='report'):
     use=pd.read_json(OUT/'usage.jsonl',lines=True);use.to_csv(dest/'resources.csv',index=False)
     scal=json.loads((OUT/'scaling-final.json').read_text());base=scal['rows'][0]['wall_seconds'];scaling=[dict(workers=r['workers'],wall_seconds=r['wall_seconds'],speedup=base/r['wall_seconds'],serial_parallel_bitwise_equal=scal['bitwise_identical']) for r in scal['rows']];pd.DataFrame(scaling).to_csv(dest/'scaling.csv',index=False)
     source={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'research/bayesian_population/extended_dpm').iterdir()) if p.is_file()}
-    decision=dict(state_population_cohorts=len(latest),state_population_pass=sum(r['passed'] for r,_ in latest.values()),functional_cohorts=len(targets),functional_pass=sum(r['passed'] for r in targets),charged_CPU_seconds=float(use.CPU_seconds.sum()),budget_seconds=config()['cpu_cap_seconds'],source_map=source,export_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scientific_default_promoted=False)
+    latest_targets={}
+    for r in targets:
+        if r['group'] not in latest_targets or r['draws']>latest_targets[r['group']]['draws']:latest_targets[r['group']]=r
+    unitlatest={}
+    for r in unitrows:
+        if r['group'] not in unitlatest or r['draws']>unitlatest[r['group']]['draws']:unitlatest[r['group']]=r
+    decision=dict(state_population_cohorts=len(latest),state_population_raw_pass=sum(r['passed'] for r,_ in latest.values()),unit_corrected_pass=sum(r['passed'] for r in unitlatest.values()),independent_qualification_pass=sum(r['passed'] for r in unitlatest.values() if r['phase']=='qualification'),functional_cohorts=len(latest_targets),functional_pass=sum(r['passed'] for r in latest_targets.values()),charged_CPU_seconds=float(use.CPU_seconds.sum()),budget_seconds=config()['cpu_cap_seconds'],source_map=source,export_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scientific_default_promoted=False)
     write_json(dest/'decision.json',decision)
     plots(fig,states,variables,priorrows,latest)
     seal(dest,dict(scope='read-only evidence export',decision=decision));
