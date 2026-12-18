@@ -141,6 +141,9 @@ coverage theorem or demonstration of improvement over BB/directDP.
 ## Export and archive
 
 ```bash
+python -m research.bayesian_population.extended_dpm.numerical_audit
+python -m research.bayesian_population.extended_dpm.failure_audit
+python -m research.bayesian_population.extended_dpm.truth_audit
 python -m research.bayesian_population.extended_dpm.report report
 python -m research.bayesian_population.extended_dpm.release_checks
 python -m research.bayesian_population.extended_dpm.planning
@@ -176,3 +179,15 @@ Install/use the recorded environment, explicitly build the native libraries, and
 use a fresh MTI_EDPM_WORK. The frozen comparator can be rebuilt from that checkout
 with `python -c 'from research.bayesian_population.population_validation_v2.frozen import build; build()'`;
 this uses the preserved historical Git commit and never edits run16 in place.
+
+For a historical scientific replay, preserve the archived comparison-lock.json
+in the fresh scientific/ directory before comparison execution. This fixes the
+original method, controls, source hashes and seeds; reranking algorithms using
+new machine timings would instead define another selection. Compute a fresh
+resource forecast and keep the global ceiling. Resource-gated extraction
+availability can differ on another machine even with identical stochastic
+streams; do not promise cross-platform identity of wall/CPU costs or cap outcomes.
+The bitwise checks refer to the tested locked stack and explicit saved prefixes.
+The archive retains one-off engineering counts, figure inspection and incident
+receipts as evidence. Reexecuting these commands in a fresh work root is distinct
+from inspecting those historical receipts or copying them into a new run.
