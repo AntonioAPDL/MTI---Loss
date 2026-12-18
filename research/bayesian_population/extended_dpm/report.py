@@ -99,16 +99,16 @@ def export(label='report'):
     for e in efficiency:
         u=unitlatest.get(e['group'])
         if not u:continue
-        vv=[v for v in unitvariables if v['group']==e['group'] and v['draws']==u['draws'] and v['variable'] in POP_NAMES]
-        ess=min(min(v['ess_bulk'] or 0,v['ess_tail'] or 0) for v in vv)
-        unit_efficiency.append(dict(e,passed=u['passed'],minimum_population_ESS=ess,minimum_population_ESS_per_CPU=ess/e['fit_reconstruction_summary_CPU_seconds'],scope='unit-corrected metrics; same chains and measured fit costs'))
+        vv=[v for v in unitvariables if v['group']==e['group'] and v['draws']==u['draws']]
+        alless=min(min(v['ess_bulk'] or 0,v['ess_tail'] or 0) for v in vv);ess=min(min(v['ess_bulk'] or 0,v['ess_tail'] or 0) for v in vv if v['variable'] in POP_NAMES);cpu=e['fit_reconstruction_summary_CPU_seconds']
+        unit_efficiency.append(dict(e,passed=u['passed'],minimum_registered_ESS=alless,minimum_ESS_per_CPU=alless/cpu,minimum_population_ESS=ess,minimum_population_ESS_per_CPU=ess/cpu,scope='unit-corrected metrics; same chains and measured fit costs'))
     pd.DataFrame(unit_efficiency).to_csv(dest/'unit_corrected_efficiency.csv',index=False)
     decision=dict(state_population_cohorts=len(latest),state_population_raw_pass=sum(r['passed'] for r,_ in latest.values()),unit_corrected_pass=sum(r['passed'] for r in unitlatest.values()),independent_qualification_pass=sum(r['passed'] for r in unitlatest.values() if r['phase']=='qualification'),functional_cohorts=len(latest_targets),functional_pass=sum(r['passed'] for r in latest_targets.values()),charged_CPU_seconds=float(use.CPU_seconds.sum()),budget_seconds=config()['cpu_cap_seconds'],source_map=source,export_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scientific_default_promoted=False)
     decision.update(closed_cohorts=len(closed),closed_probability_qualified=sum(r['probability_qualified'] for r in closed),closed_posterior_approved=sum(r['posterior_approved'] for r in closed))
     scientific_summary=OUT/'scientific/summary.json'
     decision.update(scientific_datasets=json.loads(scientific_summary.read_text())['datasets'] if scientific_summary.exists() else 0,resource_snapshot='before this export and final packaging; final-resource.json records the completion total')
     write_json(dest/'decision.json',decision)
-    plots(fig,states,variables,priorrows,latest)
+    plots(fig,[r for r in states if r['group'].startswith('diagnosis-')],[v for v in variables if v['group'].startswith('diagnosis-')],priorrows,latest)
     unitfig=fig/'unit-corrected';unitfig.mkdir()
     plots(unitfig,[r for r in unitrows if r['phase']=='diagnosis'],[v for v in unitvariables if v['phase']=='diagnosis'],priorrows,latest)
     seal(dest,dict(scope='read-only evidence export',decision=decision));
