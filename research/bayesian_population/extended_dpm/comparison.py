@@ -66,16 +66,21 @@ def frozen_predict(x,domain,seeds,dest):
     saved=dest/'reference-prediction.json'
     if saved.exists():
         prediction=json.loads(saved.read_text())
-        verify(dest/('frozen' if domain=='positive' and len(x)==500 else 'generic-order-statistics'))
+        reference=dest/('frozen' if domain=='positive' and len(x)==500 else 'generic-order-statistics');verify(reference)
+        if prediction['actions']!=json.loads((reference/'actions.json').read_text()) or prediction['reference_manifest_sha256']!=sha(reference/'manifest.json'):raise RuntimeError('reference record differs from sealed actions')
         return prediction
     if domain=='positive' and len(x)==500:
         from ..population_validation_v2.frozen import predict
-        actions=predict(x,int(seeds['frozen']),dest/'frozen')
+        before=resource.getrusage(resource.RUSAGE_CHILDREN)
+        try:actions=predict(x,int(seeds['frozen']),dest/'frozen')
+        finally:
+            after=resource.getrusage(resource.RUSAGE_CHILDREN);charge(dict(key='frozen-reference-child-'+dest.name,exit_code=0 if (dest/'frozen/manifest.json').exists() else 1,CPU_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime+.05))
         scope='unchanged frozen positive n500 wrapper'
     else:
         actions=[['Range',float(x[0]),float(x[-1]),1],['Trim1',float(x[1]),float(x[-2]),1]];scope='generic order-statistic definition; frozen Strict/Dense wrapper unsupported'
         d=dest/'generic-order-statistics';d.mkdir();write_json(d/'actions.json',actions);seal(d,dict(scope=scope,data_sha256=hashlib.sha256(np.asarray(x).tobytes()).hexdigest(),predictions_sealed_before_score=True));verify(d)
-    prediction=dict(actions=actions,scope=scope);write_json(saved,prediction);return prediction
+    reference=dest/('frozen' if domain=='positive' and len(x)==500 else 'generic-order-statistics')
+    prediction=dict(actions=actions,scope=scope,reference_manifest_sha256=sha(reference/'manifest.json'));write_json(saved,prediction);return prediction
 
 
 def frozen_rows(prediction,law,metadata):
@@ -150,7 +155,7 @@ def run():
     if record is None:return
     validate_sources(record)
     if (OUT/'scientific/summary.json').exists():
-        for d in (OUT/'scientific/cases').glob('*/prediction'):verify(d)
+        verify(OUT/'scientific')
         print('Completed sealed comparison already exists; no new work or overwritten receipts.');return
     resource_plan=forecast(record)
     if not resource_plan['n500_tier_affordable']:
@@ -190,16 +195,21 @@ def run():
                 d=out/'cases'/item['case'];x=np.load(d/'data.npy');verify(d/'prediction');references[item['case']]=frozen_predict(x,item['domain'],item['seeds'],d)
             for item in cell:
                 d=out/'cases'/item['case'];verify(d/'prediction');prediction=json.loads((d/'prediction/prediction.json').read_text());scored=score_prediction(prediction,item['law'],item['metadata'])+frozen_rows(references[item['case']],item['law'],item['metadata'])
-                for row in scored:row.update(case=item['case'],law=item['law'],n=item['n'],index=item['index'],latent_count=item['metadata']['latent_count'],prediction_manifest_sha256=sha(d/'prediction/manifest.json'))
+                for row in scored:row.update(case=item['case'],law=item['law'],n=item['n'],index=item['index'],latent_count=item['metadata']['latent_count'],prediction_manifest_sha256=sha(d/'prediction/manifest.json'),reference_manifest_sha256=references[item['case']]['reference_manifest_sha256'] if row['model'] in ['Strict','Dense','Trim1','Range'] else None)
                 write_json(d/'scores.json',encode(scored));rows+=scored;cellrows+=scored;registrations.append(item)
             write_json(scored_file,encode(cellrows));print(dict(completed_cell=(law,n),datasets=len(registrations)),flush=True)
     write_json(out/'rows.json',encode(rows));write_json(out/'completed-registration.json',registrations);write_json(out/'summary.json',dict(datasets=len(registrations),wall_seconds=time.monotonic()-start_wall,confirmation=False,original_development_R=0,original_confirmation_R=0,scope='independent exploratory panel; no calibration/superiority claim'))
+    seal(out,dict(comparison_lock_sha256=sha(out/'comparison-lock.json'),summary_sha256=sha(out/'summary.json'),scope='completed exploratory study including all partial/failure/backup evidence'))
 
 
 if __name__=='__main__':
     import sys,fcntl
     lockfile=(OUT/'controller.lock').open('a');fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if sys.argv[1]=='choose':print(json.dumps(choose(),indent=2))
-    elif sys.argv[1]=='run':run()
+    elif sys.argv[1]=='run':
+        cpu=time.process_time();code=0
+        try:run()
+        except BaseException:code=1;raise
+        finally:charge(dict(key='comparison-parent-wrapper',exit_code=code,CPU_seconds=time.process_time()-cpu+.05,scope='measured parent CPU including conservative overlap with already charged batch parent overhead; frozen child CPU charged separately'))
     else:raise ValueError('unknown action')
 
