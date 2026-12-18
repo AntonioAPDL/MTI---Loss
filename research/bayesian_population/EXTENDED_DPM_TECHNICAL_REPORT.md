@@ -408,3 +408,18 @@ receipt and release lineage are completed alongside the sealed panel evidence.
     application-specific proper DP base also requires justification. No method
     is promoted as a new default, and no frequentist theorem is transferred
     between these model-based policies and the frozen comparators.
+
+### Audited small-sample failures
+
+Both normal n=100 failures were posterior-approved actions, not Range backups.
+Case `8893cd9afb65a156e3af` (replicate2) has actual content .9024235005 but
+signed displacement +.1040426843 SD, beyond eta=.1. Case
+`81ae0893f115691f7297` (replicate13) has content .8961053739 and displacement
++.0044218770 SD: the content constraint fails. BB, direct DP, Range and Trim1
+succeed in both cases. Their respective DPM widths are3.4640048 and3.2527310
+population SD. The independent density-integral audit reproduces these scores;
+the failures are not floating-point ambiguity at a true constraint boundary.
+The samples' independent multipliers are2.8098166 and2.3158060. These two
+observations do not identify a causal prior-scale mechanism or estimate a
+population-wide failure rate precisely, but they directly demonstrate that
+posterior approval is not a guarantee of joint frequentist success.
