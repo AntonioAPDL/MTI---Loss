@@ -23,7 +23,9 @@ def run():
         if len(fields)==3 and fields[2].startswith(prefix):processes.append(dict(pid=int(fields[0]),worker_RSS_KiB=int(fields[1])))
     locked=None
     if (study/'comparison-lock.json').exists():validate_sources(json.loads((study/'comparison-lock.json').read_text()));locked=True
-    ledger=records();used=sum(r['CPU_seconds'] for r in ledger);casecost=[r['CPU_seconds'] for r in ledger if r['key'] in case_keys and r.get('exit_code')==0]
+    ledger=records();used=sum(r['CPU_seconds'] for r in ledger)
+    completed_keys={r['key'] for r in ledger if r['key'] in case_keys and r.get('exit_code')==0 and r.get('measured_worker_CPU') is not None and not r.get('reservation_reconciliation')}
+    casecost=[sum(r['CPU_seconds'] for r in ledger if r['key']==key) for key in completed_keys]
     forecast_path=study/'resource-forecast.json';projection=None
     if forecast_path.exists():
         forecast=json.loads(forecast_path.read_text());case_upper=1.5*max([forecast['case_measured_upper_forecast']]+casecost);remaining=max(0,forecast['planned_cases']-len(casecost))
