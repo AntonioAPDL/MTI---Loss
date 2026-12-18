@@ -67,3 +67,11 @@ Active raw scratch remains<=32GiB. If a qualified panel requires the full stored
 parameter banks, allow<=64GiB INCLUDING the external replication archive, after
 verifying actual free disk space; stream packaging rather than duplicating raw
 arrays. This storage allowance is prospective and changes no sampler/config SHA.
+
+Case jobs reserve7200 CPU seconds each; functional extraction alone stops at1800
+CPU seconds and records remaining draws NOT RUN, preserving the full denominator.
+This cap changes availability, not numerical or inferential thresholds. The
+controller requires a complete16-case reservation before beginning a cell, so
+expansion may stop conservatively even when a mean-cost forecast is affordable.
+Resume verifies the original source/protocol lock and completed cell seals;
+it never creates replacement datasets or selects favorable restarts.

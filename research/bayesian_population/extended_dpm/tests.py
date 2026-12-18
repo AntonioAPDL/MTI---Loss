@@ -24,6 +24,12 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_exploratory_exact_interval_zero_successes(self):
+        from .comparison_report import binary_interval
+        lo,hi=binary_interval(0,16)
+        self.assertEqual(lo,0.);self.assertAlmostEqual(hi,1-.025**(1/16))
+        self.assertEqual(binary_interval(16,16)[1],1.)
+
     def test_scientific_chain_failure_resume_prefix(self):
         from . import comparison_fit as cf
         from .worker import OUT

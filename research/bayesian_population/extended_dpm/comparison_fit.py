@@ -105,10 +105,12 @@ def probabilities(parts,domain,p,I,limit=None):
 
 
 def functionals(parts,domain,p,sd,dest):
-    dest.mkdir(exist_ok=True);arrays=[];errors=[];bound_arrays=[]
+    dest.mkdir(exist_ok=True);arrays=[];errors=[];bound_arrays=[];start=time.process_time()
     for c,(z,meta) in enumerate(parts):
         rows=[];bounds0=[];refine_ids=set(map(int,np.linspace(0,len(z['draw_ids'])-1,16,dtype=int)))
         for i in range(len(z['draw_ids'])):
+            if time.process_time()-start>=1800:
+                remaining=len(z['draw_ids'])-i;rows.extend([[float('nan')]*9 for _ in range(remaining)]);bounds0.extend([float('nan')]*remaining);errors.append(dict(chain=c,draw=i,error='prospective1800CPU-second functional extraction resource gate',not_run=remaining));break
             d=unpack(z,i,domain,p,meta[i]['population'])
             try:
                 r=path(d,[.1])[0]
@@ -153,7 +155,7 @@ def refine_check(x,domain,p,controls,seed,dest,I):
 
 def dpm_predict(x,domain,controls,seeds,dest):
     p=prior(controls['prior'],domain);dest.mkdir(exist_ok=True);start=time.process_time();parts,gate=bank(x,domain,controls,int(seeds['dpm_search']),dest/'search')
-    result=dict(model='DPM',available=True,posterior_approved=False,fallback=bool(controls['decision_qualified']),interval=x[[0,-1]].tolist() if controls['decision_qualified'] else None,status='unqualified_search_posterior',search_gate=gate,functional=dict(available=False,qualified=False,reason='population gate failed'),scope='decision research' if controls['decision_qualified'] else 'functional research only')
+    result=dict(model='DPM',available=True,interval_applicable=bool(controls['decision_qualified']),posterior_approved=False,fallback=bool(controls['decision_qualified']),interval=x[[0,-1]].tolist() if controls['decision_qualified'] else None,status='unqualified_search_posterior',search_gate=gate,functional=dict(available=False,qualified=False,reason='population gate failed'),scope='decision research' if controls['decision_qualified'] else 'functional research only')
     if gate['passed']:
         try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional')
         except (ArithmeticError,ValueError) as exc:f=dict(available=False,qualified=False,error=repr(exc),scope='functional numerical failure; decision target evaluated separately')
@@ -227,7 +229,7 @@ def run(job):
     except (ArithmeticError,ValueError) as e:
         # Preserve partial chains and all logs; a failed scientific fit is a
         # scored unavailable model, never a silently rerun or omitted dataset.
-        rows.append(dict(model='DPM',available=True,posterior_approved=False,fallback=bool(job['controls']['decision_qualified']),interval=x[[0,-1]].tolist() if job['controls']['decision_qualified'] else None,status='fit_or_numerical_failure',error=repr(e),functional=dict(available=False,qualified=False)))
+        rows.append(dict(model='DPM',available=True,interval_applicable=bool(job['controls']['decision_qualified']),posterior_approved=False,fallback=bool(job['controls']['decision_qualified']),interval=x[[0,-1]].tolist() if job['controls']['decision_qualified'] else None,status='fit_or_numerical_failure',error=repr(e),functional=dict(available=False,qualified=False)))
     rows+=iid_predict(x,job['domain'],job['seeds'],dest/'IID')
     prediction=dict(identity=identity,models=rows,predictions_sealed_before_score=True);write_json(dest/'prediction.json',encode(prediction));seal(dest,dict(identity=identity,predictions_sealed_before_score=True));return prediction
 

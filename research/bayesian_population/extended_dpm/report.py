@@ -56,6 +56,13 @@ def export(label='report'):
         r=json.loads(p.read_text());targets.append({k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','price_resolved_above_numerical_error_each_chain','certified_positive_prices_per_chain','passed']})
         if r['rank_gate']:targetvariables.extend(dict(group=r['group'],draws=r['draws'],**v) for v in r['rank_gate']['variables'])
     pd.DataFrame(targets).to_csv(dest/'functional_gates.csv',index=False);pd.DataFrame(targetvariables).to_csv(dest/'functional_diagnostics.csv',index=False)
+    closed=[];attempts=[]
+    for p in sorted((OUT/'closed-decisions').glob('*/summary.json')):
+        r=json.loads(p.read_text());j=r['job'];base=dict(group=j['key'],fixture=j['fixture'],prior=j['prior'],sampler=j['sampler'],K=j['K'],probability_qualified=r.get('probability_qualified',False),posterior_approved=r['posterior_approved'],fallback=r['fallback'],reason=r.get('reason'),summary_sha256=sha(p))
+        closed.append(base);attempts.extend(dict(base,**{k:v for k,v in a.items() if k!='rank'},**{'rank_'+k:v for k,v in a['rank'].items()}) for a in r['attempts'])
+    pd.DataFrame(closed).to_csv(dest/'closed_gates.csv',index=False);pd.DataFrame(attempts).to_csv(dest/'closed_probabilities.csv',index=False)
+    from .comparison_report import export as scientific_export
+    scientific_export(OUT/'scientific',dest)
     priors=json.loads((OUT/'prior/summary.json').read_text());priorrows=[]
     for p in priors:
         raw=json.loads((OUT/f'prior/{p["prior"]}-{p["domain"]}.json').read_text());draws=raw['rows']
@@ -71,6 +78,7 @@ def export(label='report'):
     for r in unitrows:
         if r['group'] not in unitlatest or r['draws']>unitlatest[r['group']]['draws']:unitlatest[r['group']]=r
     decision=dict(state_population_cohorts=len(latest),state_population_raw_pass=sum(r['passed'] for r,_ in latest.values()),unit_corrected_pass=sum(r['passed'] for r in unitlatest.values()),independent_qualification_pass=sum(r['passed'] for r in unitlatest.values() if r['phase']=='qualification'),functional_cohorts=len(latest_targets),functional_pass=sum(r['passed'] for r in latest_targets.values()),charged_CPU_seconds=float(use.CPU_seconds.sum()),budget_seconds=config()['cpu_cap_seconds'],source_map=source,export_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scientific_default_promoted=False)
+    decision.update(closed_cohorts=len(closed),closed_probability_qualified=sum(r['probability_qualified'] for r in closed),closed_posterior_approved=sum(r['posterior_approved'] for r in closed))
     write_json(dest/'decision.json',decision)
     plots(fig,states,variables,priorrows,latest)
     seal(dest,dict(scope='read-only evidence export',decision=decision));

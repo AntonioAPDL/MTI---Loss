@@ -45,12 +45,12 @@ def score_prediction(prediction,law,metadata):
     from ..populations import truth
     rows=[];o=oracle(law);mult=metadata['multiplier']
     for model in prediction['models']:
-        row=dict(model=model['model'],available=model['available'],posterior_approved=model.get('posterior_approved'),fallback=model.get('fallback'),status=model['status'],functional_available=model.get('functional',{}).get('available',False),functional_qualified=model.get('functional',{}).get('qualified',False),CPU_seconds=model.get('CPU_seconds'))
+        row=dict(model=model['model'],available=model['available'],interval_applicable=model.get('interval_applicable',True),posterior_approved=model.get('posterior_approved'),fallback=model.get('fallback'),status=model['status'],functional_available=model.get('functional',{}).get('available',False),functional_qualified=model.get('functional',{}).get('qualified',False),CPU_seconds=model.get('CPU_seconds'))
         I=model.get('interval')
         if I is not None:
             F,M,mu,sd=truth(law,np.asarray(I)/mult);mass=float(F[1]-F[0]);delta=float((M[1]-M[0])/mass-mu) if mass>0 else None
             row.update(L=I[0],U=I[1],normalized_width=(I[1]-I[0])/(mult*sd),true_content=mass,true_standardized_displacement=delta/sd if delta is not None else None,content_success=mass>=.9,mean_success=delta is not None and abs(delta)<=.1*sd,joint_success=mass>=.9 and delta is not None and abs(delta)<=.1*sd)
-        else:row.update(available=False,joint_success=False,content_success=False,mean_success=False)
+        else:row.update(available=False,joint_success=None if not row['interval_applicable'] else False,content_success=None if not row['interval_applicable'] else False,mean_success=None if not row['interval_applicable'] else False)
         f=model.get('functional',{})
         if f.get('available') and o:
             q=np.asarray(f['quantiles']);target=np.array([o['L']*mult,o['U']*mult,o['W']*mult,o['displacement']/o['sd']]);scale=np.array([mult*o['sd']]*3+[1.])
@@ -61,6 +61,11 @@ def score_prediction(prediction,law,metadata):
 
 
 def frozen_predict(x,domain,seeds,dest):
+    saved=dest/'reference-prediction.json'
+    if saved.exists():
+        prediction=json.loads(saved.read_text())
+        verify(dest/('frozen' if domain=='positive' and len(x)==500 else 'generic-order-statistics'))
+        return prediction
     if domain=='positive' and len(x)==500:
         from ..population_validation_v2.frozen import predict
         actions=predict(x,int(seeds['frozen']),dest/'frozen')
@@ -68,7 +73,7 @@ def frozen_predict(x,domain,seeds,dest):
     else:
         actions=[['Range',float(x[0]),float(x[-1]),1],['Trim1',float(x[1]),float(x[-2]),1]];scope='generic order-statistic definition; frozen Strict/Dense wrapper unsupported'
         d=dest/'generic-order-statistics';d.mkdir();write_json(d/'actions.json',actions);seal(d,dict(scope=scope,data_sha256=hashlib.sha256(np.asarray(x).tobytes()).hexdigest(),predictions_sealed_before_score=True));verify(d)
-    return dict(actions=actions,scope=scope)
+    prediction=dict(actions=actions,scope=scope);write_json(saved,prediction);return prediction
 
 
 def frozen_rows(prediction,law,metadata):
@@ -89,10 +94,100 @@ def frozen_rows(prediction,law,metadata):
 
 def lock():
     selection=choose();out=OUT/'scientific';out.mkdir(exist_ok=True)
+    existing=out/'comparison-lock.json'
+    if existing.exists():return json.loads(existing.read_text())
     if selection['selected'] is None:
         write_json(out/'NOT_RUN.json',dict(status='NOT RUN',reason='no DPM configuration qualified for an inferential target across all four independently confirmed fixtures',selection=selection,scientific_datasets=0));return None
     from .comparison_fit import sources
     source_map=sources();source_map.update({n:sha(Path(__file__).with_name(n)) for n in ['comparison.py','comparison_truth.py']});source_map['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
     record=dict(schema='mti-edpm-independent-exploratory/1',selection=selection,controls=selection['selected']['controls'],entropy=config()['entropy'],phase=6,laws=config()['comparison_laws'],n=config()['comparison_n'],R=16,sources=source_map,protocol_sha256=sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md'),confirmation=False,original_development_R=0,original_confirmation_R=0)
     write_json(out/'comparison-lock.json',record);return record
+
+
+def ready():
+    for name,prefix in [('functional-plan.json','targets'),('functional-plan-extended.json','targets'),('closed-plan.json','closed-decisions')]:
+        p=OUT/name
+        if name=='functional-plan-extended.json' and not p.exists():continue
+        if not p.exists():raise RuntimeError('qualification still incomplete: '+name)
+        plan=json.loads(p.read_text())
+        for job in plan['jobs']:
+            if not (OUT/prefix/job['key']/'summary.json').exists():raise RuntimeError('qualification output missing: '+job['key'])
+
+
+def forecast(record):
+    existing=OUT/'scientific/resource-forecast.json'
+    if existing.exists():return json.loads(existing.read_text())
+    controls=record['controls'];fit=[];extract=[]
+    for fixture in config()['fixtures']:
+        g=f'qualification-{fixture}-{controls["prior"]}-{controls["sampler"]}-K{controls["K"]}';r=latest('qualification')[g];cpu=0.
+        for key in r['job']['chain_keys']:
+            cpu+=json.loads((OUT/'jobs'/(key+'.result.json')).read_text())['CPU_seconds'];p=OUT/'jobs'/(key+'-extend16000.result.json')
+            if p.exists():cpu+=json.loads(p.read_text())['CPU_seconds']
+        fit.append(cpu*(2000+controls['retained'])/(2000+r['job']['draws']))
+        files=list((OUT/'jobs').glob('targets-'+g+'-c*-B'+str(r['job']['draws'])+'.result.json'));extract.append(sum(json.loads(p.read_text())['CPU_seconds'] for p in files)*controls['retained']/r['job']['draws'])
+    expected=2*max(fit)+max(extract)+150
+    # Add50% headroom for unseen shapes/diagnostics; a per-case extraction
+    # resource gate records functional unavailability rather than running forever.
+    projected=1.5*expected*192;used=sum(float(r['CPU_seconds']) for r in __import__('research.bayesian_population.extended_dpm.controller',fromlist=['records']).records())
+    allocation=max(112*3600,projected)
+    rec=dict(case_measured_upper_forecast=expected,headroom=1.5,planned_cases=192,projected_CPU_seconds=projected,comparison_allocation_seconds=allocation,reallocated_from_unused_diagnosis_qualification=allocation>112*3600,global_used_before=used,global_cap=config()['cpu_cap_seconds'],whole_panel_affordable=used+projected+7200<=config()['cpu_cap_seconds'],n500_tier_affordable=used+projected/2+7200<=config()['cpu_cap_seconds'],functional_case_cap_seconds=1800,case_job_reservation_seconds=7200)
+    write_json(OUT/'scientific/resource-forecast.json',rec);return rec
+
+
+def run():
+    ready()
+    if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise RuntimeError('commit validated scientific source before registering observations')
+    record=lock()
+    if record is None:return
+    resource_plan=forecast(record)
+    if not resource_plan['n500_tier_affordable']:
+        write_json(OUT/'scientific/RESOURCE_NOT_RUN.json',dict(reason='even complete16/law n500 tier exceeds remaining total256h',forecast=resource_plan));return
+    from ..populations import generate
+    from ..comp_validation.portable import encode
+    from .comparison_fit import sources as fitting_sources
+    out=OUT/'scientific';rows=[];registrations=[];spent_start=resource_plan['global_used_before'];stopped=False
+    for ni,n in enumerate(record['n']):
+        if stopped:break
+        if n==100 and not resource_plan['whole_panel_affordable']:break
+        for li,law in enumerate(record['laws']):
+            scored_file=out/f'cell-{ni}-{li}-scored.json'
+            if scored_file.exists():
+                rows+=json.loads(scored_file.read_text());registrations+=json.loads((out/f'cell-{ni}-{li}-registered.json').read_text());continue
+            used=sum(r['CPU_seconds'] for r in __import__('research.bayesian_population.extended_dpm.controller',fromlist=['records']).records())
+            if used-spent_start+16*7200>resource_plan['comparison_allocation_seconds'] or used+16*7200+7200>config()['cpu_cap_seconds']:
+                write_json(out/'RESOURCE_STOP.json',dict(before_n=n,before_law=law,completed_datasets=len(registrations),reason='next whole16-case cell reservation exceeds authorized allocation'));stopped=True;break
+            actual=fitting_sources();actual.update({name:sha(Path(__file__).with_name(name)) for name in ['comparison.py','comparison_truth.py']});actual['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
+            if actual!=record['sources'] or sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md')!=record['protocol_sha256']:raise RuntimeError('scientific sources/protocol changed after lock')
+            jobs=[];cell=[]
+            for index in range(16):
+                ordinal=ni*96+li*16+index;case=hashlib.sha256(canonical([record['entropy'],6,ordinal])).hexdigest()[:20];d=out/'cases'/case;d.mkdir(parents=True,exist_ok=True)
+                x,metadata=generate(law,n,index,record['entropy'],phase=6);input_file=d/'data.npy'
+                if input_file.exists():
+                    if not np.array_equal(np.load(input_file),x):raise RuntimeError('changed scientific observation')
+                else:np.save(input_file,x,allow_pickle=False)
+                seeds={name:seed_for('comparison',1000,ordinal,i) for i,name in enumerate(['dpm_search','dpm_check','iid_search','iid_check','iid_functional','frozen'])}
+                domain='real' if law=='normal' else 'positive';j=dict(kind='targets',target_stage='scientific',key='scientific-'+case,data_file=str(input_file),domain=domain,controls=record['controls'],seeds=seeds,destination=str(d/'prediction'),cpu_reserve=7200)
+                jobs.append(j);cell.append(dict(case=case,law=law,n=n,index=index,metadata=metadata,domain=domain,seeds=seeds,data_sha256=hashlib.sha256(x.tobytes()).hexdigest()))
+            write_json(out/f'cell-{ni}-{li}-registered.json',cell)
+            print(batch(jobs,16))
+            # Every prediction, including frozen/generic references, is sealed
+            # BEFORE its scoring metadata are read by the scoring functions.
+            references={}
+            cellrows=[]
+            for item in cell:
+                d=out/'cases'/item['case'];x=np.load(d/'data.npy');verify(d/'prediction');references[item['case']]=frozen_predict(x,item['domain'],item['seeds'],d)
+            for item in cell:
+                d=out/'cases'/item['case'];verify(d/'prediction');prediction=json.loads((d/'prediction/prediction.json').read_text());scored=score_prediction(prediction,item['law'],item['metadata'])+frozen_rows(references[item['case']],item['law'],item['metadata'])
+                for row in scored:row.update(case=item['case'],law=item['law'],n=item['n'],index=item['index'],latent_count=item['metadata']['latent_count'],prediction_manifest_sha256=sha(d/'prediction/manifest.json'))
+                write_json(d/'scores.json',encode(scored));rows+=scored;cellrows+=scored;registrations.append(item)
+            write_json(scored_file,encode(cellrows));print(dict(completed_cell=(law,n),datasets=len(registrations)),flush=True)
+    write_json(out/'rows.json',encode(rows));write_json(out/'completed-registration.json',registrations);write_json(out/'summary.json',dict(datasets=len(registrations),confirmation=False,original_development_R=0,original_confirmation_R=0,scope='independent exploratory panel; no calibration/superiority claim'))
+
+
+if __name__=='__main__':
+    import sys,fcntl
+    lockfile=(OUT/'controller.lock').open('a');fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    if sys.argv[1]=='choose':print(json.dumps(choose(),indent=2))
+    elif sys.argv[1]=='run':run()
+    else:raise ValueError('unknown action')
 
