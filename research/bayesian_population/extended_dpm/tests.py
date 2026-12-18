@@ -24,6 +24,44 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_random_global_slice_independent_gaussian_variance_oracle(self):
+        x=np.array([-.4,.1,.3,.8]);p=prior('original','real');n=len(x)
+        def density(v):
+            cov=v*np.eye(n)+(v/p.mean_precision+p.global_sd**2)*np.ones((n,n))
+            sign,det=np.linalg.slogdet(cov);diff=x-p.center
+            return np.exp(-n/2*np.log(2*np.pi)-det/2-diff@np.linalg.solve(cov,diff)/2)*invgamma.pdf(v,p.variance_shape,scale=p.variance_scale)
+        def conditional(v):
+            precision=1/p.global_sd**2+p.mean_precision*n/(p.mean_precision+n)/v
+            mean=(p.center/p.global_sd**2+p.mean_precision*x.sum()/(p.mean_precision+n)/v)/precision
+            return mean,1/precision
+        Z=quad(density,p.variance_min,p.variance_max,epsabs=1e-12)[0]
+        mean=quad(lambda v:density(v)*conditional(v)[0],p.variance_min,p.variance_max,epsabs=1e-12)[0]/Z
+        second=quad(lambda v:density(v)*(conditional(v)[0]**2+conditional(v)[1]),p.variance_min,p.variance_max,epsabs=1e-12)[0]/Z
+        s=Collapsed(x,'real',p,173291,0);s.labels[:]=0;s._stats();draws=[]
+        for i in range(4000):
+            s.slice_global()
+            if i>=500:draws.append(s.g)
+        self.assertLess(abs(np.mean(draws)-mean),.06);self.assertLess(abs(np.mean(np.square(draws))-second),.1)
+
+    def test_reconstructed_population_posterior_moment_oracle(self):
+        p=prior('fixed','real');x=np.array([-2.,-1.,0.,2.]);s=Collapsed(x,'real',p,13,0);s.labels=np.array([0,0,0,1]);s._stats()
+        def EV(a,b):
+            z=invgamma.cdf(p.variance_max,a,scale=b)-invgamma.cdf(p.variance_min,a,scale=b)
+            return quad(lambda v:v*invgamma.pdf(v,a,scale=b),p.variance_min,p.variance_max,epsabs=1e-12)[0]/z
+        ids=np.flatnonzero(s.n);n=s.n[ids];means=s.s[ids]/n;k=p.mean_precision+n;m=s.s[ids]/k
+        a=p.variance_shape+n/2;b=p.variance_scale+(s.t[ids]-s.s[ids]*means)/2+p.mean_precision*n*means**2/(2*k)
+        ev=np.array([EV(aa,bb) for aa,bb in zip(a,b)]);ev0=EV(p.variance_shape,p.variance_scale);A=len(x)+p.alpha
+        expected=float(n@m/A);hm2=(p.alpha*ev0/p.mean_precision+np.dot(n,m*m+ev/k))/A
+        theta_var=np.dot(n*n,ev/k)/A**2;variance=(hm2-expected**2)/(A+1)+A/(A+1)*theta_var
+        second=(p.alpha*(1+1/p.mean_precision)*ev0+np.dot(n,m*m+(1+1/k)*ev))/A
+        values=[]
+        for i in range(2048):
+            d,_=s.population(38117,i);values.append([d.mu,d.mu*d.mu+d.sigma*d.sigma])
+        v=np.asarray(values)
+        self.assertLess(abs(v[:,0].mean()-expected),6*np.sqrt(variance/len(v)))
+        self.assertLess(abs(v[:,0].var(ddof=1)-variance),.2*variance)
+        self.assertLess(abs(v[:,1].mean()-second),6*v[:,1].std(ddof=1)/np.sqrt(len(v)))
+
     def test_diagnostic_units_and_true_constants(self):
         import pandas as pd
         from .worker import OUT

@@ -72,8 +72,10 @@ multicore throughput is measured separately before production.
 Four archived observations: normal/heavy x n100/500. Separate versioned new
 streams; four deliberately different initial allocation structures (one cluster,
 ordered4, ordered8, random8); random globals start at prior center plus
-[-2,-.5,.5,2] prior SD. Blocked baseline retains its existing initialization,
-clearly labeled. Warmup2000; retained checkpoints1000,2000,4000,8000. All
+[-2,-.5,.5,2] prior SD. The blocked reference draws initial component parameters
+from the original proper prior around these overdispersed global starts; its
+first allocation update uses those parameters. Warmup2000; retained
+checkpoints1000,2000,4000,8000. All
 failing cohorts extend through8000 unless numerical/resource failure; no selective
 restarts. Same states/prefixes persist; no discarded bad chains. Longer16000 only
 when maxRhat<=1.03 and minESS>=200 at8000, within remaining64h diagnosis budget.
