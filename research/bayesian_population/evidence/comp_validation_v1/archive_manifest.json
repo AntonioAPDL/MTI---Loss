@@ -1,0 +1,10 @@
+{
+  "all_members_readback_verified": true,
+  "bytes": 126317420,
+  "compiled_binaries_included": false,
+  "filename": "mti-bp-validation-cv1-20261217.tar.gz",
+  "original_input_archive_sha256": "8214007b3a4465de0a2a2bce3daf80910de557643513a67f4f98dc6b501f7f8f",
+  "payload_files": 1713,
+  "sha256": "5ad562fb0c7bd854a8e5be1eb107b65c20f088fe1dde69e6ec367d73e0efefb0",
+  "tar_root": "mti-bp-validation"
+}

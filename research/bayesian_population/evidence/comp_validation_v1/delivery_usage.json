@@ -1,0 +1,19 @@
+{
+  "charged_CPU_seconds": 2196.739751,
+  "charged_CPU_hours": 0.6102054863888889,
+  "cap_CPU_hours": 16,
+  "maximum_sampled_process_tree_MiB": 330.875,
+  "scratch_bytes": 174045162,
+  "usage_stages": 51,
+  "packaging_stage": {
+    "cpu_seconds": 16.172971999999998,
+    "exit_code": 0,
+    "peak_child_KiB": 246164,
+    "sampled_peak_process_tree_KiB": 246164,
+    "stage": "archive",
+    "wall_seconds": 17.653360590338707
+  },
+  "initial_direct_test_charge": "conservative60 CPU seconds;not exact metering",
+  "ledger_sha256": "4342f403facf8a2cc05e744fab874bffa05a2e56fe91696f0322c2b3c4501a30",
+  "archive_ledger_cutoff": "before packaging invocation;this receipt includes packaging"
+}

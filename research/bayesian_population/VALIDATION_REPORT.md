@@ -287,3 +287,12 @@ as timing a later build. Original operational cost projections retain the direct
 q routine: the saved DPM 64-draw wall extrapolation is about 88.3 seconds for
 two 4,000-draw menus versus about 7.0 for the optional cache; neither is an actual
 qualified 4,000-draw operational run or a measured CPU cost.
+
+Final integration verification: commit `3a3c08d59e345e2c61ac9e47e8f46ca3cb11bf78` passes the 21 new
+computational tests, 21 original regression tests and 14 population oracles in a
+clean main worktree. `evidence/comp_validation_v1/release_gate.json` records
+the PASS engineering release gate; scientific readiness remains false.
+The delivered raw archive contains 1713 readback-verified payload files,
+126317420 compressed bytes, SHA256 `5ad562fb0c7bd854a8e5be1eb107b65c20f088fe1dde69e6ec367d73e0efefb0`.
+The final published containing-commit SHA is verified in the delivery receipt
+and final response. No code or numerical controls change after this test.
