@@ -178,6 +178,8 @@ def refine_check(x,domain,p,controls,seed,dest,I):
 def dpm_predict(x,domain,controls,seeds,dest):
     p=prior(controls['prior'],domain);dest.mkdir(exist_ok=True);start=time.process_time();parts,gate=bank(x,domain,controls,int(seeds['dpm_search']),dest/'search')
     result=dict(model='DPM',available=True,interval_applicable=bool(controls['decision_qualified']),posterior_approved=False,fallback=bool(controls['decision_qualified']),interval=x[[0,-1]].tolist() if controls['decision_qualified'] else None,status='unqualified_search_posterior',search_gate=gate,functional=dict(available=False,qualified=False,reason='population gate failed'),scope='decision research' if controls['decision_qualified'] else 'functional research only')
+    means={r['variable']:r['mean'] for r in gate['rank']['variables']};q=np.quantile(x,[.1,.5,.9]);empirical=np.searchsorted(x,q,side='right')/len(x);posterior=np.array([means[k] for k in ['CDF_q10','CDF_q50','CDF_q90']])
+    result['adequacy']=dict(posterior_predictive_CDF=posterior.tolist(),empirical_CDF=empirical.tolist(),maximum_CDF_discrepancy=float(max(abs(posterior-empirical))),scope='descriptive in-sample three-quantile check; not a model adequacy test; inspect population qualification separately')
     if gate['passed']:
         try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional',lambda c,i:replay_pair(x,domain,p,controls,int(seeds['dpm_search']),dest/'search'/f'chain{c}',c,i),x)
         except (ArithmeticError,ValueError) as exc:f=dict(available=False,qualified=False,error=repr(exc),scope='functional numerical failure; decision target evaluated separately')
@@ -231,8 +233,9 @@ def iid_predict(x,domain,seeds,dest):
         for draw in draws:
             eta,free=IntegerSweep(draw).path([.1,float('inf')]);rows.append([eta['L'],eta['U'],eta['width'],eta['displacement']/draw.sigma,eta['price'],free['L'],free['U'],free['width'],free['displacement']/draw.sigma])
         values=np.asarray(rows);np.savez_compressed(d/'functional.npz',values=values)
+        q=np.quantile(x,[.1,.5,.9]);posterior=np.mean([draw.cdf(q) for draw in draws],axis=0);empirical=np.searchsorted(x,q,side='right')/len(x);adequacy=dict(posterior_predictive_CDF=posterior.tolist(),empirical_CDF=empirical.tolist(),maximum_CDF_discrepancy=float(max(abs(posterior-empirical))),scope='descriptive in-sample three-quantile check, not a model adequacy test')
         f=dict(available=True,qualified=False,scope='descriptive; previously unqualified full BB/DP optimizer UQ is not promoted',quantiles=np.quantile(values,[.025,.5,.975],axis=0).tolist(),mean=values.mean(axis=0).tolist(),fields=['L','U','width','tilt','price','free_L','free_U','free_width','free_tilt'],endpoint_resolution=endpoint_resolution(values,x))
-        result.append(dict(model=model,available=True,interval=decision['interval'],posterior_approved=decision['posterior_approved'],fallback=decision['fallback'],status=decision['status'],functional=f,CPU_seconds=time.process_time()-start))
+        result.append(dict(model=model,available=True,interval=decision['interval'],posterior_approved=decision['posterior_approved'],fallback=decision['fallback'],status=decision['status'],functional=f,adequacy=adequacy,CPU_seconds=time.process_time()-start))
     return result
 
 
