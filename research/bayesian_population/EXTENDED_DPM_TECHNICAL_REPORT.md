@@ -332,3 +332,69 @@ All sampler, fitter, scorer, protocol and configuration hashes remain frozen.
 
 The final comparison findings, answers to the ten scientific questions, resource
 receipt and release lineage are completed alongside the sealed panel evidence.
+
+### Answers to the registered scientific questions
+
+1. **Can the posterior be estimated reliably?** The fixed-global infinite DPM
+   passed the registered population/state and independent fixed-action checks on
+   all four engineering fixtures with both collapsed Gibbs and split/merge.
+   This is target-specific evidence on four archived datasets, not a theorem for
+   every distribution, scale or future sample. Complete optimizer-functional
+   inference remains unqualified. Numerical initialization failures in independent
+   observations also limit transport beyond the fixtures.
+2. **Which approach is most efficient?** Among configurations eligible on all
+   four fixtures, split/merge gave median minimum population ESS/fit CPU second
+   19.1730, compared with 8.65384 for plain collapsed Gibbs. This supports the
+   registered selection within this menu and cost definition. It does not rank
+   every possible DPM algorithm, approximate blocked target, BB or direct DP.
+3. **What was resolved?** Collapsing the partition and using a fixed-global
+   restricted base improved the tested population mixing; independent banks
+   confirm that this is more than a favorable initial diagnostic. Exact unit
+   conversion corrected a demonstrated absolute-epsilon diagnostic artifact.
+   Restricted marginal normalizers, singleton SSE handling, reconstruction
+   bounds and diagnostic inversion were checked independently. All original
+   failures remain; none of these checks grants universal convergence.
+4. **What remains difficult?** Mixture-state exploration and prior-induced tail
+   behavior remain possible difficulties. There are also demonstrated failures
+   at a different level: floating-point restricted-Gamma mass underflow,
+   flat-objective endpoint sensitivity, active-boundary tilt traces dominated
+   by solver residuals, and unresolved near-zero price precision. Passing density
+   or population diagnostics does not settle these functional questions or
+   establish that the model represents an unobserved remote tail.
+5. **Are endpoints inferred better?** Continuous kernels alter stored endpoint
+   geometry, but fewer observation-anchored posterior endpoints do not establish
+   lower truth error, stable argmins or calibrated uncertainty. Functional errors
+   must retain their availability denominators and unqualified status. The final
+   decision still comes from the common observed-data endpoint menu, and no
+   observation-perturbation stability experiment was authorized or run here.
+6. **Are Bayesian decisions improved?** The engineering checks establish that
+   some fixed-action probabilities can be assessed with the declared approximate
+   dependence-aware precision. That permits an honest exploratory policy
+   comparison; it does not itself establish a better decision. Every case,
+   failed fit and Range backup must remain in that comparison.
+7. **Are widths smaller at comparable reliability?** No matched-reliability
+   advantage can be established from 16 observations per cell. Even 16/16 has
+   a pointwise exact 95% lower limit near .794. Shorter widths with observed
+   failures cannot be described as gains at a demonstrated common .95 floor.
+8. **What about small samples and difficult tails?** Normal n=100 already gives
+   DPM joint success 14/16, versus 16/16 for BB and direct DP. Those DPM failures
+   remain despite narrower average widths. The Below n=500 short-body results
+   all involve samples with at least three remote-component observations;
+   they do not test complete absence of that component. The complete per-cell
+   and rare-observation results below determine the scope of any tail claim.
+9. **Is the added complexity justified?** This stage demonstrates a worthwhile
+   research capability, not a general deployment recommendation. It requires
+   explicit priors, allocation machinery, numerical reconstruction, several
+   independent banks and target-specific checks. Any application-level gain
+   must survive reliability assessment and sensitivity analysis and justify
+   its measured full cost. Smoother plots and successful optimization alone
+   cannot justify that complexity.
+10. **When should DPM, DP or BB be preferred?** Retain BB and proper direct DP
+    as simpler, explicit references. Their unresolved full-functional UQ and
+    their own empirical-support/base-measure tail restrictions must remain
+    visible. Consider DPM only when a continuous population model and an
+    externally defensible prior are appropriate, the application targets pass
+    independent numerical/MCMC checks, and the cost is acceptable. An
+    application-specific proper DP base also requires justification. No method
+    is promoted as a new default, and no frequentist theorem is transferred
+    between these model-based policies and the frozen comparators.
