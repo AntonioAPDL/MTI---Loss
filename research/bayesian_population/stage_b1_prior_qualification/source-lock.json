@@ -1,0 +1,14 @@
+{
+  "baseline": "48edff70b50637a82ff73f46a68a5a8d531d950f",
+  "brief_sha256": "a5499997f7930da8144b96feb4f049683be30c67ac8ec74158cbc700b3435c62",
+  "config_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+  "imports": {
+    "research/bayesian_population/distributions.py": "223e4907f67c175a7e6ba0e4a9b9ec12620277bdcf6766b7be54c519a1e02770",
+    "research/bayesian_population/dpm_target_qualification/model.py": "398b4695b3b1bece1f02d9f4dbe3bea93b1c7f68f979b2f982f60a96636f3fb2",
+    "research/bayesian_population/dpm_target_qualification/moments.py": "87ec498a0f08bd308c33f4c7555f47b532028fee4b04b1ec0098f028c65a8eae",
+    "research/bayesian_population/engines.py": "337e399890c9ae82246c62299a81ce4ab79259477949a57812ee327084afd9a3",
+    "research/bayesian_population/extended_dpm/core.py": "beea207801d95d93878409b0bcd0721f487d4cd0de596757b8dc1a0ce88b85e4",
+    "research/bayesian_population/minimax_followup/gamma.py": "04d236db325201ec46679081696774ac59eb18b186cd0d8b10762a04c9e22ca8"
+  },
+  "protocol_sha256": "33fef09972a8394acd2a46744fa6b35c725a3aae82b50b0c1f9909fc7e260b57"
+}

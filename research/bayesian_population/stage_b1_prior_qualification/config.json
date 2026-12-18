@@ -1,0 +1,178 @@
+{
+  "K_checks": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "MC": {
+    "confidence_family": 0.95,
+    "event_half_width_target": 0.025,
+    "mean_intervals": "Chebyshev using analytic second moment bound for Ph1/Ph2/Ph4, not empirical CLT qualification",
+    "multiple_comparisons": "Bonferroni across all summary targets per bank/domain/prior, no optional stopping; residual bad-event allowance explicitly added",
+    "quantile_relative_width_target": 0.15
+  },
+  "application_bounds": null,
+  "banks": [
+    0,
+    1
+  ],
+  "baseline": "48edff70b50637a82ff73f46a68a5a8d531d950f",
+  "candidate": "analytical-A",
+  "checkpoint_error_allocation": "delta_j=1e-4*2^(-j-1)/(1-2^-6), split equally across 3 moment orders. Union over 6 checks only, NOT over all populations.",
+  "conditional_grid": {
+    "g": [
+      -1,
+      0,
+      1
+    ],
+    "n": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "scatter_variances": [
+      0,
+      1
+    ],
+    "separation": [
+      -8,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      8
+    ]
+  },
+  "coordinates": {
+    "anchor": 1,
+    "offset": 0
+  },
+  "deterministic_atol": 1e-10,
+  "deterministic_rtol": 1e-08,
+  "domains": [
+    "real",
+    "positive"
+  ],
+  "final_N_policy": "512 per bank fixed; no sequential sample-size selection, no automatic expansion. If resource pilot projects >14400 CPU seconds, prospectively register smaller fixed N/subset before main outputs.",
+  "forbidden": [
+    "posterior",
+    "fit",
+    "mcmc",
+    "sbc",
+    "mechanism-fit",
+    "pilot-study",
+    "confirmation",
+    "prior-tuning",
+    "stage16",
+    "paper-edit"
+  ],
+  "functional_endpoints": "REPRESENTATIVE_ONLY unless isolation/growth independently proved; contact and exact zero-price AMBIGUOUS",
+  "functional_grids": [
+    65,
+    129,
+    257,
+    513
+  ],
+  "functional_numeric_status": "REFINED_APPROXIMATION only with point floating kernels; formal VERIFIED_ENCLOSURE refused without certified numerical inputs",
+  "functional_price_near_zero_tolerance_sigma": 0.0001,
+  "functional_subset_per_bank": 64,
+  "functional_subset_rule": "64 IDs with smallest SHA256(version|domain|prior|bank|replicate|functional) among IDs 0..511, locked before outputs",
+  "functional_value_tolerance_sigma": 0.001,
+  "master_seed": "MTI-B1-20261218-independent-v1",
+  "mixture_decomposition": {
+    "e": [
+      0.001,
+      0.01,
+      0.05
+    ],
+    "separation": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "within_variance": 1
+  },
+  "no_rare_sample_n": [
+    100,
+    500
+  ],
+  "optional_prior_samples": false,
+  "outer_quantiles": [
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    0.95
+  ],
+  "pilot": {
+    "N_per_domain": 16,
+    "domain": [
+      "real",
+      "positive"
+    ],
+    "not_pooled": true,
+    "prior": "analytical-A",
+    "separate_seed_bank": "engineering-pilot"
+  },
+  "populations_per_bank": 512,
+  "positive_tail_log_cutoffs": [
+    -2,
+    2,
+    4,
+    6
+  ],
+  "primary": {
+    "c": 0.9,
+    "eta": 0.1
+  },
+  "priors": [
+    "analytical-A",
+    "original",
+    "fixed"
+  ],
+  "quantile_CDF_atol": 2e-12,
+  "quantiles": [
+    0.01,
+    0.05,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "real_tail_cutoffs": [
+    2,
+    4,
+    8
+  ],
+  "relative_scale": "max(1, normalized-prefix corresponding absolute/raw moment)",
+  "residual_first_relative": 1e-06,
+  "residual_fourth_relative": 1e-05,
+  "residual_mass_tolerance": 1e-10,
+  "residual_orders": [
+    1,
+    2,
+    4
+  ],
+  "residual_risk_per_population": 0.0001,
+  "residual_second_relative": 1e-06,
+  "resources": {
+    "CPU_seconds_cap": 28800,
+    "allocation": "PENDING explicit host/owner confirmation; no prior banks/pilot before allocation receipt",
+    "bank_CPU_seconds_cap": 14400,
+    "numeric_threads": 1,
+    "private_disk_cap_bytes": 1073741824,
+    "report_reserve_fraction": 0.1,
+    "workers": 1
+  },
+  "route": "G: generic characterization only",
+  "supplementary_functionals": false,
+  "version": "MTI-B1-prior-v1"
+}
