@@ -19,6 +19,8 @@ def run():
         raise RuntimeError('required software gate failed or its fitter sources changed')
     if not protection['passed']:
         raise RuntimeError('protection/artifact verification has not passed')
+    if not json.loads((OUT / 'fixed-truth-quadrature-audit.json').read_text())['passed']:
+        raise RuntimeError('independent fixed-law scoring audit failed')
     dest = ROOT / 'research/bayesian_population/evidence/extended_dpm_v1'
     if dest.exists():
         raise RuntimeError('compact evidence already exists; inspect rather than overwrite')
@@ -31,6 +33,8 @@ def run():
         'historical_archive_check.json', 'attempt1-accounting.json',
         'attempt2-prefix-parity.json', 'engineering-transition-count-audit.json',
         'fixed-population-numerical-audit.json', 'functional-boundary-audit.json',
+        'fixed-truth-quadrature-audit.json',
+        'fixed-truth-quadrature-audit.log', 'fixed-truth-quadrature-audit-rechecked.log',
         'allocation-failure-audit.json', 'confirmation-feasibility.json',
         'planning-paired-variances.csv', 'release-checks.json',
         'final-complete-tests.log', 'guarded-build/summary.json',

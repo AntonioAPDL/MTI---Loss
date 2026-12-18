@@ -135,6 +135,15 @@ accuracy near flat minima. There are also preserved original-normal numerical
 inversion failures. These findings do not retrospectively invalidate tested
 width bounds or establish that every normal endpoint is inaccurate.
 
+Independent density quadrature also checks the six registered scoring laws at
+15 fixed endpoints each, including both sides of the Below remote-tail boundary.
+Population first/second moments and the stated optimal-window content and signed
+displacement agree with the scoring formulas. This audit uses no observations,
+fits or new stochastic experiments. It verifies scoring identities and oracle
+feasibility; the global optimizer arguments are separate. The first standalone
+invocation omitted MTI_BP_WORK and correctly refused an unbuilt default cache;
+the failed log and conservative charge remain alongside the successful recheck.
+
 Closed-interval decision inference is distinct. Fourteen eligible fixture/
 sampler/prior cohorts passed their separate dependence-aware probability check
 and approved a candidate. Both fixed-prior infinite samplers passed all four
