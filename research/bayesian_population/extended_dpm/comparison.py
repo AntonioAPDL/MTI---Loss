@@ -137,6 +137,7 @@ def forecast(record):
 
 
 def run():
+    start_wall=time.monotonic()
     ready()
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise RuntimeError('commit validated scientific source before registering observations')
     record=lock()
@@ -171,7 +172,7 @@ def run():
                 domain='real' if law=='normal' else 'positive';j=dict(kind='targets',target_stage='scientific',key='scientific-'+case,data_file=str(input_file),domain=domain,controls=record['controls'],seeds=seeds,destination=str(d/'prediction'),cpu_reserve=7200)
                 jobs.append(j);cell.append(dict(case=case,law=law,n=n,index=index,metadata=metadata,domain=domain,seeds=seeds,data_sha256=hashlib.sha256(x.tobytes()).hexdigest()))
             write_json(out/f'cell-{ni}-{li}-registered.json',cell)
-            print(batch(jobs,16))
+            receipt=batch(jobs,16);print(receipt);write_json(out/f'cell-{ni}-{li}-resources.json',receipt)
             # Every prediction, including frozen/generic references, is sealed
             # BEFORE its scoring metadata are read by the scoring functions.
             references={}
@@ -183,7 +184,7 @@ def run():
                 for row in scored:row.update(case=item['case'],law=item['law'],n=item['n'],index=item['index'],latent_count=item['metadata']['latent_count'],prediction_manifest_sha256=sha(d/'prediction/manifest.json'))
                 write_json(d/'scores.json',encode(scored));rows+=scored;cellrows+=scored;registrations.append(item)
             write_json(scored_file,encode(cellrows));print(dict(completed_cell=(law,n),datasets=len(registrations)),flush=True)
-    write_json(out/'rows.json',encode(rows));write_json(out/'completed-registration.json',registrations);write_json(out/'summary.json',dict(datasets=len(registrations),confirmation=False,original_development_R=0,original_confirmation_R=0,scope='independent exploratory panel; no calibration/superiority claim'))
+    write_json(out/'rows.json',encode(rows));write_json(out/'completed-registration.json',registrations);write_json(out/'summary.json',dict(datasets=len(registrations),wall_seconds=time.monotonic()-start_wall,confirmation=False,original_development_R=0,original_confirmation_R=0,scope='independent exploratory panel; no calibration/superiority claim'))
 
 
 if __name__=='__main__':
