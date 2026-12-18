@@ -24,6 +24,18 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_scientific_coupled_replay(self):
+        from . import comparison_fit as cf
+        from .worker import OUT,unpack
+        from .fast import build
+        build();x=np.array([.2,.5,1.,2.]);p=prior('fixed','real');controls=dict(sampler='collapsed',K=20)
+        with tempfile.TemporaryDirectory(dir=str(OUT)) as tmp:
+            dest=Path(tmp);z,metadata=cf.chain(x,'real',p,'collapsed',20,4,2000,715,991,0,dest)
+            for i in [0,3]:
+                coarse,fine=cf.replay_pair(x,'real',p,controls,715,dest,0,i);saved=unpack(z,i,'real',p,metadata[i]['population'])
+                np.testing.assert_array_equal(coarse.weights,saved.weights);np.testing.assert_array_equal(coarse.loc,saved.loc);np.testing.assert_array_equal(coarse.variance,saved.variance)
+                self.assertLessEqual(fine.metadata['residual_mass'],coarse.metadata['residual_mass'])
+
     def test_exploratory_exact_interval_zero_successes(self):
         from .comparison_report import binary_interval
         lo,hi=binary_interval(0,16)
