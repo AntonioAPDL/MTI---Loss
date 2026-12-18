@@ -87,7 +87,7 @@ def prior_spec(domain,variant='primary',config=None):
     return spec['alpha'],Base(domain,spec['log_sd' if domain=='positive' else 'real_sd'])
 
 
-def group_draw(data,alpha,base,seed,index,*,error=1e-8,risk=1e-8,mass_limit=1e-12,cap=2048,model='DP'):
+def group_draw(data,alpha,base,seed,index,*,error=1e-8,risk=1e-8,mass_limit=1e-12,cap=2048,model='DP',stable_sticks=None):
     """Data may be empty for a pure prior restriction. BB requires nonempty data.
 
     All atom/stick streams are independent of top mass and observed W; extra
@@ -98,36 +98,63 @@ def group_draw(data,alpha,base,seed,index,*,error=1e-8,risk=1e-8,mass_limit=1e-1
     gW=generator(seed,index,0);W=gW.exponential(size=n);W=W/W.sum() if n else W
     if alpha==0:return WeightedDraw(x,W,dict(model='BB',seed=int(seed),draw=index,approximation='none'))
     if base is None:raise ValueError('proper base required with positive alpha')
+    if base.domain=='positive' and np.any(x<=0):raise ValueError('observations outside positive support')
     v0=float(generator(seed,index,1).beta(alpha,n)) if n else 1.
     if v0==0:raise ArithmeticError('positive base coefficient underflow; unresolved')
     e1,e2=base.eabs(),base.moment(2)
     # A single pre-generated cap maintains prefix coupling. Stopping inspects
     # only residual mass, not future sticks or atom values.
-    sticks=generator(seed,index,2).beta(1,alpha,size=cap)
+    stable_sticks=alpha<.5 if stable_sticks is None else stable_sticks
+    if stable_sticks:
+        u=generator(seed,index,2).random(cap)
+        if np.any(u==0):raise ArithmeticError('unrepresentable log stick uniform endpoint')
+        logtails=np.log(u)/alpha
+        sticks=-np.expm1(logtails)
+    else:sticks=generator(seed,index,2).beta(1,alpha,size=cap)
     atoms=base.sample(generator(seed,index,3),cap)
-    r=v0;weights=[];j=0
+    r=v0;weights=[];j=0;logr=math.log(v0)
     while r>mass_limit or 2*r*e1/risk>error or 2*r*e2/risk>error:
         if j==cap:raise ArithmeticError('residual cap unresolved')
         v=float(sticks[j]);w=r*v
-        if not 0<v<1 or w<=0:raise ArithmeticError('stick/weight underflow or rounded endpoint')
-        weights.append(w);r*=1-v;j+=1
-    d=WeightedDraw(np.r_[x,atoms[:j]],np.r_[(1-v0)*W,weights],dict(model=model,draw=index,seed=int(seed),residual_mass=r,first_moment_bound=2*r*e1/risk,second_moment_bound=2*r*e2/risk,moment_risk=risk,kept_mass=1-r,base_coefficient=v0,extra_atoms=j,base_eabs=e1,base_e2=e2,concentration=alpha,approximation='normalized retained atoms; infinite residual separate',coupling='observed W stream0 same as BB; sticks2/atoms3 independent'))
+        if not 0<v<=1 or w<=0 or (v==1 and not stable_sticks):raise ArithmeticError('stick/weight underflow or rounded endpoint')
+        weights.append(w)
+        if stable_sticks:
+            logr+=float(logtails[j])
+            # Preserve a positive upper bound when the actual residual cannot
+            # be represented. Its log records the smaller mass; never exact 0.
+            r=float(np.nextafter(math.exp(logr),math.inf))
+        else:r*=1-v;logr=math.log(r) if r else -math.inf
+        j+=1
+    d=WeightedDraw(np.r_[x,atoms[:j]],np.r_[(1-v0)*W,weights],dict(model=model,draw=index,seed=int(seed),residual_mass=r,first_moment_bound=2*r*e1/risk,second_moment_bound=2*r*e2/risk,moment_risk=risk,kept_mass=1-r,base_coefficient=v0,extra_atoms=j,log_residual_mass=logr,stick_method='log-complement' if stable_sticks else 'historical v2 beta',base_eabs=e1,base_e2=e2,concentration=alpha,approximation='normalized retained atoms; infinite residual separate',coupling='observed W stream0 same as BB; sticks2/atoms3 independent'))
     return d
 
 
-def sample(data,draws=1000,seed=1,domain='real',variant='primary',fine=False,model='DP'):
+def sample(data,draws=1000,seed=1,domain='real',variant='primary',fine=False,model='DP',base=None,concentration=None):
     x=sample_input(data,domain)
     if not isinstance(draws,int) or draws<1 or model not in ('BB','DP'):raise ValueError('valid model/count required')
     from .resources import config
-    c=config();a,base=prior_spec(domain,variant,c);p=c['dp']
+    c=config();a,default_base=prior_spec(domain,variant,c);p=c['dp']
+    base=base or default_base;a=a if concentration is None else float(concentration)
+    if base.domain!=domain or a<=0 or not math.isfinite(a):raise ValueError('proper declared prior/domain required')
     return [group_draw(x,a if model=='DP' else 0,base,seed,j,error=p['absolute_moment_error']/(p['refinement_factor'] if fine else 1),risk=p['moment_risk_per_draw'],mass_limit=p['residual_mass'],cap=p['atom_cap']) for j in range(draws)]
 
 
 def content(data,L,U,c=.9,alpha=1,base=None):
     x=np.asarray(data,float);base=base or Base()
-    if L>U or math.isnan(L) or math.isnan(U) or not 0<c<1 or alpha<=0:raise ValueError('invalid content query')
-    h=base.region_mass(L,U)/base.mass();k=int(np.count_nonzero((x>=L)&(x<=U)));a=k+alpha*h;b=len(x)-k+alpha*(1-h)
+    if x.ndim!=1 or not np.isfinite(x).all() or L>U or math.isnan(L) or math.isnan(U) or not 0<c<1 or alpha<=0 or not math.isfinite(alpha):raise ValueError('invalid content query')
+    def mass(regions):
+        total=0.;possible=False
+        for lo,hi in regions:
+            for l,r in base.regions:
+                z,t=max(lo,l),min(hi,r)
+                if z<t and (base.domain=='real' or t>0):
+                    possible=True;total+=base.region_mass(z,t)
+        if possible and total==0:raise ArithmeticError('positive base tail underflow; unresolved')
+        return total
+    inside=mass([(L,U)]);outside=mass([(-math.inf,L),(U,math.inf)])
+    h=inside/(inside+outside);hout=outside/(inside+outside)
+    k=int(np.count_nonzero((x>=L)&(x<=U)));a=k+alpha*h;b=len(x)-k+alpha*hout
     if a==0:q=0.
     elif b==0:q=1.
     else:q=float(beta.sf(c,a,b))
-    return dict(a=a,b=b,probability=q,mean=a/(a+b),variance=a*b/((a+b)**2*(a+b+1)),base_mass=h)
+    return dict(a=a,b=b,probability=q,mean=a/(a+b),variance=a*b/((a+b)**2*(a+b+1)),base_mass=h,base_outside_mass=hout)

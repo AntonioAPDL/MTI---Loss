@@ -59,7 +59,7 @@ class Tests(unittest.TestCase):
 
     def test_randomized_thousands(self):
         g=np.random.default_rng(202612170301)
-        for i in range(1200):
+        for i in range(2400):
             n=int(g.integers(2,12));x=np.cumsum(g.choice([.125,.5,2,64],n));w=g.exponential(size=n)
             d=WeightedDraw(x,w);c=[.5,.9,.75][i%3];a,b=compare(d,c,[math.inf,.1,0,.5,.1])
             if i<50:
@@ -81,6 +81,73 @@ class Tests(unittest.TestCase):
         d=WeightedDraw([-3,0,1,4],[1,3,2,1]);r=IntegerSweep(d).path([.1,math.inf]);t=IntegerSweep(WeightedDraw(8+2*d.x,d.w)).path([.1,math.inf])
         for a,b in zip(r,t):self.assertEqual(a['support_ids'],b['support_ids']);self.assertEqual(2*a['width'],b['width'])
         compare(WeightedDraw(-d.x,d.w),.9,[0,.1,math.inf])
+
+    def test_resume_corrupt_stale_and_grouping(self):
+        import tempfile
+        from unittest.mock import patch
+        from . import shards
+        from .resources import directory
+        with tempfile.TemporaryDirectory(dir=directory()) as tmp:
+            from pathlib import Path
+            root=Path(tmp);fit=root/'fit.npz';np.savez(fit,support=np.tile([-2.,0.,1.,3.],4),weights=np.tile([.125,.25,.5,.125],4),offsets=np.arange(5)*4)
+            jobs=shards.schedule(fit,4,2);etas=[0,.1,math.inf]
+            for j in reversed(jobs):shards.execute(j,fit,root/'out',etas)
+            a=shards.aggregate(jobs,root/'out',etas)
+            for chunk in [1,2,4]:
+                plan=shards.schedule(fit,4,chunk)
+                for j in plan:shards.execute(j,fit,root/f'g{chunk}',etas)
+                self.assertEqual(a,shards.aggregate(plan,root/f'g{chunk}',etas))
+            dest=root/'out'/jobs[0]['key'];payload=dest/'rows.json'
+            original=payload.read_bytes();payload.write_bytes(original+b' ')
+            with self.assertRaises(RuntimeError):shards.aggregate(jobs,root/'out',etas)
+            payload.write_bytes(original)
+            with patch.object(shards,'sources',return_value={'different':'hash'}):
+                with self.assertRaises(RuntimeError):shards.aggregate(jobs,root/'out',etas)
+            with self.assertRaises(RuntimeError):shards.aggregate([jobs[0],jobs[0]],root/'out',etas)
+            incomplete=root/'resume'/jobs[0]['key'];incomplete.mkdir(parents=True);(incomplete/'partial').write_text('unfinished')
+            with self.assertRaises(RuntimeError):shards.execute(jobs[0],fit,root/'resume',etas)
+            shards.execute(jobs[0],fit,root/'resume',etas,resume=True)
+            self.assertEqual(len(list((root/'resume').glob('interrupted-*'))),1)
+            with self.assertRaises(RuntimeError):shards.execute(jobs[0],fit,root/'resume',etas,workers=2)
+
+    def test_no_truth_predictor_and_cli_dry_run(self):
+        import inspect,subprocess,sys
+        from . import prediction
+        self.assertNotIn('populations',inspect.getsource(prediction));self.assertNotIn('truth',inspect.signature(prediction.predict).parameters)
+        result=subprocess.run([sys.executable,'-m','research.bayesian_population.population_validation_v2.runner','pilot-operational'],capture_output=True,text=True,check=True)
+        self.assertIn('dry run',result.stdout)
+
+    def test_tiny_concentration_log_residual(self):
+        d=group_draw([],1e-6,Base(),902,0)
+        self.assertGreater(d.metadata['residual_mass'],0)
+        self.assertLess(d.metadata['log_residual_mass'],-700)
+        self.assertLess(d.metadata['first_moment_bound'],1e-8)
+        self.assertEqual(d.metadata['stick_method'],'log-complement')
+        with self.assertRaises(ArithmeticError):content([1,2],100,101)
+
+    def test_same_draw_joint_not_marginal_product(self):
+        from ..decisions import joint_probability
+        a=WeightedDraw([-1,1,100],[.45,.45,.1]);b=WeightedDraw([-2,0,2],[.2,.6,.2]);r=joint_probability([a,b],[-1,1])
+        self.assertEqual(r['joint_upper'][0],0);self.assertGreater(r['content'][0]*r['mean'][0],0)
+
+    def test_fixed_global_conditional_integration(self):
+        from ..engines import Prior,component_posterior
+        from scipy.stats import invgamma
+        p=Prior(global_sd=0,mean_precision=2,variance_max=1);x=np.array([-.1,.2])
+        n,k,m,a,b=component_posterior(x,np.zeros(2,int),1,0,p)
+        ratios=[]
+        for v in [.04,.1,.5]:
+            integral=quad(lambda loc:np.prod(norm.pdf(x,loc,math.sqrt(v)))*norm.pdf(loc,0,math.sqrt(v/2)),-5,5,epsabs=1e-12)[0]
+            ratios.append(integral*invgamma.pdf(v,3,scale=.25)/invgamma.pdf(v,float(a[0]),scale=float(b[0])))
+        self.assertLess(np.ptp(ratios)/np.mean(ratios),1e-9)
+
+    def test_closed_exact_moment_enclosure(self):
+        from .closed import ClosedBounds
+        d=WeightedDraw([-2.,0.,2.],[.2,.6,.2]);b=ClosedBounds(d)
+        self.assertEqual(b.event(-2,2),(True,True));self.assertEqual(b.event(0,0),(False,False))
+        d=sample(np.linspace(-2,2,20),1,101)[0];coarse=ClosedBounds(d);fine=ClosedBounds(sample(np.linspace(-2,2,20),1,101,fine=True)[0])
+        for L,U in [(-2,2),(-1,1),(5,6)]:
+            lo,hi=coarse.event(L,U);lf,hf=fine.event(L,U);self.assertTrue(lo<=hf and lf<=hi)
 
     def test_validation(self):
         s=IntegerSweep(WeightedDraw([0,1],[1,1]))

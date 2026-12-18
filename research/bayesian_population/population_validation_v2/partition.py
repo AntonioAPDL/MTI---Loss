@@ -63,11 +63,11 @@ def rb(data,interval,draws=768,seed=1,base=None,alpha=1,c=.9,eta=.1):
     if a==0:return dict(lower=0.,upper=0.,mcse=0.,draws=0,kind='analytic zero content',qualified_for_approval=False)
     if b==0:raise ArithmeticError('degenerate p=1 requires variance-law audit')
     if eta>=math.sqrt((1-c)/c):return dict(lower=s['probability'],upper=s['probability'],mcse=0.,draws=0,kind='analytic content by covariance bound',qualified_for_approval=False)
-    h=s['base_mass'];mask=(x>=L)&(x<=U);lo=[];hi=[];risk=0.
-    bi=base.restrict(L,U,True) if h>0 else None;bo=base.restrict(L,U,False) if h<1 else None
+    h=s['base_mass'];hout=s['base_outside_mass'];mask=(x>=L)&(x<=U);lo=[];hi=[];risk=0.
+    bi=base.restrict(L,U,True) if h>0 else None;bo=base.restrict(L,U,False) if hout>0 else None
     for j in range(draws):
         di=group_draw(x[mask],alpha*h,bi,seed,j*2)
-        do=group_draw(x[~mask],alpha*(1-h),bo,seed,j*2+1)
+        do=group_draw(x[~mask],alpha*hout,bo,seed,j*2+1)
         l,u,r=bounded_h(a,b,di,do,c,eta);lo.append(l);hi.append(u);risk+=r
     mid=(np.array(lo)+hi)/2
     return dict(lower=float(np.mean(lo)),upper=float(np.mean(hi)),mcse=float(np.std(mid,ddof=1)/math.sqrt(draws)),draws=draws,truncation_risk=risk,kind='conditional partition bounded means; floating numerical diagnostic',qualified_for_approval=False,values_lower=lo,values_upper=hi)

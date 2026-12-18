@@ -39,13 +39,10 @@ def run():
                     L,U=r['interval'];mult=metadata['multiplier'];p,m,mu,sd=truth(law,np.array([L,U])/mult);mass=float(p[1]-p[0]);retained=float((m[1]-m[0])/mass) if mass>0 else math.nan;d=retained-mu
                     row.update(L=L,U=U,normalized_width=(U-L)/(mult*sd),true_content=mass,true_standardized_displacement=d/sd,content_success=mass>=.9,mean_success=mass>0 and abs(d)<=.1*sd,joint_success=mass>=.9 and abs(d)<=.1*sd,backup_q_lower=r['backup_q_lower'],backup_q_upper=r['backup_q_upper'],latent_count=metadata['latent_count'])
                 rows.append(encode(row))
-            truth_records.append(dict(law=law,index=index,metadata=metadata,prediction_manifest_sha256=seal_hash));write_json(dest/'score.json',rows[-2:])
-            # Score stored OUTSIDE the sealed prediction folder's manifest to
-            # preserve strict member verification (moved by caller below).
-            (dest/'score.json').rename(out/f'{li}-{index}-score.json')
+            truth_records.append(dict(law=law,index=index,metadata=metadata,prediction_manifest_sha256=seal_hash));write_json(out/f'{li}-{index}-score.json',rows[-2:])
             if law=='Below' and index<2:
                 for variant in [v for v in c['priors'] if v!='primary']:
-                    p=predict(x,'positive',s,t,out/f'sensitivity-{li}-{index}-{variant}',variant)
+                    p=predict(x,'positive',s,t,out/f'sensitivity-{li}-{index}-{variant}',variant,models=('DP',))
                     write_json(out/f'sensitivity-{li}-{index}-{variant}-summary.json',p)
             print(dict(law=law,index=index,models=rows[-2:]),flush=True)
     write_json(out/'rows.json',rows);write_json(out/'truth-after-predictions.json',truth_records)

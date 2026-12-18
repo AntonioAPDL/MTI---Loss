@@ -154,14 +154,27 @@ def priors():
     chosen=[list(fixtures())[i] for i in [1,3,4]]
     for fi,(f,domain,x) in enumerate(chosen):
         for variant in c['priors']:
-            alpha,base=prior_spec(domain,variant);A=len(x)+alpha;B=64;seed=int(generator(c['seeds']['prior'],fi).bit_generator.random_raw());ds=sample(x,B,seed,domain,variant);a,ties=arrays(ds);expected=(x.sum()+alpha*base.moment(1))/A
+            alpha,base=prior_spec(domain,variant);A=len(x)+alpha;B=64;seed=int(generator(c['seeds']['prior'],fi).bit_generator.random_raw());ds=sample(x,B,seed,domain,variant);a,ties=arrays(ds);bbds=sample(x,B,seed,domain,model='BB');ba,_=arrays(bbds);expected=(x.sum()+alpha*base.moment(1))/A
             tail=[]
             for threshold in [10.,100.]:
-                restricted=base.restrict(threshold,math.inf);tail.append(dict(threshold=threshold,mass=restricted.mass(),first=restricted.raw(1),second=restricted.raw(2)))
-            row=dict(fixture=f,domain=domain,variant=variant,alpha=alpha,base_sd=base.sd,draws=B,posterior_base_weight=alpha/A,base_moments={str(j):base.moment(j) for j in [1,2,4]},tail=tail,analytic_posterior_mean=float(expected),empirical_mean=float(np.mean([d.mu for d in ds])),empirical_sd=float(np.mean([d.sigma for d in ds])),W_eta01=float(np.median(a[:,4,2])),price_eta01=float(np.median(a[:,4,3])),endpoint_tied_rows=int(ties.sum()),scope='paired engineering sensitivity, not outcome-selected prior or qualified endpoint posterior')
+                try:
+                    restricted=base.restrict(threshold,math.inf);tail.append(dict(threshold=threshold,mass=restricted.mass(),first=restricted.raw(1),second=restricted.raw(2),status='representable'))
+                except ArithmeticError:
+                    from scipy.stats import norm
+                    tail.append(dict(threshold=threshold,mass=None,first=None,second=None,log_mass=float(norm.logsf((threshold-base.offset)/(base.anchor*base.sd))),status='below binary64 range; not exact zero'))
+            row=dict(fixture=f,domain=domain,variant=variant,alpha=alpha,base_sd=base.sd,draws=B,posterior_base_weight=alpha/A,base_moments={str(j):base.moment(j) for j in [1,2,4]},tail=tail,analytic_posterior_mean=float(expected),empirical_mean=float(np.mean([d.mu for d in ds])),empirical_sd=float(np.mean([d.sigma for d in ds])),W_eta01=float(np.median(a[:,4,2])),price_eta01=float(np.median(a[:,4,3])),paired_BB_W_difference=float(np.mean(a[:,4,2]-ba[:,4,2])),paired_BB_price_difference=float(np.mean(a[:,4,3]-ba[:,4,3])),paired_BB_mean_difference=float(np.mean([d.mu-b.mu for d,b in zip(ds,bbds)])),endpoint_tied_rows=int(ties.sum()),scope='paired engineering sensitivity, not outcome-selected prior or qualified endpoint posterior')
             rows.append(row)
         print(f,flush=True)
     write_json(out/'rows.json',rows)
+    from .dp import group_draw
+    from ..decisions import joint_probability
+    prior_rows=[]
+    for di,domain in enumerate(['real','positive']):
+        for vi,variant in enumerate(c['priors']):
+            alpha,base=prior_spec(domain,variant);seed=int(generator(c['seeds']['prior'],10,di,vi).bit_generator.random_raw())
+            ds=[group_draw([],alpha,base,seed,j) for j in range(64)];a,t=arrays(ds);I=[-2.,2.] if domain=='real' else [0.,3.];q0=joint_probability(ds,I)
+            prior_rows.append(dict(domain=domain,variant=variant,draws=64,mu_quantiles=np.quantile([d.mu for d in ds],[.025,.5,.975]).tolist(),SD_quantiles=np.quantile([d.sigma for d in ds],[.025,.5,.975]).tolist(),W_median=float(np.median(a[:,4,2])),price_median=float(np.median(a[:,4,3])),free_tilt_quantiles=np.quantile(a[:,-1,5],[.025,.5,.975]).tolist(),fixed_interval=I,q_lower=float(q0['joint_lower'][0]),q_upper=float(q0['joint_upper'][0]),scope='prior prediction; rare high moments analytic, not captured by64 draws'))
+    write_json(out/'prior-populations.json',prior_rows)
 
 
 def q():
@@ -173,14 +186,22 @@ def q():
         base=prior_spec(domain)[1];s=int(generator(c['seeds']['q'],fi,0).bit_generator.random_raw());t=int(generator(c['seeds']['q'],fi,1).bit_generator.random_raw())
         # Fixed candidate chosen from observed quantiles only, independent of banks.
         interval=[float(np.min(x)),float(np.max(x))];actions=[interval,[float(np.quantile(x,.01)),float(np.quantile(x,.99))]]
+        xs=np.sort(x);candidates=[[float(xs[(len(x)-k)//2]),float(xs[(len(x)-k)//2+k-1])] for k in range(int(.85*len(x)),len(x)+1)]
+        for target in [.95,.99]:actions.append(min(candidates,key=lambda I:abs(content(x,*I,base=base)['probability']-target)))
         start=time.process_time();full=sample(x,768,s,domain);fitcpu=time.process_time()-start
         start=time.process_time();prob=joint_probability(full,actions);qcpu=time.process_time()-start
+        from .closed import bank as exact_bank
+        exact=exact_bank(full,actions);fine=sample(x,768,s,domain,fine=True);tight=exact_bank(fine,actions)
+        fine_event=tight['lower']
+        containment=bool(np.all(exact['lower']<=tight['upper']) and np.all(tight['lower']<=exact['upper']))
+        exact_lower_parity=bool(np.array_equal(exact['lower'].sum(axis=0),prob['successes_lower']))
+        exact_upper_parity=bool(np.array_equal(exact['upper'].sum(axis=0),prob['successes_upper']))
         for j,I in enumerate(actions):
             start=time.process_time();r=rb(x,I,768,t+j,base);cost=time.process_time()-start;analytic=content(x,*I,base=base)
             # Independent Hoeffding bounds on both bounded expectations, not
             # point-estimate equality; .001 / 12 comparisons per side.
             margin=math.sqrt(math.log(48/.001)/(2*768));difference=abs(float(prob['joint_lower'][j])-r['lower']);ok=difference<=2*margin+float(prob['joint_upper'][j]-prob['joint_lower'][j])+r['upper']-r['lower']
-            row=dict(fixture=f,action=I,draws=768,full_lower=float(prob['joint_lower'][j]),full_upper=float(prob['joint_upper'][j]),full_MCSE=float(prob['mcse'][j]),RB_lower=r['lower'],RB_upper=r['upper'],RB_MCSE=r['mcse'],analytic_content_upper=analytic['probability'],independent_mean_difference=difference,Hoeffding_difference_bound=2*margin,agreement=ok,fit_CPU_seconds=fitcpu,full_q_CPU_seconds=qcpu,RB_CPU_seconds=cost,RB_approval_qualified=False,residual_union_risk=prob['truncation_risk']+r.get('truncation_risk',0))
+            row=dict(fixture=f,action=I,draws=768,full_lower=float(prob['joint_lower'][j]),full_upper=float(prob['joint_upper'][j]),full_MCSE=float(prob['mcse'][j]),RB_lower=r['lower'],RB_upper=r['upper'],RB_MCSE=r['mcse'],analytic_content_upper=analytic['probability'],independent_mean_difference=difference,Hoeffding_difference_bound=2*margin,agreement=ok,fit_CPU_seconds=fitcpu,full_q_CPU_seconds=qcpu,RB_CPU_seconds=cost,exact_lower_count_parity=exact_lower_parity,exact_upper_count_parity=exact_upper_parity,coarse_fine_event_enclosure=containment,exact_event_rows=768*len(actions),RB_approval_qualified=False,residual_union_risk=prob['truncation_risk']+r.get('truncation_risk',0))
             rows.append(row);write_json(out/f'{f}-RB{j}.json',r)
         if len(x)==500:
             start=time.process_time();check=sample(x,768,t+100,domain);dec=common_decision(x,full,check);elapsed=time.process_time()-start
@@ -197,7 +218,14 @@ def q():
             k=next((k for k in range(n+1) if binom.sf(k-1,n,.95)<=alpha),n+1)
             accepted|=cumulative>=k;per.append(dict(B=n,minimum_successes=k,exact_null_tail=float(binom.sf(k-1,n,.95))))
         risk.append(dict(true_q=p,replicates=N,accepted=int(accepted.sum()),power=float(accepted.mean()),looks=per,simultaneous_null_bound=sum(r['exact_null_tail'] for r in per)*2+d['residual_risk_reserve']))
-    passed=all(r['agreement'] for r in rows) and risk[0]['simultaneous_null_bound']<=.02
+    import mpmath as mp
+    mp.mp.dps=60
+    for r in risk:
+        for look in r['looks']:
+            n=look['B'];k=look['minimum_successes'];p=mp.mpf('.95');term=mp.exp(mp.loggamma(n+1)-mp.loggamma(k+1)-mp.loggamma(n-k+1)+k*mp.log(p)+(n-k)*mp.log(1-p));total=term
+            for j in range(k,n):term*=mp.mpf(n-j)/(j+1)*p/(1-p);total+=term
+            look['null_tail_mp60']=str(total);look['float_tail_absolute_error']=abs(float(total)-look['exact_null_tail'])
+    passed=all(r['agreement'] and r['coarse_fine_event_enclosure'] and r['exact_lower_count_parity'] and r['exact_upper_count_parity'] for r in rows) and risk[0]['simultaneous_null_bound']<=.02
     write_json(out/'summary.json',dict(passed=passed,reference_closed_qualified=passed,RB_approval_qualified=False,RB_reason='floating restricted moments/Beta SF have numerical checks but no outward-rounded analytic numerical certificate; diagnostic only',rows=rows,decisions=decisions,risk=risk,reference_minimum_successes=next(k for k in range(769) if 2*binom.sf(k-1,768,.95)+768e-8<=.02)))
 
 
@@ -251,6 +279,36 @@ def examples():
 
 def dispatch(stage):
     if stage.startswith('dpm-') and stage!='dpm-prior':return dpm_fixture(stage[4:])
-    funcs={'exact':exact,'identities':identities,'refinement':refinement,'priors':priors,'q':q,'dpm-prior':dpm_prior,'regression':regression,'examples':examples}
+    funcs={'pilot-operational':__import__(__package__+'.pilot',fromlist=['run']).run,'full-bb':full_bb,'identity-secondary':identity_secondary,'current-parity':current_parity,'exact':exact,'identities':identities,'refinement':refinement,'priors':priors,'q':q,'dpm-prior':dpm_prior,'regression':regression,'examples':examples}
     if stage not in funcs:raise RuntimeError('stage unavailable; fail closed')
     return funcs[stage]()
+
+
+def full_bb():
+    out=output('full-bb');rows=[]
+    for fi,(f,domain,x) in enumerate([list(fixtures())[i] for i in [1,3]]):
+        seed=int(generator(config()['seeds']['refinement'],fi*2+1).bit_generator.random_raw());start=time.process_time();ds=sample(x,1000,seed,domain,model='BB');fit=time.process_time()-start
+        save_fit({'draws':ds},out/f);start=time.perf_counter();cpu=time.process_time();a,t=arrays(ds);np.savez_compressed(out/(f+'-paths.npz'),values=a,ties=t)
+        rows.append(dict(fixture=f,draws=1000,solves=13000,fit_CPU_seconds=fit,extraction_CPU_seconds=time.process_time()-cpu,extraction_wall_seconds=time.perf_counter()-start,backend='integer'))
+    write_json(out/'rows.json',rows)
+
+
+def identity_secondary():
+    from .dp import group_draw
+    out=output('identity-secondary');rows=[];B=4096;delta=.001/12;pad=math.sqrt(math.log(2/delta)/(2*B))
+    for fi,(domain,x) in enumerate([('real',np.repeat([-1.,0.,2.],7)),('positive',np.linspace(.1,3,500))]):
+        base=prior_spec(domain)[1];ds=sample(x,B,config()['seeds']['identity']+10+fi,domain);I=[0,1];J=[1,3];s=content(x,*I,base=base);t=content(x,*J,base=base);inter=content(x,1,1,base=base)['mean'];A=len(x)+1
+        p=np.array([d.interval_raw(*I,0) for d in ds]);q=np.array([d.interval_raw(*J,0) for d in ds]);expected_cross=s['mean']*t['mean']+(inter-s['mean']*t['mean'])/(A+1)
+        for name,values,expected in [('p²',p*p,s['variance']+s['mean']**2),('q²',q*q,t['variance']+t['mean']**2),('pq',p*q,expected_cross)]:
+            error=abs(float(values.mean())-expected);rows.append(dict(domain=domain,n=len(x),target=name,draws=B,estimate=float(values.mean()),analytic=expected,absolute_error=error,bound=pad,passed=error<=pad+1e-10,kind='bounded simultaneous Hoeffding; overlap includes endpoint atoms'))
+    write_json(out/'rows.json',rows);write_json(out/'summary.json',dict(passed=all(r['passed'] for r in rows),allocated_tests=12,family_alpha=.001))
+
+
+def current_parity():
+    out=output('current-parity');rows=[]
+    for model in ['BB','DP']:
+        for tier in (['coarse','fine'] if model=='DP' else ['coarse']):
+            p=inputs()/('engineering-rehearsal-release/'+model+('/refinement' if tier=='fine' else '')+'/draws.npz');bank=dict(np.load(p));saved=np.load(directory()/f'exact/{model}-{tier}.npz')['values'];ds=[restore(bank,j,model) for j in range(1000)];a,t=arrays(ds)
+            rows.append(dict(model=model,tier=tier,draws=1000,fields=FIELDS,bitwise_targets_equal=bool(np.array_equal(a,saved)),source_fit_sha256=sha(p)))
+    write_json(out/'rows.json',rows)
+    if not all(r['bitwise_targets_equal'] for r in rows):raise RuntimeError('current exact finite-law replay differs')

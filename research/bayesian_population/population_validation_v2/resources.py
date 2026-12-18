@@ -21,8 +21,11 @@ def run(stage):
     if used>=c['cpu_cap_seconds']:raise RuntimeError('aggregate CPU budget exhausted')
     if used>=c['checkpoint_cpu_seconds'] and not (w/'GO_NO_GO.json').exists():
         raise RuntimeError('written measured checkpoint required before further runs')
+    if used>=c['checkpoint_cpu_seconds'] and not json.loads((w/'GO_NO_GO.json').read_text()).get('decision','').startswith('GO '):
+        raise RuntimeError('checkpoint does not authorize expansion')
     if shutil_size(w)>c['max_scratch_GiB']*1024**3:raise RuntimeError('scratch cap exceeded')
     limit=min(c['invocation_cpu_seconds'],int(c['cpu_cap_seconds']-used))
+    if limit<1:raise RuntimeError('insufficient aggregate budget for another invocation')
     def limits():
         resource.setrlimit(resource.RLIMIT_CPU,(limit,limit+1))
         # ASan reserves a large virtual shadow; physical RSS is monitored below.
@@ -42,6 +45,7 @@ def run(stage):
                 if elapsed>=c['invocation_wall_seconds']:raise subprocess.TimeoutExpired(p.args,elapsed)
                 rss,active_cpu=process_tree_usage(p.pid);peak_tree=max(peak_tree,rss)
                 if rss>c['max_RSS_MiB']*1024 or active_cpu>=max(1,limit-3):raise subprocess.TimeoutExpired(p.args,elapsed)
+                if shutil_size(w)>c['max_scratch_GiB']*1024**3:raise subprocess.TimeoutExpired(p.args,elapsed)
                 try:rc=p.wait(timeout=min(.5,c['invocation_wall_seconds']-elapsed));break
                 except subprocess.TimeoutExpired:continue
         except subprocess.TimeoutExpired:
