@@ -11,11 +11,15 @@ from .precision import quantile_bracket
 from ..comp_validation.weighted import ExactSweep
 from ..comp_validation.dp_diagnostic import restore
 from ..comp_validation.portable import encode
-from ..storage import write_json,sha,seal,verify
+from ..storage import write_json as _write_json,sha,seal,verify
 from ..inference import save_fit
 from ..engines import generator
 
 FIELDS=['L','U','width','price','displacement','standardized_displacement','closed_mass']
+
+def write_json(path,value):
+    """Explicit numpy/infinity metadata conversion; NaN remains a failure."""
+    return _write_json(path,encode(value))
 
 
 def output(label):
@@ -88,7 +92,7 @@ def fixtures():
 
 
 def identities():
-    out=output('identities');c=config();B=c['identity_draws'];rows=[];tests=100;delta=c['identity_simultaneous_alpha']/tests;pad=math.sqrt(math.log(2/delta)/(2*B))
+    out=output('identities-r2');c=config();B=c['identity_draws'];rows=[];tests=100;delta=c['identity_simultaneous_alpha']/tests;pad=math.sqrt(math.log(2/delta)/(2*B))
     for f,domain,x in list(fixtures())[:4]:
         seed=int(generator(c['seeds']['identity'],len(x),int(domain=='positive')).bit_generator.random_raw());ds=sample(x,B,seed,domain);base=prior_spec(domain)[1];A=len(x)+1
         intervals=[(-1,1),(.5,2),(10,100)] if domain=='real' else [(0,1),(.5,3),(10,100)]
@@ -106,6 +110,8 @@ def identities():
         H3=(np.sum(x**3)+base.moment(3))/A;central4=H4-4*H1*H3+6*H1*H1*H2-3*H1**4;bound=math.sqrt(max(0,central4)/(B*delta))
         rows.append(dict(fixture=f,target='variance',draws=B,estimate=float(s2.mean()),analytic=float(expected),absolute_error=abs(float(s2.mean())-expected),simultaneous_bound=bound,passed=abs(float(s2.mean())-expected)<=bound+1e-8,kind='Chebyshev + Jensen fourth-moment bound'))
         v=np.array([d.metadata['base_coefficient'] for d in ds]);rows.append(dict(fixture=f,target='base_coefficient',draws=B,estimate=float(v.mean()),analytic=1/A,absolute_error=abs(float(v.mean())-1/A),simultaneous_bound=pad,passed=abs(float(v.mean())-1/A)<=pad,kind='bounded Hoeffding'))
+        np.savez_compressed(out/f'{f}-linear.npz',data=x,mu=np.array([d.mu for d in ds]),sigma=np.array([d.sigma for d in ds]),base_coefficient=v)
+        write_json(out/f'{f}-rows.json',[r for r in rows if r['fixture']==f])
         print(f,flush=True)
     write_json(out/'rows.json',rows);write_json(out/'summary.json',dict(passed=all(r['passed'] for r in rows),rows=len(rows),family_alpha=.001,allocated_tests=tests,residual_union_max=4*B*1e-8))
 

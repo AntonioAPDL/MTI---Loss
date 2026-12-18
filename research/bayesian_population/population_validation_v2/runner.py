@@ -2,12 +2,12 @@
 import argparse,json
 from .resources import run,config
 
-STAGES=['checkpoint','tests','exact','identities','refinement','priors','q','dpm-prior','dpm-normal100','dpm-normal500','dpm-heavy100','dpm-heavy500','regression','examples','report','archive','pilot-operational']
+STAGES=['checkpoint','tests','tests-final','tests-integration','exact','identities','identities-r2','refinement','priors','q','dpm-prior','dpm-normal100','dpm-normal500','dpm-heavy100','dpm-heavy500','regression','regression-integration','examples','report','archive','pilot-operational']
 
 def worker(stage):
     if stage=='checkpoint':
         from .checkpoint import run as call
-    elif stage=='tests':
+    elif stage.startswith('tests'):
         import unittest
         from . import tests
         r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(tests))
@@ -15,7 +15,7 @@ def worker(stage):
         return
     else:
         from . import experiments
-        call=lambda:experiments.dispatch(stage)
+        call=lambda:experiments.dispatch('identities' if stage=='identities-r2' else 'regression' if stage=='regression-integration' else stage)
     call()
 
 if __name__=='__main__':

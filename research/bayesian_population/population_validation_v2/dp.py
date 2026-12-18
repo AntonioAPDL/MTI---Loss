@@ -1,5 +1,6 @@
 """Versioned proper-DP decomposition, restricted bases, independent draw streams."""
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 import numpy as np
 from scipy.special import ndtr
@@ -32,8 +33,10 @@ class Base:
         lo,hi=self.bounds(a,b)
         return 0. if lo==hi else float(normal_mass(lo,hi))
 
+    @lru_cache(maxsize=256)
     def mass(self):return sum(self.region_mass(a,b) for a,b in self.regions)
 
+    @lru_cache(maxsize=512)
     def raw(self,k):
         """Unnormalized restricted moments under original base, k=0,1,2,4."""
         total=0.
@@ -50,6 +53,7 @@ class Base:
 
     def moment(self,k):return self.raw(k)/self.mass()
 
+    @lru_cache(maxsize=256)
     def eabs(self):
         if self.domain=='positive':return self.moment(1)
         total=0.
