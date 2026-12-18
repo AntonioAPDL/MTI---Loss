@@ -58,6 +58,15 @@ Papaspiliopoulos-Roberts(2008), van Dyk-Park(2008), Vehtari et al.(2021).
 Slice/retrospective/gradient alternatives are reviewed, not all implemented.
 Reject unjustified target-changing shortcuts. Reuse existing numerical engines.
 
+Pre-production implementation note: Python collapsed allocation took11.86 CPU
+seconds for20 n500 sweeps. The measured bottleneck justified a sampler-only
+C++ loop using the INSTALLED SciPy Gamma P/Q C API, checked against the Python
+target and exact partition oracles. It adds no dependency and changes no MTI
+optimization code. PCG64 still supplies every permutation/uniform; source,
+compiler flags, SciPy ABI and binary hashes are pinned. Native20-sweep timing
+was.109 CPU seconds in the initial matched-size engineering check; formal
+multicore throughput is measured separately before production.
+
 ## Diagnosis and escalation
 
 Four archived observations: normal/heavy x n100/500. Separate versioned new
@@ -75,6 +84,8 @@ Initial gate: rank splitRhat<=1.01, bulk AND tailESS>=400 for all registered
 nonconstant stochastic model and population targets; MCSE mean<=.01 sampleSD
 for physical means/SD/quantiles, <=.005 for probabilities/densities in declared
 units. Empty-state/occupancy/variance-contribution diagnostics remain visible.
+Tail first/second moment MCSE thresholds are .01 sampleSD/.01 sample variance,
+respectively (declared before the new diagnostic fits).
 Only mathematically fixed quantities excluded. Empirical constants unresolved.
 Population summaries: mean,SD,CDF at observed .1/.5/.9 quantiles, density at median,
 population .05/.5/.95 quantiles, tail mass and first/second moments above observed
