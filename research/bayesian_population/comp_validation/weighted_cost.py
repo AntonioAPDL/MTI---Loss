@@ -4,6 +4,7 @@ import numpy as np
 from .resources import directory,config
 from .runner import banks
 from .weighted import ExactSweep
+from .portable import encode
 from ..engines import bb,direct_dp,generator
 from ..inference import save_fit
 from ..storage import write_json
@@ -19,5 +20,5 @@ def run(label="weighted-cost"):
             fit_cpu=time.process_time()-cpu;fit_wall=time.perf_counter()-start;dest=out/f'{law}-{model}';save_fit({'draws':ds},dest)
             start=time.perf_counter();cpu=time.process_time();paths=[ExactSweep(d,.9).path(c['etas']+[float('inf')]) for d in ds]
             rec=dict(law=law,n=n,model=model,seed=seed,draws=64,solves=832,fit_cpu=fit_cpu,fit_wall=fit_wall,extraction_cpu=time.process_time()-cpu,extraction_wall=time.perf_counter()-start,source_fit_sha256=digest,qualified=False,scope='numerical cost subset; n500 sample fixed, projected bank costs are not measured full runs')
-            write_json(dest/'paths.json',[[{**r,'eta':'infinity' if np.isinf(r['eta']) else r['eta']} for r in rr] for rr in paths]);rows.append(rec);print(rec,flush=True)
+            write_json(dest/'paths.json',encode(paths));rows.append(rec);print(rec,flush=True)
     write_json(out/'results.json',rows)

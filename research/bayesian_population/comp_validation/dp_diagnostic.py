@@ -9,6 +9,7 @@ from ..engines import bb,generator
 from ..storage import sha,write_json
 from .resources import directory,config,inputs
 from .weighted import ExactSweep
+from .portable import encode
 
 
 def restore(bank,j,model='DP'):
@@ -57,7 +58,7 @@ def run():
     worst=max(rows,key=lambda r:r['old_coarse_vs_exact_max_scaled']);j=worst['draw_id']
     for name,bank in [('coarse',primary),('fine',fine)]:
         d=restore(bank,j);r=ExactSweep(d,.9).path(etas)
-        write_json(out/f'worst-{name}-exact.json',[{**a,'eta':'infinity' if np.isinf(a['eta']) else a['eta']} for a in r])
+        write_json(out/f'worst-{name}-exact.json',encode(r))
         write_json(out/f'worst-{name}-legacy.json',legacy_path([d],c['etas'],.9))
         np.savez_compressed(out/f'worst-{name}-input.npz',support=d.x,weights=d.w)
     # Original BB archived 1000 draws, same target; no fresh observations.

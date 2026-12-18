@@ -26,7 +26,7 @@ def collect(destination):
     table('full_paths_initial.csv',read('fullpaths/results.json'))
     table('root_correction.csv',read('failure-recheck-v2/results.json'))
     table('native_failures.csv',read('native-failures/results.json'))
-    table('weighted_cost.csv',read('weighted-cost-v2/results.json'))
+    table('weighted_cost.csv',read('weighted-cost-v3/results.json'))
     dp=read('dp/summary.json');(out/'dp_summary.json').write_text(json.dumps(dp,indent=2)+'\n')
     ties=read('ties/summary.json');(out/'ties_summary.json').write_text(json.dumps(ties,indent=2)+'\n')
     table('dp_refinement.csv',read('dp/rows.json'))
@@ -44,6 +44,11 @@ def collect(destination):
     table('collapsed_summary.csv',[{k:v for k,v in r.items() if k not in ['state','subset_errors']} for r in collapsed])
     coupling=read('coupling/results.json');(out/'coupling.json').write_text(json.dumps(coupling,indent=2)+'\n')
     positive=read('positive-dp/manifest.json');(out/'positive_dp.json').write_text(json.dumps(positive['metadata'],indent=2)+'\n')
+    table('decision_cost.csv',read('decision-cost/results.json'))
+    heavy_targets=read('targets-heavy/results.json')
+    table('heavy500_complete_targets.csv',heavy_targets['quality']['variables'])
+    table('heavy500_fixed_action_diagnostics.csv',heavy_targets['fixed_action_quality']['variables'])
+    (out/'heavy500_target_summary.json').write_text(json.dumps({k:v for k,v in heavy_targets.items() if k not in ['quality','fixed_action_quality']},indent=2)+'\n')
     prior=read('prior/results.json');rows=[]
     for r in prior:
         for order,m in r['moments'].items():rows.append(dict(variant=r['variant'],domain=r['domain'],order=order,**m))

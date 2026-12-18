@@ -128,6 +128,12 @@ class WeightedTests(unittest.TestCase):
                 self.assertGreaterEqual(r['raw_price'],0)
         d=WeightedDraw([0,1,2],[.25,.5,.25]);r=ExactSweep(d,.5).path([np.inf])[0]
         self.assertEqual(r['width'],0);self.assertEqual(r['support_ids'],[1,1])
+        from .portable import encode
+        from ..storage import canonical
+        import json
+        saved=json.loads(canonical(encode([r])))
+        self.assertEqual(saved[0]['eta'],'infinity');self.assertEqual(saved[0]['allowance_value'],'infinity')
+        with self.assertRaises(ValueError):encode(float('nan'))
 
 class BridgeTests(unittest.TestCase):
     @classmethod

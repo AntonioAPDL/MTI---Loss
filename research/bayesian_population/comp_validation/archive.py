@@ -11,7 +11,7 @@ def run():
     if dest.exists():raise RuntimeError('archive exists; never overwrite delivered evidence')
     files=[]
     for p in sorted(root.rglob('*')):
-        if not p.is_file() or '__pycache__' in p.parts or p.suffix in ('.so','.pyc','.part') or p.name in ('raw-file-manifest.json','archive-receipt.json'):continue
+        if not p.is_file() or '__pycache__' in p.parts or p.suffix in ('.so','.pyc','.part') or p.name in ('raw-file-manifest.json','archive-receipt.json','archive.log'):continue
         with p.open('rb') as f:magic=f.read(4)
         if magic==b'\x7fELF':continue
         files.append(p)
