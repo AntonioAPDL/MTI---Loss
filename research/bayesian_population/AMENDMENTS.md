@@ -48,3 +48,32 @@ No development or confirmation datasets are authorized in this delivery.
 The registered schedules remain dry runs, confirmation tier unselected and
 lock absent. This is an engineering delivery with an unresolved study gate,
 not completion of the proposed scientific experiment.
+
+## Computational validation v1, 17 December 2026
+
+The author authorized bounded theory, profiling, compiled opt-in solvers and
+diagnostic repeats, plus a safe engineering-only main release. The prospective
+VALIDATION_PROTOCOL_V1.md and computational-validation-v1.json preserve all
+original evidence and streams. PRIOR_SENSITIVITY_V1.md and COLLAPSED_BLOCK_V1.md
+predeclare the only added prior/transition diagnostics; no favorable model was
+selected or promoted. DETERMINISTIC_TARGETS_V1.md uses the existing manuscript
+equation eq:cs to distinguish mathematical constants from failed empirical
+ESS. The diagnostic exceptions change no stochastic target or scientific gate.
+
+The exact weighted audit separates endpoint tie selection from objective error,
+without replacing the historical default. The resource governor and immutable
+block/schema records make expansion explicit. One original regression attempt
+aborted inside the LP dependency; the rerun pins HiGHS to one thread to honor
+the existing resource ceiling. Failed logs are retained. New report/decision
+files supersede only the engineering assessment, not PROTOCOL.md or config.json.
+No manuscript, Stage16 checkpoint, companion source or original evidence is
+rewritten. Development/confirmation remain R=0 and E5 is deferred.
+
+The initial full native extraction exposed eight over-wide local root brackets,
+not failed original-unit constraints. ROOT_BRACKET_V2.md retains both sign checks
+and all tolerances while shrinking those brackets adaptively. Registered-accuracy
+replay passes; four extreme 100x-tightening calls remain unresolved. Both corrected
+4,000-population banks pass numerical extraction and fail posterior diagnostics.
+Two cost-export attempts exposed nonfinite unconstrained control metadata; portable
+JSON now encodes infinity explicitly and still rejects unexplained NaN. All failed
+logs and first runs remain in the versioned raw record. No failed draw is dropped.

@@ -52,3 +52,8 @@ The prospective PRIOR_SENSITIVITY_V1 and COLLAPSED_BLOCK_V1 amendments supersede
 the initial conservative restriction on alternative diagnostic fits. The latter
 is a proved invariant conjugate block, not correction of an invalid original
 sampler. Both keep original model/priors/defaults and all scientific gates.
+
+ROOT_BRACKET_V2.md registers the numerical bracket correction and separate
+original-standard versus 100x-tightening gates. Initial failed numerical runs
+and all fit banks are retained. Corrected-code extraction does not authorize
+new chains, procedure tuning, scientific panels or confirmation.

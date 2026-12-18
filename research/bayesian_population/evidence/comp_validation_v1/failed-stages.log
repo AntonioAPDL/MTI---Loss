@@ -1,0 +1,129 @@
+STAGE sanitizers
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 60, in <module>
+    check_sanitizers()
+  File "$REPO/research/bayesian_population/comp_validation/safety.py", line 17, in run
+    if not all(r['passed'] for r in rows):raise RuntimeError('native sanitizer check failed; inspect logs')
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: native sanitizer check failed; inspect logs
+
+STAGE ubsan
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 71, in <module>
+    check_sanitizers('undefined')
+  File "$REPO/research/bayesian_population/comp_validation/safety.py", line 19, in run
+    if not all(r['passed'] for r in rows):raise RuntimeError('native sanitizer check failed; inspect logs')
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: native sanitizer check failed; inspect logs
+
+STAGE regression
+test_analysis_bounds (__main__.InfrastructureTests.test_analysis_bounds) ... ok
+test_atomic_corrupt_missing_and_stale_lock (__main__.InfrastructureTests.test_atomic_corrupt_missing_and_stale_lock) ... ok
+test_frozen_path_compatibility_and_actions (__main__.InfrastructureTests.test_frozen_path_compatibility_and_actions) ... ok
+test_generator_and_oracles (__main__.InfrastructureTests.test_generator_and_oracles) ... ok
+test_study_gate_and_missing_aggregation_never_fit (__main__.InfrastructureTests.test_study_gate_and_missing_aggregation_never_fit) ... ok
+test_terminal_mass_gate_and_stale_scoring (__main__.InfrastructureTests.test_terminal_mass_gate_and_stale_scoring) ... ok
+test_transformed_prior_fit_and_predictor_boundary (__main__.InfrastructureTests.test_transformed_prior_fit_and_predictor_boundary) ... ok
+test_atoms_closed_ties (__main__.PopulationTests.test_atoms_closed_ties) ... ok
+test_bb_replay_and_rng (__main__.PopulationTests.test_bb_replay_and_rng) ... ok
+test_component_conditional_and_one_component_posterior (__main__.PopulationTests.test_component_conditional_and_one_component_posterior) ... ok
+test_continuous_global_multimode (__main__.PopulationTests.test_continuous_global_multimode) ... ok
+test_dp_exact_beta_and_moment_identities (__main__.PopulationTests.test_dp_exact_beta_and_moment_identities) ... ok
+test_fractional_vs_closed_and_lp (__main__.PopulationTests.test_fractional_vs_closed_and_lp) ... terminate called without an active exception
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 83, in <module>
+    subprocess.run([sys.executable,'-m','research.bayesian_population.tests'],check=True)
+  File "$SYSTEM/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['$VENV/bin/python', '-m', 'research.bayesian_population.tests']' died with <Signals.SIGABRT: 6>.
+
+STAGE sensitivity
+{'law': 'normal', 'n': 500, 'variant': 'stronger', 'seed': 455971132855156194, 'terminal_max': 0.00027182556414712453, 'target_draws': 64, 'width_median_subset': 1.044148067645728, 'price_median_subset': 1.1821394418909392e-09, 'Range_q': 1.0, 'Range_q_MCSE': 0.0, 'mu_mean': 0.0004187891773304137, 'sigma_mean': 0.32055810690007, 'seconds': 22.291283927857876, 'cpu_seconds': 21.163542051, 'qualified': False, 'scope': 'descriptive computational sensitivity on archived sample; no stable posterior contrast asserted'}
+{'law': 'heavy', 'n': 500, 'variant': 'stronger', 'seed': 11706489941110737310, 'terminal_max': 0.0013105503332885877, 'target_draws': 64, 'width_median_subset': 4.086219828172274, 'price_median_subset': 2.441574640048768, 'Range_q': 1.0, 'Range_q_MCSE': 0.0, 'mu_mean': 0.7176891393984026, 'sigma_mean': 1.3404919401234305, 'seconds': 25.194975595921278, 'cpu_seconds': 24.044535229, 'qualified': False, 'scope': 'descriptive computational sensitivity on archived sample; no stable posterior contrast asserted'}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 97, in <module>
+    sensitivity_check()
+  File "$REPO/research/bayesian_population/comp_validation/sensitivity.py", line 27, in run
+    r=[path(fit['draws'][i],c['etas']) for i in ids]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/comp_validation/sensitivity.py", line 27, in <listcomp>
+    r=[path(fit['draws'][i],c['etas']) for i in ids]
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/comp_validation/native.py", line 68, in path
+    if rc:raise ArithmeticError('native mixture path unresolved: '+{2:'invalid or unrepresentable input',3:'numerical inversion/feasibility unresolved',4:'evaluation budget exhausted',5:'numeric overflow'}.get(rc,'unknown status '+str(rc)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: native mixture path unresolved: numerical inversion/feasibility unresolved
+
+STAGE weighted-cost
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 91, in <module>
+    audit_cost()
+  File "$REPO/research/bayesian_population/comp_validation/weighted_cost.py", line 21, in run
+    write_json(dest/'paths.json',paths);rows.append(rec);print(rec,flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/storage.py", line 14, in write_json
+    data=canonical(value)+b'\n'
+         ^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/storage.py", line 9, in canonical
+    def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SYSTEM/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "$SYSTEM/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SYSTEM/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+ValueError: Out of range float values are not JSON compliant
+
+STAGE failure-recheck
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 100, in <module>
+    recheck()
+  File "$REPO/research/bayesian_population/comp_validation/failure_audit.py", line 55, in recheck
+    d=draw(z,i,domain);r=path(d,c['etas']);ref=json.loads((directory()/f'native-failures/{i}-reference.json').read_text());fine=path(d,c['etas'],relative_gap=1e-8)
+                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/comp_validation/native.py", line 68, in path
+    if rc:raise ArithmeticError('native mixture path unresolved: '+{2:'invalid or unrepresentable input',3:'numerical inversion/feasibility unresolved',4:'evaluation budget exhausted',5:'numeric overflow'}.get(rc,'unknown status '+str(rc)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: native mixture path unresolved: numerical inversion/feasibility unresolved
+
+STAGE weighted-cost-v2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "$REPO/research/bayesian_population/comp_validation/runner.py", line 91, in <module>
+    audit_cost(stage)
+  File "$REPO/research/bayesian_population/comp_validation/weighted_cost.py", line 22, in run
+    write_json(dest/'paths.json',[[{**r,'eta':'infinity' if np.isinf(r['eta']) else r['eta']} for r in rr] for rr in paths]);rows.append(rec);print(rec,flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/storage.py", line 14, in write_json
+    data=canonical(value)+b'\n'
+         ^^^^^^^^^^^^^^^^
+  File "$REPO/research/bayesian_population/storage.py", line 9, in canonical
+    def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SYSTEM/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "$SYSTEM/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$SYSTEM/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+ValueError: Out of range float values are not JSON compliant

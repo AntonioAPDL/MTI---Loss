@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={MTI Bayesian populations: bounded validation},pdfauthor={MTI research engineering}}
+\title{MTI Bayesian populations:\\bounded mathematical and computational validation}
+\author{Engineering evidence for coauthor review}
+\date{17 December 2026}
+\begin{document}\maketitle
+\noindent\textbf{Verdict.} Optional deterministic tools improve numerical efficiency,
+but DPM posterior inference is not study ready. Development and confirmation
+remain $R=0$; no scientific superiority or calibration result is claimed.
+The manuscript, frozen checkpoint and companion repositories are unchanged.
+This document summarizes \texttt{VALIDATION\_REPORT.md}; complete numerical rows,
+proofs and lineage are in the accompanying source and evidence directories.
+
+\section{Target, proof and implementation}
+For each population $F$ with finite mean and positive finite variance, minimize
+physical width subject to content at least $c$ and retained displacement
+$|\delta|\leq\eta\sigma$. For continuous positive density on connected support,
+an exact-$c$ subwindow contained in any feasible interval can preserve its mean.
+Write $w(u)=Q(u+c)-Q(u)$ and $d(u)=c^{-1}\int_u^{u+c}Q(v)\,dv-\mu$.
+Then $d'=w/c>0$, so each allowance defines a start interval, and
+$w'=1/f(U)-1/f(L)$. Unimodality gives a quasiconvex width curve;
+strict unimodality gives a unique minimum and clipping of its tilt.
+Weak unimodality alone does not give uniqueness or convexity.
+The polynomial inverse $Q(u)=2u+u^2/2-u^3/6$ has decreasing density but
+$w''=-c$: convexity cannot be inferred from unimodality.
+
+Log-concavity gives concavity of $f(Q(u))$ (Saumard--Wellner, published
+Proposition 2.21(c), citing Bobkov), hence log-convexity of $Q'$ and,
+by H\"older, log-convexity of $w$. This also implies convexity of width in tilt
+and of the optimized value in allowance. These are conditional population
+properties, not properties of a general DPM draw or the posterior decision $q$.
+\texttt{THEORY.md} supplies assumptions, proofs, boundaries and attribution.
+
+Native dispatch uses structural proofs only: single kernels, sufficiently
+close equal-variance means, or equal real-scale centers. Unknown mixtures
+use separate per-allowance global searches with shared per-draw caches,
+monotone quantiles and analytic density bounds. All archived K20 draws in the
+comparison use the general fallback. Quantile/root bounds are numerical guards,
+not outward-rounded interval arithmetic. Failure and budget limits are explicit.
+For atoms the fractional exact-content target and its closed hull remain
+separate; exact rational input arithmetic preserves supports and tied solutions.
+
+The existing paper's covariance inequality
+$|\delta|/\sigma\leq\sqrt{(1-p)/p}$ already proves universal zero price when
+$\eta^2c\geq1-c$. At $c=.9$, prices at $.4$ and $1$ are mathematically constant;
+zero-allowance displacement is constant by definition. ESS is inapplicable to
+these targets, but residuals are checked. Other sampled constants remain unresolved.
+
+\section{Measured numerical work}
+The profiled unchanged reference spent about 87\% of path CPU time in quantile
+inversion. A separate unprofiled comparison used the same 63 saved populations,
+all 12 finite allowances and an unconstrained solve: 819 solves per backend.
+All selected curves agreed within the combined objective-gap bounds. CPU
+speedups were 22--127 times; shared-host wall speedups were 3.3--35.8 times.
+Those subset comparisons are actual measurements, not equal-Monte-Carlo-quality
+posterior comparisons. Final guarded ABI parity and tighter-tolerance checks
+are separately recorded.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{speed-and-refinement.pdf}
+\caption{Matched subset CPU time and archived DP refinement diagnosis. The zero
+exact endpoint bar is a measured zero on this fixture, not a universal theorem.}
+\end{figure}
+
+The first guarded-ABI run of the archived normal $n=500$ bank required 112.87 CPU seconds (129.88 wall)
+for 4,000 full paths, with no unresolved blocks. The heavy-tail bank attempted
+4,000 in 159.63 CPU seconds (189.63 wall): eight populations in seven blocks
+failed a numerical guard, were retained explicitly, and invalidate a complete
+passing extraction. No failed draw is discarded or silently replaced. Neither
+bank is scientific evidence. The former also fails target-chain diagnostics. The corrected-code rerun passes all 4,000 populations in BOTH banks: normal 111.74 CPU/151.83 wall seconds, heavy 160.85 CPU/212.72 wall seconds. Both posterior target gates still fail. The eight original failure cases pass the original tolerance, but four of their 100-times tighter calls remain explicitly unresolved; no tolerance is relaxed.
+The historical 4.53/1.31-hour costs were forecasts from 16 timed solves, not
+measured old full-bank runs, so no full-bank measured speedup is claimed.
+
+The old signed DP refinement endpoint change is reproduced at $0.376895\sigma$.
+Its maximum width change is only $2.28\times10^{-15}\sigma$ and price change
+$2.26\times10^{-15}\sigma$. All changed fixed-law old support pairs were exactly
+feasible under an independent rational check. Arithmetic ordering among tied or
+near-tied lattice widths explains the endpoint change. Exact physical-support
+ordering gives zero endpoint, width and price change on 1,000 coupled pairs;
+64 positive-domain pairs also pass the original $10^{-6}$ standard. Coupled
+coarse/fine support and weight replay is bitwise identical. This narrows the
+old failure; it does not prove endpoint identification or general DP regularity.
+
+\section{Posterior and prior evidence}
+Eight original-sampler repeats and eight fits of the one prospectively declared,
+proved invariant collapsed location block all fail the augmented state gate.
+The original conditional sampler remains the default. Conjugate invariance and
+independent one-component checks validate algebra, not chain mixing.
+Small terminal sticks do not repair global-location or occupancy failures.
+Full alternative-cohort targets are not run because no state/terminal cohort
+qualifies. The archived normal full bank fails price, endpoint and displacement
+diagnostics despite earlier basic state qualification.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{posterior-diagnostics.pdf}
+\caption{Independent original-kernel diagnostic repeats. Dashed lines show
+R-hat 1.01 and bulk ESS 400. Passing population SD alone is insufficient.}
+\end{figure}
+
+The bounded priors are proper and have finite moments. Independent 60-digit
+quadrature confirms the positive predictive moments. Nevertheless the primary
+fourth moment is about $1.18\times10^{17}$; the stronger alternative still has
+about $1.10\times10^{10}$. These are substantial scientific sensitivity concerns,
+not reasons to select a prior after observing a favorable result. Prior draws,
+tail mass/moments and prespecified posterior sensitivity records are descriptive;
+failed chains prevent stable posterior contrasts or scientific conclusions.
+
+\section{Closed actions, reproducibility and release}
+For fixed closed actions, joint success uses content and mean constraints on
+the same population draw. Endpoint caches preserve lower-endpoint mass and DP
+residual uncertainty; near-threshold actions remain conservatively ambiguous.
+Full-menu direct/cache and action comparisons use two separate 768-draw search
+and recheck banks on ordinary and remote-tail engineering samples. The original
+operational quality contract is not relaxed; saved DPM cache parity is numerical
+only. Constant rare indicators do not become calibrated by having zero MCSE.
+
+Immutable blocks retain draw/chain/time, sources, compiler, ABI, configuration
+and fit hashes, statuses and errors. Resume and aggregation check stale,
+corrupt and missing shards; aggregation never generates data. Serial emulation
+checks grouping/order/chunk invariance and separate chain-job seed equivalence.
+Actual multi-process performance was not tested because no facility allocation
+was supplied. Debug harness checks pass; address/undefined sanitizer executables
+could not link missing host runtime libraries and are explicitly not run.
+
+The bounded resource ledger and gate table are included in the evidence.
+Optional E5, the 512/192 development panels and confirmation are not run.
+Engineering-only publication requires passing core and regression tests, preserved
+protected file bytes and modes, an inspected research-only diff and ordinary Git history.
+It does not require failed scientific gates to be relabeled as success.
+The release receipt records exact commits, checksums and remote verification;
+see \path{VALIDATION_HANDOFF.md}.
+
+\appendix\section{Next decision}
+Stop at engineering handoff. Before another study, coauthors should review prior
+tails, endpoint nonuniqueness and failed diagnostics. A future stage needs
+qualified numerical, state, target/q and prior/truncation gates plus an actual
+allocation. More CPU alone does not establish reliability.
+
+\end{document}

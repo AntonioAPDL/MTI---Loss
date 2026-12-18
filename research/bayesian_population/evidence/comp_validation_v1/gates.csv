@@ -1,0 +1,24 @@
+phase,status,evidence,scope
+continuous geometry and shape,PASS,THEORY.md;tests-release-current.log,conditional population properties;no calibration
+matched numerical curves,PASS,backend_comparison.csv;final_parity.csv,63 draws;819 solves/backend;combined gap
+original failure root correction,PASS,root_correction.csv,8/8 original-standard reference checks
+tail100x tightening,UNRESOLVED,root_correction.csv,several explicit guard errors; no relaxed tolerance
+weighted coupled archive,PASS,dp_summary.json;positive_dp.json,1000 signed+64 positive;1e-6 SD standard
+endpoint identification,UNRESOLVED,ties_summary.json,near ties; exact ordering on fixture not regularity
+original regressions and independent oracles,PASS,regression-v2.log;oracle_checks.csv,21 tests plus14 oracles
+new deterministic checks,PASS,tests-release-current.log,21 tests at registered controls
+original repeat DPM,FAIL,posterior_diagnostics.csv,8/8 augmented state gates fail
+invariant alternative DPM,FAIL,collapsed_summary.csv,8/8 augmented gates fail; default unchanged
+full alternative targets,NOT RUN,collapsed_summary.csv,no state/terminal-qualified cohort
+prior numerical integration,PASS,prior_moments.csv,high precision agreement; finite not plausible
+prior scientific suitability,UNRESOLVED,prior_moments.csv;prior_sensitivity.csv,large tails; failed state prohibits stable contrast
+closed fixed-bank q/action parity,PASS,fixed_action.csv,8 banks*768 draws*595 actions;4 actions
+actual allocated parallel execution,NOT RUN,tests-release-current.log,serial grouping and chain-seed emulation only
+debug native harness,PASS,compiler_checks.csv,assertion-enabled executable run
+ASan/UBSan execution,NOT RUN,compiler_checks.csv;failed-stages.log,host runtime targets unavailable at link
+E5 development rehearsal,NOT RUN,research/bayesian_population/evidence/functional_results.csv,prerequisites unresolved; optional
+scientific development and confirmation,NOT RUN,research/bayesian_population/evidence/functional_results.csv;research/bayesian_population/evidence/operational_results.csv,R=0;no lock or performance claims
+normal500 full numerical bank,PASS,full_paths.csv,4000 draws;48000 finite rows+4000 free solves
+normal500 posterior target diagnostics,FAIL,normal-500-target-quality.csv,chain-ordered full bank;deterministic constants N/A with proof
+heavy500 full numerical bank,PASS,full_paths.csv,4000 draws;48000 finite rows+4000 free solves
+heavy500 posterior target diagnostics,FAIL,heavy-500-target-quality.csv,chain-ordered full bank;deterministic constants N/A with proof

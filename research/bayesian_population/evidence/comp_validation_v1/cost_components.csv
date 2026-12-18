@@ -1,0 +1,13 @@
+target,model,law_proxy,fit_CPU_s,extraction_CPU_s,q_CPU_s,independent_banks,kind,includes_DP_refinement,qualified_study_cost,q_wall_cached_proxy_s,q_wall_reference_proxy_s
+functional,BB,normal,0.23359778125000077,199.19287104687498,0,1,mechanical projection,False,False,,
+functional,BB,heavy,0.21769971874996408,214.78475331249996,0,1,mechanical projection,False,False,,
+operational,BB,ordinary,0.33242615600000014,0,0.46090870800000006,2,two full measured768 banks;direct q retained,False,False,,
+operational,BB,remote_tail,0.3188544499999999,0,0.4564006499999991,2,two full measured768 banks;direct q retained,False,False,,
+functional,DP,normal,15.184655062499996,463.79998928124996,0,1,mechanical projection,True,False,,
+functional,DP,heavy,13.353583281249914,484.75179737499997,0,1,mechanical projection,True,False,,
+operational,DP,ordinary,10.118590474000001,0,0.9531443159999995,2,two full measured768 banks;direct q retained,False,False,,
+operational,DP,remote_tail,10.355375760999998,0,0.9572546990000035,2,two full measured768 banks;direct q retained,False,False,,
+functional,DPM,normal,15.37414389,111.741133125,0,1,measured fit and extraction from same fixture in separate runs,False,False,,
+functional,DPM,heavy,15.483315521000002,160.848123049,0,1,measured fit and extraction from same fixture in separate runs,False,False,,
+operational,DPM,normal,30.74828778,44.94169237500001,,2,mechanical extrapolation;DPM cache wall proxy separate fromCPU;state/target validation fails,False,False,6.964432075619698,88.32988888025284
+operational,DPM,heavy,30.966631042000003,59.819755,,2,mechanical extrapolation;DPM cache wall proxy separate fromCPU;state/target validation fails,False,False,6.964432075619698,88.32988888025284

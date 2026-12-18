@@ -1,0 +1,43 @@
+{
+  "fixed_law": [
+    {
+      "changed_feasible_rows": 769,
+      "draws": 1000,
+      "endpoint_changed_rows": 769,
+      "finite_rows": 12000,
+      "independent_pair_oracle_error": 0.0,
+      "legacy_replay_max_error": 0.0,
+      "max_scaled_errors": {
+        "L": 0.4031833611387817,
+        "U": 0.40318336113878145,
+        "price": 1.2511288275286115e-15,
+        "width": 7.043330454949276e-16
+      },
+      "model": "BB",
+      "objective_within_1e12": true
+    },
+    {
+      "changed_feasible_rows": 805,
+      "draws": 1000,
+      "endpoint_changed_rows": 805,
+      "finite_rows": 12000,
+      "independent_pair_oracle_error": 0.0,
+      "legacy_replay_max_error": 0.0,
+      "max_scaled_errors": {
+        "L": 0.5602171080317913,
+        "U": 0.5602171080317916,
+        "price": 3.002074267395501e-15,
+        "width": 2.416908543943291e-15
+      },
+      "model": "DP",
+      "objective_within_1e12": true
+    }
+  ],
+  "interpretation": "Endpoint selection and width/price errors separated; archive remains unchanged.",
+  "old_paired_max": {
+    "L": 0.3768949012546898,
+    "U": 0.37689490125469005,
+    "price": 2.2584659117129773e-15,
+    "width": 2.2756163116213324e-15
+  }
+}

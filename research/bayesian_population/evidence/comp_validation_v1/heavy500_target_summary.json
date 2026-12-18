@@ -1,0 +1,32 @@
+{
+  "MCSE": [
+    0.0003564046276141871,
+    0.00817214955444066,
+    0.0
+  ],
+  "actions": [
+    [
+      0.008554209836523864,
+      2.3646355438201145
+    ],
+    [
+      0.014665911778344056,
+      4.344424815494923
+    ],
+    [
+      0.008554209836523864,
+      16.49249950876696
+    ]
+  ],
+  "chains": 4,
+  "draws": 4000,
+  "q": [
+    0.0005,
+    0.14025,
+    1.0
+  ],
+  "qualified": false,
+  "scientific_R": 0,
+  "scope": "corrected numerical bank only; all posterior qualification remains explicit and false",
+  "source_fit_sha256": "d941c835a531d94a34664819e4709a54df403e94aa09ed31f7e426a810728304"
+}

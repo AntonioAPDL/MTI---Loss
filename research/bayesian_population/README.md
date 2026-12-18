@@ -1,5 +1,14 @@
 # Bayesian population models for MTI functionals
 
+Current bounded follow-up: [VALIDATION_DECISION.md](VALIDATION_DECISION.md),
+[VALIDATION_REPORT.md](VALIDATION_REPORT.md), [THEORY.md](THEORY.md) and
+[VALIDATION_API.md](VALIDATION_API.md). Numerical backends are experimental;
+DPM scientific eligibility remains unresolved, development/confirmation R=0.
+The historical delivery below is preserved. The new exact-support audit narrows
+its DP failure to endpoint tie selection on the archived fixture; it does not
+certify general endpoint identification. Engineering publication on main is
+separate from scientific adoption.
+
 This opt-in research extension compares BB, a proper weak direct DP and a
 truncated Gaussian/lognormal DPM on the same retained-mean interval target.
 It does not replace the manuscript's procedure, supply a new tolerance theorem,
@@ -119,7 +128,7 @@ Truth is separately serialized; only score-only imports the population oracle.
 Storage refuses changed immutable records, corrupt shards, partial writes and
 stale source/config caches. Aggregation never fits or repairs missing data.
 
-Delivery status (17 December 2026): the 21-test engineering suite passes. The
+Historical first-delivery status (before computational validation v1): the 21-test engineering suite passes. The
 study-grade gate is UNRESOLVED. Two n=100 DPM fixtures fail state convergence
 after 8,000 retained draws per chain; K40 target stability is not established.
 Both recorded DP path rehearsals fail tighter-truncation stability (maximum

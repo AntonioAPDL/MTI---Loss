@@ -1,3 +1,8 @@
+> Historical first engineering decision, retained without erasing failures.
+> The bounded follow-up is VALIDATION_DECISION.md and VALIDATION_REPORT.md.
+> Its exact-support audit narrows the archived DP endpoint diagnosis; original
+> defaults and scientific gates are unchanged.
+
 # Engineering delivery and scientific decision — 17 December 2026
 
 **Core engineering checks: PASS (21 tests). Study-grade engineering gate:

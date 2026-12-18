@@ -76,3 +76,36 @@ The complete observed Python package snapshot (including transitive rendering
 dependencies) is evidence/environment.lock; requirements.lock pins the directly
 used numerical/report packages. The PDF build used the server's existing TeX
 Live and float package. No package was installed globally.
+
+## Computational validation v1 artifacts
+
+The bounded follow-up is separate from the first archive above. Its portable
+receipt is `evidence/comp_validation_v1/archive_manifest.json`, containing the
+new filename, byte count, SHA256 and full payload readback result. Its tar root
+is `mti-bp-validation/cv1`. This archive includes versioned failures, complete
+saved diagnostic fits, both numerical-extraction versions, fixed-action banks,
+profiles, native build identities, source/config provenance, resource ledger
+and report PDFs. Compiled ELF binaries and Python caches are excluded.
+
+Obtain the two archives from the owner; the original 90.5 MB archive is a
+checksummed dependency, not duplicated in the new archive. Verify each whole
+archive hash, then the embedded relative raw-file-manifest.json payload hashes
+before analysis. Extract to a new directory; never unpack over old research.
+
+```bash
+mkdir -p ~/scratch/mti-validation-review
+# First verify the exact hashes in the two public archive manifests.
+tar -xzf mti-bp-engineering-20261217.tar.gz -C ~/scratch/mti-validation-review
+tar -xzf mti-bp-validation-cv1-20261217.tar.gz -C ~/scratch/mti-validation-review
+export MTI_BP_INPUTS=~/scratch/mti-validation-review/mti-bp-engineering
+# Existing archived evidence is read-only; fresh executions use another root.
+export MTI_BP_WORK=~/scratch/mti-validation-new-run
+```
+
+Use VALIDATION_API.md for rebuilding and tests. The archived stage provenance
+pins source versions for historical replay; a current-code resume must reject
+old-source caches. Benchmark arrays are numerical-only when posterior gates
+fail. A passing member hash proves preservation, not scientific correctness.
+The packaging invocation itself is outside its archive's resource-ledger cutoff;
+its final measured usage is in the separate delivery record. No scientific
+work or additional experiments follow publication.
