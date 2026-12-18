@@ -104,7 +104,19 @@ def probabilities(parts,domain,p,I,limit=None):
     return np.asarray(lower,bool),np.asarray(upper,bool)
 
 
-def functionals(parts,domain,p,sd,dest):
+def replay_pair(x,domain,p,controls,seed,chain_dest,c,i):
+    identity=json.loads((chain_dest/'identity.json').read_text());cls=Blocked if controls['sampler']=='blocked' else Collapsed
+    kw={'K':controls['K']} if cls is Blocked else {'splitmerge':controls['sampler']=='splitmerge','native':True}
+    s=cls(x,domain,p,seed,c,**kw);wanted=2000+int(i)+1
+    states=[q for q in chain_dest.glob('chunk-*/state.json') if q.parent.name[6:].isdigit() and int(q.parent.name[6:])<wanted]
+    previous=max(states,key=lambda q:int(q.parent.name[6:])) if states else None;iteration=0
+    if previous:
+        state=json.loads(previous.read_text());s.restore(state['state']);iteration=state['iteration']
+    while iteration<wanted:s.step();iteration+=1
+    return s.population(identity['reconstruction_seed'],int(i))[0],s.population(identity['reconstruction_seed'],int(i),True)[0]
+
+
+def functionals(parts,domain,p,sd,dest,refined_population):
     dest.mkdir(exist_ok=True);arrays=[];errors=[];bound_arrays=[];start=time.process_time()
     for c,(z,meta) in enumerate(parts):
         rows=[];bounds0=[];refine_ids=set(map(int,np.linspace(0,len(z['draw_ids'])-1,16,dtype=int)))
@@ -117,7 +129,9 @@ def functionals(parts,domain,p,sd,dest):
                 if r['status']!='numerical_gap_met':raise ArithmeticError(r['status'])
                 rows.append([r['L'],r['U'],r['width'],r['displacement']/d.sigma,r['price'],r['free_L'],r['free_U'],r['free_width'],r['free_displacement']/d.sigma]);bounds0.append(r['price_error_bound'])
                 if i in refine_ids:
-                    tight=path(d,[.1],relative_gap=1e-8)[0]
+                    coarse,fine=refined_population(c,i)
+                    if not (np.array_equal(coarse.weights,d.weights) and np.array_equal(coarse.loc,d.loc) and np.array_equal(coarse.variance,d.variance)):raise ArithmeticError('functional saved/replayed population differs')
+                    tight=path(fine,[.1],relative_gap=1e-8)[0]
                     if tight['status']!='numerical_gap_met' or max(abs(r[k]-tight[k])/sd for k in ['L','U','width','price'])>1e-6:errors.append(dict(chain=c,draw=i,error='100x numerical refinement unresolved'))
             except (ArithmeticError,ValueError) as e:
                 if len(rows)<=i:rows.append([float('nan')]*9);bounds0.append(float('nan'))
@@ -157,7 +171,7 @@ def dpm_predict(x,domain,controls,seeds,dest):
     p=prior(controls['prior'],domain);dest.mkdir(exist_ok=True);start=time.process_time();parts,gate=bank(x,domain,controls,int(seeds['dpm_search']),dest/'search')
     result=dict(model='DPM',available=True,interval_applicable=bool(controls['decision_qualified']),posterior_approved=False,fallback=bool(controls['decision_qualified']),interval=x[[0,-1]].tolist() if controls['decision_qualified'] else None,status='unqualified_search_posterior',search_gate=gate,functional=dict(available=False,qualified=False,reason='population gate failed'),scope='decision research' if controls['decision_qualified'] else 'functional research only')
     if gate['passed']:
-        try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional')
+        try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional',lambda c,i:replay_pair(x,domain,p,controls,int(seeds['dpm_search']),dest/'search'/f'chain{c}',c,i))
         except (ArithmeticError,ValueError) as exc:f=dict(available=False,qualified=False,error=repr(exc),scope='functional numerical failure; decision target evaluated separately')
         f['qualified']=bool(f['qualified'] and controls['functional_qualified']);result['functional']=f
         if not controls['decision_qualified']:result['status']='functional_only'
