@@ -49,6 +49,9 @@ python -m research.bayesian_population.extended_dpm.controller extensions
 python -m research.bayesian_population.extended_dpm.controller unit-qualification
 python -m research.bayesian_population.extended_dpm.qualification plan
 python -m research.bayesian_population.extended_dpm.qualification targets
+python -m research.bayesian_population.extended_dpm.qualification closed
+python -m research.bayesian_population.extended_dpm.comparison choose
+python -m research.bayesian_population.extended_dpm.comparison run
 ```
 
 Use a persistent tmux session or an actual scheduler allocation. Jerez's original
@@ -108,6 +111,9 @@ conservative upper bounds distinctly from measured worker CPU.
 - closed-decisions/: optional independent-bank target checks. MCMC limits are
   approximate and dependence-aware; no IID binomial guarantee is available.
 - report/: read-only CSV/JSON/PNG/PDF export from preserved evidence.
+- scientific/: immutable source/protocol selection lock and independent paired
+  panel, or explicit NOT_RUN evidence when no configuration qualifies. Generating
+  metadata never enter comparison_fit.py. Read EXTENDED_DPM_COMPARISON_PROTOCOL.md.
 
 The collapsed model is an infinite-DPM partition posterior, reconstructed with
 bounded omitted kernel moments. The blocked K20/K40 model is a finite
@@ -126,6 +132,7 @@ coverage theorem or demonstration of improvement over BB/directDP.
 
 ```bash
 python -m research.bayesian_population.extended_dpm.report report
+python -m research.bayesian_population.extended_dpm.release_checks
 python -m research.bayesian_population.extended_dpm.archive
 ```
 
