@@ -53,7 +53,7 @@ def export(label='report'):
     pd.DataFrame(verdicts).to_csv(dest/'latest_verdicts.csv',index=False);pd.DataFrame(chains).to_csv(dest/'chains.csv',index=False);pd.DataFrame(efficiency).to_csv(dest/'efficiency.csv',index=False)
     targets=[];targetvariables=[]
     for p in sorted((OUT/'target-diagnostics').glob('*/summary.json')):
-        r=json.loads(p.read_text());targets.append({k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','passed']})
+        r=json.loads(p.read_text());targets.append({k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','price_resolved_above_numerical_error_each_chain','certified_positive_prices_per_chain','passed']})
         if r['rank_gate']:targetvariables.extend(dict(group=r['group'],draws=r['draws'],**v) for v in r['rank_gate']['variables'])
     pd.DataFrame(targets).to_csv(dest/'functional_gates.csv',index=False);pd.DataFrame(targetvariables).to_csv(dest/'functional_diagnostics.csv',index=False)
     priors=json.loads((OUT/'prior/summary.json').read_text());priorrows=[]
