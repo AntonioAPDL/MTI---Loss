@@ -1,0 +1,110 @@
+"""Read-only evidence export; never samples, fits or repairs a chain."""
+import json,subprocess,time
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from .worker import ROOT,OUT,config,load_chain,POP_NAMES,MODEL_NAMES
+from ..storage import sha,write_json,seal
+
+
+def state_rows():
+    for p in sorted((OUT/'diagnostics').glob('*/summary.json')):
+        r=json.loads(p.read_text());j=r['job']
+        group=j['key'].rsplit('-B',1)[0]
+        common=dict(group=group,fixture=j['fixture'],prior=j['prior'],sampler=j['sampler'],K=j['K'],draws=j['draws'],state_gate=r['state_gate'],precision_passed=r['precision_passed'],terminal_passed=r['terminal_passed'],terminal_max=r['terminal_max'],passed=r['passed'],summary_sha256=sha(p))
+        yield common,[dict(common,**v,mcse_limit=r['thresholds'].get(v['variable'])) for v in r['variables']]
+
+
+def latest_states():
+    latest={}
+    for common,variables in state_rows():
+        if common['group'] not in latest or common['draws']>latest[common['group']][0]['draws']:latest[common['group']]=(common,variables)
+    return latest
+
+
+def export(label='report'):
+    start=time.process_time();dest=OUT/label;dest.mkdir(exist_ok=False);fig=dest/'figures';fig.mkdir()
+    states=[];variables=[]
+    for r,v in state_rows():states.append(r);variables+=v
+    pd.DataFrame(states).to_csv(dest/'cohorts.csv',index=False);pd.DataFrame(variables).to_csv(dest/'diagnostics.csv',index=False)
+    latest=latest_states();verdicts=[];chains=[];efficiency=[]
+    model_names=set(MODEL_NAMES)
+    for group,(r,v) in latest.items():
+        failed=[a['variable'] for a in v if a['rhat'] is None or a['rhat']>1.01 or a['ess_bulk'] is None or a['ess_bulk']<400 or a['ess_tail'] is None or a['ess_tail']<400]
+        precision=[a['variable'] for a in v if a['mcse_limit'] is not None and (a['mcse_mean'] is None or a['mcse_mean']>a['mcse_limit'])]
+        verdicts.append(dict(r,failed_variables=';'.join(failed),failed_population=';'.join(x for x in failed if x not in model_names),failed_model=';'.join(x for x in failed if x in model_names),failed_precision=';'.join(precision)))
+        cpu=0.
+        for c in range(4):
+            key=group+f'-c{c}';p=OUT/'jobs'/f'{key}.result.json'
+            if not p.exists():raise RuntimeError('missing completed chain '+key)
+            rec=json.loads(p.read_text());identity=json.loads((OUT/'chains'/key/'identity.json').read_text());used=rec['CPU_seconds']
+            ext=OUT/'jobs'/f'{key}-extend16000.result.json'
+            if ext.exists():used+=json.loads(ext.read_text())['CPU_seconds']
+            cpu+=used
+            chains.append(dict(group=group,chain=c,retained=r['draws'],seed=identity['seed'],CPU_seconds=used,peak_RSS_KiB=rec['peak_RSS_KiB'],quantile_repairs=rec.get('diagnostic_quantile_repairs',0),data_sha256=identity['data_sha256'],identity_sha256=sha(OUT/'chains'/key/'identity.json')))
+        ess=[min(a['ess_bulk'] or 0,a['ess_tail'] or 0) for a in v];popess=[min(a['ess_bulk'] or 0,a['ess_tail'] or 0) for a in v if a['variable'] in POP_NAMES]
+        efficiency.append(dict(group=group,fixture=r['fixture'],prior=r['prior'],sampler=r['sampler'],K=r['K'],draws=r['draws'],passed=r['passed'],fit_reconstruction_summary_CPU_seconds=cpu,minimum_registered_ESS=min(ess),minimum_population_ESS=min(popess),minimum_ESS_per_CPU=min(ess)/cpu,minimum_population_ESS_per_CPU=min(popess)/cpu,scope='descriptive if unqualified; includes sampling/reconstruction/summary cost, not complete target extraction'))
+    pd.DataFrame(verdicts).to_csv(dest/'latest_verdicts.csv',index=False);pd.DataFrame(chains).to_csv(dest/'chains.csv',index=False);pd.DataFrame(efficiency).to_csv(dest/'efficiency.csv',index=False)
+    targets=[];targetvariables=[]
+    for p in sorted((OUT/'target-diagnostics').glob('*/summary.json')):
+        r=json.loads(p.read_text());targets.append({k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','passed']})
+        if r['rank_gate']:targetvariables.extend(dict(group=r['group'],**v) for v in r['rank_gate']['variables'])
+    pd.DataFrame(targets).to_csv(dest/'functional_gates.csv',index=False);pd.DataFrame(targetvariables).to_csv(dest/'functional_diagnostics.csv',index=False)
+    priors=json.loads((OUT/'prior/summary.json').read_text());priorrows=[]
+    for p in priors:
+        raw=json.loads((OUT/f'prior/{p["prior"]}-{p["domain"]}.json').read_text());draws=raw['rows']
+        priorrows.append(dict(prior=p['prior'],domain=p['domain'],predictive_moment1=p['moments']['1'],predictive_moment2=p['moments']['2'],predictive_moment4=p['moments']['4'],population_mean_median=float(np.median([v['mu'] for v in draws])),population_SD_median=float(np.median([v['sd'] for v in draws])),population_Q999_median=float(np.median([v['Q999'] for v in draws])),elicited=False))
+    pd.DataFrame(priorrows).to_csv(dest/'priors.csv',index=False)
+    use=pd.read_json(OUT/'usage.jsonl',lines=True);use.to_csv(dest/'resources.csv',index=False)
+    scal=json.loads((OUT/'scaling-final.json').read_text());base=scal['rows'][0]['wall_seconds'];scaling=[dict(workers=r['workers'],wall_seconds=r['wall_seconds'],speedup=base/r['wall_seconds'],serial_parallel_bitwise_equal=scal['bitwise_identical']) for r in scal['rows']];pd.DataFrame(scaling).to_csv(dest/'scaling.csv',index=False)
+    source={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'research/bayesian_population/extended_dpm').iterdir()) if p.is_file()}
+    decision=dict(state_population_cohorts=len(latest),state_population_pass=sum(r['passed'] for r,_ in latest.values()),functional_cohorts=len(targets),functional_pass=sum(r['passed'] for r in targets),charged_CPU_seconds=float(use.CPU_seconds.sum()),budget_seconds=config()['cpu_cap_seconds'],source_map=source,export_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),scientific_default_promoted=False)
+    write_json(dest/'decision.json',decision)
+    plots(fig,states,variables,priorrows,latest)
+    seal(dest,dict(scope='read-only evidence export',decision=decision));
+    from .controller import charge
+    charge(dict(key='read-only-report-export',exit_code=0,CPU_seconds=time.process_time()-start+1))
+    print(json.dumps({k:v for k,v in decision.items() if k!='source_map'},indent=2));return dest
+
+
+def plots(dest,states,variables,priors,latest):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    data=pd.DataFrame(variables);colors={'blocked':'#555555','collapsed':'#1b7792','splitmerge':'#b05328'}
+    fig,axes=plt.subplots(2,4,figsize=(15,7),sharex=True)
+    for col,fixture in enumerate(config()['fixtures']):
+        for row,prior in enumerate(config()['priors']):
+            ax=axes[row,col]
+            for sampler in config()['samplers']:
+                sub=data[(data.fixture==fixture)&(data.prior==prior)&(data.sampler==sampler)&(data.K==20)]
+                grouped=sub.groupby('draws').rhat.max();ax.plot(grouped.index,grouped.values,'o-',label=sampler,color=colors[sampler])
+            ax.axhline(1.01,color='black',ls='--',lw=1);ax.set_title(f'{fixture} / {prior}');ax.set_xscale('log',base=2);ax.set_ylabel('Maximum estimable rank Rhat');ax.set_xlabel('Retained per chain')
+    axes[0,0].legend();fig.tight_layout();fig.savefig(dest/'rhat_checkpoints.pdf');fig.savefig(dest/'rhat_checkpoints.png',dpi=160);plt.close(fig)
+    fig,axes=plt.subplots(2,4,figsize=(15,7),sharex=True)
+    for col,fixture in enumerate(config()['fixtures']):
+        for row,prior in enumerate(config()['priors']):
+            ax=axes[row,col]
+            for sampler in config()['samplers']:
+                sub=data[(data.fixture==fixture)&(data.prior==prior)&(data.sampler==sampler)&(data.K==20)].copy();sub['minimum_ESS']=sub[['ess_bulk','ess_tail']].min(axis=1);g=sub.groupby('draws').minimum_ESS.min();ax.plot(g.index,g.values,'o-',label=sampler,color=colors[sampler])
+            ax.axhline(400,color='black',ls='--',lw=1);ax.set_title(f'{fixture} / {prior}');ax.set_xscale('log',base=2);ax.set_ylabel('Minimum estimable bulk/tail ESS');ax.set_xlabel('Retained per chain')
+    axes[0,0].legend();fig.tight_layout();fig.savefig(dest/'ess_checkpoints.pdf');fig.savefig(dest/'ess_checkpoints.png',dpi=160);plt.close(fig)
+    fig,ax=plt.subplots(figsize=(8,4));labels=[f'{r["prior"]}\n{r["domain"]}' for r in priors];ax.bar(labels,[r['predictive_moment4'] for r in priors],color=['#555555','#555555','#1b7792','#1b7792']);ax.set_yscale('log');ax.set_ylabel('Analytic prior predictive fourth moment');ax.set_title('Finite moments do not imply a plausible prior');fig.tight_layout();fig.savefig(dest/'prior_moments.pdf');fig.savefig(dest/'prior_moments.png',dpi=160);plt.close(fig)
+    # Full unthinned chains plotted; display only uses stride to bound PDF size.
+    for fixture in config()['fixtures']:
+        fig,axes=plt.subplots(3,3,figsize=(14,9))
+        for row,sampler in enumerate(config()['samplers']):
+            group=f'diagnosis-{fixture}-fixed-{sampler}-K20'
+            if group not in latest:continue
+            B=latest[group][0]['draws'];idx=np.arange(0,B,max(1,B//1600))
+            for chain in range(4):
+                z,_,_=load_chain(group+f'-c{chain}',B)
+                for col,(name,k) in enumerate([('mu',0),('sigma',1),('occupancy',13)]):
+                    axes[row,col].plot(idx,z['values'][idx,k],lw=.5,alpha=.7,label=f'chain{chain+1}')
+                    axes[row,col].set_title(f'{sampler}: {name}');axes[row,col].set_xlabel('retained iteration')
+        axes[0,0].legend();fig.suptitle(f'{fixture}, fixed-global base; display subsampled, diagnostics unthinned');fig.tight_layout();fig.savefig(dest/f'traces_{fixture}.pdf');fig.savefig(dest/f'traces_{fixture}.png',dpi=130);plt.close(fig)
+
+
+if __name__=='__main__':
+    import sys
+    export(sys.argv[1] if len(sys.argv)>1 else 'report')

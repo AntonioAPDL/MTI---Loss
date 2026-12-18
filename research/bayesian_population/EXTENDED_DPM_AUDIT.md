@@ -70,3 +70,16 @@ UBSan cannot link on this host because/usr/lib64/libubsan.so.1.0.0 is missing.
 Keep the build log and label unavailable; do not claim sanitizer qualification.
 The final software evidence records independent oracles, regressions and the
 available guarded/debug compiler checks separately.
+
+The corrected sampler then revealed an independent diagnostic quantile problem
+on normal500: the existing native coordinate stopping rule can meet its
+coordinate enclosure while its representative fails the separate2e-14
+probability-residual check. No quantile tolerance was loosened. A new opt-in
+diagnostic wrapper retains passing native values and otherwise uses an independent
+bracketed CDF/SF root with the SAME probability check. Each repaired draw is
+flagged in metadata. The MTI optimizer and all old source files stay unchanged.
+The second attempt's24 completed and8 failed jobs, including all successful
+normal100 banks, remain under attempt2. Replays keep the same observations,
+priors, seeds, transitions and gates; duplicated draws are never pooled as new
+posterior information or scientific replications. Failed original quantiles
+are not erased. Final evidence checks parameter-prefix parity with those banks.
