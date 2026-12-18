@@ -4,7 +4,7 @@ from pathlib import Path
 from .resources import run,config,directory,inputs
 from ..storage import write_json,sha
 
-STAGES=['build','baseline','compare','dp','ties','positive-dp','posterior','prior','sensitivity','operational','parity','fullpaths','collapsed','sanitizers','ubsan','regression','report']
+STAGES=['build','baseline','compare','dp','ties','coupling','positive-dp','posterior','prior','sensitivity','operational','parity','fullpaths','collapsed','sanitizers','ubsan','regression','report']
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('stage',choices=STAGES+['tests-final','theory','parallel-plan','blocks','verify'])

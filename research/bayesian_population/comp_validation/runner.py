@@ -83,6 +83,9 @@ if __name__=='__main__':
         subprocess.run([sys.executable,'-m','research.bayesian_population.tests'],check=True)
         from ..check_oracles import run as oracle_checks
         write_json(directory()/'regression-oracles.json',oracle_checks())
+    elif stage=='coupling':
+        from .positive_dp import coupling_replay
+        coupling_replay()
     elif stage=='positive-dp':
         from .positive_dp import run as positive_dp
         positive_dp()

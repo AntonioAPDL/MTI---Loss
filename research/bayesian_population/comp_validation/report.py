@@ -33,6 +33,13 @@ def collect(destination):
         for v in gate['variables']:
             diagnostics.append(dict(cohort=r['id'],law=r['law'],n=r['n'],K=r['K'],passed=gate['passed'],terminal_max=r['terminal_max'],**v))
     table('posterior_diagnostics.csv',diagnostics)
+    collapsed=read('collapsed/results.json');rows=[]
+    for r in collapsed:
+        for v in r['state']['variables']:rows.append(dict(cohort=f"{r['law']}-{r['n']}-K{r['K']}",law=r['law'],n=r['n'],K=r['K'],state_terminal_passed=r['state_terminal_passed'],fit_cpu=r['fit_cpu'],terminal_max=r['terminal_max'],**v))
+    table('collapsed_diagnostics.csv',rows)
+    table('collapsed_summary.csv',[{k:v for k,v in r.items() if k not in ['state','subset_errors']} for r in collapsed])
+    coupling=read('coupling/results.json');(out/'coupling.json').write_text(json.dumps(coupling,indent=2)+'\n')
+    positive=read('positive-dp/manifest.json');(out/'positive_dp.json').write_text(json.dumps(positive['metadata'],indent=2)+'\n')
     prior=read('prior/results.json');rows=[]
     for r in prior:
         for order,m in r['moments'].items():rows.append(dict(variant=r['variant'],domain=r['domain'],order=order,**m))
@@ -49,7 +56,7 @@ def collect(destination):
     gate_paths=list((w/'fullpaths').glob('*-target-quality.json'))
     for p in gate_paths:
         z=json.loads(p.read_text());table(p.stem+'.csv',z['variables'])
-    for name in ['tests-final.log','regression.log']:
+    for name in ['tests-release.log','regression.log']:
         shutil.copy2(w/name,out/name);lineage[name]=sha(w/name)
     oracles=read('regression-oracles.json');table('oracle_checks.csv',oracles)
     (out/'lineage.json').write_text(json.dumps(dict(schema='mti-cv1-evidence/1',sources=lineage,config=config(),scientific_R=0,confirmation_lock=False),indent=2)+'\n')
