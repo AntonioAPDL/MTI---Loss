@@ -195,6 +195,12 @@ fields omit some child-process cost and can be missing for early failures. Use
 the whole-case wait4 accounting for total expense. The additional resource table
 subtracts measured BB/DP process cost to give an upper bound for DPM plus shared
 startup/serialization cost, explicitly including failures and R diagnostics.
+These are full research-case costs, including attempted functional extraction
+and its checks as well as decision fitting/checking. They are not measurements
+of a minimal decision-only deployment. BB/DP and DPM also use different numbers
+of posterior draws, so their whole-case cost ratio is not a controlled sampler
+efficiency comparison. The qualified-fixture ESS/fit-CPU comparison above answers
+the narrower sampling-efficiency question within the registered DPM menu.
 
 Endpoint unique-value and observation-anchoring fractions describe stored-draw
 geometry. Continuous kernels can remove atomic anchoring by construction, but
