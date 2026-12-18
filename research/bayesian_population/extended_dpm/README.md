@@ -1,0 +1,137 @@
+# Opt-in extended DPM investigation
+
+Read ../EXTENDED_DPM_PROTOCOL.md, ../EXTENDED_DPM_THEORY.md,
+../EXTENDED_DPM_AUDIT.md and ../EXTENDED_DPM_DIAGNOSTIC_UNITS.md before replay.
+The final executive/technical reports and handoff determine scientific status.
+Successful software execution is not posterior qualification or statistical gain.
+
+## Environment and explicit builds
+
+Run from the repository root in the existing locked Python3.11 environment.
+No system installation is required. Set:
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export MTI_BP_WORK=/path/to/replication-work
+export MTI_EDPM_WORK="$MTI_BP_WORK/edpm1"
+```
+
+The work root must contain the four exact archived inputs
+pv2/dpm-{normal100,normal500,heavy100,heavy500}/parameters.npz. These are included
+under inputs/ in the new archive, with hashes matching the original v2 archive.
+No observation is regenerated from a guessed seed. Use a FRESH output directory
+for a replay or different software; never overwrite the sealed historical run.
+The old compiled caches are not needed:
+
+```bash
+python -c 'from research.bayesian_population.extended_dpm.fast import build; build()'
+python -c 'from research.bayesian_population.comp_validation.native import build; build()'
+python -m research.bayesian_population.extended_dpm.tests
+python -m research.bayesian_population.extended_dpm.controller plan
+```
+
+The plan command generates no draws. Other named stages explicitly execute
+work. The controller checks locked NumPy/SciPy/pandas/matplotlib/mpmath,
+Python3.11, R4.5.3/posterior1.7.0, immutable records and aggregate budget.
+No automatic package installation or download occurs.
+
+## Execution sequence
+
+```bash
+python -m research.bayesian_population.extended_dpm.controller audit
+python -m research.bayesian_population.extended_dpm.controller audit-original
+python -m research.bayesian_population.extended_dpm.controller scaling-final
+python -m research.bayesian_population.extended_dpm.controller chains
+python -m research.bayesian_population.extended_dpm.controller diagnostics
+python -m research.bayesian_population.extended_dpm.controller chains-K40
+python -m research.bayesian_population.extended_dpm.controller diagnostics-K40
+python -m research.bayesian_population.extended_dpm.controller extensions
+python -m research.bayesian_population.extended_dpm.controller unit-qualification
+python -m research.bayesian_population.extended_dpm.qualification plan
+python -m research.bayesian_population.extended_dpm.qualification targets
+```
+
+Use a persistent tmux session or an actual scheduler allocation. Jerez's original
+execution uses sixteen low-priority single-thread workers on distinct physical
+CPUs, with no exclusive allocation. Adapt concurrency to actual host policy;
+having64 logical CPUs is not itself permission to consume all64. No old
+development/confirmation command is invoked by this package. Original default
+samplers, priors and MTI engines stay unchanged.
+
+The initial stage registration commit is7b02289, the final corrected sampler
+sources are atd39ab0e, and the diagnostic-unit amendment is978d3a2. Later
+reports/receipts contain actual phase source maps, containing commits and
+archive hashes. Raw prior/reproduction attempts precede some engineering
+repairs; their precise execution sources are not misrepresented as the final
+version. Phase5 qualification streams are independently registered in the
+same initial configuration.
+
+## Checkpoints, failures and continuation
+
+Each chain has immutable identity.json and atomic chunk-NNNNNN directories.
+Each completed chunk has parameters.npz, actual draw IDs, diagnostics,
+reconstruction metadata, complete allocation/parameter/RNG state and a manifest.
+Checkpoints are250 sweeps, including warmup; warmup is never counted as retained.
+No sampling RNG is consumed by reconstruction or diagnostic evaluation.
+Serial/parallel coordinate outputs and interrupted/resumed prefixes are tested.
+
+Completed jobs are verified/reused; existing incomplete job records cause a
+refusal instead of an unrecorded restart. For an interrupted job, first ensure
+its controller/process group has stopped. Preserve its job JSON/log and any
+.working/.part artifacts in a separately named failed-attempt directory OUTSIDE
+the chain's chunk glob. Keep sealed chunk directories intact. Re-submit the
+SAME job/seed/source/config and original CPU affinity through the governed
+controller; a completed source-matching checkpoint supplies the resume state.
+Record the reconciliation. Never delete a bad chain or reuse a key for a new
+scientific draw. Different source/dependency versions require a fresh output
+root unless a separately documented compatibility audit proves continuation.
+
+Old failed attempts are not pooled with exact same-seed replays. Initial
+engineering failures and the reservation reconciliation remain in the ledger;
+later wait4 records contain actual child/descendant CPU on failure as well as
+success. Live process-tree monitoring and prelaunch reservations enforce the
+ceiling; parent/controller overhead is charged too. Report administrative
+conservative upper bounds distinctly from measured worker CPU.
+
+## Meaning of outputs
+
+- diagnostics/: original raw-unit benchmark, including genuine failures and
+  the installed package's absolute-epsilon false-constant results.
+- unit-diagnostics/: power-of-two unit correction, original records linked,
+  tail indicators verified unchanged, physical MCSE restored. This does not
+  relax thresholds or transform priors.
+- qualification-* chains: fresh independent repetitions for corrected survivors.
+- targets/: all retained primary eta.1/free functionals, all13 paths on128
+  stratified draws, coupled100x moment/numerical refinement on64 draws/cohort.
+- target-diagnostics/: separate model, numerical, rank/ESS, mean precision and
+  credible-limit precision outcomes. Optimizer success does not qualify MCMC.
+- closed-decisions/: optional independent-bank target checks. MCMC limits are
+  approximate and dependence-aware; no IID binomial guarantee is available.
+- report/: read-only CSV/JSON/PNG/PDF export from preserved evidence.
+
+The collapsed model is an infinite-DPM partition posterior, reconstructed with
+bounded omitted kernel moments. The blocked K20/K40 model is a finite
+last-stick-one approximation. They are not exactly the same target. Stored
+residual moment bounds describe the omitted coordinate tail; explicitly rescale
+retained mass/moments or add normalization terms when using them. Scaling and
+offsets also transform raw moment bounds. Closed-action code implements this.
+
+Full posterior optimizer inference and fixed-action decision inference have
+different qualification gates. A failed width-price precision gate is not proof
+that an independently qualified interval probability is wrong. Conversely, an
+approved candidate is not a shortest-feasible-interval certificate, frequentist
+coverage theorem or demonstration of improvement over BB/directDP.
+
+## Export and archive
+
+```bash
+python -m research.bayesian_population.extended_dpm.report report
+python -m research.bayesian_population.extended_dpm.archive
+```
+
+Export is read-only and refuses an existing output label. Archive requires clean
+committed sources and no live project workers/telemetry, acquires the controller
+lock, preserves failed/incomplete evidence, includes source and exact inputs,
+and verifies every payload member plus the whole compressed-file hash. It omits
+rebuildable shared libraries/bytecode. Packaging writes its receipt AFTER the
+archive: an archive cannot contain its own final hash or completed CPU charge.

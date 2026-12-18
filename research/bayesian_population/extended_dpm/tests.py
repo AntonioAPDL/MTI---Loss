@@ -1,5 +1,6 @@
 """Independent finite partition and integration oracles, not implementation mirrors."""
 import itertools, json, tempfile, unittest
+import subprocess
 from unittest.mock import patch
 from pathlib import Path
 import numpy as np
@@ -23,6 +24,20 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_diagnostic_units_and_true_constants(self):
+        import pandas as pd
+        from .worker import OUT
+        x=generator(11933).normal(size=(4,256))
+        with tempfile.TemporaryDirectory(dir=str(OUT)) as tmp:
+            root=Path(tmp);factor=float(2.**-80);d=pd.DataFrame(dict(chain=np.repeat(np.arange(4),256),iteration=np.tile(np.arange(1,257),4),ordinary=x.ravel(),tiny=np.ldexp(x.ravel(),-80),constant=np.ones(1024)))
+            d.to_csv(root/'input.csv',index=False)
+            subprocess.run(['Rscript',str(Path(__file__).with_name('diagnostic_units.R')),str(root/'input.csv'),str(root/'output.csv')],check=True,capture_output=True,text=True)
+            result=pd.read_csv(root/'output.csv').set_index('variable')
+            self.assertTrue(result.quantile_indicators_preserved.all())
+            for k in ['rhat','ess_bulk','ess_tail']:self.assertAlmostEqual(result.loc['ordinary',k],result.loc['tiny',k],places=8)
+            self.assertAlmostEqual(result.loc['ordinary','mcse_mean'],result.loc['tiny','mcse_mean']/factor,places=12)
+            self.assertTrue(result.loc['constant','exact_constant']);self.assertTrue(np.isnan(result.loc['constant','rhat']))
+
     def test_closed_moment_residual_bounds(self):
         from ..distributions import MixtureDraw
         from ..comp_validation.native import build
