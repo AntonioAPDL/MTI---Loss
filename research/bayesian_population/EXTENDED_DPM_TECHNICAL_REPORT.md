@@ -32,6 +32,15 @@ Properness and finite moments therefore do not establish prior suitability.
 Bounds on component variance, fixed concentration and a smooth kernel remain
 modeling restrictions, particularly for gaps and poorly observed remote tails.
 
+Each scientific dataset also receives the generator's independent positive
+multiplier exp(Uniform(-2, 2)). The fitter receives observations and domain only;
+the multiplier and rare-component count are withheld until scoring. The external
+unit prior is deliberately not centered or rescaled from either those metadata
+or observed data. It is consequently not a scale-invariant procedure, and this
+panel tests its transport across that registered scale range. A numerical
+all-in-one initialization failure at a large scale must not be mistaken for a
+proof that the posterior itself has zero probability or cannot fit the data.
+
 ## What the expanded chains established
 
 All four earlier fixed-global convergence failures and the original hierarchical
