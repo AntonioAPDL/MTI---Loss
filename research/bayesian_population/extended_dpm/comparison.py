@@ -116,6 +116,12 @@ def ready():
             if not (OUT/prefix/job['key']/'summary.json').exists():raise RuntimeError('qualification output missing: '+job['key'])
 
 
+def validate_sources(record):
+    from .comparison_fit import sources
+    actual=sources();actual.update({name:sha(Path(__file__).with_name(name)) for name in ['comparison.py','comparison_truth.py']});actual['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
+    if actual!=record['sources'] or sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md')!=record['protocol_sha256']:raise RuntimeError('scientific sources/protocol changed after lock')
+
+
 def forecast(record):
     existing=OUT/'scientific/resource-forecast.json'
     if existing.exists():return json.loads(existing.read_text())
@@ -142,12 +148,15 @@ def run():
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise RuntimeError('commit validated scientific source before registering observations')
     record=lock()
     if record is None:return
+    validate_sources(record)
+    if (OUT/'scientific/summary.json').exists():
+        for d in (OUT/'scientific/cases').glob('*/prediction'):verify(d)
+        print('Completed sealed comparison already exists; no new work or overwritten receipts.');return
     resource_plan=forecast(record)
     if not resource_plan['n500_tier_affordable']:
         write_json(OUT/'scientific/RESOURCE_NOT_RUN.json',dict(reason='even complete16/law n500 tier exceeds remaining total256h',forecast=resource_plan));return
     from ..populations import generate
     from ..comp_validation.portable import encode
-    from .comparison_fit import sources as fitting_sources
     out=OUT/'scientific';rows=[];registrations=[];spent_start=resource_plan['global_used_before'];stopped=False
     for ni,n in enumerate(record['n']):
         if stopped:break
@@ -159,8 +168,7 @@ def run():
             used=sum(r['CPU_seconds'] for r in __import__('research.bayesian_population.extended_dpm.controller',fromlist=['records']).records())
             if used-spent_start+16*7200>resource_plan['comparison_allocation_seconds'] or used+16*7200+7200>config()['cpu_cap_seconds']:
                 write_json(out/'RESOURCE_STOP.json',dict(before_n=n,before_law=law,completed_datasets=len(registrations),reason='next whole16-case cell reservation exceeds authorized allocation'));stopped=True;break
-            actual=fitting_sources();actual.update({name:sha(Path(__file__).with_name(name)) for name in ['comparison.py','comparison_truth.py']});actual['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
-            if actual!=record['sources'] or sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md')!=record['protocol_sha256']:raise RuntimeError('scientific sources/protocol changed after lock')
+            validate_sources(record)
             jobs=[];cell=[]
             for index in range(16):
                 ordinal=ni*96+li*16+index;case=hashlib.sha256(canonical([record['entropy'],6,ordinal])).hexdigest()[:20];d=out/'cases'/case;d.mkdir(parents=True,exist_ok=True)
@@ -172,7 +180,8 @@ def run():
                 domain='real' if law=='normal' else 'positive';j=dict(kind='targets',target_stage='scientific',key='scientific-'+case,data_file=str(input_file),domain=domain,controls=record['controls'],seeds=seeds,destination=str(d/'prediction'),cpu_reserve=7200)
                 jobs.append(j);cell.append(dict(case=case,law=law,n=n,index=index,metadata=metadata,domain=domain,seeds=seeds,data_sha256=hashlib.sha256(x.tobytes()).hexdigest()))
             write_json(out/f'cell-{ni}-{li}-registered.json',cell)
-            receipt=batch(jobs,16);print(receipt);write_json(out/f'cell-{ni}-{li}-resources.json',receipt)
+            receipt=batch(jobs,16);print(receipt)
+            if not (out/f'cell-{ni}-{li}-resources.json').exists():write_json(out/f'cell-{ni}-{li}-resources.json',receipt)
             # Every prediction, including frozen/generic references, is sealed
             # BEFORE its scoring metadata are read by the scoring functions.
             references={}
