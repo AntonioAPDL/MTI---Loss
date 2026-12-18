@@ -10,20 +10,20 @@ def write_release_tables(destination):
      with (out/name).open('w',newline='') as f:
       writer=csv.DictWriter(f,fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
     claims=[
-     ('21 original core tests','../release-tests.log; original commit51bbc5d','regression-v2.log','reproduced; 21 PASS after LP one-thread environment correction'),
-     ('14 population oracles','../oracle_checks.csv; commit51bbc5d','oracle_checks.csv','independently confirmed;14 PASS'),
-     ('four initial fit times9.56-15.55s','../benchmark.csv, four rows','backend_comparison.csv;full_paths.csv','old measured fits preserved; not new fit-speed evidence'),
-     ('1.31-5.65h full functional costs','../benchmark.csv, estimated_full_path_seconds','full_paths.csv','historic forecast, not an actual measured old full run'),
-     ('large direct DP refinement change','../rehearsal.csv DP row','dp_summary.json;ties_summary.json;coupling.json','reproduced endpoint failure bitwise; narrowed to tied/near-tied support selection'),
+     ('21 original core tests','research/bayesian_population/evidence/release-tests.log; original commit51bbc5d','regression-v2.log','reproduced; 21 PASS after LP one-thread environment correction'),
+     ('14 population oracles','research/bayesian_population/evidence/oracle_checks.csv; commit51bbc5d','oracle_checks.csv','independently confirmed;14 PASS'),
+     ('four initial fit times9.56-15.55s','research/bayesian_population/evidence/benchmark.csv, four rows','backend_comparison.csv;full_paths.csv','old measured fits preserved; not new fit-speed evidence'),
+     ('1.31-5.65h full functional costs','research/bayesian_population/evidence/benchmark.csv, estimated_full_path_seconds','full_paths.csv','historic forecast, not an actual measured old full run'),
+     ('large direct DP refinement change','research/bayesian_population/evidence/rehearsal.csv DP row','dp_summary.json;ties_summary.json;coupling.json','reproduced endpoint failure bitwise; narrowed to tied/near-tied support selection'),
      ('DP exact input refinement','archived coarse/fine files in coupling.json','dp_refinement.csv;positive_dp.json','confirmed for1000 signed+64 positive pairs; no universal endpoint regularity claim'),
-     ('n100 extended-chain convergence fails','../chain_diagnostics.csv;commit51bbc5d','posterior_diagnostics.csv','old evidence retained; independent original-kernel repeats also fail'),
-     ('small K40 terminal implies adequacy','../K40.csv','collapsed_diagnostics.csv;posterior_diagnostics.csv','contradicted inference: small stick does not certify state/target exploration'),
-     ('bounded positive priors have large moments','../prior_summary.csv','prior_moments.csv;prior_paths.csv','independently confirmed by60-digit integration; scientific plausibility unresolved'),
+     ('n100 extended-chain convergence fails','research/bayesian_population/evidence/chain_diagnostics.csv;commit51bbc5d','posterior_diagnostics.csv','old evidence retained; independent original-kernel repeats also fail'),
+     ('small K40 terminal implies adequacy','research/bayesian_population/evidence/K40.csv','collapsed_diagnostics.csv;posterior_diagnostics.csv','contradicted inference: small stick does not certify state/target exploration'),
+     ('bounded positive priors have large moments','research/bayesian_population/evidence/prior_summary.csv','prior_moments.csv;prior_paths.csv','independently confirmed by60-digit integration; scientific plausibility unresolved'),
      ('21 new deterministic tests','tests-release-current.log','tests-release-current.log','PASS at registered accuracy; additional extreme-tightening failures explicit'),
-     ('deterministic prices at.4 and1','paper/manuscript.tex eq:cs;paper/supp-rank.tex','../../../DETERMINISTIC_TARGETS_V1.md','existing bound confirmed; diagnostic consequence not novel theorem'),
-     ('Stage15 report numerical claims','../AUDIT.md Stage10/15 paragraph','../AUDIT.md','not accessible; no independent re-verification claimed'),
-     ('90.5MB archive available','../archive_manifest.json','archive dependency SHA in VALIDATION_REPORT.md','whole file and every payload member verified; preserved unchanged'),
-     ('development/confirmation incomplete','../functional_results.csv;../operational_results.csv','gates.csv','R=0 retained; no E5/confirmation lock/production allocation'),
+     ('deterministic prices at.4 and1','paper/manuscript.tex eq:cs;paper/supp-rank.tex','research/bayesian_population/DETERMINISTIC_TARGETS_V1.md','existing bound confirmed; diagnostic consequence not novel theorem'),
+     ('Stage15 report numerical claims','research/bayesian_population/AUDIT.md Stage10/15 paragraph','research/bayesian_population/AUDIT.md','not accessible; no independent re-verification claimed'),
+     ('90.5MB archive available','research/bayesian_population/archive_manifest.json','archive dependency SHA in VALIDATION_REPORT.md','whole file and every payload member verified; preserved unchanged'),
+     ('development/confirmation incomplete','research/bayesian_population/evidence/functional_results.csv;research/bayesian_population/evidence/operational_results.csv','gates.csv','R=0 retained; no E5/confirmation lock/production allocation'),
     ]
     write('claim_evidence.csv',[dict(claim=a,old_source=b,new_source=c,status=d) for a,b,c,d in claims])
     gates=[
@@ -44,8 +44,8 @@ def write_release_tables(destination):
      ('actual allocated parallel execution','NOT RUN','tests-release-current.log','serial grouping and chain-seed emulation only'),
      ('debug native harness','PASS','compiler_checks.csv','assertion-enabled executable run'),
      ('ASan/UBSan execution','NOT RUN','compiler_checks.csv;failed-stages.log','host runtime targets unavailable at link'),
-     ('E5 development rehearsal','NOT RUN','../functional_results.csv','prerequisites unresolved; optional'),
-     ('scientific development and confirmation','NOT RUN','../functional_results.csv;../operational_results.csv','R=0;no lock or performance claims'),
+     ('E5 development rehearsal','NOT RUN','research/bayesian_population/evidence/functional_results.csv','prerequisites unresolved; optional'),
+     ('scientific development and confirmation','NOT RUN','research/bayesian_population/evidence/functional_results.csv;research/bayesian_population/evidence/operational_results.csv','R=0;no lock or performance claims'),
     ]
     for law in ['normal','heavy']:
      p=w/f'fullpaths-v2/{law}-500-target-quality.json'
