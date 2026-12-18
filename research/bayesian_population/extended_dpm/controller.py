@@ -49,7 +49,7 @@ def batch(jobs,workers=16):
             if available()<c['available_memory_min_GiB']*1024**3:launch=False
             else:launch=os.getloadavg()[0]<c['load_pause']
             while pending and len(running)<workers and launch:
-                job=dict(pending[0]);key=job['key'];path=out/(key+'.json');result=path.with_suffix('.result.json')
+                job=dict(pending[0]);key=job.pop('_run_key',job['key']);path=out/(key+'.json');result=path.with_suffix('.result.json')
                 if result.exists():
                     priorrows=[r for r in records() if r.get('key')==key]
                     if not priorrows or priorrows[-1]['exit_code']!=0:raise RuntimeError('unaccounted or failed previous job')
@@ -135,6 +135,26 @@ def main():
         write_json(OUT/(stage+'.json'),dict(rows=rows,bitwise_identical=True,exclusive_allocation=False))
     elif stage=='chains':print(batch(chain_jobs(),16))
     elif stage=='diagnostics':print(batch(diagnostic_jobs(),4))
+    elif stage=='chains-K40':print(batch(chain_jobs(K=40,samplers=['blocked']),16))
+    elif stage=='diagnostics-K40':print(batch(diagnostic_jobs(K=40,samplers=['blocked']),4))
+    elif stage=='extensions':
+        jobs=[];eligible=[]
+        for p in sorted((OUT/'diagnostics').glob('*B8000/summary.json')):
+            r=json.loads(p.read_text())
+            if not r['passed'] and r['maximum_Rhat']<=1.03 and r['minimum_ESS']>=200:
+                eligible.append(p.parent.name)
+                group=r['job'];base=chain_jobs(16000,group['K'],samplers=[group['sampler']])
+                for j in base:
+                    if j['fixture']==group['fixture'] and j['prior']==group['prior']:
+                        j['_run_key']=j['key']+'-extend16000';j['cpu_reserve']=10800;jobs.append(j)
+        write_json(OUT/'extension-plan.json',dict(eligible=eligible,jobs=jobs,rule='registered maxRhat<=1.03/minESS>=200 at8000; no threshold relaxation'))
+        print(batch(jobs,16))
+        diagnostics=[]
+        for name in eligible:
+            previous=json.loads((OUT/'diagnostics'/name/'summary.json').read_text())['job']
+            previous=dict(previous,key=name.replace('B8000','B16000'),draws=16000)
+            diagnostics.append(previous)
+        print(batch(diagnostics,4))
     elif stage=='plan':print(json.dumps(chain_jobs(),indent=2))
     else:raise ValueError('unknown stage')
 

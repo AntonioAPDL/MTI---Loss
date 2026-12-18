@@ -49,7 +49,7 @@ for both domains BEFORE fitting. Neither base is physically elicited.
    Posterior mixing measure reconstructed by DP conjugacy, including residual
    base components. No finite symmetric mixture is mislabeled a DPM sampler.
 
-Before fits: cluster marginal vs independent quadrature; all partitions n<=5
+Before fits: cluster marginal vs independent quadrature; all partitions n4
 exact posterior oracle, Gibbs detailed balance/invariance and split/merge proposal
 balance; K1 location/variance oracle; posterior reconstruction moments; gamma
 truncation, lognormal moments and serial/parallel/checkpoint identity tests.

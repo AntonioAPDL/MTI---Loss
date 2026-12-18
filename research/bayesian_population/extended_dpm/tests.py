@@ -175,5 +175,21 @@ class Tests(unittest.TestCase):
                     controller.batch([dict(key='intentional-bad-job',kind='invalid-kind',cpu_reserve=10)],1)
                 r=controller.records();self.assertEqual(len(r),1);self.assertNotEqual(r[0]['exit_code'],0);self.assertEqual(r[0]['CPU_seconds'],10)
 
+    def test_small_partition_simulation_based_calibration(self):
+        from scipy.stats import chisquare
+        rng=generator(18379305412760689117,1,19);p=prior('fixed','real');states=partitions(4);ranks=[]
+        for trial in range(96):
+            z=[];params=[];counts=[];x=[]
+            for i in range(4):
+                q=np.r_[counts,p.alpha];q=q/q.sum();j=int(rng.choice(len(q),p=q))
+                if j==len(params):
+                    v=float(truncated_ig(rng,p.variance_shape,p.variance_scale,p.variance_min,p.variance_max));m=np.sqrt(v/p.mean_precision)*rng.normal();params.append((m,v));counts.append(0)
+                counts[j]+=1;z.append(j);m,v=params[j];x.append(m+np.sqrt(v)*rng.normal())
+            x=np.array(x);lp=np.array([partition_log_target(x,s,0,p) for s in states]);prob=np.exp(lp-logsumexp(lp));posterior=rng.choice(len(states),size=31,p=prob)
+            true=len(params);drawn=np.array([len(set(states[j])) for j in posterior]);less=np.count_nonzero(drawn<true);equal=np.count_nonzero(drawn==true)
+            ranks.append(less+int(rng.integers(equal+1)))
+        counts=np.bincount(np.asarray(ranks)//4,minlength=8)
+        self.assertGreater(chisquare(counts).pvalue,1e-4)
+
 
 if __name__=='__main__':unittest.main(verbosity=2)
