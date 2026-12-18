@@ -1,0 +1,56 @@
+{
+  "phase": "authorized-work-complete-pending-integrity-delivery",
+  "complete": false,
+  "last_heartbeat_UTC": "2026-12-18T19:58:52Z",
+  "base": "29e301acfde2ddd969160bc8d1953bdb275cada6",
+  "work": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/dpm_target_qualification_v1",
+  "charged_CPU_hours": 0.28600542565722226,
+  "engineering_cap_CPU_hours": 2,
+  "approved_stochastic_CPU_hours": 0,
+  "running_scientific_workers": 0,
+  "queued_scientific_workers": 0,
+  "submitted_job_ids": [],
+  "scientific_datasets": 0,
+  "next_gate": "Complete deterministic theory/engineering and integrity delivery",
+  "unrun": {
+    "confirmation": {
+      "status": "NOT RUN",
+      "R": 0,
+      "reason": "author theory/engineering-only scope"
+    },
+    "mechanism": {
+      "status": "NOT RUN",
+      "R": 0,
+      "reason": "author theory/engineering-only scope"
+    },
+    "pilot": {
+      "status": "NOT RUN",
+      "R": 0,
+      "reason": "author theory/engineering-only scope"
+    },
+    "prior_predictive_simulation": {
+      "status": "NOT RUN",
+      "R": 0,
+      "reason": "author theory/engineering-only scope"
+    },
+    "qualification": {
+      "status": "NOT RUN",
+      "R": 0,
+      "reason": "author theory/engineering-only scope"
+    },
+    "sbc": {
+      "status": "NOT RUN",
+      "R": 0,
+      "reason": "author theory/engineering-only scope"
+    }
+  },
+  "taxonomy": [
+    "NUMERICAL",
+    "TARGET/ALGORITHM",
+    "MIXING/PRECISION",
+    "MODEL ADEQUACY",
+    "DECISION",
+    "RESOURCE",
+    "INCONCLUSIVE"
+  ]
+}
