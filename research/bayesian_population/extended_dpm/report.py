@@ -80,6 +80,13 @@ def export(label='report'):
         priorrows.append(dict(prior=p['prior'],domain=p['domain'],predictive_moment1=p['moments']['1'],predictive_moment2=p['moments']['2'],predictive_moment4=p['moments']['4'],population_mean_median=float(np.median([v['mu'] for v in draws])),population_SD_median=float(np.median([v['sd'] for v in draws])),population_Q999_median=float(np.median([v['Q999'] for v in draws])),elicited=False))
     pd.DataFrame(priorrows).to_csv(dest/'priors.csv',index=False)
     use=pd.read_json(OUT/'usage.jsonl',lines=True);use.to_csv(dest/'resources.csv',index=False)
+    casecost=[]
+    for key,receipts in use[use.key.str.startswith('scientific-')].groupby('key'):
+        case=key.removeprefix('scientific-');p=OUT/'scientific/cases'/case/'prediction/prediction.json'
+        if not p.exists():continue
+        models={r['model']:r for r in json.loads(p.read_text())['models']};cpu=float(receipts.CPU_seconds.sum());iid=sum(float(models[m]['CPU_seconds']) for m in ['BB','DP'])
+        casecost.append(dict(case=case,whole_case_measured_CPU_seconds=cpu,BB_process_CPU_seconds=models['BB']['CPU_seconds'],DP_process_CPU_seconds=models['DP']['CPU_seconds'],DPM_plus_common_overhead_CPU_upper=max(0.,cpu-iid),DPM_status=models['DPM']['status'],scope='whole-case wait4 CPU includes R children and failures; DPM residual is an upper bound including startup/serialization, not a causal pure-sampler timing'))
+    pd.DataFrame(casecost).to_csv(dest/'scientific_case_full_costs.csv',index=False)
     scal=json.loads((OUT/'scaling-final.json').read_text());base=scal['rows'][0]['wall_seconds'];scaling=[dict(workers=r['workers'],wall_seconds=r['wall_seconds'],speedup=base/r['wall_seconds'],serial_parallel_bitwise_equal=scal['bitwise_identical']) for r in scal['rows']];pd.DataFrame(scaling).to_csv(dest/'scaling.csv',index=False)
     source={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'research/bayesian_population/extended_dpm').iterdir()) if p.is_file()}
     latest_targets={}

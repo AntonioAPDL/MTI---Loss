@@ -148,6 +148,14 @@ A stable log-domain truncated-Gamma calculation is a specific future engineering
 candidate; it would require independent numerical tests and renewed qualification,
 not a retroactive replacement of unfavorable policy results.
 
+Scientific policy reliability and width include every registered case and backup.
+Functional error/UQ summaries report their availability denominators; they cannot
+rank methods by silently selecting successful extractions. Per-model process CPU
+fields omit some child-process cost and can be missing for early failures. Use
+the whole-case wait4 accounting for total expense. The additional resource table
+subtracts measured BB/DP process cost to give an upper bound for DPM plus shared
+startup/serialization cost, explicitly including failures and R diagnostics.
+
 ## Scientific comparison and recommendation
 
 The final comparison findings, answers to the ten scientific questions, resource
