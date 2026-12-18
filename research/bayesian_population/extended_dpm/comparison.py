@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import beta,t
-from .worker import ROOT,OUT,WORK,config,seed_for
+from .worker import ROOT,OUT,WORK,config,seed_for,POP_NAMES
 from .controller import batch,charge
 from .unit_diagnostics import latest
 from .qualification import independent_consistency
@@ -27,7 +27,7 @@ def choose():
                     for key in r['job']['chain_keys']:
                         rec=json.loads((OUT/'jobs'/(key+'.result.json')).read_text());cpu+=rec['CPU_seconds'];ext=OUT/'jobs'/(key+'-extend16000.result.json')
                         if ext.exists():cpu+=json.loads(ext.read_text())['CPU_seconds']
-                    ess=min(min(v['ess_bulk'],v['ess_tail']) for v in r['variables'] if v['variable'] in ['mu','sigma','Q05','Q50','Q95','tail_mass','tail_first','tail_second']);efficiency.append(ess/cpu)
+                    ess=min(min(v['ess_bulk'],v['ess_tail']) for v in r['variables'] if v['variable'] in POP_NAMES);efficiency.append(ess/cpu)
                     proofs[g]=dict(population=sha(OUT/'unit-diagnostics'/r['job']['key']/'summary.json'),functional=sha(targets[-1]) if targets else None,closed=sha(cpath) if cpath.exists() else None)
                 if functional or decision:options.append(dict(controls=dict(prior=p,sampler=sampler,K=K,retained=retained,functional_qualified=functional,decision_qualified=decision),median_minimum_population_ESS_per_CPU=float(np.median(efficiency)),proofs=proofs))
     options.sort(key=lambda r:(-r['median_minimum_population_ESS_per_CPU'],r['controls']['prior'],r['controls']['sampler'],r['controls']['K']))
@@ -35,9 +35,8 @@ def choose():
 
 
 def oracle(law):
-    from ..populations import oracle as existing
-    if law in ['normal','heavy','split']:return existing(law)
-    return None
+    from .comparison_truth import oracle as independent
+    return independent(law)
 
 
 def score_prediction(prediction,law,metadata):
@@ -55,21 +54,27 @@ def score_prediction(prediction,law,metadata):
         f=model.get('functional',{})
         if f.get('available') and o:
             q=np.asarray(f['quantiles']);target=np.array([o['L']*mult,o['U']*mult,o['W']*mult,o['displacement']/o['sd']]);scale=np.array([mult*o['sd']]*3+[1.])
-            row.update(functional_oracle_available=True,L_error=(q[1,0]-target[0])/scale[0],U_error=(q[1,1]-target[1])/scale[1],width_error=(q[1,2]-target[2])/scale[2],tilt_error=q[1,3]-target[3],L_credible_cover=bool(q[0,0]<=target[0]<=q[2,0]),U_credible_cover=bool(q[0,1]<=target[1]<=q[2,1]),width_credible_cover=bool(q[0,2]<=target[2]<=q[2,2]),tilt_credible_cover=bool(q[0,3]<=target[3]<=q[2,3]),functional_scope='qualified only if flagged; BB/DP/descriptive failures are not promoted')
+            row.update(functional_oracle_available=True,L_error=(q[1,0]-target[0])/scale[0],U_error=(q[1,1]-target[1])/scale[1],width_error=(q[1,2]-target[2])/scale[2],tilt_error=q[1,3]-target[3],price_error=(q[1,4]-o['price']*mult)/scale[2],L_credible_cover=bool(q[0,0]<=target[0]<=q[2,0]),U_credible_cover=bool(q[0,1]<=target[1]<=q[2,1]),width_credible_cover=bool(q[0,2]<=target[2]<=q[2,2]),tilt_credible_cover=bool(q[0,3]<=target[3]<=q[2,3]),price_credible_cover=bool(q[0,4]<=o['price']*mult<=q[2,4]),functional_scope='qualified only if flagged; BB/DP/descriptive failures are not promoted')
         else:row['functional_oracle_available']=False
         rows.append(row)
     return rows
 
 
-def frozen_rows(x,domain,seeds,dest,law,metadata):
-    from ..populations import truth
-    from fractions import Fraction
+def frozen_predict(x,domain,seeds,dest):
     if domain=='positive' and len(x)==500:
         from ..population_validation_v2.frozen import predict
         actions=predict(x,int(seeds['frozen']),dest/'frozen')
         scope='unchanged frozen positive n500 wrapper'
     else:
         actions=[['Range',float(x[0]),float(x[-1]),1],['Trim1',float(x[1]),float(x[-2]),1]];scope='generic order-statistic definition; frozen Strict/Dense wrapper unsupported'
+        d=dest/'generic-order-statistics';d.mkdir();write_json(d/'actions.json',actions);seal(d,dict(scope=scope,data_sha256=hashlib.sha256(np.asarray(x).tobytes()).hexdigest(),predictions_sealed_before_score=True));verify(d)
+    return dict(actions=actions,scope=scope)
+
+
+def frozen_rows(prediction,law,metadata):
+    from ..populations import truth
+    from fractions import Fraction
+    actions=prediction['actions'];scope=prediction['scope']
     rows=[]
     for method in ['Strict','Dense','Trim1','Range']:
         a=[r for r in actions if r[0]==method]
@@ -78,7 +83,7 @@ def frozen_rows(x,domain,seeds,dest,law,metadata):
         for r,w in zip(a,weights):
             F,M,mu,sd=truth(law,np.asarray(r[1:3])/metadata['multiplier']);mass=float(F[1]-F[0]);delta=float((M[1]-M[0])/mass-mu) if mass>0 else float('inf');goodc=mass>=.9;goodm=mass>0 and abs(delta)<=.1*sd
             jc+=w*int(goodc and goodm);cc+=w*int(goodc);mc+=w*int(goodm);width+=float(w/total)*(r[2]-r[1])/(metadata['multiplier']*sd)
-        rows.append(dict(model=method,available=True,status='frozen' if domain=='positive' and len(x)==500 else 'generic_order_statistic',scope=scope,normalized_width=width,joint_success=float(jc/total),content_success=float(cc/total),mean_success=float(mc/total),randomization='rationally normalized represented weights',weight_sum=str(total)))
+        rows.append(dict(model=method,available=True,status='frozen' if scope=='unchanged frozen positive n500 wrapper' else 'generic_order_statistic',scope=scope,normalized_width=width,joint_success=float(jc/total),content_success=float(cc/total),mean_success=float(mc/total),randomization='rationally normalized represented weights',weight_sum=str(total)))
     return rows
 
 
@@ -87,6 +92,7 @@ def lock():
     if selection['selected'] is None:
         write_json(out/'NOT_RUN.json',dict(status='NOT RUN',reason='no DPM configuration qualified for an inferential target across all four independently confirmed fixtures',selection=selection,scientific_datasets=0));return None
     from .comparison_fit import sources
-    record=dict(schema='mti-edpm-independent-exploratory/1',selection=selection,controls=selection['selected']['controls'],entropy=config()['entropy'],phase=6,laws=config()['comparison_laws'],n=config()['comparison_n'],R=16,sources=sources(),protocol_sha256=sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md'),confirmation=False,original_development_R=0,original_confirmation_R=0)
+    source_map=sources();source_map.update({n:sha(Path(__file__).with_name(n)) for n in ['comparison.py','comparison_truth.py']});source_map['populations.py']=sha(Path(__file__).parents[1]/'populations.py')
+    record=dict(schema='mti-edpm-independent-exploratory/1',selection=selection,controls=selection['selected']['controls'],entropy=config()['entropy'],phase=6,laws=config()['comparison_laws'],n=config()['comparison_n'],R=16,sources=source_map,protocol_sha256=sha(Path(__file__).parents[1]/'EXTENDED_DPM_COMPARISON_PROTOCOL.md'),confirmation=False,original_development_R=0,original_confirmation_R=0)
     write_json(out/'comparison-lock.json',record);return record
 
