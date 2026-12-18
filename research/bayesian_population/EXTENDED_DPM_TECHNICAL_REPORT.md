@@ -91,6 +91,12 @@ individual meaning. The scientific method was already registered as decision-onl
 because the global functional gate failed, so this correction changes neither
 selection, seeds, fitting, decisions nor comparisons. Fixed-interval feasibility
 uses population CDF/moments directly and has its own stochastic indicator checks.
+The tilt is not structurally constant under the model: a single-lognormal limit
+with log-variance.0016 lies within the base support and has an unconstrained
+interval whose standardized displacement is strictly inside eta.1. Neighborhoods
+with bounded residual moments have positive prior mass and positive likelihood
+for finite positive observations. Thus empirical boundary locking does not justify
+the mathematical-constancy exemption used for fixed alpha or fixed g.
 
 The normal failures have an interpretable numerical component. Replaying saved
 populations gives essentially identical reconstructed means/SDs, but tightening

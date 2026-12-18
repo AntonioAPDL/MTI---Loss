@@ -2,6 +2,8 @@
 import json,time
 from pathlib import Path
 import numpy as np
+from scipy.optimize import brentq
+from scipy.special import ndtr
 from .worker import OUT,config
 from .controller import charge
 from ..storage import write_json,sha
@@ -29,7 +31,9 @@ def run(label='functional-boundary-audit',include_cases=True):
         for p in sorted((OUT/'scientific/cases').glob('*/prediction/DPM/functional/values.npz')):
             with np.load(p) as z:audit=inspect(z['values'])
             summary=json.loads((p.parent/'summary.json').read_text());cases.append(dict(case=p.parents[3].name,registered_local_gate_pass=summary['qualified'],global_full_functional_qualified=False,**audit))
-    rec=dict(post_gate_audit=True,scope='diagnostic interpretation only; no stored gate/seed/draw/result or decision policy is changed; global functional qualification was already false before scientific data',registered_engineering_passes=sum(r['registered_gate_pass'] for r in rows),interpreted_engineering_full_passes=sum(r['interpreted_full_functional_pass'] for r in rows),engineering=rows,scientific_cases=cases,audit_source_sha256=sha(Path(__file__)),CPU_seconds=time.process_time()-start)
+    h=.04;c=.9;z=brentq(lambda z:ndtr(z-h)-ndtr(-z-h)-c,0.,15.);displacement=((ndtr(z-2*h)-ndtr(-z-2*h))/c-1)/np.sqrt(np.expm1(h*h))
+    example=dict(log_kernel_variance=h*h,standardized_free_interval_displacement=float(displacement),primary_eta=config()['primary_eta'],constraint_inactive=bool(abs(displacement)<config()['primary_eta']),scope='analytic single-lognormal limit within the base support; neighborhoods with bounded residual moments have positive prior mass and positive finite-data likelihood; this is not a new simulated observation or fitted model')
+    rec=dict(post_gate_audit=True,scope='diagnostic interpretation only; no stored gate/seed/draw/result or decision policy is changed; global functional qualification was already false before scientific data',registered_engineering_passes=sum(r['registered_gate_pass'] for r in rows),interpreted_engineering_full_passes=sum(r['interpreted_full_functional_pass'] for r in rows),inactive_population_counterexample=example,engineering=rows,scientific_cases=cases,audit_source_sha256=sha(Path(__file__)),CPU_seconds=time.process_time()-start)
     write_json(OUT/(label+'.json'),rec);charge(dict(key=label,exit_code=0,CPU_seconds=rec['CPU_seconds']+1));print(json.dumps(rec,indent=2));return rec
 
 
