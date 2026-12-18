@@ -1,0 +1,112 @@
+# Extended DPM handoff
+
+Use the final executive report and evidence receipts for the completion verdict.
+A running controller or a successful software test is not scientific qualification.
+
+## Exact locations and lineage
+
+- Checkout: `/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16`.
+- Workspace: `/home/jaguir26/projects/interval-coverage/MTI-Jerez`.
+- Raw work: `/data/muscat_data/jaguir26/mti_bayesian_population_runs/edpm1`.
+- Python: `/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python`.
+- Archive: `/data/muscat_data/jaguir26/mti_bayesian_population_runs/archives/mti-extended-dpm-v1-20261217.tar.gz`.
+- Public destination: `AntonioAPDL/MTI---Loss`, main and
+  `research/mti-extended-dpm`; publication requires final receipt/ref verification.
+- Baseline `a663b38d5f6f6b00cbcf62a1b61c95869841f1ff`; initial protocol `7b02289`;
+  corrected sampler `d39ab0e`; diagnostic amendment `978d3a2`;
+  scientific source lock `804f8db`. Later reporting/audit commits do not alter
+  these frozen scientific sources. Exact full hashes are in Git/receipts.
+
+The main manuscript, Stage16 and the two companion repositories remain protected.
+No original development/confirmation schedule is reopened. New scientific streams
+use entropy18379305412760689117, phase6, law/n/replicate coordinates in the unchanged
+generator. Fit seeds use separate coordinates beginning(6,1000,ordinal,purpose).
+BB/DP further separate each purpose by(771,model_index),0BB/1DP. Actual seeds and
+data hashes are stored for every case; generating metadata never enter the fitter.
+
+## Read these first
+
+1. `EXTENDED_DPM_TECHNICAL_REPORT.md` and the executive report.
+2. `EXTENDED_DPM_PROTOCOL.md`, `EXTENDED_DPM_COMPARISON_PROTOCOL.md`,
+   `EXTENDED_DPM_DIAGNOSTIC_UNITS.md` and `EXTENDED_DPM_THEORY.md`.
+3. Compact evidence and external `comparison-lock.json`, final resource,
+   release-check and archive receipts.
+4. `extended_dpm/README.md` for execution details and immutable checkpoint rules.
+
+Population/state qualification, numerical/truncation accuracy, full functional
+precision, fixed-action probability precision and statistical adequacy are distinct.
+No configuration passed the global full-functional gate. Fixed-global collapsed
+and split/merge passed all four decision fixtures; efficiency selected split/merge.
+The independent exploratory panel evaluates that frozen decision policy including
+all Range backups. Its functional results are descriptive. R16 cannot establish
+calibration, superiority or matched reliability. BB/DP full functional UQ remains
+unqualified. Frozen Strict/Dense apply only to positive strictly ordered n500 data.
+
+## Reproduce without overwriting existing work
+
+Verify the delivery archive's whole SHA256 and its member manifest first. Extract
+into a fresh directory. Recover the exact source and full ancestor history from
+`work/source-history.bundle` using the offline Git commands in the package README.
+Use the locked Python3.11/R4.5.3/posterior1.7.0/compiler environment. No automatic
+installation or dependency upgrade is part of a replay.
+
+```bash
+cd /absolute/path/to/replay-checkout
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export MTI_BP_WORK=/absolute/path/to/fresh-replay-work
+export MTI_EDPM_WORK="$MTI_BP_WORK/edpm1"
+mkdir -p "$MTI_BP_WORK" "$MTI_EDPM_WORK"
+cp -a /absolute/path/to/extracted/inputs/pv2 "$MTI_BP_WORK/"
+cp -a /absolute/path/to/extracted/inputs/cv1 "$MTI_BP_WORK/"
+python -c 'from research.bayesian_population.native import build; build()'
+python -c 'from research.bayesian_population.comp_validation.native import build; build()'
+python -c 'from research.bayesian_population.extended_dpm.fast import build; build()'
+python -m unittest research.bayesian_population.extended_dpm.tests -v
+```
+
+Follow the package execution sequence for audit, multicore benchmark, increasing
+chains, raw/corrected diagnostics, independent confirmation and gated targets.
+Build the frozen comparator in the fresh disposable export before a scientific
+replay. Preserve the original baseline manifest with its byte/mode information
+for protection checks; a different environment or file mode must be documented.
+Do not copy old completed job receipts into a fresh execution and claim they
+represent new execution. To inspect original results, verify the archived shards
+directly instead of regenerating observations or guessing seeds.
+
+## Inspect or resume an interrupted execution
+
+Read the existing session log and confirm its controller/process group before
+starting another. Never signal unrelated Jerez jobs. The controller lock prevents
+competing owners. Scientific source/protocol/config hashes must match the
+registered lock. Completed cells are immutable and reused; completed predictions
+and reference actions are manifest-verified. Changed software requires a new
+versioned investigation or an explicit compatibility audit.
+
+For a genuinely interrupted job, preserve its JSON/log/result and partial working
+directories outside the completed chunk glob. Verify every completed chunk, then
+resume the identical seed, observations, controls and original CPU affinity.
+The general controller deliberately refuses an unexplained incomplete job record;
+do not delete it to bypass reconciliation. Keep all charges, failed states and
+source identities. Repeated same-seed draws are not independent observations.
+
+The whole-case budget is7200CPU seconds; functional extraction has a separately
+registered1800CPU-second cap. Whole16-case cells must fit the remaining allocation
+before launch. The global ceiling remains256 aggregateCPU hours including failures,
+verification and packaging. No user approval is needed merely to continue within
+the existing authorization; exceeding it or changing scientific scope needs a
+new decision.
+
+## Completion checks
+
+After all production exits, export/inspect the evidence, run `release_checks`,
+commit the validated additions, and create the verified archive. Its receipt is
+necessarily outside its own payload. Run `final_resource` after packaging, then
+commit the final receipts and handoff. The publication receipt records the exact
+release commit; verify both remote branch hashes and a clean working tree.
+The archive records its earlier packaging source commit, not a fictitious
+self-containing final hash. Keep this distinction when citing the release.
+
+Any future log-domain truncated-Gamma repair, different prior, adaptive procedure,
+broader numerical qualification or confirmatory experiment must preserve this
+study and use a separately committed design. A specific repair candidate is not
+permission to replace unfavorable recorded outcomes.
