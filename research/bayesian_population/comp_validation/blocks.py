@@ -42,14 +42,15 @@ def execute(job,fit_path,domain,output,etas,resume=False):
         index=0
         while (root/f'interrupted-{job["key"]}-{index}').exists():index+=1
         dest.rename(root/f'interrupted-{job["key"]}-{index}')
-    dest.mkdir();z=load_fit(str(p),job['fit_sha256']);start=time.perf_counter();cpu=time.process_time();rows=[];statuses=[];errors=[]
+    dest.mkdir();z=load_fit(str(p),job['fit_sha256']);start=time.perf_counter();cpu=time.process_time();rows=[];statuses=[];errors=[];telemetry=[]
     for i in range(job['start'],job['stop']):
         try:r=path(draw(z,i,domain),etas)
         except (ArithmeticError,ValueError) as exc:
-            rows.append(np.full((len(etas),13),np.nan));statuses.append(['failed_numeric']*len(etas));errors.append(dict(draw_id=i,error=repr(exc)));continue
+            rows.append(np.full((len(etas),13),np.nan));telemetry.append(np.full((len(etas),9),np.nan));statuses.append(['failed_numeric']*len(etas));errors.append(dict(draw_id=i,error=repr(exc)));continue
         rows.append([[a[k] for k in ['L','U','width','displacement','price','numerical_gap','closed_mass','closed_displacement','free_width','quantile_width_enclosure','free_L','free_U','free_displacement']] for a in r])
         statuses.append([a['status'] for a in r])
-    np.savez_compressed(dest/'path.npz',values=np.asarray(rows),status=np.asarray(statuses),draw_ids=np.arange(job['start'],job['stop']),chain_ids=np.arange(job['start'],job['stop'])//z['weights'].shape[1],within_chain=np.arange(job['start'],job['stop'])%z['weights'].shape[1],columns=np.array(['L','U','width','displacement','price','numerical_gap','closed_mass','closed_displacement','free_width','quantile_width_enclosure','free_L','free_U','free_displacement']))
+        telemetry.append([[a[k] for k in ['evaluations','cache_hits','monotone_prunes','quantile_calls','shape_certificate','active']]+[bool(a['tie']),a['boundary_width_error'],a['mode_width_error']] for a in r])
+    np.savez_compressed(dest/'path.npz',values=np.asarray(rows),telemetry=np.asarray(telemetry),telemetry_columns=np.array(['evaluations','cache_hits','monotone_prunes','quantile_calls','shape_certificate','active','tie_unknown','boundary_width_error','mode_width_error']),status=np.asarray(statuses),draw_ids=np.arange(job['start'],job['stop']),chain_ids=np.arange(job['start'],job['stop'])//z['weights'].shape[1],within_chain=np.arange(job['start'],job['stop'])%z['weights'].shape[1],columns=np.array(['L','U','width','displacement','price','numerical_gap','closed_mass','closed_displacement','free_width','quantile_width_enclosure','free_L','free_U','free_displacement']))
     write_json(dest/'errors.json',errors)
     seal(dest,dict(schema='mti-cv1-path-block/2',fingerprint=fingerprint,model=model,rows=len(rows)*len(etas),seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,status='complete_numeric' if all(s=='numerical_gap_met' for ss in statuses for s in ss) else 'unresolved_numeric',scientific_qualification=False))
     verify(dest);return dest

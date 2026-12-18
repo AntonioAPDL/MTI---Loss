@@ -26,6 +26,15 @@ def assess_targets(values,names,output,c=.9,**kwargs):
     proof={name:deterministic_target(name,c) for name in names}
     ids=[i for i,name in enumerate(names) if proof[name] is None]
     result=assess(np.asarray(values)[...,ids],[names[i] for i in ids],output,**kwargs)
+    failures=[]
+    if 'sigma' not in names and any(proof.values()):raise ValueError('sigma trace required to audit deterministic identities')
+    sigma=np.asarray(values)[...,names.index('sigma')] if 'sigma' in names else None
+    for i,name in enumerate(names):
+        if proof[name] is None:continue
+        tol=2.1e-6*sigma if name.startswith('Price') else (1e-8 if name.startswith('tilt') else 1e-8*sigma)
+        if np.any(abs(np.asarray(values)[...,i])>tol):failures.append(name)
+    result['constant_numeric_failures']=failures
+    result['passed']=bool(result['passed'] and not failures)
     exceptions=[dict(variable=name,mean=None,sd=None,rhat=None,ess_bulk=None,ess_tail=None,mcse_mean=None,diagnostic_status='N/A mathematically deterministic',proof_id=proof[name]) for name in names if proof[name]]
     result['variables']+=exceptions;result['deterministic_exceptions']=exceptions
     return result
