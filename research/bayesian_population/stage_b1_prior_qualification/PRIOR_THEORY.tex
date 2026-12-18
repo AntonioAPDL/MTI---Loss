@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2em
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newtheorem{proposition}{Proposition}
+\title{Stage B.1: prior populations, residuals and target uncertainty}
+\author{}\date{18 December 2026}
+\begin{document}\maketitle
+\noindent This note checks the frozen analytical hierarchy and the numerical
+meaning of its prior characterization. It supplies no posterior sampler,
+application elicitation, consistency theorem or calibration claim. Classical
+Dirichlet identities and the earlier target-stability results are reused with
+their assumptions, not presented as new general theory.
+
+\section{Normalized hierarchy and units}
+Let $g\sim N(g_0,s_g^2)$ and, conditional on $g$,
+\[
+ v\sim\operatorname{IG}(a,b)\mid v_{\min}<v\leq v_{\max},\qquad
+ \theta\mid v,g\sim N(g,v/\kappa),\qquad P\mid g\sim\operatorname{DP}(\alpha H_g).
+\]
+Here $v_{\min}=0$ is an open limit, $a,b,\kappa,\alpha>0$, and
+$v_{\max}<\infty$. Integrating a normal kernel gives a real population for
+$Y=o+sZ$, or a positive-offset population for $Y=o+s\exp Z$, $s>0$.
+The three registered priors retain their exact historical parameters. Design A
+uses $a=3,b=.25,\kappa=.25,\alpha=1$; $(s_g,v_{\max})=(2,4)$ in the real
+domain and $(1,.25)$ in the positive domain. Historical references have
+$v_{\min}=.0009$; fixed additionally has $s_g=0,\kappa=2,v_{\max}=1$.
+Original has $\kappa=.25$ and the same $s_g$ as A, with positive $v_{\max}=1$.
+
+For $T=b/v$, the normalizing mass is
+\[
+ Z_{a,b}=\Pr\{b/v_{\max}\leq T<b/v_{\min}\},\qquad T\sim\Gamma(a,1),
+\]
+where $b/0=\infty$. The map reverses ordering; a variance quantile at $u$
+uses the conditional Gamma quantile at $1-u$. The independent implementation
+integrates in $T$, while the earlier oracle integrates in $v$. For high
+positive moments an endpoint boundary layer must be resolved explicitly.
+The implementation partitions around analytic stationary points and local
+derivative scales; its reported quadrature error is not an outward certificate.
+Unrepresentable inverse coordinates remain unresolved rather than clipped.
+
+For $X=(Y-o)/s=\exp Z$,
+\[
+ \E(X^r\mid\theta,v)=e^{r\theta+r^2v/2},\quad
+ \E X^r=e^{rg_0+r^2s_g^2/2}
+       \E_v e^{r^2(1+1/\kappa)v/2}.                         \tag{1}
+\]
+Every positive integer moment is finite. The same holds in the real domain
+by Gaussian polynomial identities. Nonnegative moment finiteness in expectation
+implies almost-sure finiteness for the random population, by Tonelli; the
+converse is not asserted. Predictive fourth-moment Monte Carlo precision
+requires control beyond mere fourth-moment existence.
+Completing the square shows that weighting the global prior by $e^{rg}$
+produces a Normal$(g_0+rs_g^2,s_g^2)$ law after normalization. For positive
+A's fourth predictive moment this center is four global SDs above zero.
+This explains why ordinary-sized prior banks can poorly estimate the arithmetic
+fourth-moment expectation even when their central quantiles agree. It is a
+Gaussian identity, not a new plausibility threshold or a sampling-convergence
+diagnosis. Raw moments also depend on units; neither a large number nor a
+smaller historical reference suffices to reject a prior without elicitation.
+Raw physical moments follow the binomial transform of $o+sX$; odd raw moments
+can be signed if $o<0$. For $t>o$,
+\[
+ \E\{X^r1_{Y>t}\mid\theta,v\}
+ =e^{r\theta+r^2v/2}\bar\Phi\left(
+ \frac{\log((t-o)/s)-\theta-rv}{\sqrt v}\right).
+\]
+For $t\leq o$ this is the full moment. In the real domain, left-tail signed
+first moment must not be confused with absolute first moment. Conditional
+Gaussian integration and direct physical-density quadrature check these
+identities. Positive affine changes act jointly on $(o,s)$: widths/prices
+multiply by the unit scale, while standardized displacement and normalized
+width/price are invariant. Real reflection also reflects $g,\theta,o$;
+positive reflection generally leaves the model family.
+
+\section{Random population versus predictive marginal}
+Write $h_r(\theta,v)=\E(Y^r\mid\theta,v)$. For square-integrable $h,k$,
+the finite-partition Dirichlet covariance, extended by $L^2$ approximation,
+gives
+\[
+ \E(Ph\mid g)=H_gh,\qquad
+ \Cov(Ph,Pk\mid g)=\frac{H_g(hk)-H_gh\,H_gk}{\alpha+1}.       \tag{2}
+\]
+This follows first for simple functions by bilinearity of Dirichlet covariances;
+Jensen and $L^2$ convergence permit the extension. Thus
+\[
+ \Var(Ph)=\E_g\Var(Ph\mid g)+\Var_g(H_gh),
+\]
+and, for the random population variance $V_F=Ph_2-(Ph_1)^2$,
+\[
+ \E(V_F\mid g)=H_gh_2-(H_gh_1)^2-
+                       \frac{\Var_{H_g}(h_1)}{\alpha+1}.       \tag{3}
+\]
+The global location is shared across all atoms. Redrawing it independently
+for each component deletes the second term of the correct hierarchical
+covariance and defines a different prior.
+
+For standardized real kernels put $e_v=\E v$. Then
+\[
+ \Var(\mu_F)=s_g^2+\frac{e_v}{\kappa(\alpha+1)},\quad
+ \E V_F=e_v\left(1+\frac{\alpha}{\kappa(\alpha+1)}\right),\quad
+ \Var(Y)=s_g^2+(1+1/\kappa)e_v.                             \tag{4}
+\]
+For A the last two quantities are approximately $.374312$ and $4.623853$.
+They answer different questions. In positive standardized coordinates let
+$A=\E_v e^{(1+1/\kappa)v/2}$,
+$B=\E_v e^{2(1+1/\kappa)v}$, and $C=\E_v e^{(1+2/\kappa)v}$.
+Conditional on $g$, $H_gh_1=e^gA$, $H_gh_2=e^{2g}B$ and
+$H_g(h_1^2)=e^{2g}C$. Hence
+\[
+ \E\mu_F^2=e^{2g_0+2s_g^2}\frac{C+\alpha A^2}{\alpha+1},\qquad
+ \E V_F=e^{2g_0+2s_g^2}\left(B-\frac{C+\alpha A^2}{\alpha+1}\right). \tag{5}
+\]
+For a latent atom-coordinate set $D$, $P(D)\mid g$ is Beta with parameters
+$\alpha H_g(D),\alpha(1-H_g(D))$. In particular $D=\{\theta>g\}$ has base
+mass $1/2$. An observation-tail probability integrates a smooth kernel tail
+function, not an atom indicator; it is not automatically Beta.
+
+\section{Infinite sticks and conditional remainder}
+Let $V_j\sim\operatorname{Beta}(1,\alpha)$, independently of atoms given $g$,
+$\pi_j=V_j\prod_{l<j}(1-V_l)$ and $r_K=\prod_{j\leq K}(1-V_j)$.
+For deterministic $K$, $\E r_K=(\alpha/(1+\alpha))^K$; this is not a realized
+error guarantee or the expectation at an arbitrary selected $K$.
+The actual population decomposes as
+\[
+ F=(1-r_K)F_K+r_KF_{\rm res}.
+\]
+The final stick is never set to one. Given the prefix and shared $g$, the
+unseen normalized sticks/atoms constitute a fresh residual DP with base $H_g$.
+For $A_m=r_K\int |y|^m\,dF_{\rm res}$, conditional expectation is
+$r_KH_g\E(|Y|^m\mid\theta,v)$. Markov gives an upper bound by dividing this
+quantity by a declared conditional error probability. For real $m=1$, the
+code may use $\E_g|Y|\leq\sqrt{\E_gY^2}$.
+
+At the six registered checkpoints, geometric probabilities sum to $10^{-4}$
+per population, split over orders $1,2,4$. A union bound covers every inspected
+checkpoint and order, even with dependent decisions. Prefix extension uses the
+same streams; no difficult population is discarded or redrawn. This is not a
+simultaneous $99.99\%$ guarantee over thousands of populations.
+The moment bounds give enclosures for mean, raw second moment and variance;
+division for standardized displacement requires a positive SD lower bound.
+Independent coupling of the residual and prefix yields
+\[
+ W_2^2(F,F_K)\leq 2r_K\E_{F_K}Y^2+2A_2.                   \tag{6}
+\]
+The probability CDF sandwich gives, for $r_K<p<1-r_K$,
+\[
+ Q_K\left(\frac{p-r_K}{1-r_K}\right)\leq Q_F(p)\leq
+ Q_K\left(\frac p{1-r_K}\right).                          \tag{7}
+\]
+Outside this range only justified support endpoints or infinite bounds are
+available. No tiny residual-mass argument alone controls tail moments.
+The derived quantile review uses the registered CDF numerical budget
+$\epsilon=2\times10^{-12}$: prefix inverse queries are made at the lower
+probability minus $\epsilon$ and upper probability plus $\epsilon$.
+If total CDF evaluation and inversion error is bounded by $\epsilon$, these
+are conservative numerical brackets. Inverse residuals are checked against
+half the budget, but finite oracle tests do not prove a uniform CDF evaluation
+bound. Thus the brackets remain conditional refined approximations. Original
+few-ulp ordering failures are retained; no min/max swap is called a certificate.
+
+\section{Values, global bounds and selection}
+For $c\in(0,1)$ and $B_c=\sqrt{(1-c)/c}$, quantile $L^2$ coupling and centered
+projection imply
+\[
+ \sup_u |d_F(u)-d_K(u)|\leq
+ \frac{2B_cW_2(F,F_K)}{\max(\sigma_F,\sigma_K)}.
+\]
+Replacing the denominator by $\sigma_K$ is conservative. This bounds the
+fractional-window displacement, not the mean of a closed discrete report.
+On a start cell $[a,b]$, monotone quantiles imply
+\[
+ w_F(u)\geq\max\{0,Q_F(a+c)-Q_F(b)\}.
+\]
+Valid quantile bounds supply a global lower bound over all cells. Monotone
+window means and displacement bounds may exclude infeasible cells. A strict
+feasible incumbent supplies an upper bound. The same population's constrained
+and free value intervals give paired price bounds
+\[
+ [\max\{0,L_c-U_f\},\ U_c-L_f].
+\]
+All these implications are conditional on valid numerical inputs. Our ordinary
+floating CDF/quantile queries and refinement comparisons do not provide formal
+outward rounding. Their output is labelled refined approximation, with numerical
+precision and residual-risk diagnostics separately reported. There is no
+automatic location certificate, unique optimizer, continuous contact allowance
+or exact zero-price classification. The Stage A stability theorem still needs
+its localization, uniform quantile and feasible-recovery hypotheses.
+
+For $\eta>0$ let $\rho=\max\{c,(1+\eta^2)^{-1}\}<1$. The population-centered
+interval of radius $\sigma_F/\sqrt{1-\rho}$ has content at least $\rho$ by
+Chebyshev. The indicator covariance bound ensures its mean displacement is
+at most $\eta\sigma_F$. Consequently
+\[
+ 0\leq P_F(c,\eta)\leq W_F(c,\eta)
+       \leq\frac{2\sigma_F}{\sqrt{1-\rho}}.                \tag{8}
+\]
+This reused population-oracle existence envelope proves width/price
+integrability under finite predictive second moment. It is not a finite-sample
+reporting rule, a sharp width bound, or a result for $\eta=0$.
+
+\section{Outer Monte Carlo uncertainty}
+Each outer population is independent, including its own shared $g$. Multiple
+queries/components from that population are not independent replicates. If
+$L\leq1_E\leq U$ on an event with probability at least $1-\delta$, then
+\[
+ \E L-\delta\leq\Pr(E)\leq\E U+\delta.
+\]
+Thus independent lower/upper indicators can use one-sided exact binomial
+limits plus the residual exception allowance. For value enclosures, if $X$
+is enclosed by $(L,U)$ except with probability $\delta$, then
+$F_U(t)-\delta\leq F_X(t)\leq F_L(t)+\delta$. Quantile limits use order
+statistics at levels $q-\delta$ and $q+\delta$, with exact binomial ranks.
+Missing populations stay unbounded/ambiguous; no successful-only denominator.
+The fixed target family uses Bonferroni allocations within each prior/domain/bank.
+No optional sample-size stopping or rare-event zero-uncertainty claim is made.
+
+\begin{proposition}[Expected prefix bias for the registered $\alpha=1$ priors]
+Suppose the prefix stopping time satisfies $K_0\leq K\leq1024$, with $K_0>2$,
+and uses only seen sticks/atoms and $g$. For $h\geq0$ with $\E H_gh<\infty$,
+\[
+ |\E P_Kh-\E Ph|\leq B\E H_gh,\qquad
+ \E(P_Kh)^2\leq D\E H_gh^2,
+\]
+where $P_K$ normalizes the retained atom measure and
+\[
+ B=2\,2^{-K_0}+\frac{2^{1-K_0}}{K_0-1},\qquad
+ D=1+2^{1-K_0}+\frac{2^{2-K_0}}{K_0-2}.
+\]
+The bias bound also holds for signed $h$ with $\E H_g|h|$ on the right.
+\end{proposition}
+\begin{proof}
+Write $R=r_{K_0}$ and $r=r_K\leq R$. The decomposition bounds
+$|P_Kh-Ph|$ by $rP_K|h|+rP_{\rm res}|h|$.
+The first term is at most $R(1-R)^{-1}P|h|$. Conditioning on all sticks and
+$g$ gives expectation $\E\{R/(1-R)\}\E H_g|h|$. For the second term,
+the stopping-prefix residual law gives expectation at most
+$\E R\,\E H_g|h|$. Independence of $g$ and sticks is essential.
+For $\alpha=1$, $\E R^m=(m+1)^{-K_0}$, so
+\[
+ \E\frac R{1-R}=\sum_{m\geq1}(m+1)^{-K_0}
+ \leq2^{-K_0}+\frac{2^{1-K_0}}{K_0-1}.
+\]
+Also $(P_Kh)^2\leq(Ph)^2/(1-R)^2\leq P(h^2)/(1-R)^2$.
+Conditional atom expectation and the series for $(1-R)^{-2}$ yield
+$\E(P_Kh)^2\leq\E(1-R)^{-2}\E H_gh^2$, and
+\[
+ \E(1-R)^{-2}=\sum_{m\geq0}(m+1)^{1-K_0}
+ \leq1+2^{1-K_0}+\frac{2^{2-K_0}}{K_0-2}.
+\]
+The integral comparisons apply to decreasing positive summands.
+\end{proof}
+
+Apply this with kernel raw moments and Jensen:
+$h_r^2\leq\E(Y^{2r}\mid\theta,v)$. Chebyshev then gives a conservative
+mean interval with radius $\sqrt{D\E Y^{2r}/(N\alpha_{\rm MC})}+B\E|Y|^r$.
+For mean-square and population-variance bias use $3B\E Y^2$: the mixture
+variance identity bounds $|V_F-V_K|$ by $3r(q_{2,K}+q_{2,\rm res})$; the
+same bound covers the mean-square difference. Their estimator second moments
+are bounded by $D\E Y^4$. These bounds remain valid under prefix stopping,
+but are conditional on correct numerical moment evaluation. A missing or
+nonfinite draw prevents a finite full-bank mean interval. With enormous eighth
+moments these intervals can be very wide; agreement of two empirical means
+does not verify a rare-tail analytic expectation.
+
+\section{Conditional mechanisms and scientific limits}
+For a fixed assumed cluster $z_1,\ldots,z_n$ and fixed $g$, Gaussian completion
+of squares gives
+\[
+ \kappa_n=\kappa+n,\quad m_n=\frac{\kappa g+\sum_i z_i}{\kappa+n},
+ \quad a_n=a+n/2,\quad
+ b_n=b+\tfrac12\left\{\mathrm{SS}+
+             \frac{\kappa n}{\kappa+n}(\bar z-g)^2\right\}.
+\]
+Variance remains restricted to the same interval. Integrate
+$\exp\{rm_n+r^2v(1+1/\kappa_n)/2\}$ over that distribution, rather than
+substituting its mean variance. A singleton's weight on $g$ is $.2$ for A
+and $2/3$ for fixed. This says nothing about the marginal allocation,
+weight, global-location posterior or causal origin of a historical failure.
+One-factor contrasts are deterministic algebra, not new simulated priors.
+
+Finite moments are not elicitation. Prior-only populations cannot establish
+posterior exploration, SBC, observed-tail recovery, frequentist reliability,
+Wasserstein posterior consistency or superiority. Chae et al.'s consistency
+conditions additionally require KL and posterior moment/tail control; tail-index
+theorems for other mixture/splice families are not MTI moment theorems for A.
+The article can proceed independently; B.2/B.3 remain prospective and unrun.
+
+\begin{thebibliography}{9}
+\bibitem{ferguson} Ferguson, T. S. (1973). A Bayesian analysis of some
+nonparametric problems. \emph{Annals of Statistics} 1, 209--230.
+\href{https://doi.org/10.1214/aos/1176342360}{doi:10.1214/aos/1176342360}.
+\bibitem{seth} Sethuraman, J. (1994). A constructive definition of Dirichlet
+priors. \emph{Statistica Sinica} 4, 639--650.
+\bibitem{chae} Chae, M., De Blasi, P. and Walker, S. G. (2021). Posterior
+asymptotics in Wasserstein metrics on the real line. \emph{Electronic Journal
+of Statistics} 15, 3635--3677. doi:10.1214/21-EJS1869.
+\bibitem{li} Li, C., Lin, L. and Dunson, D. B. (2019). On posterior consistency
+of tail index for Bayesian kernel mixture models. \emph{Bernoulli}.
+doi:10.3150/18-BEJ1043.
+\bibitem{tokdar} Tokdar, S. T., Jiang, S. and Cunningham, E. L. (2024).
+Heavy-tailed density estimation. \emph{Journal of the American Statistical
+Association}. doi:10.1080/01621459.2022.2104727.
+\bibitem{workflow} Gelman, A. et al. Bayesian workflow. arXiv:2011.01808.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\emergencystretch=2em
+\title{Stage B.1: full-hierarchy prior characterization}
+\author{}\date{18 December 2026}
+\begin{document}\maketitle
+\noindent\textbf{Advisor decision.} The bounded generic prior investigation is complete.
+Design A remains a coherent mathematical reference, but no application prior is
+qualified in either domain. Independent physical scale, rare-frequency/separation,
+tail-contribution bounds and acceptable prior exceedance probabilities are absent.
+Numerical and Monte Carlo precision remain target-specific. Do not start B.2
+posterior qualification automatically. The main MTI article proceeds independently.
+
+\section*{What was actually run}
+There are 6,144 independent full-hierarchy prior populations: two independent
+banks of 512 for each of three frozen specifications in each of two domains.
+Each population has one shared Gaussian global center, conditional independent
+atoms, infinite DP sticks and an explicitly controlled remainder. A separate
+32-population cost pilot is not pooled. The 768 functional IDs were fixed
+before outputs. There were 0 failed population records; all IDs,
+refinements and failed/unresolved targets remain in denominators.
+No data-conditioned population, posterior chain, allocation simulation, MCMC,
+SBC, mechanism experiment, comparative pilot or confirmation was run. Scientific
+$R=0$ for this stage; prior populations are counted separately as $N_{\rm prior}$.
+
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Gate & Result & Meaning \\\midrule
+G0 & PASS & Registered isolated scope and preserved baseline \\
+G1 & PASS & Independent mathematical/generator fixtures \\
+G2 & NOT ESTABLISHED & No application elicitation bounds \\
+G3 & Target-specific / unresolved & Full banks complete; MC precision varies \\
+G4 & UNRESOLVED & Approximate values; no formal location/contact certificate \\
+G5 & PASS, limited scope & Conditional algebra; prospective B.2/B.3 unrun \\
+G6 & Separate receipt & Tests, builds, visual review and Git readback \\\bottomrule
+\end{tabular}\end{center}
+The immutable registration, source SHA locks, independent checks, exact output
+manifest, preservation checks and final delivery receipt accompany this
+report. Scientific adverse outcomes in old studies and all Stage A artifacts
+remain unchanged. No prior is selected as a winner from these references.
+
+\clearpage\section{Prior meaning and predictive versus population uncertainty}
+All results use declared coordinates $o=0,s=1$, not an elicited measurement
+scale. Real $Y=Z$ and positive $Y=\exp Z$ have Normal$(\theta,v)$ kernels;
+the joint restricted-NIG/global hierarchy is unchanged. The global center is
+shared within a population, not averaged independently across components.
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+Domain & Prior & $\mathrm E Y^2$ & $\mathrm E Y^4$ & $\mathrm E\sigma_F^2$ \\\midrule
+Real & A & 4.624 & 65.17 & 0.3743 \\
+Real & Original & 4.624 & 65.17 & 0.3743 \\
+Real & Fixed & 0.1829 & 0.1646 & 0.1524 \\
+Positive & A & 23.18 & 1.95e+06 & 6.801 \\
+Positive & Original & 202.4 & 1.184e+17 & 144.4 \\
+Positive & Fixed & 1.534 & 133.7 & 0.2765 \\
+\bottomrule\end{tabular}\end{center}
+All polynomial predictive moments exist, hence those random-population moments
+are almost surely finite. Finiteness is neither practical plausibility nor
+posterior consistency. In real A, predictive variance is about 4.624 but expected
+within-population variance is about .374: most remaining variance concerns the
+unknown population center. Positive A's fourth moment is about 1.95 million.
+Fixed changes several restrictions jointly; its smaller moment is not evidence
+of calibration or superiority.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/prior-densities.pdf}
+\caption{Thin curves: normalized prefixes for fixed IDs 0--3, bank 0, with
+retained residual diagnostics. Dashed curves: numerical marginal predictive
+density integrating the global hierarchy. Positive display is density of
+$\log X$, not raw $X$. Finite plot windows are not support bounds.}
+\end{figure}
+
+\clearpage\section{Independent random-population summaries and rare moments}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/population-moments.pdf}
+\caption{Descriptive pooled empirical CDFs from two independent prior banks.
+Legends retain available/registered population counts. Log axes expose scale
+variation. Exact order-statistic uncertainty and residual-risk level shifts are
+provided separately for each bank in the machine-readable tables.}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+ & & \multicolumn{2}{c}{Empirical mean of population fourth moment}
+ & \multicolumn{2}{c}{Top 1\% share} \\
+Domain & Prior & Bank 0 & Bank 1 & Bank 0 & Bank 1 \\\midrule
+Real & A & 90.18 & 70.37 & 0.3954 & 0.2444 \\
+Real & Original & 69.4 & 56.82 & 0.1761 & 0.1934 \\
+Real & Fixed & 0.1539 & 0.1502 & 0.1324 & 0.1438 \\
+Positive & A & 4582 & 3.882e+05 & 0.7756 & 0.9807 \\
+Positive & Original & 4.12e+06 & 1.696e+06 & 0.9701 & 0.9835 \\
+Positive & Fixed & 136 & 39.93 & 0.913 & 0.7842 \\
+\bottomrule\end{tabular}\end{center}
+Fourth-moment arithmetic averages can be dominated by a few populations.
+Two banks agreeing does not verify a rare-tail analytic expectation. Conservative
+Chebyshev bounds use analytic moments up to order eight and a stopping-time-safe
+expected prefix bias bound; they can be very wide. Quantile bands use exact
+binomial ranks with familywise allocations, not component counts. Failed or
+unbounded targets are unresolved. No sample-size expansion was selected after
+looking at these outcomes. All 60 registered conservative mean precision
+checks remain unresolved at the meaningful-scale criterion.
+
+\clearpage\section{Tail probability, material contribution and sample absence}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/tail-contributions.pdf}
+\caption{Prefix point diagnostics: small tail mass can carry a large fraction
+of centered population variance. Real panels combine both tails beyond 4;
+positive panels use $X>\exp(4)$. Residual mass alone is insufficient; first,
+second and fourth omitted moments have separate conditional risk bounds.}
+\end{figure}
+For a specific population, no observation in its tail has probability
+$(1-p_F)^n$. Integrating this quantity over prior populations is different
+from $(1-\mathrm E p_F)^n$. The following bank-0 values illustrate uncertainty
+for the right-tail threshold 4 (real) or $\exp(4)$ (positive). All thresholds
+were fixed generically, not chosen as application plausibility cutoffs.
+\begin{center}\scriptsize
+\begin{tabular}{llrrrr}\toprule
+Domain & Prior & $n=100$ mean & uncertainty & $n=500$ mean & uncertainty \\\midrule
+Real & A & 0.8877 & [0.7918, 0.9836] & 0.8541 & [0.7583, 0.95] \\
+Real & Original & 0.8829 & [0.787, 0.9787] & 0.8599 & [0.764, 0.9557] \\
+Real & Fixed & 1 & [0.9041, 1] & 1 & [0.9041, 1] \\
+Positive & A & 0.9958 & [0.901, 1] & 0.9905 & [0.8958, 1] \\
+Positive & Original & 0.9758 & [0.8811, 1] & 0.9618 & [0.8671, 1] \\
+Positive & Fixed & 0.9999 & [0.9052, 1] & 0.9994 & [0.9047, 1] \\
+\bottomrule\end{tabular}\end{center}
+These are bounded-query Hoeffding intervals with declared multiplicity and
+residual endpoints, conditional on numerical kernel accuracy. They are prior
+implications, not observed sample counts, posterior approval or sampling
+reliability. Signed first, absolute first, raw second and centered variance
+contributions remain distinct in the complete output tables.
+
+\clearpage\section{Paired functional values and limits of numerical precision}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/prior-functionals.pdf}
+\caption{Same-population constrained width and paired candidate price, divided
+by prefix SD, at $c=.90,\eta=.10$. All selected IDs are retained in the
+available/128 legends. Endpoints are representative only; a point zero is not
+an exact zero-price event. These curves do not qualify posterior inference.}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Domain & Prior & Selected & Approximate & Width criterion & Formal certificates \\\midrule
+Real & A & 128 & 128 & 3 & 0 \\
+Real & Original & 128 & 128 & 7 & 0 \\
+Real & Fixed & 128 & 128 & 0 & 0 \\
+Positive & A & 128 & 126 & 1 & 0 \\
+Positive & Original & 128 & 128 & 3 & 0 \\
+Positive & Fixed & 128 & 126 & 0 & 0 \\
+\bottomrule\end{tabular}\end{center}
+Across the 768 selected populations, 14 meet the registered
+conditional constrained/free width criterion; this count is not a separate
+price-precision pass. Global monotone-cell lower bounds,
+strict residual-feasible incumbents and paired price intervals are retained.
+Ordinary floating CDF/quantile inputs lack outward rounding, so there are
+zero formal enclosure certificates. Width/price, endpoints, signed tilt,
+contact allowance and exact zero-price events have separate gates. No
+global unimodality, arbitrary selector continuity or automatic BvM is assumed.
+The original records retain 48 reversed few-ulp quantile brackets and two
+unordered bounded tail-ratio intervals. A same-prefix review of all 49,152
+quantile queries, using the registered CDF budget, leaves no inverse query
+unresolved; its accuracy remains conditional. The two ratio cases use full
+structural uncertainty. No new independent populations were generated.
+
+\clearpage\section{Conditional mechanisms and next scientific decision}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/singleton-contrasts.pdf}
+\caption{Deterministic conditional restricted-NIG calculations at fixed
+allocation and global center. Positive values integrate variance before
+exponentiation. They are not marginal DP posterior fits or causal ablations.}
+\end{figure}
+The 1,008 registered conditional rows contain 126 inapplicable singleton-scatter
+cases, explicitly marked. A singleton's global-center weight is .2 for A and
+$2/3$ for fixed. The 36 contrast rows comprise six baseline rows,
+three real-domain upper-bound checks with no parameter change, and 27
+substantive one-factor changes. Twelve hypothetical
+frequency/separation rows separate algebraic mechanisms without simulating a
+new candidate. An actually observed tail may be suppressed through location,
+variance, allocation, weight or exploration; fixed-cluster algebra alone cannot
+identify the cause. Preserving every extreme is not intrinsically optimal.
+
+\textbf{Recommendation.} Obtain the independent expert information listed in
+ELICITATION.md; retain these generic characterizations and their precision
+limits. Do not tune A to the old 192 outcomes or declare an application winner.
+If a domain and prior bounds become defensible, propose B.2 numerical/sampler
+qualification, independent precision and own-model SBC, followed by controlled
+mechanisms and an external model check. Only then consider a separate paired
+pilot and powered independent confirmation. None runs automatically.
+
+The sharp unrestricted reliability result concerns unknown-law finite reports,
+not width efficiency or posterior approval. Classical DP moments/sticks and
+the Stage A stability theorem do not supply a prior-specific posterior
+Wasserstein theorem. Chae et al. require additional KL/moment control;
+tail-index results for different families do not prove MTI price recovery.
+The source and access matrix is in LITERATURE.md; PRIOR\_THEORY gives the
+self-contained mathematical checks. No physical/industrial/clinical guarantee,
+posterior convergence, scientific superiority or coauthor endorsement follows.
+\end{document}

@@ -1,0 +1,23 @@
+# Focused independent-source review, 18 December 2026
+
+Scope: hierarchy/prior prediction, DP moments/remainders, tail inference and
+application elicitation. This is not an exhaustive novelty review. No new
+family is adopted and no general DP/transport identity is claimed novel.
+Primary PDFs remain private; none is redistributed in Git.
+
+| Original source / verified identifier | Actual access and assumptions examined | Transfer and limit |
+|---|---|---|
+| Ferguson (1973), *A Bayesian analysis of some nonparametric problems*, Annals of Statistics 1, 209–230, DOI [10.1214/aos/1176342360](https://doi.org/10.1214/aos/1176342360) | Downloaded Berkeley-hosted primary scan; visually read pp.214–215, Definition 1 and Proposition 1/Beta partition calculation. Publisher page returned an iframe; guessed alternative PDF paths failed | Finite Dirichlet partition mean/covariance extend to square-integrable test functions. Conditional and total covariance are derived explicitly here; not an application prior justification |
+| Sethuraman (1994), *A constructive definition of Dirichlet priors*, Statistica Sinica 4, 639–650, [publisher PDF](https://www3.stat.sinica.edu.tw/statistica/oldpdf/A4n216.pdf) | Publisher scan downloaded; visually read §2 p.642, iid Beta(1,alpha) sticks/independent atoms and residual product. Princeton/FSU browser retrieval failed. Publisher index verified; no DOI established, so none invented | Supports infinite DP representation and fresh conditional remainder. Does not justify forcing the last stick to one or ignoring conditional g |
+| Chae, De Blasi and Walker (2021), EJS 15, 3635–3677, DOI [10.1214/21-EJS1869](https://doi.org/10.1214/21-EJS1869), [arXiv v2](https://arxiv.org/abs/2003.05599v2) | Reused protected private primary text, freshly reread §2 Theorems 2.1–2.2 (pp.5–6); current arXiv metadata confirms v2 revised 30 June 2021. Text internally dated 1 July 2021 | KL plus moment consistency, or posterior high-moment bound with finite truth moment, imply Wasserstein consistency. Neither is proved for A; finite prior predictive moments are insufficient |
+| Li, Lin and Dunson (2019), *On posterior consistency of tail index for Bayesian kernel mixture models*, Bernoulli, DOI [10.3150/18-BEJ1043](https://doi.org/10.3150/18-BEJ1043), [arXiv v3](https://arxiv.org/abs/1511.02775v3) | Reused primary v3 dated 18 April 2018; reread Theorem 4 and discussion (pp.7–8): symmetric location base and specified location/scale marginal tails. Current title/author and Crossref metadata checked; publisher retrieval failed | Weak consistency does not guarantee tail-index inference. This theorem is not automatically a statement about positive lognormal A, finite remote modes, second moments or MTI price |
+| Tokdar, Jiang and Cunningham (2024), *Heavy-tailed density estimation*, JASA, DOI [10.1080/01621459.2022.2104727](https://doi.org/10.1080/01621459.2022.2104727), [arXiv](https://arxiv.org/abs/2211.09223) | Reused primary v1 dated 16 November 2022; reread §3 Theorem 3 (pp.9–10), regularly varying truth, specified GPD/logistic-Gaussian family and compact/interior/smoothness restrictions. Crossref metadata checked; DOI browser access failed | Coherent tail regularization is possible in another model. Does not establish A's moments, MTI posterior contraction or justify a GPD for a finite separated component |
+| Gelman et al., *Bayesian workflow*, [arXiv:2011.01808](https://arxiv.org/abs/2011.01808) | Current primary HTML §§2.3–2.4 read: scaling, joint generative implications and prior predictive checking. Author PDF endpoint failed; HTML available | Prior predictive output can reveal unexpected implications and support expert discussion. It cannot supply missing application knowledge or authorize tuning to historical success |
+| Vego and Marks (2025), *The Sand Atlas*, GDJ 12(3), e70008, DOI [10.1002/gdj3.70008](https://doi.org/10.1002/gdj3.70008) | Publisher full HTML §§1–2, Table 1 and official technical documentation read. Table describes source-specific particle counts/voxel resolutions; scans are inventoried particles with segmentation/mesh processing | Independent measurement context supports inventory interpretation, not a future-lot population prior, physical tail maximum or acceptable prior exceedance threshold. See ELICITATION.md |
+
+Additional prior-project splice and sampler references remain in the unchanged
+old literature report. No need to repeat that survey or implement those models.
+The new review's useful boundary is precise: external scale/frequency/tail
+knowledge and candidate-specific numerical/posterior conditions remain missing.
+Full original scans were not machine-readable; visual page access is recorded
+instead of pretending full text extraction succeeded.
