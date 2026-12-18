@@ -26,7 +26,9 @@ def export(source,dest):
         for field in ['normalized_width','posterior_approved','fallback','functional_available','functional_qualified','CPU_seconds','L_error','U_error','width_error','tilt_error','price_error','L_credible_cover','U_credible_cover','width_credible_cover','tilt_credible_cover','price_credible_cover','L_unique_fraction','U_unique_fraction','L_near_observation_fraction','U_near_observation_fraction']:
             if field in df:
                 a=df[field].dropna().astype(float)
-                if len(a):row[field+'_mean']=float(a.mean());row[field+'_available']=len(a)
+                if len(a):
+                    row[field+'_mean']=float(a.mean());row[field+'_available']=len(a)
+                    if field.endswith('_error'):row[field+'_MAE']=float(abs(a).mean());row[field+'_RMSE']=float(np.sqrt(np.mean(a*a)))
         rows.append(row)
     for (law,n),df in data.groupby(['law','n']):
         for comparator in ['BB','DP','Strict','Dense','Trim1','Range']:
