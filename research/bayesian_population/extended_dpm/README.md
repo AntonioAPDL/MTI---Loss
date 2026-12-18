@@ -71,6 +71,11 @@ same initial configuration.
 
 ## Checkpoints, failures and continuation
 
+`python -m research.bayesian_population.extended_dpm.status` reports live cell
+progress, source-lock integrity, active worker RSS and completed charged CPU.
+Active job CPU is reserved/monitored and charged when wait4 collects completion;
+the completed ledger alone is not a live total of work in flight.
+
 Each chain has immutable identity.json and atomic chunk-NNNNNN directories.
 Each completed chunk has parameters.npz, actual draw IDs, diagnostics,
 reconstruction metadata, complete allocation/parameter/RNG state and a manifest.
