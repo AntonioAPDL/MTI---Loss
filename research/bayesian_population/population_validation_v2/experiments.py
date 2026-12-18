@@ -1,6 +1,7 @@
 """Bounded independent measurements. Fits never import pilot truth."""
 import json,math,time,resource
 from pathlib import Path
+from fractions import Fraction as R
 import numpy as np
 from scipy.stats import beta,binom
 from .resources import directory,inputs,config,ROOT
@@ -62,7 +63,6 @@ def exact():
             a=np.array([[[r[k] for k in FIELDS] for r in rs] for rs in result]);np.savez_compressed(out/f'{model}-{tier}.npz',values=a)
             if previous is not None:summary.append(dict(label='historical-DP-refinement',draws=1000,max_scaled=float(np.max(abs(a[:,:,:4]-previous[:,:,:4])/np.array([d.sigma for d in ds])[:,None,None])),source_sha256=sha(p)))
             previous=a
-    from ..inference import load_fit
     # Historical positive bank stored by the v1 sampler; do not re-normalize.
     for tier in ['coarse','fine']:
         p=inputs()/f'cv1/positive-dp/{tier}/draws.npz';bank=dict(np.load(p));ds=[restore(bank,j) for j in range(64)]
@@ -116,7 +116,9 @@ def precision(a,scale):
         for j,eta in enumerate(config()['etas']+[math.inf]):
             v=a[:,j,k];s=1. if name=='standardized_displacement' else scale
             se=float(v.std(ddof=1)/math.sqrt(len(v))/s);brackets=[quantile_bracket(v,p) for p in [.025,.975]];width=max(b[1]-b[0] for b in brackets)/s
-            rows.append(dict(target=name,eta=eta,draws=len(v),mean_mcse_scaled=se,quantile_bracket_width_scaled=width,passed=se<=.01 and width<=.1,empirical_constant=bool(np.ptp(v)==0),brackets=brackets))
+            constant=bool(np.ptp(v)==0)
+            proven=(name in ('displacement','standardized_displacement') and eta==0) or (name=='price' and (math.isinf(eta) or R(float(eta))**2*R(.9)>=1-R(.9)))
+            rows.append(dict(target=name,eta=eta,draws=len(v),mean_mcse_scaled=se,quantile_bracket_width_scaled=width,passed=se<=.01 and width<=.1 and (not constant or proven),empirical_constant=constant,constant_proven=proven,brackets=brackets))
     return rows
 
 

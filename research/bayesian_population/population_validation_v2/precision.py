@@ -21,6 +21,7 @@ def bounded_mean_bounds(lower,upper,alpha):
 def adaptive_check(lower,upper,*,search_seed,check_seed,residual_risk,attempt=0,kind='bernoulli'):
     from .resources import config
     d=config()['decision']
+    if kind=='RB':raise RuntimeError('RB floating numerical kernel is diagnostic only; approval disabled')
     if search_seed==check_seed or not 0<=attempt<d['max_attempts'] or residual_risk<0 or residual_risk>d['residual_risk_reserve']:raise ValueError('independence/attempt/residual allocation invalid')
     # Caller must provide a preselected fixed candidate and chronological iid
     # observations. It may not select a new candidate from this check array.

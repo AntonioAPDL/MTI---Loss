@@ -38,11 +38,6 @@ class IntegerSweep:
             i,j=self.support(u);d=self.dnum(u)
             self.candidates.append((self.X[j]-self.X[i],i,j,u,u,d,d,False))
         for a,b in zip(breaks,breaks[1:]):
-            # Exact midpoint search without rational construction.
-            i=min(bisect_right(self.P,(a+b)//2)-1,len(self.w)-1)
-            # floor midpoint can equal a when b-a=1. Use doubled searches then.
-            i=min(bisect_right([2*v for v in self.P],a+b)-1,len(self.w)-1) if b-a==1 else i
-            j=min(bisect_left(self.P,(a+b+2*self.h+1)//2)-1,len(self.w)-1)
             # The open cell cannot contain a breakpoint, so right of a and left
             # of b+h identify its support with no midpoint ambiguity.
             i=min(bisect_right(self.P,a)-1,len(self.w)-1)
