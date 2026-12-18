@@ -202,6 +202,10 @@ this is not evidence of smaller estimation error, calibrated UQ or stability
 under perturbations of the observations. Availability, paired truth errors and
 numerical sensitivity must be considered separately; this stage does not add a
 data-perturbation refitting study.
+All three Bayesian decision policies use the same observed-data endpoint menu.
+Their selected actions therefore remain observation anchored even when their
+posterior population draws are continuous. Stored functional endpoint resolution
+and the geometry of the final decision are distinct quantities.
 
 ## What the exploratory panel can establish
 
