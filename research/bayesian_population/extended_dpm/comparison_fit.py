@@ -183,7 +183,7 @@ def dpm_predict(x,domain,controls,seeds,dest):
     if gate['passed']:
         try:f=functionals(parts,domain,p,float(np.std(x,ddof=1)),dest/'functional',lambda c,i:replay_pair(x,domain,p,controls,int(seeds['dpm_search']),dest/'search'/f'chain{c}',c,i),x)
         except (ArithmeticError,ValueError) as exc:f=dict(available=False,qualified=False,error=repr(exc),scope='functional numerical failure; decision target evaluated separately')
-        f['qualified']=bool(f['qualified'] and controls['functional_qualified']);result['functional']=f
+        f['case_gate_passed']=bool(f['qualified']);f['qualified']=bool(f['qualified'] and controls['functional_qualified']);result['functional']=f
         if not controls['decision_qualified']:result['status']='functional_only'
         if controls['decision_qualified']:
             menu=observed_menu(x,int(np.ceil(.934*len(x))));lower,upper=probabilities(parts,domain,p,menu,1024);q=lower.mean(axis=(0,1));indices=[]
@@ -222,20 +222,21 @@ def iid_predict(x,domain,seeds,dest):
     from ..population_validation_v2.closed import bank as exact_bank
     from scipy.stats import binom
     result=[]
-    for model in ['BB','DP']:
-        d=dest/model;d.mkdir(parents=True,exist_ok=True);start=time.process_time();a=sample(x,768,int(seeds['iid_search']),domain,model=model);b=sample(x,768,int(seeds['iid_check']),domain,model=model)
+    for model_index,model in enumerate(['BB','DP']):
+        model_seeds={purpose:int(generator(int(seeds[purpose]),771,model_index).bit_generator.random_raw()) for purpose in ['iid_search','iid_check','iid_functional']}
+        d=dest/model;d.mkdir(parents=True,exist_ok=True);start=time.process_time();a=sample(x,768,model_seeds['iid_search'],domain,model=model);b=sample(x,768,model_seeds['iid_check'],domain,model=model)
         decision=common_decision(x,a,b,count=int(np.ceil(.934*len(x))))
         if decision['posterior_approved']:
             proof=exact_bank(b,[decision['interval']]);minimum=next(k for k in range(769) if 2*binom.sf(k-1,768,.95)+proof['risk']<=.02)
             if int(proof['lower'].sum())<minimum:raise ArithmeticError('IID exact finite-input recheck failed')
             decision['exact_recheck']=dict(successes=int(proof['lower'].sum()),minimum=minimum,risk=proof['risk'])
-        write_json(d/'decision.json',encode(decision));draws=sample(x,1000,int(seeds['iid_functional']),domain,model=model);rows=[]
+        write_json(d/'decision.json',encode(decision));draws=sample(x,1000,model_seeds['iid_functional'],domain,model=model);rows=[]
         for draw in draws:
             eta,free=IntegerSweep(draw).path([.1,float('inf')]);rows.append([eta['L'],eta['U'],eta['width'],eta['displacement']/draw.sigma,eta['price'],free['L'],free['U'],free['width'],free['displacement']/draw.sigma])
         values=np.asarray(rows);np.savez_compressed(d/'functional.npz',values=values)
         q=np.quantile(x,[.1,.5,.9]);posterior=np.mean([draw.cdf(q) for draw in draws],axis=0);empirical=np.searchsorted(x,q,side='right')/len(x);adequacy=dict(posterior_predictive_CDF=posterior.tolist(),empirical_CDF=empirical.tolist(),maximum_CDF_discrepancy=float(max(abs(posterior-empirical))),scope='descriptive in-sample three-quantile check, not a model adequacy test')
         f=dict(available=True,qualified=False,scope='descriptive; previously unqualified full BB/DP optimizer UQ is not promoted',quantiles=np.quantile(values,[.025,.5,.975],axis=0).tolist(),mean=values.mean(axis=0).tolist(),fields=['L','U','width','tilt','price','free_L','free_U','free_width','free_tilt'],endpoint_resolution=endpoint_resolution(values,x))
-        result.append(dict(model=model,available=True,interval=decision['interval'],posterior_approved=decision['posterior_approved'],fallback=decision['fallback'],status=decision['status'],functional=f,adequacy=adequacy,CPU_seconds=time.process_time()-start))
+        result.append(dict(model=model,available=True,interval=decision['interval'],posterior_approved=decision['posterior_approved'],fallback=decision['fallback'],status=decision['status'],functional=f,adequacy=adequacy,posterior_stream_seeds=model_seeds,CPU_seconds=time.process_time()-start))
     return result
 
 
@@ -244,6 +245,7 @@ def run(job):
     if set(job)-allowed:raise ValueError('fit wrapper refuses scoring/generating metadata')
     x=np.asarray(np.load(job['data_file'],allow_pickle=False),float)
     if x.ndim!=1 or len(x) not in [100,500] or not np.isfinite(x).all():raise ValueError('registered finite observation sizes required')
+    if job['domain'] not in ['real','positive'] or np.any(np.diff(x)<0) or (job['domain']=='positive' and np.any(x<=0)):raise ValueError('ordered observations in the declared support required')
     dest=Path(job['destination']);identity=dict(data_sha256=hashlib.sha256(x.tobytes()).hexdigest(),domain=job['domain'],controls=job['controls'],seeds=job['seeds'],sources=sources())
     if (dest/'manifest.json').exists():
         m=verify(dest)

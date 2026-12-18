@@ -55,6 +55,7 @@ def score_prediction(prediction,law,metadata):
             row.update(L=I[0],U=I[1],normalized_width=(I[1]-I[0])/(mult*sd),true_content=mass,true_standardized_displacement=delta/sd if delta is not None else None,content_success=mass>=.9,mean_success=delta is not None and abs(delta)<=.1*sd,joint_success=mass>=.9 and delta is not None and abs(delta)<=.1*sd)
         else:row.update(available=False,joint_success=None if not row['interval_applicable'] else False,content_success=None if not row['interval_applicable'] else False,mean_success=None if not row['interval_applicable'] else False)
         f=model.get('functional',{})
+        row['functional_case_gate_passed']=f.get('case_gate_passed',False)
         row['posterior_predictive_CDF_discrepancy']=model.get('adequacy',{}).get('maximum_CDF_discrepancy')
         row.update({k:v for k,v in f.get('endpoint_resolution',{}).items() if k!='scope'})
         if f.get('available') and o:
