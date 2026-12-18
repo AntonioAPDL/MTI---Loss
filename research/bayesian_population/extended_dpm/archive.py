@@ -32,6 +32,8 @@ def run():
         restored=subprocess.check_output(['git','rev-parse','FETCH_HEAD'],cwd=temporary,text=True).strip()
         if restored!=commit:raise RuntimeError('offline history restore HEAD differs')
         subprocess.run(['git','update-ref','refs/heads/replay',restored],cwd=temporary,check=True,capture_output=True,text=True)
+        subprocess.run(['git','checkout','--detach','-q',restored],cwd=temporary,check=True,capture_output=True,text=True)
+        if subprocess.check_output(['git','status','--porcelain'],cwd=temporary,text=True).strip():raise RuntimeError('restored offline checkout is not clean')
         checked=subprocess.run(['git','fsck','--full','--strict'],cwd=temporary,check=True,capture_output=True,text=True)
         write_json(OUT/'offline-history-restore.json',dict(restored_commit=restored,bundle_sha256=streaming_sha(bundle),fsck_passed=True,fsck_stdout=checked.stdout,fsck_stderr=checked.stderr,scope='fresh local repository; no network or existing checkout modification'))
     files={}
