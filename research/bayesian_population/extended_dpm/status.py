@@ -6,14 +6,17 @@ from .comparison import validate_sources
 
 
 def run():
-    study=OUT/'scientific';cells=[];case_keys=set()
+    study=OUT/'scientific';cells=[];case_keys=set();record=json.loads((study/'comparison-lock.json').read_text()) if (study/'comparison-lock.json').exists() else None
+    last_chunk=f'chunk-{2000+record["controls"]["retained"]:06d}' if record else None
     for p in sorted(study.glob('cell-*-registered.json')):
-        rows=json.loads(p.read_text());case_keys.update('scientific-'+r['case'] for r in rows);search=[];checks=0;functional=0;completed=0
+        rows=json.loads(p.read_text());case_keys.update('scientific-'+r['case'] for r in rows);search=[];checks=0;functional=0;completed=0;search_chains=0;check_chains=0
         for r in rows:
             d=study/'cases'/r['case']/'prediction';g=d/'DPM/search/gate.json'
             if g.exists():search.append(json.loads(g.read_text())['passed'])
             checks+=int((d/'DPM/check/chain0/identity.json').exists());functional+=int((d/'DPM/functional/summary.json').exists());completed+=int((d/'manifest.json').exists())
-        cells.append(dict(law=rows[0]['law'],n=rows[0]['n'],registered=len(rows),search_gates=len(search),search_pass=sum(search),functional_extractions_finished=functional,independent_checks_started=checks,predictions_sealed=completed,cell_scored=p.with_name(p.name.replace('registered','scored')).exists()))
+            if last_chunk:
+                search_chains+=len(list((d/'DPM/search').glob('chain*/'+last_chunk+'/manifest.json')));check_chains+=len(list((d/'DPM/check').glob('chain*/'+last_chunk+'/manifest.json')))
+        cells.append(dict(law=rows[0]['law'],n=rows[0]['n'],registered=len(rows),search_chains_saved=search_chains,search_gates=len(search),search_pass=sum(search),functional_extractions_finished=functional,independent_checks_started=checks,check_chains_saved=check_chains,predictions_sealed=completed,cell_scored=p.with_name(p.name.replace('registered','scored')).exists()))
     processes=[];prefix=sys.executable+' -m research.bayesian_population.extended_dpm.worker '
     for line in subprocess.check_output(['ps','-u',str(os.getuid()),'-o','pid=,rss=,args='],text=True).splitlines():
         fields=line.split(None,2)
