@@ -1,0 +1,108 @@
+{
+  "BLAS": {
+    "Build Dependencies": {
+      "blas": {
+        "detection method": "pkgconfig",
+        "found": true,
+        "include directory": "/opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/include",
+        "lib directory": "/opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/lib",
+        "name": "scipy-openblas",
+        "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+        "pc file directory": "/project/.openblas",
+        "version": "0.3.30"
+      },
+      "lapack": {
+        "detection method": "pkgconfig",
+        "found": true,
+        "include directory": "/opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/include",
+        "lib directory": "/opt/_internal/cpython-3.11.14/lib/python3.11/site-packages/scipy_openblas64/lib",
+        "name": "scipy-openblas",
+        "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+        "pc file directory": "/project/.openblas",
+        "version": "0.3.30"
+      }
+    },
+    "Compilers": {
+      "c": {
+        "commands": "cc",
+        "linker": "ld.bfd",
+        "name": "gcc",
+        "version": "14.2.1"
+      },
+      "c++": {
+        "commands": "c++",
+        "linker": "ld.bfd",
+        "name": "gcc",
+        "version": "14.2.1"
+      },
+      "cython": {
+        "commands": "cython",
+        "linker": "cython",
+        "name": "cython",
+        "version": "3.2.1"
+      }
+    },
+    "Machine Information": {
+      "build": {
+        "cpu": "x86_64",
+        "endian": "little",
+        "family": "x86_64",
+        "system": "linux"
+      },
+      "host": {
+        "cpu": "x86_64",
+        "endian": "little",
+        "family": "x86_64",
+        "system": "linux"
+      }
+    },
+    "Python Information": {
+      "path": "/tmp/build-env-szi1b15j/bin/python",
+      "version": "3.11"
+    },
+    "SIMD Extensions": {
+      "baseline": [
+        "SSE",
+        "SSE2",
+        "SSE3"
+      ],
+      "found": [
+        "SSSE3",
+        "SSE41",
+        "POPCNT",
+        "SSE42",
+        "AVX"
+      ],
+      "not found": [
+        "F16C",
+        "FMA3",
+        "AVX2",
+        "AVX512F",
+        "AVX512CD",
+        "AVX512_KNL",
+        "AVX512_KNM",
+        "AVX512_SKX",
+        "AVX512_CLX",
+        "AVX512_CNL",
+        "AVX512_ICL",
+        "AVX512_SPR"
+      ]
+    }
+  },
+  "compiler": "g++ (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)",
+  "executable": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+  "host": "jerez.be.ucsc.edu",
+  "mpmath": "1.3.0",
+  "no_installation": true,
+  "numpy": "2.3.5",
+  "pdflatex": "pdfTeX 3.14159265-2.6-1.40.19 (TeX Live 2018)",
+  "platform": "Linux-4.18.0-553.120.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "python": "3.11.13 (main, Apr 28 2026, 01:55:19) [GCC 8.5.0 20210514 (Red Hat 8.5.0-28)]",
+  "scipy": "1.17.0",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

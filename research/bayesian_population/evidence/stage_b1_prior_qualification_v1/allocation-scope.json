@@ -1,0 +1,9 @@
+{
+  "CPU_seconds_cap": 28800,
+  "disk_cap_bytes": 1073741824,
+  "numerical_threads": 1,
+  "posterior_fits_authorized": false,
+  "prior_only_authorized": true,
+  "source": "Explicit author reply recorded privately in allocation.json; AUTHORIZATION_01.md records the amendment.",
+  "workers": 1
+}

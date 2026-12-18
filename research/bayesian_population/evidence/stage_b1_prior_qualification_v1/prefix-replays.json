@@ -1,0 +1,158 @@
+[
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "real",
+      "analytical-A",
+      0,
+      0
+    ],
+    "registered_record_sha256": "1aff682dbdc8f9faa91c4005818359acea81debfed071fab4c212ad725e26c70",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "real",
+      "analytical-A",
+      1,
+      0
+    ],
+    "registered_record_sha256": "6ae0d848c98d0304e43bc5a0f4e3c99346197c87a7a04806f3ad1c9e16b3a329",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "real",
+      "original",
+      0,
+      0
+    ],
+    "registered_record_sha256": "bd41281979f108f97cb48659ad0a7e058be2ccdaa81255d6ad1e1a83916a9d2c",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "real",
+      "original",
+      1,
+      0
+    ],
+    "registered_record_sha256": "7b1ce5423b8b3979ae9d8fb908a8396c2da8136e9c95a1f8af54d07497f1ded1",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "real",
+      "fixed",
+      0,
+      0
+    ],
+    "registered_record_sha256": "1e426e0e5a76321fa3591186048fb7301a29c21d8a5b2a3d4ef241d35f180ce1",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "real",
+      "fixed",
+      1,
+      0
+    ],
+    "registered_record_sha256": "7e1fa5eaad2a25f875a750d947bf4f92e8c538cce30e198caa09fed348d3518d",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "positive",
+      "analytical-A",
+      0,
+      0
+    ],
+    "registered_record_sha256": "c78be45088ada768ba0d87e4fb9873f5960e9fb423c6aa8e91416fc0ba7b2551",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "positive",
+      "analytical-A",
+      1,
+      0
+    ],
+    "registered_record_sha256": "0b2d9ceec6d2dbbddb45976b101f984ff59e30df0344f61f5e790d88966d54f7",
+    "status": "PASS"
+  },
+  {
+    "K": 64,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "positive",
+      "original",
+      0,
+      0
+    ],
+    "registered_record_sha256": "52307b51387b0f68c207bd8ecc428b7c5daef23b11962fcce4a06698ef4c552f",
+    "status": "PASS"
+  },
+  {
+    "K": 64,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "positive",
+      "original",
+      1,
+      0
+    ],
+    "registered_record_sha256": "d1cab452a41643e2af15b1a060dfd4eaa98d9cbee716310656545dc1ecd3ab6c",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "positive",
+      "fixed",
+      0,
+      0
+    ],
+    "registered_record_sha256": "47101a78f669517e9557414e0118d4eb42f384dbe4c59c58ba9772befbcdaa62",
+    "status": "PASS"
+  },
+  {
+    "K": 32,
+    "N_new_independent_prior_populations": 0,
+    "bitwise_prefix_replay": true,
+    "id": [
+      "positive",
+      "fixed",
+      1,
+      0
+    ],
+    "registered_record_sha256": "9a25dcc22e77ea16966cce873c3dd4ae178ff9da35c77d0a5e7e21df3f0ad902",
+    "status": "PASS"
+  }
+]

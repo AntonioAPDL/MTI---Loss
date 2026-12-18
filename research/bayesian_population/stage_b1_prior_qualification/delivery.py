@@ -146,7 +146,7 @@ def package(build,visual,repro):
      'banks.json.gz','Retain exact interval and fixed denominator')
  obj('gate-matrix.json',gates)
  with (ev/'gate-matrix.csv').open('x',newline='') as f:
-  w=csv.DictWriter(f,fieldnames=list(gates[0]));w.writeheader();w.writerows(gates)
+  w=csv.DictWriter(f,fieldnames=list(gates[0]),lineterminator='\n');w.writeheader();w.writerows(gates)
  obj('proof-review.json',dict(status='Independent derivation and numerical oracle review; human review appropriate',
    identities=['Gamma order reversal/normalization','DP finite-partition covariance plus shared-g total covariance',
     'Real/positive expected population variance','Conditional residual Markov/W2/quantile sandwiches',

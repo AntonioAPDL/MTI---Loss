@@ -1,0 +1,14 @@
+{
+  "N_prior_timing": 32,
+  "N_scientific_R": 0,
+  "allowed_bank_CPU_seconds": 14400,
+  "conservative_projected_bank_CPU_seconds": 3141.334812384002,
+  "disk_bytes": 34413955,
+  "failures": 0,
+  "mean_base_CPU_seconds": 0.055801697656250066,
+  "mean_functional_CPU_seconds": 0.5761563446562501,
+  "not_pooled": true,
+  "note": "Cost decision only; no prior or grid selection from favorable targets. Main N fixed before its outputs.",
+  "projection_multiplier": 4,
+  "status": "PASS"
+}

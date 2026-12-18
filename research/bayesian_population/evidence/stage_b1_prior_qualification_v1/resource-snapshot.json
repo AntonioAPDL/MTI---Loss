@@ -1,0 +1,10 @@
+{
+  "CPU_seconds_cap": 28800,
+  "CPU_seconds_charged_before_packaging_exit": 1391.144211781,
+  "accounting": "Measured process plus waited children; failures included; 300-second administrative reserve charged. Packaging/final readback added to final private ledger.",
+  "disk_cap_bytes": 1073741824,
+  "final_receipt": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/FINAL_REMOTE_READBACK.json",
+  "numerical_threads": 1,
+  "private_file_bytes_before_packaging_exit": 173956133,
+  "workers": 1
+}

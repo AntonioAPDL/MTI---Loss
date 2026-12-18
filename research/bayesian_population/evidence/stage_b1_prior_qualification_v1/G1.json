@@ -1,0 +1,16 @@
+{
+  "evidence": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797629708710773246/verdict.json",
+  "sha256": "00913987e2f2ba7d317d12a582d52058cea4d41b87ed93e2b1bfc8e5f3f9cacb",
+  "source_files": {
+    "cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+    "common.py": "85250c21d0e3d078f753ff237718cacd9edd7da30a4041a7a4279b3382e74df9",
+    "functionals.py": "f5d919302a81adca44cbaa5410c609ba4469a628a68b1c9431db407c04fdc8d7",
+    "population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+    "prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+    "study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+    "summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+    "tests.py": "2a0d956cbda79f54cddb4b2207af38353decf294a57399f9ff64e789f6f09980"
+  },
+  "status": "PASS",
+  "target": "Mathematics and prior-generator software fixtures under registered assumptions; no application or posterior qualification"
+}

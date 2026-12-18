@@ -1,0 +1,14 @@
+{
+  "CDF_error_budget": 2e-12,
+  "N_new_independent_prior_populations": 0,
+  "N_prior_existing": 6144,
+  "N_queries": 49152,
+  "data": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/quantile-review/1797629531748912234/quantiles.json",
+  "max_inverse_CDF_residual": 2.020605904817785e-14,
+  "original_point_outside_bracket": 134,
+  "original_reversed_brackets": 48,
+  "scope": "Same prefixes; deterministic queries at registered CDF budget. No prior/stick/atom/target/tolerance change. Conditional numerical accuracy only, formal certificates=0. Original records preserved.",
+  "sha256": "2f40d337779d6a445f70c214cba24b7c081d49bd9c5290154659a45a77fe5ed6",
+  "status": "REVIEWED",
+  "unresolved_quantiles": 0
+}

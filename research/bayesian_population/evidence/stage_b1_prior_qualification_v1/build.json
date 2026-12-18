@@ -1,0 +1,34 @@
+{
+  "FORCE_SOURCE_DATE": "1",
+  "SOURCE_DATE_EPOCH": "1797595200",
+  "documents": [
+    {
+      "bytes": 195128,
+      "log_review_required": [],
+      "name": "PRIOR_THEORY",
+      "pdf": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/builds/1797630362709042245/PRIOR_THEORY.pdf",
+      "pdfinfo": "Title:          \nSubject:        \nKeywords:       \nAuthor:         \nCreator:        LaTeX with hyperref package\nProducer:       pdfTeX-1.40.19\nCreationDate:   Fri Dec 18 04:00:00 2026 PST\nModDate:        Fri Dec 18 04:00:00 2026 PST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          5\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      195128 bytes\nOptimized:      no\nPDF version:    1.5\n",
+      "sha256": "57db6169ff7a6c3ce1673cde470396c15b136db361eb6ccc4f855b86468a1d68",
+      "source_sha256": "fcb28c75c570121d07055892723d2f8c515ccb604c3ca2474c911467fd682be2"
+    },
+    {
+      "bytes": 412209,
+      "log_review_required": [],
+      "name": "PRIOR_REPORT",
+      "pdf": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/builds/1797630362709042245/PRIOR_REPORT.pdf",
+      "pdfinfo": "Title:          \nSubject:        \nKeywords:       \nAuthor:         \nCreator:        LaTeX with hyperref package\nProducer:       pdfTeX-1.40.19\nCreationDate:   Fri Dec 18 04:00:00 2026 PST\nModDate:        Fri Dec 18 04:00:00 2026 PST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          6\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      412209 bytes\nOptimized:      no\nPDF version:    1.5\n",
+      "sha256": "15f68c2103cb46399f11b353740ae02d40b70cff990f6a0d9e7dabc4177a0642",
+      "source_sha256": "ac5c4b3c314cc09fb0a6f20120ef41f8a65779a30c9a1d088848ba0fabeb6df4"
+    }
+  ],
+  "source_files": {
+    "PRIOR_THEORY.tex": "fcb28c75c570121d07055892723d2f8c515ccb604c3ca2474c911467fd682be2",
+    "docs/PRIOR_REPORT.tex": "ac5c4b3c314cc09fb0a6f20120ef41f8a65779a30c9a1d088848ba0fabeb6df4",
+    "docs/figures/population-moments.pdf": "3b9ba97a3db1afab8344af002037067c0d2ba9bfbb9e972557034404a0592e4a",
+    "docs/figures/prior-densities.pdf": "7717210366eba6284fe2c0c0f84332c6b61dc657bdaf6d8be25adeb28f55880e",
+    "docs/figures/prior-functionals.pdf": "525e12e54d4c41ed3c805ab1a2710fb7809989c01e232ce4edce727a38a1cfc4",
+    "docs/figures/singleton-contrasts.pdf": "0a2d66c3268c42f401bb8ca14ddfe707eba7d5aabac7b21e53d2a03f2553fbc5",
+    "docs/figures/tail-contributions.pdf": "defa5e65e675a06186783a2521aacc7d591d239151ae4aaa386d4434708e127b"
+  },
+  "status": "BUILT_PENDING_LOG_AND_ALL_PAGE_VISUAL_REVIEW"
+}

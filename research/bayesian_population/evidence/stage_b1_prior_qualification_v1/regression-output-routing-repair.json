@@ -1,0 +1,50 @@
+{
+  "status": "REPAIRED",
+  "reason": "Old minimax tests create a fresh RUN under a default root at import. B.1 initially failed to override MTI_MINIMAX_WORK. Only four newly created, time-matched diagnostic folders were relocated, with exact hashes; no old source/result/receipt/default was altered. Future tests set isolated env before module import.",
+  "rows": [
+    {
+      "B1_test_attempt": "1797627794573610274",
+      "mistaken_new_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/minimax_followup_v1/validation/1797627794673173920",
+      "relocated_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797627794573610274/historical-regressions",
+      "hashes": {
+        "gamma-density-quadrature.json": "d55687fe29ea3f1acf837f40e076383b106a6aefcb784577e542f1955d461fae",
+        "gamma-oracles.json": "6c69d1e1603edf8f328f0a1fdb358b92229317762cd4683e85c3b7fe2e369437",
+        "restricted-predictive-oracles.json": "7798cdfd1e5443cc61209e0c49faab0bd6fe0a3c314cd09314814b917b74ac67"
+      },
+      "no_prior_file_overwritten": true
+    },
+    {
+      "B1_test_attempt": "1797628146799213225",
+      "mistaken_new_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/minimax_followup_v1/validation/1797628146960493218",
+      "relocated_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797628146799213225/historical-regressions",
+      "hashes": {
+        "gamma-density-quadrature.json": "d55687fe29ea3f1acf837f40e076383b106a6aefcb784577e542f1955d461fae",
+        "gamma-oracles.json": "ec7d26cea08d0be44bc547b50e14dc747d4eb43121eb44cecc707af7ee11d1b5",
+        "restricted-predictive-oracles.json": "7798cdfd1e5443cc61209e0c49faab0bd6fe0a3c314cd09314814b917b74ac67"
+      },
+      "no_prior_file_overwritten": true
+    },
+    {
+      "B1_test_attempt": "1797628100714747711",
+      "mistaken_new_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/minimax_followup_v1/validation/1797628100823162840",
+      "relocated_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797628100714747711/historical-regressions",
+      "hashes": {
+        "gamma-density-quadrature.json": "d55687fe29ea3f1acf837f40e076383b106a6aefcb784577e542f1955d461fae",
+        "gamma-oracles.json": "ec7d26cea08d0be44bc547b50e14dc747d4eb43121eb44cecc707af7ee11d1b5",
+        "restricted-predictive-oracles.json": "7798cdfd1e5443cc61209e0c49faab0bd6fe0a3c314cd09314814b917b74ac67"
+      },
+      "no_prior_file_overwritten": true
+    },
+    {
+      "B1_test_attempt": "1797628056502296318",
+      "mistaken_new_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/minimax_followup_v1/validation/1797628057112414697",
+      "relocated_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797628056502296318/historical-regressions",
+      "hashes": {
+        "gamma-density-quadrature.json": "d55687fe29ea3f1acf837f40e076383b106a6aefcb784577e542f1955d461fae",
+        "gamma-oracles.json": "ec7d26cea08d0be44bc547b50e14dc747d4eb43121eb44cecc707af7ee11d1b5",
+        "restricted-predictive-oracles.json": "7798cdfd1e5443cc61209e0c49faab0bd6fe0a3c314cd09314814b917b74ac67"
+      },
+      "no_prior_file_overwritten": true
+    }
+  ]
+}

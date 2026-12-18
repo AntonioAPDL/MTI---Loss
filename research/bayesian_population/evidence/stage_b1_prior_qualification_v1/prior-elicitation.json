@@ -1,0 +1,20 @@
+{
+  "domains": {
+    "positive": {
+      "acceptable_exceedance_probabilities": null,
+      "independent_population_bounds": null,
+      "physical_scale": null,
+      "result": "NOT ESTABLISHED"
+    },
+    "real": {
+      "acceptable_exceedance_probabilities": null,
+      "independent_population_bounds": null,
+      "physical_scale": null,
+      "result": "NOT ESTABLISHED"
+    }
+  },
+  "historical_outcomes_used_to_select_prior": false,
+  "route": "G",
+  "source": "research/bayesian_population/stage_b1_prior_qualification/ELICITATION.md",
+  "source_sha256": "56937353865be16b539a523f0c29fa898092ae4cf536c6bd04dff96edb615069"
+}

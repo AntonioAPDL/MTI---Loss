@@ -1,0 +1,19 @@
+{
+  "explicitly_not_proved": [
+    "A-specific posterior Wasserstein consistency",
+    "sampler exploration",
+    "application plausibility",
+    "formal binary64 global certificates",
+    "exact contact/zero events"
+  ],
+  "identities": [
+    "Gamma order reversal/normalization",
+    "DP finite-partition covariance plus shared-g total covariance",
+    "Real/positive expected population variance",
+    "Conditional residual Markov/W2/quantile sandwiches",
+    "Conditional global value/paired price bounds, not outward numerical certificates",
+    "Stopping-safe alpha=1 prefix bias/second-moment bounds via residual power series",
+    "Fixed-allocation restricted NIG completion of squares"
+  ],
+  "status": "Independent derivation and numerical oracle review; human review appropriate"
+}

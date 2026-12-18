@@ -1,0 +1,76 @@
+{
+  "advisor_pages": 6,
+  "all_pages_inspected": true,
+  "all_pages_rendered": true,
+  "build_sha256": "7a9c7302497e02eb2d9a7bf956d26fcb9e2ed5058f104fd26e007ce0d7eacaff",
+  "checks": [
+    "All equations, tables, legends and captions readable",
+    "No clipping or overlaps",
+    "Tail probability logarithmic display uses explicit 1e-6 linear threshold",
+    "Adverse numerical and scientific outcomes visible"
+  ],
+  "method": "Initially inspected 11 individual page images. Final rebuild rendered all 11; ten image hashes identical to inspected pages; changed report page 4 independently viewed again.",
+  "page_receipts": [
+    {
+      "page": "PRIOR_REPORT-1.png",
+      "same_render_as_inspected": true,
+      "sha256": "948f8e22ffae00944587ecdc1db86ed9e448c5c34440b0aa9a792990d8af4a9d"
+    },
+    {
+      "page": "PRIOR_REPORT-2.png",
+      "same_render_as_inspected": true,
+      "sha256": "d42deac7583952856679c8b435d45ceeb23b18c74ba7df6d975f290373034a22"
+    },
+    {
+      "page": "PRIOR_REPORT-3.png",
+      "same_render_as_inspected": true,
+      "sha256": "d63c3c9b0fcae6b6d19f31346b7452ea2e145a4f92287b414d21a86aaa85ee57"
+    },
+    {
+      "page": "PRIOR_REPORT-4.png",
+      "same_render_as_inspected": false,
+      "sha256": "09837750116a73f0fe3f76bde0f0346abcce8ce996680480207bc0507ee57f14"
+    },
+    {
+      "page": "PRIOR_REPORT-5.png",
+      "same_render_as_inspected": true,
+      "sha256": "1574176e11912e0f19b7f835665ccde66c7a220b010ef3ef0921c850e03eda7f"
+    },
+    {
+      "page": "PRIOR_REPORT-6.png",
+      "same_render_as_inspected": true,
+      "sha256": "901cdebc0fd41d859df6371c88ab9e42b29b5837dcf74a866ffe7506843e7733"
+    },
+    {
+      "page": "PRIOR_THEORY-1.png",
+      "same_render_as_inspected": true,
+      "sha256": "47027830a61718cd545fb5cc99c4a658b3fa77796640cf1ed56d847c54358ecd"
+    },
+    {
+      "page": "PRIOR_THEORY-2.png",
+      "same_render_as_inspected": true,
+      "sha256": "f60d634510d258a1036692e258fc09c5e85f3377c9d6bcb383ee0108edf17144"
+    },
+    {
+      "page": "PRIOR_THEORY-3.png",
+      "same_render_as_inspected": true,
+      "sha256": "543348458462b5f11c101f0121bdfb9edf32a8310ac77aaaa654fcddb367e2dd"
+    },
+    {
+      "page": "PRIOR_THEORY-4.png",
+      "same_render_as_inspected": true,
+      "sha256": "fe642a62cb7ab7b74841f0969ffb4207041b11ed302eae323ec5b9bb0c283f61"
+    },
+    {
+      "page": "PRIOR_THEORY-5.png",
+      "same_render_as_inspected": true,
+      "sha256": "3297565b8fc2092873c4ed7f71b8432ea5387501dcd925057f625b3120fa99bf"
+    }
+  ],
+  "pdfs": {
+    "PRIOR_REPORT": "15f68c2103cb46399f11b353740ae02d40b70cff990f6a0d9e7dabc4177a0642",
+    "PRIOR_THEORY": "57db6169ff7a6c3ce1673cde470396c15b136db361eb6ccc4f855b86468a1d68"
+  },
+  "proof_pages": 5,
+  "status": "PASS"
+}

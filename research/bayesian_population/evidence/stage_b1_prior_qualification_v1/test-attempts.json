@@ -1,0 +1,302 @@
+[
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 68,
+    "errors": 0,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797627794573610274/tests.log",
+    "log_sha256": "2b9859cfe8c5e8503af9f0d8cab41754c94a411761060792c6eb2a7303a2b821",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 43,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "d2c41f049f3074f5d5ebb9c9decb2ad1548d914945cc79a86976e80a3070dfa1",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "ec208018ae5d30087eaeadfc151f98845c4edf554b939babd9b7eda8eac430dc",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "4f60a95e01ee476514fa1007cc133d26768a715b673947c6a5ca190dce7a873c",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "190d21f3de7c9717e6f7d0bee97b719c59e294488cbee4aa4ebef50a57caf30d",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "acac799f13808cfd533b13ec205ea0b974388f1a02266a5e4fde32816843e83e",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "aef736c6f7cb24b35016b3457a707227edc2e74bc3ae3203a9c998856bdfc307"
+    },
+    "status": "PASS"
+  },
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 72,
+    "errors": 0,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797628056502296318/tests.log",
+    "log_sha256": "9def3f6ad487134e0eb8a002463fb29563d8ea4685c923160f27713895d4f806",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 47,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "d2c41f049f3074f5d5ebb9c9decb2ad1548d914945cc79a86976e80a3070dfa1",
+      "research/bayesian_population/stage_b1_prior_qualification/engineering.py": "8e5021093d0acbafcf7aebab35989c33e213c4fe80008deee80089b378bf9ac3",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "be4c1bdb573c106e2ce3d2030ea2aef7eb33e1031bafcf20c156e2671991115d",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+      "research/bayesian_population/stage_b1_prior_qualification/study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "6625d3f05b8ec44a7f14b525eec73b27d534326797e2961e4c2879b56c331158",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "aef736c6f7cb24b35016b3457a707227edc2e74bc3ae3203a9c998856bdfc307"
+    },
+    "status": "PASS"
+  },
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 73,
+    "errors": 0,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797628100714747711/tests.log",
+    "log_sha256": "d3e1b54c0d7ad72d30bd0edf2bb2ddd7371ab20b80156f846cc3d2cb7e18d79a",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 48,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "85250c21d0e3d078f753ff237718cacd9edd7da30a4041a7a4279b3382e74df9",
+      "research/bayesian_population/stage_b1_prior_qualification/engineering.py": "8e5021093d0acbafcf7aebab35989c33e213c4fe80008deee80089b378bf9ac3",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "be4c1bdb573c106e2ce3d2030ea2aef7eb33e1031bafcf20c156e2671991115d",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+      "research/bayesian_population/stage_b1_prior_qualification/study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "2a0d956cbda79f54cddb4b2207af38353decf294a57399f9ff64e789f6f09980",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "9d8828536e2adb7fb03271c32abe1ec01bf3d80190aeb24c4cb0bca40df222a2"
+    },
+    "status": "PASS"
+  },
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 73,
+    "errors": 0,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797628146799213225/tests.log",
+    "log_sha256": "45fb22a52e2b92e08479f7bd4d0aaa29e74ce203acc9b3f35c48eefdd8d981c4",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 48,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "85250c21d0e3d078f753ff237718cacd9edd7da30a4041a7a4279b3382e74df9",
+      "research/bayesian_population/stage_b1_prior_qualification/engineering.py": "8e5021093d0acbafcf7aebab35989c33e213c4fe80008deee80089b378bf9ac3",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "f5d919302a81adca44cbaa5410c609ba4469a628a68b1c9431db407c04fdc8d7",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+      "research/bayesian_population/stage_b1_prior_qualification/study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "2a0d956cbda79f54cddb4b2207af38353decf294a57399f9ff64e789f6f09980",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "9d8828536e2adb7fb03271c32abe1ec01bf3d80190aeb24c4cb0bca40df222a2"
+    },
+    "status": "PASS"
+  },
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 80,
+    "errors": 1,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797629359713100649/tests.log",
+    "log_sha256": "27dc4b00f34f85967e59cc1b533fa1100002405b5cc9b093f362fbb3881d1dcc",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.stage_b1_prior_qualification.postprocess_tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 55,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/analysis.py": "e38473c53773e9b7555cd8b7bdf2f4062080b5949d499d8fc0f8315a0b1a98bf",
+      "research/bayesian_population/stage_b1_prior_qualification/build.py": "f672947c20dc411f9663019c57cd9a20a918d5d85bd69e08104ddcb6d6289c93",
+      "research/bayesian_population/stage_b1_prior_qualification/cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "85250c21d0e3d078f753ff237718cacd9edd7da30a4041a7a4279b3382e74df9",
+      "research/bayesian_population/stage_b1_prior_qualification/engineering.py": "8e5021093d0acbafcf7aebab35989c33e213c4fe80008deee80089b378bf9ac3",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "f5d919302a81adca44cbaa5410c609ba4469a628a68b1c9431db407c04fdc8d7",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+      "research/bayesian_population/stage_b1_prior_qualification/postprocess_tests.py": "1e5a74ead6ff6a0d1adf3aa755096f63b2e242e8b7a637ee821b88bfe7722f55",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+      "research/bayesian_population/stage_b1_prior_qualification/replay.py": "bac2e41a4865baae29de8b27b19bd59ed82c8071ccf7410cda92e635ba500197",
+      "research/bayesian_population/stage_b1_prior_qualification/report.py": "c0519ac22bbb0afd1c9ad04a19c020e00df874f8f8ddcc6a27b0426b86e6b35b",
+      "research/bayesian_population/stage_b1_prior_qualification/study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "2a0d956cbda79f54cddb4b2207af38353decf294a57399f9ff64e789f6f09980",
+      "research/bayesian_population/stage_b1_prior_qualification/transport.py": "02e65d19f03956cff26ebc5aec5fb75ff81df8274036300c15aca502aa2fb2b5",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "42fcb096ec0a46a9a95866dbfa307a8188a6aa35f0ccd35069dd5b1a11bb3b20"
+    },
+    "status": "FAIL"
+  },
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 81,
+    "errors": 0,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797629619392341978/tests.log",
+    "log_sha256": "cd549e4abd3919cd1b1925a16655e6d14cd483561b68653eb3175872def5075e",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.stage_b1_prior_qualification.postprocess_tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 56,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/analysis.py": "0820e65f770180d9f7a799254d7e56fda9ed8a8b81641a2d770fd11ce29f804e",
+      "research/bayesian_population/stage_b1_prior_qualification/build.py": "f672947c20dc411f9663019c57cd9a20a918d5d85bd69e08104ddcb6d6289c93",
+      "research/bayesian_population/stage_b1_prior_qualification/cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "85250c21d0e3d078f753ff237718cacd9edd7da30a4041a7a4279b3382e74df9",
+      "research/bayesian_population/stage_b1_prior_qualification/engineering.py": "8e5021093d0acbafcf7aebab35989c33e213c4fe80008deee80089b378bf9ac3",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "f5d919302a81adca44cbaa5410c609ba4469a628a68b1c9431db407c04fdc8d7",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+      "research/bayesian_population/stage_b1_prior_qualification/postprocess_tests.py": "4739c60a54097a332b7544bfb923f64215d4052414367648f92d224a3b52262a",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+      "research/bayesian_population/stage_b1_prior_qualification/quantile_review.py": "f35cee4cf03213de0b492c51f3a6cb5afb7148a87dc28b18f3615b7025363161",
+      "research/bayesian_population/stage_b1_prior_qualification/replay.py": "bac2e41a4865baae29de8b27b19bd59ed82c8071ccf7410cda92e635ba500197",
+      "research/bayesian_population/stage_b1_prior_qualification/report.py": "c0519ac22bbb0afd1c9ad04a19c020e00df874f8f8ddcc6a27b0426b86e6b35b",
+      "research/bayesian_population/stage_b1_prior_qualification/study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "2a0d956cbda79f54cddb4b2207af38353decf294a57399f9ff64e789f6f09980",
+      "research/bayesian_population/stage_b1_prior_qualification/transport.py": "02e65d19f03956cff26ebc5aec5fb75ff81df8274036300c15aca502aa2fb2b5",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "42fcb096ec0a46a9a95866dbfa307a8188a6aa35f0ccd35069dd5b1a11bb3b20"
+    },
+    "status": "PASS"
+  },
+  {
+    "commands": [
+      "python -m research.bayesian_population.stage_b1_prior_qualification.validate"
+    ],
+    "configuration_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+    "distinct_tests": 82,
+    "errors": 0,
+    "existing_tests": 25,
+    "failures": 0,
+    "inherited": "Historical 130-test full suite not rerun wholesale: unrelated sampler/native/bank and sanitizer tests, plus old Operations writing historical status. 25 directly applicable deterministic checks rerun here in addition to new fixtures. No posterior chain or old output mutation.",
+    "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/tests/1797629708710773246/tests.log",
+    "log_sha256": "2dde4f21d334c5f7efe605386910075f670e4a2de8b6760f8058a022f607bdb3",
+    "names": [
+      "research.bayesian_population.stage_b1_prior_qualification.tests",
+      "research.bayesian_population.stage_b1_prior_qualification.postprocess_tests",
+      "research.bayesian_population.dpm_target_qualification.tests.Transport",
+      "research.bayesian_population.dpm_target_qualification.tests.Moments",
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy",
+      "research.bayesian_population.dpm_target_qualification.tests.Residual",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures",
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature"
+    ],
+    "new_tests": 57,
+    "scope": "Fixed deterministic/fixed-seed software fixtures, not N_prior study banks; serial with at most one child worker for parity test.",
+    "skips": [],
+    "source_files": {
+      "research/bayesian_population/stage_b1_prior_qualification/__init__.py": "0407ae2e68940f1eec89fc4061acf1a51a8fc8deef084ca297eecedacbec5554",
+      "research/bayesian_population/stage_b1_prior_qualification/analysis.py": "e895b41250fd30981dc677e0e7538bd403480b18c22f1fbfa4672501b877d106",
+      "research/bayesian_population/stage_b1_prior_qualification/build.py": "f672947c20dc411f9663019c57cd9a20a918d5d85bd69e08104ddcb6d6289c93",
+      "research/bayesian_population/stage_b1_prior_qualification/cli.py": "c8336483d9c729ba9983e56add8626c929612e2caacf5b222264c09c4e58431d",
+      "research/bayesian_population/stage_b1_prior_qualification/common.py": "85250c21d0e3d078f753ff237718cacd9edd7da30a4041a7a4279b3382e74df9",
+      "research/bayesian_population/stage_b1_prior_qualification/engineering.py": "8e5021093d0acbafcf7aebab35989c33e213c4fe80008deee80089b378bf9ac3",
+      "research/bayesian_population/stage_b1_prior_qualification/functionals.py": "f5d919302a81adca44cbaa5410c609ba4469a628a68b1c9431db407c04fdc8d7",
+      "research/bayesian_population/stage_b1_prior_qualification/population.py": "3e5003bab10fc77e458d0764a8a59a80e59b17c4071f17a8b59d04405c20bc10",
+      "research/bayesian_population/stage_b1_prior_qualification/postprocess_tests.py": "561f6a3199f8a6405ca66ddf249e99fed5a60de8386e731bbae9579da08ed658",
+      "research/bayesian_population/stage_b1_prior_qualification/prior.py": "d8710b060b43bb30b316657981012ad53d57437aa07cfecc9b29e174c8c9efc6",
+      "research/bayesian_population/stage_b1_prior_qualification/quantile_review.py": "f35cee4cf03213de0b492c51f3a6cb5afb7148a87dc28b18f3615b7025363161",
+      "research/bayesian_population/stage_b1_prior_qualification/replay.py": "bac2e41a4865baae29de8b27b19bd59ed82c8071ccf7410cda92e635ba500197",
+      "research/bayesian_population/stage_b1_prior_qualification/report.py": "c0519ac22bbb0afd1c9ad04a19c020e00df874f8f8ddcc6a27b0426b86e6b35b",
+      "research/bayesian_population/stage_b1_prior_qualification/study.py": "384cdf4784c75786c030e8ed614b2e062a14237acd1eb785cd4e622db000e6f2",
+      "research/bayesian_population/stage_b1_prior_qualification/summaries.py": "f056db761042f650ef3c8f677fce0fb4a31bb2a1eed4ecd15c95a0f50de102e8",
+      "research/bayesian_population/stage_b1_prior_qualification/tests.py": "2a0d956cbda79f54cddb4b2207af38353decf294a57399f9ff64e789f6f09980",
+      "research/bayesian_population/stage_b1_prior_qualification/transport.py": "02e65d19f03956cff26ebc5aec5fb75ff81df8274036300c15aca502aa2fb2b5",
+      "research/bayesian_population/stage_b1_prior_qualification/validate.py": "42fcb096ec0a46a9a95866dbfa307a8188a6aa35f0ccd35069dd5b1a11bb3b20"
+    },
+    "status": "PASS"
+  }
+]

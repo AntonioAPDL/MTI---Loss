@@ -1,0 +1,18 @@
+{
+  "SOURCE_DATE_EPOCH": 1797595200,
+  "documents": [
+    {
+      "bitwise_identical": true,
+      "name": "PRIOR_THEORY",
+      "sha256": "57db6169ff7a6c3ce1673cde470396c15b136db361eb6ccc4f855b86468a1d68"
+    },
+    {
+      "bitwise_identical": true,
+      "name": "PRIOR_REPORT",
+      "sha256": "15f68c2103cb46399f11b353740ae02d40b70cff990f6a0d9e7dabc4177a0642"
+    }
+  ],
+  "first": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/builds/1797630362709042245/receipt.json",
+  "repeat": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1_prior_qualification_v1_20261218/builds/1797630396759017955/receipt.json",
+  "status": "PASS"
+}
