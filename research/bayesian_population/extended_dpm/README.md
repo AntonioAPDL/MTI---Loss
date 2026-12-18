@@ -25,6 +25,7 @@ The old compiled caches are not needed:
 
 ```bash
 python -c 'from research.bayesian_population.extended_dpm.fast import build; build()'
+python -c 'from research.bayesian_population.native import build; build()'
 python -c 'from research.bayesian_population.comp_validation.native import build; build()'
 python -m research.bayesian_population.extended_dpm.tests
 python -m research.bayesian_population.extended_dpm.controller plan
@@ -142,7 +143,12 @@ coverage theorem or demonstration of improvement over BB/directDP.
 ```bash
 python -m research.bayesian_population.extended_dpm.report report
 python -m research.bayesian_population.extended_dpm.release_checks
+python -m research.bayesian_population.extended_dpm.planning
+# Inspect the exported figures and write scientific-figure-inspection.json.
+python -m research.bayesian_population.extended_dpm.evidence
+# Commit the reviewed reports, source and compact evidence before packaging.
 python -m research.bayesian_population.extended_dpm.archive
+python -m research.bayesian_population.extended_dpm.final_resource
 ```
 
 Export is read-only and refuses an existing output label. Archive requires clean
@@ -151,6 +157,9 @@ lock, preserves failed/incomplete evidence, includes source and exact inputs,
 and verifies every payload member plus the whole compressed-file hash. It omits
 rebuildable shared libraries/bytecode. Packaging writes its receipt AFTER the
 archive: an archive cannot contain its own final hash or completed CPU charge.
+The archive's 20261217 filename is the registered stage identifier; actual job
+and completion timestamps are recorded independently. Redirect packaging output
+outside MTI_EDPM_WORK so an actively written log is not part of its own payload.
 
 The archive also includes work/source-history.bundle, verified complete Git
 history through its recorded packaging source commit. An offline checkout is:
