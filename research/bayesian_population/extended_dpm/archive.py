@@ -1,5 +1,5 @@
 """Immutable external replication archive; only after all project jobs finish."""
-import fcntl,hashlib,io,json,os,resource,subprocess,tarfile,time
+import fcntl,hashlib,io,json,os,resource,shutil,subprocess,tarfile,time
 from pathlib import Path
 from .worker import OUT,ROOT,WORK,CONFIG
 from .controller import charge
@@ -41,6 +41,8 @@ def run():
         for p in sorted(base.rglob('*')):
             if p.is_file() and p.suffix in ['.py','.R','.cpp','.hpp','.h','.json','.md','.txt','.lock','.sh','.csv','.tex','.sha'] and '__pycache__' not in p.parts:
                 files['source/'+str(p.relative_to(ROOT))]=p
+    raw_bytes=sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file());payload_bytes=sum(p.stat().st_size for p in files.values());free_bytes=shutil.disk_usage(dest.parent).free
+    if raw_bytes+payload_bytes>64*1024**3 or payload_bytes+1024**3>free_bytes:raise RuntimeError('conservative raw+archive storage forecast exceeds allowance/free space')
     manifest=dict(schema='mti-extended-dpm-archive/1',source_commit=commit,config_sha256=sha(CONFIG),files={name:dict(sha256=streaming_sha(p),bytes=p.stat().st_size,mode=p.stat().st_mode&511) for name,p in files.items()},incomplete_artifacts='Preserved .working/.part files and failed attempts are evidence; never treat them as completed chains.',excluded='compiled shared objects and Python bytecode; explicit reproducible builds required')
     root='mti-extended-dpm-v1/';part=dest.with_suffix('.gz.part')
     with tarfile.open(part,'w:gz',compresslevel=3) as tar:
@@ -56,7 +58,7 @@ def run():
             for block in iter(lambda:f.read(1024**2),b''):h.update(block)
             if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
     os.rename(part,dest);digest=streaming_sha(dest);after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
-    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),all_members_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),uncompressed_payload_bytes=payload_bytes,raw_work_bytes=raw_bytes,raw_plus_uncompressed_archive_forecast_bytes=raw_bytes+payload_bytes,all_members_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     write_json(OUT/'archive-receipt.json',rec);charge(dict(key='replication-archive-and-readback',exit_code=0,CPU_seconds=used+1));print(json.dumps(rec,indent=2));return rec
 
 
