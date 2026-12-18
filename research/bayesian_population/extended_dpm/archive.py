@@ -35,7 +35,12 @@ def run():
         subprocess.run(['git','checkout','--detach','-q',restored],cwd=temporary,check=True,capture_output=True,text=True)
         if subprocess.check_output(['git','status','--porcelain'],cwd=temporary,text=True).strip():raise RuntimeError('restored offline checkout is not clean')
         checked=subprocess.run(['git','fsck','--full','--strict'],cwd=temporary,check=True,capture_output=True,text=True)
-        write_json(OUT/'offline-history-restore.json',dict(restored_commit=restored,bundle_sha256=streaming_sha(bundle),fsck_passed=True,fsck_stdout=checked.stdout,fsck_stderr=checked.stderr,scope='fresh local repository; no network or existing checkout modification'))
+        from ..population_validation_v2.frozen import BASELINE as frozen_baseline
+        subprocess.run(['git','merge-base','--is-ancestor',frozen_baseline,restored],cwd=temporary,check=True,capture_output=True,text=True)
+        frozen_tree=subprocess.check_output(['git','rev-parse',frozen_baseline+':run16'],cwd=temporary,text=True).strip()
+        original_tree=subprocess.check_output(['git','rev-parse',frozen_baseline+':run16'],cwd=ROOT,text=True).strip()
+        if frozen_tree!=original_tree:raise RuntimeError('offline frozen comparator tree differs')
+        write_json(OUT/'offline-history-restore.json',dict(restored_commit=restored,bundle_sha256=streaming_sha(bundle),fsck_passed=True,fsck_stdout=checked.stdout,fsck_stderr=checked.stderr,frozen_reference_ancestor=frozen_baseline,frozen_reference_tree=frozen_tree,frozen_reference_tree_verified=True,scope='fresh local repository; no network or existing checkout modification; historical comparator source available offline'))
     files={}
     for p in sorted(OUT.rglob('*')):
         if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.so','.pyc'] and not p.name.endswith('.so.part'):
@@ -64,11 +69,14 @@ def run():
         members={m.name:m for m in tar.getmembers() if m.isfile()};actual=[m.name for m in tar.getmembers() if m.isfile()]
         if len(actual)!=len(set(actual)) or set(actual)!={root+n for n in files}|{root+'manifest.json'}:raise RuntimeError('archive member keys differ')
         for name,record in manifest['files'].items():
+            member=members[root+name]
+            if member.size!=record['bytes'] or member.mode!=record['mode']:raise RuntimeError('archive member size/mode differs: '+name)
             h=hashlib.sha256();f=tar.extractfile(members[root+name])
             for block in iter(lambda:f.read(1024**2),b''):h.update(block)
             if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
+        if tar.extractfile(members[root+'manifest.json']).read()!=canonical(manifest)+b'\n':raise RuntimeError('embedded archive manifest differs')
     os.rename(part,dest);digest=streaming_sha(dest);after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
-    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),uncompressed_payload_bytes=payload_bytes,raw_work_bytes=raw_bytes,raw_plus_uncompressed_archive_forecast_bytes=raw_bytes+payload_bytes,all_members_verified=True,offline_history_restore_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),uncompressed_payload_bytes=payload_bytes,raw_work_bytes=raw_bytes,raw_plus_uncompressed_archive_forecast_bytes=raw_bytes+payload_bytes,all_members_verified=True,member_modes_verified=True,embedded_manifest_verified=True,offline_history_restore_verified=True,offline_frozen_reference_tree_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     write_json(OUT/'archive-receipt.json',rec);charge(dict(key='replication-archive-and-readback',exit_code=0,CPU_seconds=used+1));print(json.dumps(rec,indent=2));return rec
 
 

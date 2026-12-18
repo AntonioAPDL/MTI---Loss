@@ -284,7 +284,10 @@ of statistical performance under both priors.
 
 The concrete allocation failure suggests a bounded engineering task: evaluate
 restricted inverse-gamma normalizers and their ratios in the log domain against
-the saved high-precision failures and independent quadrature. A repair would
+the saved high-precision failures and independent quadrature, and verify the
+corresponding conditional truncated-Gamma draws in the same extreme tails.
+Repairing a likelihood ratio alone does not make inverse-CDF sampling numerically
+reliable when both floating-point tail probabilities underflow. A repair would
 need ordinary-range parity, extreme-tail accuracy, transition checks and renewed
 qualification under a new version. Replacing the current failed cases after
 seeing their outcomes would invalidate this comparison.
