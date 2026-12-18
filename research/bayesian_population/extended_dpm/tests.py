@@ -28,7 +28,8 @@ class Tests(unittest.TestCase):
         from . import comparison_fit as cf
         from .worker import OUT,unpack
         from .fast import build
-        build();x=np.array([.2,.5,1.,2.]);p=prior('fixed','real');controls=dict(sampler='collapsed',K=20)
+        from ..comp_validation.native import build as numerical_build
+        build();numerical_build();x=np.array([.2,.5,1.,2.]);p=prior('fixed','real');controls=dict(sampler='collapsed',K=20)
         with tempfile.TemporaryDirectory(dir=str(OUT)) as tmp:
             dest=Path(tmp);z,metadata=cf.chain(x,'real',p,'collapsed',20,4,2000,715,991,0,dest)
             for i in [0,3]:
