@@ -4,6 +4,7 @@ Only this controller owns its process groups. It never signals other work.
 Run under tmux. A failed job is recorded and never silently restarted.
 """
 import fcntl,json,os,signal,subprocess,sys,time,resource
+import importlib.metadata
 from pathlib import Path
 from .worker import ROOT,OUT,config,source_map
 from ..storage import write_json,sha
@@ -130,6 +131,16 @@ def diagnostic_jobs(draws=8000,K=20,phase='diagnosis',samplers=None):
 
 def main():
     OUT.mkdir(exist_ok=True,parents=True);lock=(OUT/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    pinned={}
+    for line in (ROOT/'research/bayesian_population/requirements.lock').read_text().splitlines():
+        if '==' in line and not line.startswith('#'):
+            name,version=line.split('==');actual=importlib.metadata.version(name)
+            if actual!=version:raise RuntimeError(f'locked dependency mismatch: {name} expected{version} got{actual}')
+            pinned[name]=actual
+    if sys.version_info[:2]!=(3,11):raise RuntimeError('registered Python3.11 required')
+    rversion=subprocess.check_output(['Rscript','-e','cat(as.character(getRversion()),"/",as.character(packageVersion("posterior")))'],text=True).strip()
+    if rversion!='4.5.3 / 1.7.0':raise RuntimeError('registered R/posterior mismatch: '+rversion)
+    write_json(OUT/'runtime-lock.json',dict(Python=sys.version,packages=pinned,R_posterior=rversion,compiler=subprocess.check_output(['g++','--version'],text=True).splitlines()[0],worker_threads=1))
     stage=sys.argv[1]
     if stage=='audit':
         jobs=[dict(kind='prior',key='prior',cpu_reserve=300)]+[dict(kind='reproduce',fixture=f,key='reproduce-'+f,cpu_reserve=300) for f in config()['fixtures']]
