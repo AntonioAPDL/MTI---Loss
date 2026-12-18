@@ -51,10 +51,10 @@ def run():
             with p.open('rb') as f:tar.addfile(info,f)
         content=canonical(manifest)+b'\n';info=tarfile.TarInfo(root+'manifest.json');info.size=len(content);info.mode=0o644;info.mtime=epoch;tar.addfile(info,io.BytesIO(content))
     with tarfile.open(part,'r:gz') as tar:
-        actual=[m.name for m in tar.getmembers() if m.isfile()]
+        members={m.name:m for m in tar.getmembers() if m.isfile()};actual=[m.name for m in tar.getmembers() if m.isfile()]
         if len(actual)!=len(set(actual)) or set(actual)!={root+n for n in files}|{root+'manifest.json'}:raise RuntimeError('archive member keys differ')
         for name,record in manifest['files'].items():
-            h=hashlib.sha256();f=tar.extractfile(root+name)
+            h=hashlib.sha256();f=tar.extractfile(members[root+name])
             for block in iter(lambda:f.read(1024**2),b''):h.update(block)
             if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
     os.rename(part,dest);digest=streaming_sha(dest);after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
