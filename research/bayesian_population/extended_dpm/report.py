@@ -53,7 +53,12 @@ def export(label='report'):
     pd.DataFrame(verdicts).to_csv(dest/'latest_verdicts.csv',index=False);pd.DataFrame(chains).to_csv(dest/'chains.csv',index=False);pd.DataFrame(efficiency).to_csv(dest/'efficiency.csv',index=False)
     targets=[];targetvariables=[]
     for p in sorted((OUT/'target-diagnostics').glob('*/summary.json')):
-        r=json.loads(p.read_text());targets.append({k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','price_resolved_above_numerical_error_each_chain','certified_positive_prices_per_chain','passed']})
+        r=json.loads(p.read_text());row={k:r[k] for k in ['group','fixture','prior','sampler','draws','numerical_passed','mean_precision_passed','credible_limit_precision_passed','price_resolved_above_numerical_error_each_chain','certified_positive_prices_per_chain','passed']}
+        row.update(rank_passed=bool(r['rank_gate'] and r['rank_gate']['passed']),raw_rank_passed=bool(r['raw_rank_gate'] and r['raw_rank_gate']['passed']))
+        parts=list((OUT/'targets').glob('targets-'+r['group']+'-c*-B'+str(r['draws'])+'/summary.json'));refinements=[];failures=0
+        for q in parts:
+            failures+=json.loads(q.read_text())['numerical_failures'];refinements+=json.loads((q.parent/'refinement.json').read_text())
+        row.update(numerical_error_entries=failures,refinements_completed=len(refinements),refinements_failed=sum(not q['passed'] for q in refinements));targets.append(row)
         if r['rank_gate']:targetvariables.extend(dict(group=r['group'],draws=r['draws'],**v) for v in r['rank_gate']['variables'])
     pd.DataFrame(targets).to_csv(dest/'functional_gates.csv',index=False);pd.DataFrame(targetvariables).to_csv(dest/'functional_diagnostics.csv',index=False)
     closed=[];attempts=[]
