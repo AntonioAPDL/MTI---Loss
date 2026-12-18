@@ -72,6 +72,26 @@ class GeometryTests(unittest.TestCase):
         real=path(MixtureDraw(d.weights,d.loc,d.variance,'real'),etas)
         for a,b in zip(real,reflected):self.assertLess(abs(a['width']-b['width']),a['numerical_gap']+b['numerical_gap']+1e-7)
 
+    def test_near_boundary_shift_bracket(self):
+        d=MixtureDraw([.9,.1],[-.5,1.5],[.08,.04],"positive")
+        solver=CachedSolver(d,.9);u=1-.9-1e-9
+        eta=abs(solver.disp(u))/d.sigma
+        rows=path(d,[eta])
+        self.assertEqual(rows[0]["status"],"numerical_gap_met")
+        self.assertLessEqual(abs(rows[0]["closed_displacement"]),eta*d.sigma+1e-8*d.sigma)
+
+    def test_unresolved_free_path_cannot_validate_price(self):
+        from unittest.mock import patch
+        from . import native
+        original=native.library()
+        def unresolved(*args):
+            rc=original(*args)
+            args[-1][0,12]=1
+            return rc
+        with patch.object(native,"library",return_value=unresolved):
+            rows=native.path(MixtureDraw([1],[0],[1]),[0,.1,1])
+        self.assertTrue(all(r["status"]=="unresolved_global_gap" and r["free_status"]=="unresolved_global_gap" for r in rows))
+
     def test_tightening_and_invalid(self):
         d=MixtureDraw([.4,.6],[-2,2],[.2,.7]);a=path(d,[.1,np.inf]);b=path(d,[.1,np.inf],relative_gap=1e-8)
         for x,y in zip(a,b):self.assertLessEqual(abs(x['width']-y['width']),x['numerical_gap']+y['numerical_gap']+1e-9)

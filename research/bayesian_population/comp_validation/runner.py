@@ -69,20 +69,38 @@ if __name__=='__main__':
     elif stage=='collapsed':
         from .collapsed import run as collapsed_check
         collapsed_check()
-    elif stage=='parity':
+    elif stage.startswith('parity'):
         from .experiments import final_parity
-        final_parity()
+        final_parity("final-parity-v2" if stage.endswith("v2") else "final-parity")
     elif stage=='ubsan':
         from .safety import run as check_sanitizers
         check_sanitizers('undefined')
     elif stage=='sanitizers':
         from .safety import run as check_sanitizers
         check_sanitizers()
-    elif stage=='regression':
+    elif stage.startswith('regression'):
         import subprocess
         subprocess.run([sys.executable,'-m','research.bayesian_population.tests'],check=True)
         from ..check_oracles import run as oracle_checks
         write_json(directory()/'regression-oracles.json',oracle_checks())
+    elif stage.startswith('targets-audit'):
+        from .target_audit import run as audit_targets
+        audit_targets(stage)
+    elif stage.startswith('weighted-cost'):
+        from .weighted_cost import run as audit_cost
+        audit_cost(stage)
+    elif stage.startswith('sensitivity-recovery'):
+        from .sensitivity import recover
+        recover(stage)
+    elif stage=='root-detail':
+        from .failure_audit import detail
+        detail()
+    elif stage=='failure-recheck':
+        from .failure_audit import recheck
+        recheck()
+    elif stage=='native-failures':
+        from .failure_audit import run as audit_failures
+        audit_failures()
     elif stage=='coupling':
         from .positive_dp import coupling_replay
         coupling_replay()
@@ -107,7 +125,7 @@ if __name__=='__main__':
     elif stage=='posterior':
         from .posterior import run as diagnose_posterior
         diagnose_posterior()
-    elif stage=='fullpaths':
+    elif stage.startswith('fullpaths'):
         from .experiments import fullpaths
-        fullpaths()
+        fullpaths(stage)
     else:raise ValueError('unknown stage')

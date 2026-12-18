@@ -97,10 +97,13 @@ class Solver{
   double u=(a+b)/2;
   for(int j=0;j<120;++j){ld d=displacement(u)-target;
    if(std::abs(d)<=2e-13L*sd){
-    double left=std::max(a,u-1e-13),right=std::min(b,u+1e-13);
-    if(left<right&&displacement(left)<=target&&displacement(right)>=target){
-     Node A=node(left),B=node(right);ld variation=B.U.hi-A.U.lo+B.L.hi-A.L.lo;
-     if(variation<=.05L*tol){root_error=std::max(root_error,variation);return u;}
+    double radius=1e-13;
+    for(int k=0;k<8;++k,radius*=.25){
+     double left=std::max(a,u-radius),right=std::min(b,u+radius);
+     if(left<right&&displacement(left)<=target&&displacement(right)>=target){
+      Node A=node(left),B=node(right);ld variation=B.U.hi-A.U.lo+B.L.hi-A.L.lo;
+      if(variation<=.05L*tol){root_error=std::max(root_error,variation);return u;}
+     }
     }
    }
    if(d<0)a=u;else b=u;

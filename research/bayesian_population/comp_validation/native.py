@@ -67,8 +67,12 @@ def path(draw,etas,c=.9,relative_gap=1e-6,max_evaluations=65536):
     rc=library()(len(draw.weights),*params,int(draw.domain=='positive'),c,draw.sigma/draw.scale,relative_gap,max_evaluations,len(e),e,output)
     if rc:raise ArithmeticError('native mixture path unresolved: '+{2:'invalid or unrepresentable input',3:'numerical inversion/feasibility unresolved',4:'evaluation budget exhausted',5:'numeric overflow'}.get(rc,'unknown status '+str(rc)))
     out=[];free=output[0,2]*draw.scale
+    free_L,free_U=draw.offset+draw.scale*output[0,:2]
+    if not np.isfinite([free_L,free_U,free]).all():raise ArithmeticError('unrepresentable unconstrained endpoints')
+    free_gap=output[0,6]*draw.scale+abs(float(free_U-free_L)-float(free))+abs(float(np.spacing(free_L)))+abs(float(np.spacing(free_U)))
+    free_ok=output[0,12]==0 and free_gap<=relative_gap*draw.sigma
     for eta,r in zip(e[1:],output[1:]):
-        L,U=draw.offset+draw.scale*r[:2];width=r[2]*draw.scale;gap=r[6]*draw.scale;price=width-free;error=gap+output[0,6]*draw.scale
+        L,U=draw.offset+draw.scale*r[:2];width=r[2]*draw.scale;gap=r[6]*draw.scale;price=width-free;error=gap+free_gap
         if price< -error-1e-10*draw.sigma:raise ArithmeticError('negative price exceeds numeric error')
         if not np.isfinite([L,U,width]).all() or U<L or (draw.domain=='positive' and r[3]>0 and L<=draw.offset):raise ArithmeticError('unrepresentable physical endpoints')
         roundoff=abs(float(U-L)-float(width))+abs(float(np.spacing(L)))+abs(float(np.spacing(U)))
@@ -77,9 +81,9 @@ def path(draw,etas,c=.9,relative_gap=1e-6,max_evaluations=65536):
         if abs(float(s['displacement']))>eta*draw.sigma+1e-8*draw.sigma or abs(float(s['mass'])-c)>1e-10:raise ArithmeticError('independent candidate audit failed')
         out.append(dict(eta=float(eta),L=float(L),U=float(U),width=float(width),start=float(r[3]),displacement=float(r[4]*draw.scale),mass=c,
             closed_mass=float(s['mass']),closed_displacement=float(s['displacement']),numerical_gap=float(gap),evaluations=int(r[7]),cache_hits=int(r[8]),monotone_prunes=int(r[9]),quantile_calls=int(r[10]),shape_certificate=int(r[11]),
-            status='numerical_gap_met' if r[12]==0 and gap<=relative_gap*draw.sigma else 'unresolved_global_gap',quantile_width_enclosure=float(r[13]*draw.scale),
+            status='numerical_gap_met' if r[12]==0 and gap<=relative_gap*draw.sigma and free_ok else 'unresolved_global_gap',quantile_width_enclosure=float(r[13]*draw.scale),
             free_L=float(draw.offset+draw.scale*output[0,0]),free_U=float(draw.offset+draw.scale*output[0,1]),free_displacement=float(draw.scale*output[0,4]),
-            price=max(0,float(price)),raw_price=float(price),price_error_bound=float(error),free_width=float(free),free_status='numerical_gap_met' if output[0,12]==0 else 'unresolved_global_gap',
+            price=max(0,float(price)),raw_price=float(price),price_error_bound=float(error),free_width=float(free),free_status='numerical_gap_met' if free_ok else 'unresolved_global_gap',
             active=bool(abs(abs(r[4]*draw.scale)-eta*draw.sigma)<=1e-8*draw.sigma),boundary_width_error=float(r[14]*draw.scale),mode_width_error=float(r[15]*draw.scale),backend='native_v2_experimental',tie='near-ties not excluded' if r[11]==0 else False,posterior_draw=draw.metadata))
     return out
 

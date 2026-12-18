@@ -35,14 +35,14 @@ def compare():
     write_json(out/'results.json',rows);write_json(out/'failures.json',failures)
 
 
-def fullpaths():
+def fullpaths(label="fullpaths"):
     from .blocks import schedule,run as run_blocks,aggregate
     from ..native import workdir
     from .proofs import assess_targets as assess
     from ..storage import verify,sha
-    c=config();out=directory()/'fullpaths';out.mkdir();rows=[]
+    c=config();out=directory()/label;out.mkdir();rows=[]
     comparison=json.loads((directory()/'compare/results.json').read_text())
-    parity=json.loads((directory()/'final-parity/results.json').read_text())
+    parity=json.loads((directory()/('final-parity-v2/results.json' if label.endswith('v2') else 'final-parity/results.json')).read_text())
     if not all(r['passed'] and r['unresolved']==0 for r in parity):raise RuntimeError('final-backend parity gate unresolved')
     if any(not r.get('agreement_passed',False) or r.get('unresolved',1)>0 for r in comparison):
         raise RuntimeError('matched numerical comparison not passed; no full expansion')
@@ -83,8 +83,8 @@ def fullpaths():
     write_json(out/'results.json',rows)
 
 
-def final_parity():
-    build();out=directory()/'final-parity';out.mkdir();c=config();rows=[]
+def final_parity(label="final-parity"):
+    build();out=directory()/label;out.mkdir();c=config();rows=[]
     for law,n,domain,z,digest in banks():
         bank_ids=ids(z)
         for j,i in enumerate(bank_ids):

@@ -41,6 +41,7 @@
   "amendments": [
     "PRIOR_SENSITIVITY_V1.md",
     "COLLAPSED_BLOCK_V1.md",
-    "DETERMINISTIC_TARGETS_V1.md"
+    "DETERMINISTIC_TARGETS_V1.md",
+    "ROOT_BRACKET_V2.md"
   ]
 }

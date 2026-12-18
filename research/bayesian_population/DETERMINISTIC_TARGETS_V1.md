@@ -23,3 +23,10 @@ remain UNRESOLVED when Rhat/ESS cannot be estimated. No histogram, sampled
 shape or finite collection of zero prices can invoke this exception. A fixed
 absolute allowance does not give a universal posterior exception when sigma
 varies. Original state/operational/confirmation gates and scientific R=0 remain.
+
+Attribution: the protected main paper already states this covariance bound and
+the sufficient zero-price threshold in `paper/manuscript.tex`, equation `eq:cs`
+(lines 138–142 at the preserved checkpoint), and `paper/supp-rank.tex`
+(lines 14–17). This amendment extends the same argument to fractional retention
+and uses the established result to label diagnostic constants. It does not
+introduce a new MTI theorem or change the manuscript.

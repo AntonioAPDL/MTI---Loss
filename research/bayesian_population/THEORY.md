@@ -199,3 +199,10 @@ zero by definition. Those constants have no Rhat/ESS, but numerical residuals
 must still pass. DETERMINISTIC_TARGETS_V1.md records the explicit diagnostic
 exception; empirical constants at smaller eta and fixed-action rare indicators
 remain unresolved. No finite-sample protection follows merely from this bound.
+
+Attribution: the protected main paper already states this covariance bound and
+the sufficient zero-price threshold in `paper/manuscript.tex`, equation `eq:cs`
+(lines 138–142 at the preserved checkpoint), and `paper/supp-rank.tex`
+(lines 14–17). This amendment extends the same argument to fractional retention
+and uses the established result to label diagnostic constants. It does not
+introduce a new MTI theorem or change the manuscript.

@@ -80,7 +80,7 @@ class PopulationTests(unittest.TestCase):
                             if np.isfinite(eta):
                                 a=[moment,-moment];b=[c*(d.mu+eta*d.sigma),-c*(d.mu-eta*d.sigma)]
                             r=linprog(np.zeros(n),A_ub=a or None,b_ub=b or None,
-                                      A_eq=mass[None,:],b_eq=[c],bounds=bounds,method='highs')
+                                      A_eq=mass[None,:],b_eq=[c],bounds=bounds,method='highs',options={'threads':1})
                             if r.success:brute.append(x[j]-x[i])
                     self.assertTrue(brute)
                     self.assertAlmostEqual(result['width'],min(brute),places=8)
