@@ -74,7 +74,7 @@ class Tests(unittest.TestCase):
             d=WeightedDraw([-1,0,1],w);a,b=compare(d,.5,[0,.5,math.inf]);self.assertEqual(b[0]['tied_support_ids'],[list(s) for s in support_oracle(d,.5,0)])
 
     def test_fixed_shift(self):
-        d=WeightedDraw([-3,-1,2,7],[1,3,2,1]);r=IntegerSweep(d).fixed_shift(0.);self.assertEqual(r['displacement'],0.)
+        d=WeightedDraw([-3,-1,2,7],[1,3,2,1]);r=IntegerSweep(d).fixed_shift(0.);self.assertEqual(r['displacement'],0.);self.assertEqual(r['tied_support_ids'],IntegerSweep(d).path([0])[0]['tied_support_ids'])
         with self.assertRaises(ArithmeticError):IntegerSweep(d).fixed_shift(1e6)
 
     def test_affine_reflection(self):
@@ -204,6 +204,7 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):bernoulli_bounds([.5],[1],.01)
         with self.assertRaises(ValueError):adaptive_check([1]*768,[1]*768,search_seed=1,check_seed=1,residual_risk=0)
         r=adaptive_check([1]*768,[1]*768,search_seed=1,check_seed=2,residual_risk=1e-5);self.assertEqual(r['status'],'accepted');self.assertLessEqual(r['acceptance_risk_bound'],.02)
+        with self.assertRaises(RuntimeError):adaptive_check([1]*768,[1]*768,search_seed=1,check_seed=2,residual_risk=0,kind='RB')
         self.assertLess(bounded_mean_bounds([1]*768,[1]*768,.01)[0],1)
 
     def test_order_statistics_ties(self):

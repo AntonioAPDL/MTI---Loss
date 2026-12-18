@@ -105,12 +105,17 @@ class IntegerSweep:
         try:
             # Path reconstruction depends on dnum too; use an exact zero-band
             # search directly, retaining original moment convention.
+            selected=[];best=None
             for row in shifted:
                 w,i,j,a,b,da,db,o=row
+                if best is not None and w>best:break
                 ok=da==0 if not o or da==db else da<0<db
-                if not ok:continue
+                if ok:best=w;selected.append(row)
+            if selected:
+                w,i,j,a,b,da,db,o=selected[0]
                 s=R(a) if not o else R(a+b,2) if da==db else R(a)+(-da)*(b-a)/(db-da)
                 assert self.dnum(s)==target and self.support(s)==(i,j)
-                return dict(L=float(self.draw.x[i]),U=float(self.draw.x[j]),width=float(R(w,self.xscale)),start_rational=str(s/self.T),displacement=delta,support_ids=[i,j],status='exact_integer_fixed_shift')
+                supports=sorted({(r[1],r[2]) for r in selected})
+                return dict(L=float(self.draw.x[i]),U=float(self.draw.x[j]),width=float(R(w,self.xscale)),start_rational=str(s/self.T),displacement=delta,support_ids=[i,j],tied_support_ids=[list(v) for v in supports],tie=len(supports)>1,optimal_cell_constraints=[dict(start=[str(R(r[3],self.T)),str(R(r[4],self.T))],open=r[7],target_displacement=str(R(delta))) for r in selected],status='exact_integer_fixed_shift')
         finally:self.candidates=old
         raise ArithmeticError('signed shift outside attainable range')

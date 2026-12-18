@@ -2,7 +2,7 @@
 import argparse,json
 from .resources import run,config
 
-STAGES=['checkpoint','tests','tests-final','tests-integration','exact','identities','identities-r2','refinement','priors','q','dpm-prior','dpm-normal100','dpm-normal500','dpm-heavy100','dpm-heavy500','regression','regression-integration','examples','report','archive','pilot-operational','full-bb','identity-secondary','current-parity']
+STAGES=['checkpoint','tests','tests-final','tests-prepilot','tests-integration','exact','identities','identities-r2','refinement','priors','q','dpm-prior','dpm-extension','dpm-targets','dpm-normal100','dpm-normal500','dpm-heavy100','dpm-heavy500','regression','regression-integration','examples','report','archive','pilot-operational','full-bb','frozen-build','identity-secondary','current-parity']
 
 def worker(stage):
     if stage=='checkpoint':

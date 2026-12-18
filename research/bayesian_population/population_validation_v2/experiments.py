@@ -271,15 +271,16 @@ def regression():
 
 def examples():
     from .partition import conditional
+    from .closed import ClosedBounds
     out=output('examples');rows=[]
     for domain,x in [('real',np.linspace(-2,2,20)),('positive',np.exp(np.linspace(-1,1,20)))]:
-        ds=sample(x,4,config()['seeds']['identity']+9,domain);r=IntegerSweep(ds[0]).path([0,.1,math.inf]);shift=IntegerSweep(ds[0]).fixed_shift(0.);p=content(x,float(x[0]),float(x[-1]),base=prior_spec(domain)[1]);rows.append(dict(domain=domain,path=r,fixed_shift=shift,analytic_content=p))
+        ds=sample(x,4,config()['seeds']['identity']+9,domain);r=IntegerSweep(ds[0]).path([0,.1,math.inf]);shift=IntegerSweep(ds[0]).fixed_shift(0.);p=content(x,float(x[0]),float(x[-1]),base=prior_spec(domain)[1]);rows.append(dict(domain=domain,path=r,absolute_path=IntegerSweep(ds[0]).path([0,.1,math.inf],absolute=True),fixed_shift=shift,analytic_content=p,closed_event_bounds=ClosedBounds(ds[0]).event(float(x[0]),float(x[-1]))))
     write_json(out/'results.json',encode(rows));seal(out,dict(examples_run=True))
 
 
 def dispatch(stage):
-    if stage.startswith('dpm-') and stage!='dpm-prior':return dpm_fixture(stage[4:])
-    funcs={'pilot-operational':__import__(__package__+'.pilot',fromlist=['run']).run,'full-bb':full_bb,'identity-secondary':identity_secondary,'current-parity':current_parity,'exact':exact,'identities':identities,'refinement':refinement,'priors':priors,'q':q,'dpm-prior':dpm_prior,'regression':regression,'examples':examples}
+    if stage.startswith('dpm-') and stage not in ('dpm-prior','dpm-extension','dpm-targets'):return dpm_fixture(stage[4:])
+    funcs={'report':__import__(__package__+'.publication',fromlist=['collect']).collect,'archive':__import__(__package__+'.publication',fromlist=['archive']).archive,'frozen-build':__import__(__package__+'.frozen',fromlist=['build']).build,'dpm-extension':dpm_extension,'dpm-targets':dpm_targets,'pilot-operational':__import__(__package__+'.pilot',fromlist=['run']).run,'full-bb':full_bb,'identity-secondary':identity_secondary,'current-parity':current_parity,'exact':exact,'identities':identities,'refinement':refinement,'priors':priors,'q':q,'dpm-prior':dpm_prior,'regression':regression,'examples':examples}
     if stage not in funcs:raise RuntimeError('stage unavailable; fail closed')
     return funcs[stage]()
 
@@ -290,18 +291,24 @@ def full_bb():
         seed=int(generator(config()['seeds']['refinement'],fi*2+1).bit_generator.random_raw());start=time.process_time();ds=sample(x,1000,seed,domain,model='BB');fit=time.process_time()-start
         save_fit({'draws':ds},out/f);start=time.perf_counter();cpu=time.process_time();a,t=arrays(ds);np.savez_compressed(out/(f+'-paths.npz'),values=a,ties=t)
         rows.append(dict(fixture=f,draws=1000,solves=13000,fit_CPU_seconds=fit,extraction_CPU_seconds=time.process_time()-cpu,extraction_wall_seconds=time.perf_counter()-start,backend='integer'))
+        from ..native import build as old_build
+        from ..functional import path as old_path
+        old_build();start=time.perf_counter();cpu=time.process_time();old=old_path(ds[:64],config()['etas']);used=time.process_time()-cpu
+        olda=np.array([[v[k] for k in FIELDS[:4]] for v in old]).reshape(64,12,4)
+        rows.append(dict(fixture=f,draws=64,solves=832,backend='frozen weighted old ordering;separate baseline',extraction_CPU_seconds=used,extraction_wall_seconds=time.perf_counter()-start,maximum_scaled_objective_difference=float(np.max(abs(olda[:,:,2:4]-a[:64,:12,2:4]))/np.std(x)),endpoint_changed_rows=int(np.sum(np.max(abs(olda[:,:,:2]-a[:64,:12,:2]),axis=2)>1e-6*np.std(x))),same_exact_support_policy=False))
     write_json(out/'rows.json',rows)
 
 
 def identity_secondary():
     from .dp import group_draw
-    out=output('identity-secondary');rows=[];B=4096;delta=.001/12;pad=math.sqrt(math.log(2/delta)/(2*B))
-    for fi,(domain,x) in enumerate([('real',np.repeat([-1.,0.,2.],7)),('positive',np.linspace(.1,3,500))]):
-        base=prior_spec(domain)[1];ds=sample(x,B,config()['seeds']['identity']+10+fi,domain);I=[0,1];J=[1,3];s=content(x,*I,base=base);t=content(x,*J,base=base);inter=content(x,1,1,base=base)['mean'];A=len(x)+1
+    out=output('identity-secondary');rows=[];B=4096;delta=.001/100;pad=math.sqrt(math.log(2/delta)/(2*B))
+    for fi,(domain,x,alpha) in enumerate([('real',np.repeat([-1.,0.,2.],7),1),('positive',np.linspace(.1,3,500),1),('real',np.repeat([-1.,0.,2.],7),.25),('positive',np.linspace(.1,3,500),4)]):
+        base=prior_spec(domain)[1];ds=sample(x,B,config()['seeds']['identity']+10+fi,domain,concentration=alpha);I=[0,1];J=[1,3];s=content(x,*I,alpha=alpha,base=base);t=content(x,*J,alpha=alpha,base=base);inter=content(x,1,1,alpha=alpha,base=base)['mean'];A=len(x)+alpha
         p=np.array([d.interval_raw(*I,0) for d in ds]);q=np.array([d.interval_raw(*J,0) for d in ds]);expected_cross=s['mean']*t['mean']+(inter-s['mean']*t['mean'])/(A+1)
+        np.savez_compressed(out/f'fixture-{fi}.npz',data=x,p=p,q=q)
         for name,values,expected in [('p²',p*p,s['variance']+s['mean']**2),('q²',q*q,t['variance']+t['mean']**2),('pq',p*q,expected_cross)]:
-            error=abs(float(values.mean())-expected);rows.append(dict(domain=domain,n=len(x),target=name,draws=B,estimate=float(values.mean()),analytic=expected,absolute_error=error,bound=pad,passed=error<=pad+1e-10,kind='bounded simultaneous Hoeffding; overlap includes endpoint atoms'))
-    write_json(out/'rows.json',rows);write_json(out/'summary.json',dict(passed=all(r['passed'] for r in rows),allocated_tests=12,family_alpha=.001))
+            error=abs(float(values.mean())-expected);rows.append(dict(domain=domain,n=len(x),alpha=alpha,target=name,draws=B,estimate=float(values.mean()),analytic=expected,absolute_error=error,bound=pad,passed=error<=pad+1e-10,kind='bounded simultaneous Hoeffding; overlap includes endpoint atoms'))
+    write_json(out/'rows.json',rows);write_json(out/'summary.json',dict(passed=all(r['passed'] for r in rows),allocated_tests=100,family_alpha=.001,note='12 additional bounded tests; with primary phase88 individual inequalities total100 at .001/100 each'))
 
 
 def current_parity():
@@ -310,5 +317,62 @@ def current_parity():
         for tier in (['coarse','fine'] if model=='DP' else ['coarse']):
             p=inputs()/('engineering-rehearsal-release/'+model+('/refinement' if tier=='fine' else '')+'/draws.npz');bank=dict(np.load(p));saved=np.load(directory()/f'exact/{model}-{tier}.npz')['values'];ds=[restore(bank,j,model) for j in range(1000)];a,t=arrays(ds)
             rows.append(dict(model=model,tier=tier,draws=1000,fields=FIELDS,bitwise_targets_equal=bool(np.array_equal(a,saved)),source_fit_sha256=sha(p)))
+    from ..functional import path as old_path
+    critical=read_critical=__import__('json').loads((inputs()/'cv1/ties/legacy-refinement.json').read_text());worst=max(critical,key=lambda r:max(r['L'],r['U']));j=worst['draw_id'];base=inputs()/'engineering-rehearsal-release/DP';a=restore(dict(np.load(base/'draws.npz')),j);b=restore(dict(np.load(base/'refinement/draws.npz')),j);ra=old_path([a],config()['etas']);rb=old_path([b],config()['etas']);new={k:max(abs(x[k]-y[k]) for x,y in zip(ra,rb))/a.sigma for k in ['L','U','width','price']}
+    write_json(out/'legacy-critical-replay.json',dict(draw_id=j,archive_row=worst,current_scaled_changes=new,bitwise_metrics_equal=all(new[k]==worst[k] for k in new)))
     write_json(out/'rows.json',rows)
     if not all(r['bitwise_targets_equal'] for r in rows):raise RuntimeError('current exact finite-law replay differs')
+
+
+def dpm_extension():
+    """Only the prespecified near-gate extension; same model and RNG prefix."""
+    from ..engines import Prior,dpm
+    from ..diagnostics import assess
+    out=output('dpm-extension');c=config();dc=c['dpm'];p=Prior(**{k:dc[k] for k in Prior.__dataclass_fields__});rows=[]
+    for f,domain,x in list(fixtures())[:4]:
+        initial=json.loads((directory()/f'dpm-{f}/summary.json').read_text())
+        if not initial['extension_eligible']:
+            rows.append(dict(fixture=f,status='NOT RUN',reason='outside prospective near-gate Rhat/ESS rule'));continue
+        dest=out/f;dest.mkdir();old=dict(np.load(directory()/f'dpm-{f}/parameters.npz'));state0=np.concatenate([old['trace'][...,:3],old['sampler_states'][...,1:]],axis=2)
+        spread=np.ptp(state0.mean(axis=1),axis=0)/np.maximum(state0.std(axis=(0,1)),1e-100)
+        if np.max(spread)>.5:
+            rows.append(dict(fixture=f,status='NOT RUN',reason='serious between-chain separation',maximum_standardized_chain_mean_spread=float(np.max(spread))));continue
+        start=time.process_time();fit=dpm(x,2000,1000,4,20,initial['seed'],domain,p,diagnostic_state=True)
+        prefix=all(np.array_equal(fit[k][:,:1000],old[k]) for k in ['weights','location','variance','trace','sampler_states','allocation_counts'])
+        if not prefix:raise RuntimeError('extension RNG prefix changed')
+        np.savez_compressed(dest/'parameters.npz',data=x,**{k:fit[k] for k in ['weights','location','variance','trace','sampler_states','allocation_counts']})
+        names=['mu','sigma','CDF_data_median','occupied_components','empty_raw_second_share','occupied_max_variance','empty_weight'];state=np.concatenate([fit['trace'][...,:3],fit['sampler_states'][...,1:]],axis=2);gate=assess(state,names,dest/'diagnostics');terminal=float(fit['weights'][...,-1].max())
+        row=dict(fixture=f,status='completed_single_extension',seed=initial['seed'],draws_per_chain=2000,chains=4,prefix_bitwise_equal=prefix,state_gate=gate,terminal_max=terminal,terminal_passed=terminal<=.001,state_terminal_passed=gate['passed'] and terminal<=.001,CPU_seconds=time.process_time()-start,maximum_standardized_chain_mean_spread=float(np.max(spread)),further_extension_allowed=False,qualified=False)
+        write_json(dest/'summary.json',row);rows.append(row);print({k:v for k,v in row.items() if k!='state_gate'},flush=True)
+    write_json(out/'summary.json',rows)
+
+
+def dpm_targets():
+    from ..comp_validation.native import build,path
+    from ..comp_validation.runner import draw
+    from ..comp_validation.proofs import assess_targets
+    from ..decisions import observed_menu,joint_probability
+    from ..diagnostics import assess
+    out=output('dpm-targets');rows=[];etas=config()['etas'];build()
+    extended=json.loads((directory()/'dpm-extension/summary.json').read_text())
+    for f,domain,x in list(fixtures())[:4]:
+        ex=next(r for r in extended if r['fixture']==f);initial=json.loads((directory()/f'dpm-{f}/summary.json').read_text());base=directory()/f'dpm-{f}';passed=initial['state_gate']['passed'] and initial['terminal_passed']
+        if ex.get('status')=='completed_single_extension':base=directory()/'dpm-extension'/f;passed=ex['state_terminal_passed']
+        if not passed:rows.append(dict(fixture=f,status='NOT RUN',reason='state/terminal gate failed; no K40 or scientific fit'));continue
+        z=dict(np.load(base/'parameters.npz'));C,B,K=z['weights'].shape;dest=out/f;dest.mkdir();values=[];errors=[];start=time.process_time();populations=[]
+        for j in range(C*B):
+            d=draw(z,j,domain);populations.append(d)
+            try:r=path(d,etas);values.append([[v[k] for k in ['L','U','width','displacement','price']] for v in r])
+            except (ArithmeticError,ValueError) as e:errors.append(dict(draw=j,error=repr(e)));values.append(np.full((12,5),np.nan))
+        a=np.array(values);np.savez_compressed(dest/'paths.npz',values=a,fields=['L','U','W','delta','Price']);write_json(dest/'errors.json',errors)
+        if errors:rows.append(dict(fixture=f,status='FAIL numerical full targets',failed_draws=len(errors),attempted=C*B,qualified=False));continue
+        names=['mu','sigma','CDF_data_median'];columns=[z['trace'][...,:3].reshape(-1,3)]
+        for k,eta in enumerate(etas):columns.append(a[:,k,:]);names += [f'{v}_eta{eta}' for v in ['L','U','W','delta','Price']]
+        for k,eta in enumerate(etas):columns.append((a[:,k,3]/z['trace'][...,1].ravel())[:,None]);names.append(f'tilt_eta{eta}')
+        tail=np.array([[d.survival(10.),d.interval_raw(10.,math.inf,1),*d.quantile([.99,.999])] for d in populations]);columns.append(tail);names+=['tail_mass10','tail_first10_stable','Q99','Q999']
+        gate=assess_targets(np.concatenate(columns,axis=1).reshape(C,B,-1),names,dest/'diagnostics',includes_functionals=True)
+        menu=observed_menu(x);actions=menu[[0,len(menu)//2,-1]];q=joint_probability(populations,actions,chains=C);qv=np.array([((d.closed_interval_stats(actions[:,0],actions[:,1])['mass']>=.9)&(abs(d.closed_interval_stats(actions[:,0],actions[:,1])['displacement'])<=.1*d.sigma)).astype(float) for d in populations]);qgate=assess(qv.reshape(C,B,3),['joint0','joint1','joint2'],dest/'q-diagnostics');qpass=qgate['passed'] and bool(np.all(q['mcse']<=.002)) and bool(np.all((q['joint_lower']>0)&(q['joint_upper']<1)))
+        record=dict(fixture=f,status='completed targets',draws=C*B,functional_gate=gate,q_gate=qgate,q_values=q['joint_lower'].tolist(),q_MCSE=q['mcse'].tolist(),q_passed=qpass,qualified=False,CPU_seconds=time.process_time()-start,K40='NOT RUN: target qualification required')
+        if gate['passed'] and qpass:raise RuntimeError('state and full targets passed: K40 comparison now required before qualification')
+        write_json(dest/'summary.json',record);rows.append(record)
+    write_json(out/'summary.json',rows)
