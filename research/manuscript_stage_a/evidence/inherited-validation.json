@@ -1,0 +1,9 @@
+{
+  "baseline_commit": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+  "distinct_tests": 130,
+  "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-summary.json",
+  "reason": "Unrelated sampler/native/bank/sanitizer engineering; six deterministic transport regressions alone are applicable and rerun in fresh destinations. Historical failed attempts and sanitizer limitations remain untouched.",
+  "recorded_status": "PASS",
+  "rerun_this_task": false,
+  "sha256": "2eea4a633a9a4b2773e318fb944ff23475f0dc5a3aa95a17f391d8a75930e496"
+}

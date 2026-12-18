@@ -1,0 +1,35 @@
+{
+  "DOI": "10.1214/aos/1176350823",
+  "title": [
+    "The Length of the Shorth"
+  ],
+  "author": [
+    {
+      "given": "R.",
+      "family": "Grubel",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published": {
+    "date-parts": [
+      [
+        1988,
+        6,
+        1
+      ]
+    ]
+  },
+  "volume": "16",
+  "issue": "2",
+  "page": "619-628",
+  "container-title": [
+    "The Annals of Statistics"
+  ]
+}

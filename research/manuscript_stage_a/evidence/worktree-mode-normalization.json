@@ -1,0 +1,11 @@
+{
+  "reason": "Git stores executable bits but not readonly/group-write bits. Restore source filesystem modes in the new worktree to the original before-manifest; no research bytes changed.",
+  "files": [
+    {
+      "path": "research/bayesian_population/minimax_followup/fixtures/restricted-gamma-failures.json",
+      "original_mode": 420,
+      "fresh_checkout_mode": 436,
+      "bytes_match": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {
+      "bitwise_identical": true,
+      "name": "MTI_Manuscript",
+      "sha256": "29fe08f17fe11dcfbcacd2f95bbc75a031d476fbfd9e0a90ff6d37341311f428"
+    },
+    {
+      "bitwise_identical": true,
+      "name": "MTI_Supplement",
+      "sha256": "74093279868aefb070d9bc8311f8eb72504eefc50f4aeb1abd0c10c0c5a9e8ed"
+    }
+  ],
+  "first_build": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/builds/1797625906034583022",
+  "scope": "Two clean builds with identical final sources, same recorded toolchain and fixed SOURCE_DATE_EPOCH; not a cross-toolchain guarantee.",
+  "second_build": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/builds/1797626511131135555",
+  "sources_identical": true,
+  "status": "PASS"
+}

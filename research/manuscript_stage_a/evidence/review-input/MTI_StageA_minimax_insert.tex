@@ -1,0 +1,80 @@
+% Candidate insert for paper/manuscript.tex following the definition of
+% F, J_F, H_m, B_j, a and g, before th:rank. Uses existing theorem styles.
+\begin{theorem}[Sharp unrestricted joint reliability]\label{th:sharp-joint}
+Let $n\ge1$, $0<c<1$ and $\eta\ge0$. Over measurable reporting rules
+with almost surely finite endpoints under every $F\in\mathcal F$
+(and allowing independent randomization or abstention),
+\[
+ \sup_D\inf_{F\in\mathcal F}J_F(D)=1-\rho^n,
+ \qquad \rho=\max\{c,(1+\eta^2)^{-1}\}.
+\]
+For $\eta>0$ a fixed-anchor interval attains this value; for
+$\eta=0$ the value is zero.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:cs}, content at least $\rho$ suffices for joint success.
+Fix $z\in\mathbb R$ independently of the data and report
+$[z-R_n,z+R_n]$, where $R_n=\max_i|X_i-z|$. The distribution
+function $H$ of $|X-z|$ is continuous: each level set of the absolute
+distance has at most two points, both of probability zero. Thus
+$H(|X_i-z|)$ are independent uniforms, and the reported content
+$H(R_n)$ exceeds or equals $\rho$ with probability $1-\rho^n$.
+
+For the reverse bound fix any admissible rule, including its
+randomization. For $0<e<1$, consider the mixture
+$(1-e)\operatorname{Unif}(0,1)+e\operatorname{Unif}(M,M+1)$.
+Conditional on all observations coming from the first component, the
+sample and auxiliary randomization have a distribution independent
+of $M$. On this event, almost surely the reported finite endpoints
+eventually exclude the second component as $M\to\infty$. The retained
+mass is then at most $1-e$ and, if positive, the retained mean is in
+$[0,1]$. The population mean and variance are $1/2+eM$ and
+$1/12+e(1-e)M^2$, respectively. Hence the standardized signed
+displacement tends to $-\sqrt{e/(1-e)}$. If $e>1-c$ content
+eventually fails, and if $e>\eta^2/(1+\eta^2)$ the mean constraint
+eventually fails. Abstention and zero mass already count as failures.
+For every $e>1-\rho$, at least one strict obstruction applies.
+Dominated convergence under the fixed conditional distribution
+gives a conditional failure probability tending to one. The event
+conditioned upon has probability $(1-e)^n$, so
+$\inf_F J_F(D)\le1-(1-e)^n$. Letting $e\downarrow1-\rho$ proves
+the upper bound for each rule and hence for their supremum.
+\end{proof}
+
+For $\eta>0$, joint reliability $1-\alpha$ uniformly over
+$\mathcal F$ is attainable if and only if
+\[
+ n\ge\left\lceil
+ \frac{\log(1/\alpha)}
+ {\min\{-\log c,\log(1+\eta^2)\}}
+ \right\rceil.
+\]
+For fixed $c,\alpha$ this is asymptotic to
+$\log(1/\alpha)/\eta^2$ as $\eta\downarrow0$. No positive uniform
+reliability is available at exact mean preservation with a finite
+sample. The same equality holds if the class is restricted to
+strictly positive smooth densities with all polynomial moments:
+using two unit-variance normal components in the upper-bound
+argument gives the same limits for any fixed finite report.
+These statements require no oracle support or moment information.
+
+For any fixed finite tolerance in measurement units rather than
+standardized displacement, the same remote mixture makes the
+absolute mean error diverge for each $e>0$. Taking $M\to\infty$
+and then $e\downarrow0$ gives zero worst-case reliability for
+every finite-sample reporting rule. This conclusion does not
+apply with known bounded support.
+
+The anchor construction is not translation equivariant and can
+have arbitrarily poor width relative to the population standard
+deviation. The theorem characterizes unrestricted reliability,
+not minimum width at that reliability or sharpness under
+observed-endpoint restrictions. We next consider bounds for rules
+whose endpoints are controlled by sample ranks.
+
+% Keep th:rank, its proof, and numerical observed-rank comparisons.
+% Replace existing cor:302 proof (keep label) with:
+% By Theorem~\ref{th:sharp-joint}, rho=100/101 at c=.90, eta=.10.
+% Exact rational powers give 1-rho^301=.949965854008<.95
+% and 1-rho^302=.950461241592>.95. The observed range itself
+% has lower bound .950449887858 at n=302 by Theorem~\ref{th:rank}.

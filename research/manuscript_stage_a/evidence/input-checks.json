@@ -1,0 +1,23 @@
+[
+  {
+    "name": "MTI_StageA_Review.md",
+    "expected": "542212e77c6d7804f8b4a2cd59ac9202d4144239f3b4119b7d1417fab2cc9228",
+    "actual": "542212e77c6d7804f8b4a2cd59ac9202d4144239f3b4119b7d1417fab2cc9228",
+    "passed": true,
+    "bytes": 45903
+  },
+  {
+    "name": "MTI_StageA_minimax_insert.tex",
+    "expected": "2b8beb91fc2f602e4b0674425c5e1b90b01bc803f8d1229682e179053a65fcab",
+    "actual": "2b8beb91fc2f602e4b0674425c5e1b90b01bc803f8d1229682e179053a65fcab",
+    "passed": true,
+    "bytes": 4042
+  },
+  {
+    "name": "MTI_StageA_checks.py",
+    "expected": "9523b91f14352218ffe12eff510d7068a311422e668f0f39bc7ffbe31b7a593b",
+    "actual": "9523b91f14352218ffe12eff510d7068a311422e668f0f39bc7ffbe31b7a593b",
+    "passed": true,
+    "bytes": 3492
+  }
+]

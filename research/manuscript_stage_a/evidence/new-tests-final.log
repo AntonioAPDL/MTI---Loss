@@ -1,0 +1,14 @@
+test_covariance_bound_sharp_and_full_mass (research.manuscript_stage_a.checks.Mathematics.test_covariance_bound_sharp_and_full_mass) ... ok
+test_exact_threshold_regimes_and_zero (research.manuscript_stage_a.checks.Mathematics.test_exact_threshold_regimes_and_zero) ... ok
+test_gap_law_radial_CDF (research.manuscript_stage_a.checks.Mathematics.test_gap_law_radial_CDF) ... ok
+test_influence_against_independent_root_perturbation (research.manuscript_stage_a.checks.Mathematics.test_influence_against_independent_root_perturbation) ... ok
+test_loss_scores_convex_extension (research.manuscript_stage_a.checks.Mathematics.test_loss_scores_convex_extension) ... ok
+test_normal_transport_coupling_bound (research.manuscript_stage_a.checks.Mathematics.test_normal_transport_coupling_bound) ... ok
+test_reflection_fixed_profile_and_zero_root (research.manuscript_stage_a.checks.Mathematics.test_reflection_fixed_profile_and_zero_root) ... ok
+test_remote_exponential_body_global_certificate (research.manuscript_stage_a.checks.Mathematics.test_remote_exponential_body_global_certificate) ... ok
+test_uniform_perturbation_independent_integrals (research.manuscript_stage_a.checks.Mathematics.test_uniform_perturbation_independent_integrals) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.058s
+
+OK

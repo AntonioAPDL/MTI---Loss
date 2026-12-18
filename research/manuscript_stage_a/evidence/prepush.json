@@ -1,0 +1,27 @@
+{
+  "baseline_commit": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+  "gates": {
+    "DPM_stochastic_qualification": "NOT RUN: unauthorized and outside scope",
+    "Stage16_closed_new_stochastic_datasets_0": "PASS",
+    "bitwise_repeat_build_same_toolchain": "PASS",
+    "build_and_visual_all_38_pages": "PASS",
+    "companion_repositories": "PASS",
+    "frozen_tables_5": "PASS",
+    "input_SHA_verification": "PASS",
+    "main_still_verified_baseline": "PASS",
+    "new_tests_9_and_existing_transport_6": "PASS",
+    "off_scope_630_and_original_640_bytes_modes": "PASS",
+    "prior_archives_3_and_manifests_62920_rehashed": "PASS",
+    "priority_exhaustiveness": "UNRESOLVED: bounded search, no certificate",
+    "proof_review_under_stated_assumptions": "PASS",
+    "verification_commands_9": "PASS"
+  },
+  "remaining": "Human coauthor proof/editorial review and bounded priority follow-up, not a known fatal mathematical gap or computational blocker.",
+  "remote_refs": [
+    "483f1618509105e35fdb3b92d514c3f7f52d9b3b\trefs/heads/main",
+    "483f1618509105e35fdb3b92d514c3f7f52d9b3b\trefs/heads/research/mti-dpm-target-qualification"
+  ],
+  "scope": "Prepublication gates; final Git readback is recorded privately after delivery.",
+  "source_commit": "915c97c4c69a7f9dd7289e49b41b8d13fe881a14",
+  "status": "PASS"
+}

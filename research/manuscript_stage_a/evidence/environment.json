@@ -1,0 +1,16 @@
+{
+  "executable": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+  "mpmath": "1.3.0",
+  "numeric_threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "numpy": "2.3.5",
+  "pdflatex": "pdfTeX 3.14159265-2.6-1.40.19 (TeX Live 2018)",
+  "pdftoppm": "pdftoppm version 20.11.0",
+  "platform": "Linux-4.18.0-553.120.1.el8_10.x86_64-x86_64-with-glibc2.28",
+  "python": "3.11.13 (main, Apr 28 2026, 01:55:19) [GCC 8.5.0 20210514 (Red Hat 8.5.0-28)]",
+  "scipy": "1.17.0"
+}

@@ -1,0 +1,121 @@
+{
+  "existing_stability_unit_tests": 6,
+  "immutable_table_reproduction": [
+    {
+      "bytes_equal": true,
+      "name": "contact_table.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "coverage_detail.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "functional_table.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "inventory_table.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "protection_detail.tex"
+    }
+  ],
+  "inherited_not_rerun": "130-test historical DPM suite: unrelated samplers, C++ kernels, saved population-bank tests and sanitizers; previous exact checkpoint receipt preserved",
+  "new_unit_tests": 9,
+  "scientific_datasets_generated": 0,
+  "status": "PASS",
+  "tasks": [
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/worktree/paper/revision/contact_check.py"
+      ],
+      "exit_code": 0,
+      "name": "contact_check.py",
+      "wall_seconds": 0.8678031116724014
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/worktree/paper/revision/rank_check.py"
+      ],
+      "exit_code": 0,
+      "name": "rank_check.py",
+      "wall_seconds": 2.372577540576458
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/worktree/paper/revision/calculation_checks.py"
+      ],
+      "exit_code": 0,
+      "name": "calculation_checks.py",
+      "wall_seconds": 2.2192100659012794
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/worktree/paper/revision/prose_check.py"
+      ],
+      "exit_code": 0,
+      "name": "prose_check.py",
+      "wall_seconds": 0.9677726030349731
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/worktree/paper/revision/convex_order_check.py"
+      ],
+      "exit_code": 0,
+      "name": "convex_order_check.py",
+      "wall_seconds": 1.1675351038575172
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/worktree/paper/revision/verify_and_build.py",
+        "--output",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/validation/1797625450412987105/displays"
+      ],
+      "exit_code": 0,
+      "name": "frozen-display-reproduction",
+      "wall_seconds": 1.970548890531063
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/review-input/MTI_StageA_checks.py"
+      ],
+      "exit_code": 0,
+      "name": "embedded-exact-arithmetic",
+      "wall_seconds": 4.073182687163353
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "research.manuscript_stage_a.checks"
+      ],
+      "exit_code": 0,
+      "name": "new-adversarial-tests",
+      "wall_seconds": 1.167881689965725
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "research.bayesian_population.dpm_target_qualification.tests.Transport"
+      ],
+      "exit_code": 0,
+      "name": "existing-stability-regressions",
+      "wall_seconds": 1.1676733531057835
+    }
+  ],
+  "tasks_completed": 9
+}

@@ -1,0 +1,11 @@
+test_TV_is_insufficient (research.bayesian_population.dpm_target_qualification.tests.Transport.test_TV_is_insufficient) ... ok
+test_conditional_location_and_failures (research.bayesian_population.dpm_target_qualification.tests.Transport.test_conditional_location_and_failures) ... ok
+test_exact_metamorphic_laws (research.bayesian_population.dpm_target_qualification.tests.Transport.test_exact_metamorphic_laws) ... ok
+test_projection_and_displacement (research.bayesian_population.dpm_target_qualification.tests.Transport.test_projection_and_displacement) ... ok
+test_transport_independent_LP (research.bayesian_population.dpm_target_qualification.tests.Transport.test_transport_independent_LP) ... ok
+test_uniform_ties_critical_discontinuity (research.bayesian_population.dpm_target_qualification.tests.Transport.test_uniform_ties_critical_discontinuity) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.015s
+
+OK

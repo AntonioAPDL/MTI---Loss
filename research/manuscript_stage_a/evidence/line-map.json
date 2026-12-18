@@ -1,0 +1,419 @@
+{
+  "command": "git diff --unified=0 483f1618509105e35fdb3b92d514c3f7f52d9b3b -- paper",
+  "hunks": [
+    {
+      "baseline_count": 1,
+      "baseline_start": 1,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 1,
+      "path": "paper/abstract.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 2,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 4,
+      "final_start": 2,
+      "path": "paper/contact-inference.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 12,
+      "context": "unit exponentials independent of the data. Put $\\nu=\\E A_i^2$ ($1$ or $2$).",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 3,
+      "final_start": 14,
+      "path": "paper/contact-inference.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 20,
+      "context": "As $\\eta\\uparrow\\eta_0$,",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 2,
+      "final_start": 20,
+      "path": "paper/contact.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 10,
+      "context": "If an application requires a uniform guarantee for a single interval, $H_1$ has",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 10,
+      "path": "paper/discussion.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 24,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 24,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 34,
+      "context": "A size band can retain 80\\% of the grains in a sand inventory while retaining on",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 34,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 39,
+      "context": "Write $F$ for the distribution of the quantity used to select observations. In t",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 39,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 41,
+      "context": "An absolute allowance $\\epsilon$ in measurement units replaces $\\eta\\sigma$ when",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 41,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 3,
+      "baseline_start": 45,
+      "context": "The residual-product loss of \\citet{rqr} provides a useful starting point. Its t",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 23,
+      "final_start": 45,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 58,
+      "context": "At $\\delta=0$ the first term is exactly the loss in equation (1) of \\citet{rqr}.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 78,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 64,
+      "context": "For distinct finite roots with zero probability at each root, a pair minimizes e",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 84,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 115,
+      "context": "with endpoint values interpreted by limits. The extreme values of $M$ are the en",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 135,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 157,
+      "context": "For each candidate endpoint pair $(x_i,x_j)$ intersect $[C_{i-1},C_i]$ with $[C_",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 177,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 167,
+      "context": "The same tight support can admit a range of shifts under different allocations o",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 187,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 172,
+      "context": "For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\\mu-t\\sigma)=",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 192,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 177,
+      "context": "A regular expansion for a fixed shift does not settle inference for a width-mini",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 22,
+      "final_start": 198,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 192,
+      "context": "In the numerical comparison we restrict attention to intervals containing at lea",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 57,
+      "final_start": 234,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 213,
+      "context": "At $c=.90$, $\\eta=.10$, the exact minimum sample size for a finite interval proc",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 311,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 216,
+      "context": "Use $s=.013$, $b=.037$. At $n=301$ the all-finite-rule upper bound is $.94996585",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 314,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 1,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 2,
+      "path": "paper/references.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 5,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 7,
+      "path": "paper/references.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 8,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 11,
+      "path": "paper/references.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 10,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 14,
+      "path": "paper/references.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 17,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 2,
+      "final_start": 22,
+      "path": "paper/references.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 6,
+      "context": "refer to the joint law of observations and marks. For empirical weights",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 3,
+      "final_start": 6,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 9,
+      "context": "neighborhoods of the two endpoint probabilities, and a Lipschitz",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 5,
+      "final_start": 11,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 73,
+      "context": "Consequently $\\sup|d_n^A-d|=O_p(n^{-1/2})$ there.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 3,
+      "final_start": 80,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 106,
+      "context": "To strengthen this to a rate, put $a(p)=1/f\\{Q(p)\\}$ and use",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 9,
+      "final_start": 116,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 3,
+      "baseline_start": 117,
+      "context": "The deterministic drift is at least $kv^2$ locally, for a $k>0$.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 135,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 145,
+      "context": "the marked sums by $n^{-1/3}$ yields variance $\\nu|t|$. Exponential",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 9,
+      "final_start": 161,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 3,
+      "baseline_start": 199,
+      "context": "nontrivial endpoint-difference equality, and use its atomless law.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 6,
+      "final_start": 222,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 204,
+      "context": "The negligible range of its starts and $b_n-u_0=O_p(n^{-1/2})$ reduce",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 3,
+      "final_start": 230,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 228,
+      "context": "The bracket is $F_n^A(I_0)$ almost surely. If $C_i=\\ind\\{X_i\\in I_0\\}$,",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 2,
+      "final_start": 255,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "baseline_count": 5,
+      "baseline_start": 2,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 2,
+      "final_start": 2,
+      "path": "paper/supp-legacy.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 62,
+      "context": "These equations follow by writing the subgradient of the same convex",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 3,
+      "final_start": 59,
+      "path": "paper/supp-legacy.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 72,
+      "context": "$\\E\\rho_q\\{(X-a)(X-b)\\}+\\lambda_W(b-a)^2/2$, the coefficient",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 70,
+      "path": "paper/supp-legacy.tex"
+    },
+    {
+      "baseline_count": 7,
+      "baseline_start": 169,
+      "context": "posterior is used in this article.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 0,
+      "final_start": 165,
+      "path": "paper/supp-legacy.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 0,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 59,
+      "final_start": 1,
+      "path": "paper/supp-minimax.tex"
+    },
+    {
+      "baseline_count": 2,
+      "baseline_start": 119,
+      "context": "minimum sample size for this specification, not an assertion that the",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 2,
+      "final_start": 119,
+      "path": "paper/supp-rank.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 0,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 154,
+      "final_start": 1,
+      "path": "paper/supp-stability.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 18,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 19,
+      "path": "paper/supplement.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 20,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 21,
+      "path": "paper/supplement.tex"
+    },
+    {
+      "baseline_count": 1,
+      "baseline_start": 24,
+      "context": "",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 2,
+      "final_start": 25,
+      "path": "paper/supplement.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 33,
+      "context": "evaluation. No additional stochastic experiment accompanies this revision.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 36,
+      "path": "paper/supplement.tex"
+    },
+    {
+      "baseline_count": 0,
+      "baseline_start": 34,
+      "context": "evaluation. No additional stochastic experiment accompanies this revision.",
+      "disposition": "Intentional paper exception; matched to edit-ledger.json by path/label and PROOF_LEDGER.md",
+      "final_count": 1,
+      "final_start": 38,
+      "path": "paper/supplement.tex"
+    }
+  ]
+}

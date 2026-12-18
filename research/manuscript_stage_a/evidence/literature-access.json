@@ -1,0 +1,50 @@
+[
+  {
+    "key": "kim",
+    "url": "https://www.stat.yale.edu/~pollard/Papers/KimPollard90AS.pdf",
+    "pdf": false,
+    "error": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate (_ssl.c:1016)'))"
+  },
+  {
+    "key": "grubel",
+    "url": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faos%2F1176350823",
+    "resolved": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faos%2F1176350823",
+    "pdf": false,
+    "bytes": 1162
+  },
+  {
+    "key": "einmahl2008",
+    "url": "https://repository.tilburguniversity.edu/bitstreams/104f2103-a2a4-478c-b96f-9fe86b05e94d/download",
+    "resolved": "https://repository.tilburguniversity.edu/server/api/core/bitstreams/104f2103-a2a4-478c-b96f-9fe86b05e94d/content",
+    "pdf": true,
+    "bytes": 993000
+  },
+  {
+    "key": "smallest",
+    "url": "https://pure.tue.nl/ws/files/2400572/623412.pdf",
+    "resolved": "https://pure.tue.nl/ws/files/2400572/623412.pdf",
+    "pdf": true,
+    "bytes": 354234
+  },
+  {
+    "key": "wilks",
+    "url": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faoms%2F1177731788",
+    "resolved": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faoms%2F1177731788",
+    "pdf": false,
+    "bytes": 1160
+  },
+  {
+    "key": "bahadur",
+    "url": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faoms%2F1177728077",
+    "resolved": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faoms%2F1177728077",
+    "pdf": false,
+    "bytes": 1156
+  },
+  {
+    "key": "robbins",
+    "url": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faoms%2F1177731286",
+    "resolved": "https://projecteuclid.org/journalArticle/Download?urlId=10.1214%2Faoms%2F1177731286",
+    "pdf": false,
+    "bytes": 1156
+  }
+]

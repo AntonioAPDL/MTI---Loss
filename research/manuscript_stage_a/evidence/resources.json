@@ -1,0 +1,119 @@
+{
+  "CPU_hour_ceiling": 2,
+  "administrative_allowance_included_seconds": 300,
+  "charged_CPU_hours": 0.12467842928944443,
+  "charged_CPU_seconds": 448.84234544199995,
+  "failed_attempts": [
+    {
+      "CPU_seconds": 0.293905571,
+      "UTC": "2026-12-18T20:26:39Z",
+      "failed": true,
+      "label": "preservation-and-archive-rehash-1797625599217446370",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 0.2951563782989979
+    }
+  ],
+  "no_existing_job_interrupted": true,
+  "numeric_threads_each": 1,
+  "numeric_workers_max": 2,
+  "peak_reported_RSS_KiB": 1392580,
+  "scientific_workers_launched": 0,
+  "scope": "Final source/build/validation/export accounting; administrative allowance covers subsequent normal Git delivery and readback.",
+  "stochastic_datasets": 0,
+  "substantive_attempts": [
+    {
+      "CPU_seconds": 300,
+      "UTC": "2026-12-18T20:16:45Z",
+      "label": "initial-administrative-allowance",
+      "scope": "Read-only baseline/literature/visual preparation, final Git delivery and verification administration; substantive tasks charged separately"
+    },
+    {
+      "CPU_seconds": 16.000437944999998,
+      "UTC": "2026-12-18T20:24:18Z",
+      "failed": false,
+      "label": "manuscript-deterministic-validation-1797625458789284986",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 8.376326847821474
+    },
+    {
+      "CPU_seconds": 10.718456097,
+      "UTC": "2026-12-18T20:24:23Z",
+      "failed": false,
+      "label": "canonical-document-build-1797625463836741121",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 12.37759893387556
+    },
+    {
+      "CPU_seconds": 0.293905571,
+      "UTC": "2026-12-18T20:26:39Z",
+      "failed": true,
+      "label": "preservation-and-archive-rehash-1797625599217446370",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 0.2951563782989979
+    },
+    {
+      "CPU_seconds": 71.138033108,
+      "UTC": "2026-12-18T20:28:02Z",
+      "failed": false,
+      "label": "preservation-and-archive-rehash-1797625682895727577",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 71.34545248001814
+    },
+    {
+      "CPU_seconds": 1.079275094,
+      "UTC": "2026-12-18T20:28:43Z",
+      "failed": false,
+      "label": "adversarial-check-recheck-1797625723171474824",
+      "peak_RSS_KiB": 104776,
+      "wall_seconds": 1.1799253039062023
+    },
+    {
+      "CPU_seconds": 9.723780482,
+      "UTC": "2026-12-18T20:28:52Z",
+      "failed": false,
+      "label": "canonical-document-build-1797625732842232467",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 11.971813533455133
+    },
+    {
+      "CPU_seconds": 9.638282968,
+      "UTC": "2026-12-18T20:31:57Z",
+      "failed": false,
+      "label": "canonical-document-build-1797625917911392805",
+      "peak_RSS_KiB": 1245712,
+      "wall_seconds": 11.876843083649874
+    },
+    {
+      "CPU_seconds": 19.923551216,
+      "UTC": "2026-12-18T20:33:45Z",
+      "failed": false,
+      "label": "render-all-final-pages-1797626025738171185",
+      "peak_RSS_KiB": 68136,
+      "wall_seconds": 20.452292267233133
+    },
+    {
+      "CPU_seconds": 0.655486201,
+      "UTC": "2026-12-18T20:41:36Z",
+      "failed": false,
+      "label": "final-evidence-and-protected-path-audit-1797626496063578954",
+      "peak_RSS_KiB": 1352676,
+      "wall_seconds": 0.6516138836741447
+    },
+    {
+      "CPU_seconds": 9.626553404000001,
+      "UTC": "2026-12-18T20:42:01Z",
+      "failed": false,
+      "label": "canonical-document-build-1797626521849736455",
+      "peak_RSS_KiB": 1352676,
+      "wall_seconds": 10.71862843260169
+    },
+    {
+      "CPU_seconds": 0.044583356000000005,
+      "UTC": "2026-12-18T20:42:51Z",
+      "failed": false,
+      "label": "reproducibility-and-prepush-evidence-1797626571251288364",
+      "peak_RSS_KiB": 1392580,
+      "wall_seconds": 0.3492712043225765
+    }
+  ]
+}

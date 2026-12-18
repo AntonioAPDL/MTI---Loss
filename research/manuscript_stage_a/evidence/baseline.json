@@ -1,0 +1,3850 @@
+{
+  "commit": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+  "UTC": "2026-12-18T20:15:05Z",
+  "files": [
+    {
+      "path": ".gitignore",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a74b2bad5782776489073e0ce0f42ac00782354041c8fb06e1ecb15b699095a8"
+    },
+    {
+      "path": "README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0c35435aa287ae150aadd04c4dcb0a2708551ae701c762ae1ea0dea7f4c0f908"
+    },
+    {
+      "path": "main.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "949f58ee13321790e857d11c91c134e3a567fbcfdff1d2c66c681353e6febeae"
+    },
+    {
+      "path": "paper/.gitignore",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "439fab01853e4cabc62834ebaec1aa70f186ee87b80a28ff42a3d1c9f4894ba1"
+    },
+    {
+      "path": "paper/abstract.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3629bf15d1dea18aa6dc4c549d2d0cbdf2bcd33e804da9814a0bcf739e7a2b63"
+    },
+    {
+      "path": "paper/build.sh",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "18ce27ece25a2e2f3cec4c163b85c3d6944347887b264ade5ec1ecafa011f216"
+    },
+    {
+      "path": "paper/comparison.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f8b191f0f34a4e9e97e2923155b76336037099f7f93141c5b029c922b0c079fe"
+    },
+    {
+      "path": "paper/comparison.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5efa90a813b1e5f3270908a76f304fb0141c8e2f91734f58e8f01c28702daeac"
+    },
+    {
+      "path": "paper/contact-inference.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4d451b0ab285fbbc35c66d40ea09185a93359ff7b531f4006433920b1951038a"
+    },
+    {
+      "path": "paper/contact.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f639dea52cd3b4b9be7c9cbdaaade44ab4df7278d5dc3dcb861279b72eff8ab6"
+    },
+    {
+      "path": "paper/coverage.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0902df78f910a1f2643e37dea22b08383d99f7265e673a9ed0fd8784eaf5e4c6"
+    },
+    {
+      "path": "paper/coverage.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ebca8fb66f0f8c22ffc138442ebafe202119353673d091c5d1faa9e095f85691"
+    },
+    {
+      "path": "paper/curve.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "419c2534d4cfb3187fb4f2a522bd9476d7ba95ea1115f1cfde5bf14c24d75c7c"
+    },
+    {
+      "path": "paper/curve.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "54771c180120235c7159b16a1407eebd178590ce96a00174338f83468b012094"
+    },
+    {
+      "path": "paper/discussion.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "03e65c789bd34a38051d41b46ee20df4bb482c26488865273423995cfd27b4ab"
+    },
+    {
+      "path": "paper/figures.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ae1403bc56b76ddef75c4c4e907096dd03798c922d03ea7524fb082079c8a4ba"
+    },
+    {
+      "path": "paper/findings.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c62053b7db0c96a5266a2b0af57715c308b0b2481f6bf3d306ab1bf93c0ca23f"
+    },
+    {
+      "path": "paper/inventory.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bca673b09ec9937aa1e3f1992cd33e8fb38f4eeead505f51b9f7378fc1837699"
+    },
+    {
+      "path": "paper/inventory.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2d1b88c1f3f476ee1d461ed8a3922b5b30a8efe2cf6883310551a133f25d1efe"
+    },
+    {
+      "path": "paper/inventory/grain_descriptors.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "de5ab2559115dde0f754f99a3c9e84d8c1c47003c5b36d0ccc83a187ce02c7a6"
+    },
+    {
+      "path": "paper/inventory/grain_sensitivity.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9aac3a7700115a14dc17a86a6746595eb6f8d9cfe7af01910cc926eeba720ea4"
+    },
+    {
+      "path": "paper/inventory/log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "012aed3f04efc776e456209e0323a4ad5a7090db493477c7f2ff0141c3e717c8"
+    },
+    {
+      "path": "paper/inventory/recheck.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c2f060ed12c701496b4289e152594e9cf21315478e6b9d83b9def7a3f19100c8"
+    },
+    {
+      "path": "paper/inventory/results.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c4ffc1b469f41be284cfd1106594f295abc9d656a78d99ad93915915fb95f3d6"
+    },
+    {
+      "path": "paper/inventory/verification.txt",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ba87febc1f7ad34506c1ab011075680e85116090057b79b99041d6735c3e2928"
+    },
+    {
+      "path": "paper/manuscript.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "de9ecc9b808e9ddf365139ffd86bdf94270e39c8538dfa4d7e154e7051d14a80"
+    },
+    {
+      "path": "paper/references.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c9d11d9f39fadbe4b4a1f094d43180274bc99bf41b53d5e21d95255ea9142445"
+    },
+    {
+      "path": "paper/revision/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "47c0d15f3ee742b94c86c91d760099163d6c0736882e451f15860d342fc28a8a"
+    },
+    {
+      "path": "paper/revision/calculation_checks.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "03581b45e66577443a8aa49d9e0fc81e17785ff7b8b72b5525d9e32021257310"
+    },
+    {
+      "path": "paper/revision/claims.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bc1061f2a7b8cbbb736ca901dde67e4b10d38e284226bd4287e798341d014e55"
+    },
+    {
+      "path": "paper/revision/contact_check.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5665f244e481f43017a9c2f24010c0584a63c490905f4530fb2b67da1db0ab56"
+    },
+    {
+      "path": "paper/revision/contact_table.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "52d43613feee57d289e6d29068a4b421682f4a44e81da8fd01399c2c3bc63974"
+    },
+    {
+      "path": "paper/revision/convex_order_check.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ba07492507e399fc3a21cf041c459039edba0bd1bc764b20f493c6c9de7da65b"
+    },
+    {
+      "path": "paper/revision/coverage_detail.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "19ab7ebb326af15b47caf9538a715333300a6f01ab19820bd2db172de998e92a"
+    },
+    {
+      "path": "paper/revision/functional_table.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0f5515c1504b072fe912a0cb767c9e6166dec172a341a207aa716948de088ad7"
+    },
+    {
+      "path": "paper/revision/inventory_allowance.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6a1034ba6395cd945a058c4ea9662ac4ef76a1faec59c0088e5d60be9aad9524"
+    },
+    {
+      "path": "paper/revision/inventory_audit.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7b1662f9c3d38a428dbee196b77695e53875b138f8ee5ed50e24f96b1b6eee37"
+    },
+    {
+      "path": "paper/revision/inventory_table.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "97b32470dd0f321fa2568fc3e0bfa0adf470255555ce7ef5df0b437b83c8f0a2"
+    },
+    {
+      "path": "paper/revision/prose_check.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1cc11ae54036a4550e78ba84b69c4145eb3dcadd78ae1dd8684e9d9602589817"
+    },
+    {
+      "path": "paper/revision/protection_detail.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "653c11e26344a9aa2eec1aed5e85d0cfaa55b78b0651effca56db694ad62539d"
+    },
+    {
+      "path": "paper/revision/rank_check.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "53ba3eb0b92fed55cbe9bb6cc2aa9ff4c01bb1a9e043e0055a62ae456c2217f0"
+    },
+    {
+      "path": "paper/revision/verify_and_build.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "69d3a15516707a4c5edb22fe08d3349c73457805eae48b197c188aa60c16c439"
+    },
+    {
+      "path": "paper/supp-contact.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "408998b4b44e55554306414a644e6ca1fd764bac0b48aba33d95e25f2903573b"
+    },
+    {
+      "path": "paper/supp-laws.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4e9464d9e28549f412b2c0884706455c0f130b740cf08c805e0b1bf7f7d09276"
+    },
+    {
+      "path": "paper/supp-legacy.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a696ee828a056c28044767c8aa526b9220b65074b8c7fea63b8813418b1205f4"
+    },
+    {
+      "path": "paper/supp-policy.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f566d73be24a546f2e75f083da1ba74c21ccd26d78ccebf2cc2061014303fc96"
+    },
+    {
+      "path": "paper/supp-rank.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cebb4223de61a67c6b2b4bcec3ae876a8eef687acd3cc5953832e7578e753442"
+    },
+    {
+      "path": "paper/supplement.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "34da940ec701930d4aea5e1b94423861041de0c9c1d61cb2acc58c259f93dd86"
+    },
+    {
+      "path": "research/bayesian_population/AMENDMENTS.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bac64e5e79db79ff3a01fb799d59ced9a86399f3666e61e3d94d890e36424a40"
+    },
+    {
+      "path": "research/bayesian_population/ARTIFACTS.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ee490da4374c81d6dc07b7ecff7ae37ccc9a6dcccd57e88fee50d6f7fbf48694"
+    },
+    {
+      "path": "research/bayesian_population/AUDIT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7bfa9c16e8f9bf828e4a4f169f5b2c5bf19006f69cd44194393cbb2cbaa510a9"
+    },
+    {
+      "path": "research/bayesian_population/COLLAPSED_BLOCK_V1.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "402ed06000694a462d477412cc9c6df4857cd911e3df2c3a8299baf0dd7254d6"
+    },
+    {
+      "path": "research/bayesian_population/DECISION.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "309fd3f03fb73b48a2bba237fa57a7118e77f03339f343f4900ddae4d0101b6b"
+    },
+    {
+      "path": "research/bayesian_population/DETERMINISTIC_TARGETS_V1.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "93032c1ebd73299a4da65a7ee14a47f14e8b364a4416b38e5bf0dec85f14e92c"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_AUDIT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3e84cd71a44c0dcf71b049346e3deaf043aa379bea0eb98a91853ee342aca687"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_COMPARISON_PROTOCOL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "36a63e579705407900a744f22ef3cb6d86ddd75b900f57ee541fb4218410dcf8"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_DIAGNOSTIC_UNITS.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b424f1887b261e372bce49ae8bed2edf5d8a5be8f2d2a82ec3d41b7e301a2ac3"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_EXECUTIVE_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4735dec8f40ee57faa5dd86489c6256b78d3122374ceb01d7a893f7a12f5bb92"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_HANDOFF.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "898a1382a252fd1089decf8f10d69988e758948dea473008879fa4c4ddf87c91"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_HEALTH_CHECK.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "56c680cd546de93271548c29fd198e27af1724f9a5bf2ced70a16355f49dfa66"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_NEXT_STAGE_PLAN.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0aaf9327c1a95eec2bd1b6d8847ce898bfc2b8aabde0ad41376174c237aee401"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_PROTOCOL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4f59b1e260b9ce3795d04162b8be89ccb3db1d04ab0d0340d7a8bc6765323ef6"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_TECHNICAL_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01836abc2c1b94476f92522238a0419228b4d37aa618d18db1c21e27812ebd48"
+    },
+    {
+      "path": "research/bayesian_population/EXTENDED_DPM_THEORY.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "24449208fcd09d3c930103c77c6d4400f1cd1ec10d32f3e1f4075dda78b0a9a7"
+    },
+    {
+      "path": "research/bayesian_population/MINIMAX_FOLLOWUP_PROTOCOL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "94123a7dd1af345876c7d43e447808f53d8ce8fbe083d6c8684dadce567cb054"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_API.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7f898cb0298462c56fb5872e99cc87d7eee8088289b32fa87452b65feffa5864"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_DECISION.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "062fcc3a20b2869dc5f25b0bf71a47b24824851fc1d37d06dcafca9da9c17e61"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_HANDOFF.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "22402a8e090052d8095c006a8ab5ecf4fe2bbaa19e6e4e36a5336682f3be4882"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_PRIORS.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "11a53c22a99439f2dfc62281824ab97003e887c330719cd8f39bb96409076744"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_PROTOCOL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "671566fb69edc2448443dd21c0203627b63743d73cafa59c6bdb43b9ace57278"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "86b46ef296a31baffac5dee7ef1f85973225700ebc8170c527b74c57bc363ef9"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_REPORTING_NOTE.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0e880f27249b80d8bd4f8c1da8265a3669af21e8e9249944b5bc2f0413e15f06"
+    },
+    {
+      "path": "research/bayesian_population/POPULATION_V2_THEORY.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9ea6aee1cc637aae3e62108ca32e9adb95b914969deb654f2a676ee85c396d23"
+    },
+    {
+      "path": "research/bayesian_population/PRIOR_SENSITIVITY_V1.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "eb962426680e679aabd825969ad11ff2f939ebb565f2675c1fc809e4eefa8365"
+    },
+    {
+      "path": "research/bayesian_population/PROTOCOL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "baf3ce60a5f2a1abe84a8c9a096fdd1855dd44580ef0e2f1fc4de43ffe873795"
+    },
+    {
+      "path": "research/bayesian_population/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bb67c1eb2e47c8f4c0c550cefe9faa88a7e38e54fb9a88123695d90e53cc5f7a"
+    },
+    {
+      "path": "research/bayesian_population/REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d7fe84ecf8dd442b6442fa7e1e6947b998336c16b40f59c0b67c57d1fb4dfb0d"
+    },
+    {
+      "path": "research/bayesian_population/ROOT_BRACKET_V2.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ba12584c554e67c41d76396d1e24f3d65ffd19af932b5c20de2d548e3a398f6c"
+    },
+    {
+      "path": "research/bayesian_population/THEORY.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8c8709f727960fae349007412c2196de38473b556ee9cccb7ef48d0977b14afa"
+    },
+    {
+      "path": "research/bayesian_population/VALIDATION_API.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f681c74883ffb38acdc5a2daec815abff53943cc703193ba8474a2db51ec540f"
+    },
+    {
+      "path": "research/bayesian_population/VALIDATION_DECISION.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2848026eb31410fe2fce1902be9fd6542eeaf024e1fa760a392d17d8ec114aad"
+    },
+    {
+      "path": "research/bayesian_population/VALIDATION_HANDOFF.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "80bfb46546960f3f51f0fbf77880e9bbfb4fdbc7b2a6f7fb3c11587a4b032bce"
+    },
+    {
+      "path": "research/bayesian_population/VALIDATION_PROTOCOL_V1.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f067729736e25f01f3b796af36490e3dc1e83af4564ac11646c65a317293dad7"
+    },
+    {
+      "path": "research/bayesian_population/VALIDATION_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "559a12a3c1ef0b0788c00d87d476a79e7a1ca471e92d904f7daca21cd3810275"
+    },
+    {
+      "path": "research/bayesian_population/__init__.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f0386c5e694b512039a1725be73a8acef6662bb72a6f97bf6ceeaeaf1e0f9623"
+    },
+    {
+      "path": "research/bayesian_population/analysis.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2e42cad63e1a0c7187aa857de47ba5702095fe5f804dded5fc5e60d5b66fd695"
+    },
+    {
+      "path": "research/bayesian_population/archive_manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4dcc5237fb390cafa119a36be0f88b457610c257c18e55d7f8cab8fe7f71b87c"
+    },
+    {
+      "path": "research/bayesian_population/benchmark.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f76eda08ee9025d66edf6b2814cb722a5c7107ed8f338f4c5bc8126fb19dab36"
+    },
+    {
+      "path": "research/bayesian_population/check_oracles.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "42493ce87c1e9f4dc45bcf95bab6a965adfff1b9166ad44c7d9bc5a382de3dc1"
+    },
+    {
+      "path": "research/bayesian_population/cli.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "94a98f6f2cf6ca37cc80ebe5996c0868872fe98b37cb86486ffb567ad2226e40"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/__init__.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c7bf52977a4e9ee4a430ba4b5fe54697946b2385d67080a96436b56e1cef9159"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/api.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "64c7054cfab411ddfb110828a62d218bf0d2c7695eb5a74b6a829aa823416b0e"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/archive.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ad3ead606dde1f02a92c4af8875b81d657b0302fb66f2272bf2733e9501c0e1e"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/blocks.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5e7bb314db7e7e5441c5e16fe2a224dbbaccdf7074eaa1b97e7183f6b931ca16"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/chains.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "52fcc229f747c5c0edb7191d9c456ba3e1fbe134c7b4fa5ad2be1ca1f4935619"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/cli.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "eaa49d7a052772abc642789edd8500c2a5df5fd71a4eb3554d7f0549f3c026ae"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/closed.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c96ba78f6e21fb7dc8de8d27133af43e5464d3fdcd3c0226a5aa647087154e26"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/collapsed.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4b83f95cc321152a423a3bbe588971e75dbc0d6636e0fac083f9652c68566c69"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/collapsed_targets.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "73ffcdb52b98ba9ccba27b2a1b32383df97e56d89dd34040be0f396feefea903"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/cost_tables.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1488938733a78dc38c7343032795ec78ff82643ecec0c2da87e380bb39f48f77"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/decision_cost.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cf34a7c2ff386f614e52a18e3569c179c5ad4eca38b4b33f41f082ea1cb027bd"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/dp_diagnostic.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d92364d0a53f29b631cb518bc7e675c148fef6991b47dc9d720fe0d3ad7be90d"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/experiments.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c063745c115ae97a929aab5d204644e129871a487ed0296437d13f33179e2a2a"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/failure_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d601950f274b39e53da4cb4f4d3f0c6cb807daf8cc3a6506836c6053bd0c3869"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/native.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ea7d58e9446a968f65240d5b7125f0b1caa8891d347d7901c0d9ebe44df9cebe"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/native_src/mixture.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9fc1f1bf0746f80290527c76eac9d624546ee2ec2551b7f29c581eb05e0934cc"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/operational.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "81c665fc833cf224623ba4dbd78b1e646136d2d25c4c239bc26d578f343eaa33"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/optimized.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "46109167217d1ddc8798e7054904e0413b80f65c8eb948189e30673e339bc65c"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/portable.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c54db9d8f67644b557132898800061345bcce7f7b4408fce6d6cf543dad2cefa"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/positive_dp.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "82b3692b3f75c4a86e832f9237de4b387bc93591f8c81e3b1d66b2419941b8ef"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/posterior.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cae9b1fca63907d085071c4e5d4c12cc77dd576a9524b3b894e0adade68b3963"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/prior_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "702aad3b4da260fe11e59af060c4e486668bcb28bdfe5240fe53840c1fe7e344"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/proofs.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d9a7e0f5cf3765a725ae823e6de62e5ce603226ce005d3d5a76bac35055e0b36"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/release_tables.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b41b3772ac6dac6b84e78f5ce4a1f06de649a10cd42b3b29e84c902aa8fd15c7"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/report.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2a0523041354e35d538c4fa72cd47eb95f1d77d880cef994d44515ef83a9db16"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/resources.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "59bfa939979d73731fa29d2db650e468faaa27c56972f7cef37993467e6a9927"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/runner.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fc3cc702e1f21a1f7800cb6a11511986ab14b66f19af56147c542b3b52829dcc"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/safety.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b1ccb7c53f1c1905e1f89aabd8a9884b29e1bf48f2b088e32505f976eb2c96d0"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/sensitivity.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "16b860c582072e33598af0bbb942e02ac1d27a318162ea4f5c3da5d342c05c46"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/target_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2cec4755835e5e1eafd51193df6739f2bde0a0015d81eec45bcb7a30bb5a7746"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8eb3535ba8fd09b5216d5b8919e90e3aa3907147b468bccbd8639a99e8ff8e3f"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/ties.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ffe014e3bf0c481666ca2c2f4ce21b4b640c4ecbc1cdb54ec21eeaf66660e0de"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/weighted.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cd4ff1ded2ef521cee8e685464c49e3e1ba3c4532792a92e3f7c50965940743a"
+    },
+    {
+      "path": "research/bayesian_population/comp_validation/weighted_cost.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b56057b546daaf5ab3b79717c3b78d62fd02775b7202064f0b0d7dc0eb7c7c00"
+    },
+    {
+      "path": "research/bayesian_population/computational-validation-v1.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "dbd93678c9dd52800f7e4543ecfe5e7ec7d7bb3e8ee325165043b2a2b49efcd0"
+    },
+    {
+      "path": "research/bayesian_population/config.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "514045a4cf8c026df38dcc45b73301635c160e598abac6b9a4da66568d041f9f"
+    },
+    {
+      "path": "research/bayesian_population/decisions.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "79567ab28d53b03674c26c5ad526c97d57150efce0c90eed0a7f51f399a2ec0c"
+    },
+    {
+      "path": "research/bayesian_population/diagnostics.R",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "326a9445f39b6426de3f61af51283a6981d49c648dd72e4a0bc16befc05c0f47"
+    },
+    {
+      "path": "research/bayesian_population/diagnostics.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "40ad4b6954efdfe5daafedd99754a9894f90dbbad12da377c71fe09d9d9b8db6"
+    },
+    {
+      "path": "research/bayesian_population/distributions.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "223e4907f67c175a7e6ba0e4a9b9ec12620277bdcf6766b7be54c519a1e02770"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/COMPUTATIONAL_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "871f522a916c37e78dae31aec437e0bac6a0f16db80f69f42a594e68e90210f6"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/DECISION.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "49bcfc01141bb3a7490ca14cb56a11c60d2038350d1f672295b9bedfe85b32eb"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/EXECUTIVE.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "44877c2977b89f138cb7b5056c834c1e715dc0e9100f5b68f72fd6573c647582"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/HANDOFF.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "99cb8144ecd092356a3a2410d2e999d3b36d1b1ce3026c9416d3d2d9889120c6"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/LITERATURE.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2c89078035839d51688d794bd3d3ee90dede24304eba837093eac5ccd8efb812"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/MODEL_CARD.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "88e6997bd75a3eb9102d94b040a3c41c1c122b3ca9fb282d7f3e7882c2888951"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/PRIOR_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c227e93bd594fec2490b0393a8aa0831bf1c52f0c57e01ff77a279a91d5f3024"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/PROTOCOL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a8fcd09c6329ef0f03769d117d4d65daff67435291ea8419c984463bace74231"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3069a0accb5d467d3be24e9e3e2acebfb208408ccc40ef0c11988aea81ec6c9e"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/SCIENTIFIC_REPORT.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f26b67bfdc4421760ec8664cb33c4da7319b31ef46427e01b84d122b37ac050b"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/SCOPE_AMENDMENT_01.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f7bcf1c74429d1586927384f8bc88036c4c439931070526072dd63eba8a26795"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/SCOPE_AMENDMENT_02.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "af1074f6894ac61bc2ad4f30b19321708ea4a0b023ac6b80425aa7384db4f542"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/THEOREM_TABLE.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7bc17f02c20963ab4b94e11420c0a821a0a5ea1f0a3af2ee4345f627592f1efd"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/THEORY.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8265993255d75d0681f7aa47a7831294a0edde4cddd4643971c0a83166bf3a17"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/THEORY.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8ad44a1949284c427852a2c6c85a5c79cd2d18b14954326ecc6c461f88f7b747"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/__init__.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "878e92f2f4285b956052576000b5f86ed3d5579cd248edac90eb008b4520e732"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/build.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "35c2b1644e8a9248f1dd23446324e1e0a8adfc1d51e7485138bf1a2dfa2d7552"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/cli.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "90a90e461e30a4336a9b2ce31954ecde0220f3b4d9f6ba914f699dd50828591c"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/common.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7a3230c4d325ea84186a2b50749124189a6de6ee9dcd973a2df33aa97b60a565"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/counterexamples.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b71c84168a21c7c4cc190a0ef78922b1c4bef1ef7a68263d911068c0f61a063a"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/delivery.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "116e43e0aa1d1e2c70701060628e0b77352e471669163ae2a169c9515222cd71"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/engineering.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a9270b5a50b11ed651bc1881b61198f237354f7c63a8a8dd472a58ba0b098bd5"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/export_evidence.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "68bfdbba7b6fe7275bc55ef3a55c1ab4fb85a8b4c95bbde2a0aac91d0807796c"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/figures/deterministic-counterexamples.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9deed90a76211de76dd5b1d369476be69a6bf127a9f83f47cdeb07bd9d8af68a"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/figures/deterministic-counterexamples.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5148020aa37730f1bb2c0ab3dfe25c109e7f28fa86333fb4a0e120c0918d09b0"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/gates.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "32a9dfc27a9412b6336957e46864bb7934632ab17b6867f0d99c6c697b9d0584"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/model.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "398b4695b3b1bece1f02d9f4dbe3bea93b1c7f68f979b2f982f60a96636f3fb2"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/moments.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "87ec498a0f08bd308c33f4c7555f47b532028fee4b04b1ec0098f028c65a8eae"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/partitions.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "73523f6623ba05c72e23292ecaa80a48b0dba39ac86194ea2c7db4a9186ad27c"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/preservation.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bc84c0eccd4f5dad31d2061dfd9fa6c7f379d71f4b317086983b69a17a8202f3"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/residual.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "83d829b301f74f87cafffaa769b0bbc48c2489b297e0332ef6a07dd4c2ddd8c3"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/sanitizer.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "de7d16c79662adab71ed2d2449275ac002a6ecda243a7a052cf75ccf283e0d3e"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/stability.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9610138bf55b33414ad3ecd9f910ac14d6009c8806607d02f0516ac801eac93f"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1be181b146e26e4331d34898121a5ef03961626c7f66645c53d0441b5025a618"
+    },
+    {
+      "path": "research/bayesian_population/dpm_target_qualification/validate.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "11ce026538b29970d85def40b1e0bbb111cb336261156a09f663c7c2cc1b3c94"
+    },
+    {
+      "path": "research/bayesian_population/engines.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "337e399890c9ae82246c62299a81ce4ab79259477949a57812ee327084afd9a3"
+    },
+    {
+      "path": "research/bayesian_population/evidence/K40.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a5ca0ea808526d9fb4bc278799bfcc5a9b46d28d153ed85a9055055b1400afc8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/benchmark.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "054c1da3c52b350097d383479d45a7aa47c0818a4422f5ca934f9421d6f2776c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/chain_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "84f65df523af9dcd30cf8c16d863a90227fc50bd2b599182ed2a9a671a9b6d4a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/claim_evidence.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8183a3ff3dc4ddbce0c1fe360467385116d77f305996daf0b384f8f815042638"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/archive_manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6848eb64976ae0973631517464b2ded156654921616e6f009901c1303cb97e15"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/backend_comparison.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ee40819c8e5574e64410550964aab8cef43b7e87cf194b02d6c4809dacd29e49"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/claim_evidence.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ea95e782f420d1d097d873781fb6b2b2ef6a032b49e9c589a3f9554296585d9f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/collapsed_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1a53235c35144fc1a97e1dc473f702a7203595bd50104e23ed401163f55e1c35"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/collapsed_summary.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "93e90db7d7b5b73228e0304249db3b754c5a76b18ad4377f26b6143a31277bb6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/compiler_checks.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c38fc32975eabfb83b8197ce94abddabd8699d5edbdfa16df4937f404123241c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/cost_components.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "33c0d3bae36520da49182869e1e1cfdcec22e20c44ce3046353426168f2ab337"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/cost_estimate.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9d8d023f59abe3f8138b55e64f13a55c6057d285f4ba69d3fcfdf0892597120c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/coupling.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8c8aa658391d5296fb32ab2f4edaf94b33ebaf7249cfe5b70441d27822f8ca6a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/decision_cost.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3a78b6b25c71990eb6ffe82303b102ed43375e34359d22370666bdc26a37221c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/delivery_usage.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "216be98795a98cd997be0e02a9cbe2161e7b080125de1b8237c6a341283828aa"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/dp_refinement.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9cd2e4b7251e2519d533a519c48b3d9c050a30ffdfc91e191f54bbf579dacc26"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/dp_summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "553dc06a46155ac00244fd6ba612900985550e6093a8c609f4f7d95e57da3b1e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/evidence_manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1860109df26ec8231d66112d1a8d5eb300928620d25da4ccdbcdb261fe9b01a3"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/failed-stages.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "534f6ccdbdf5573ade3868fc8860dda73fe54a24d8eccfe3cdba6e6c1034eaf9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/final_parity.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "193d3849ea2fe195253ea457b39e561737565d99a39da9afce14694981ffb7db"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/fixed_action.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d47d21389d8c1e02cbe38a465f87e4102dbe53052a983a1fc8fe523b426d993e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/full_paths.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f12b03443caefab63c4e44d871ef2c6fdb776ac4f42c68d3432c0072fbd90ef6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/full_paths_initial.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a780c9689c68c18b7ed817df3a7472f3cbeeab71247ccb8f4e6edeae387dd820"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/gates.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "410d2f03e471c32ff62426337c12d37afcf6d79fd783fc8f9ab3caf8835c3e4c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/heavy-500-target-quality.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1f217ff2b8494931134379f3d2a4630a9be246c74f5ffd177ea54b7ebbefc90b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/heavy500_complete_targets.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c3564376d38ccbd1181b9fcf4b94928f7088155b25de94016c380b39e933b482"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/heavy500_fixed_action_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4f419552101ea2ba8acf3fdc13f0832cf023075166366fed5e731b9b18432f6f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/heavy500_target_summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1ebddae58e8f4d7cd392d7ca6a424be51141788ec4c12a21e45ce5022a3e7ac6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/lineage.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7495a7ba6dadab07d23b20465a2bf7e8fbeeb05beee702b8ea306e960d005f5f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/native_failures.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6b5aadb002618aeaef2c6e0b2f0d757d063d2e6134e908df4b223cea0342e97a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/normal-500-target-quality.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3221a22bd8b3db12185821866d97e90548737adef1f275c308b7e34ab12bc4e0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/normal500_complete_targets.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4bb441aa29012c11a1bd54929f89c08e295bc6a65413ad09ec14136c623921f1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/normal500_fixed_action_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "67dab32c40ca3832939a9c87c99ab60e87d482c1628a4a29bdd9f0e494075171"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/normal500_target_summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "34a076ada7628d552977c5cf79ce7b27c82961796b16529a58dc318a020bd2b1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/oracle_checks.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fef8a0490b5c43c8eed0af2baed0a8c5dca6db6b26ec74d9c50b22280c296f70"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/positive_dp.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2856ba2c2344d9df4b13c8bacf6407a14140836a53ff944572ac367eac520552"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/posterior_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "810ceab37a010af3cf76f73e6615dca018fdb7baa04f4a4ab6fed1b24e0f945b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/preservation.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2f6a2749f642351d73e9998c895e00c24d85a1306b49783953c2cbb3bfb80fdf"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/prior_moments.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6474eb3530dca0daa7f0937719cabd9bbb9a0ea930443f3af8739db751ceef52"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/prior_paths.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d30225a6e054c94e5efb07aadcc5ab1bea1610f63a240f7a18eabc936ba1f3bc"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/prior_sensitivity.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "68efac423e71d75e149604f2d34ac6bb412d743ed28606604279325a74e8da7f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/protected_files.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0938b584bc7dc98277cd587dbf185b77e7b81a44b3e406a60ba0be0968f1fec1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/regression-integration.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3dfd372668768441b0ed73f2876c2b46a68ea5177c0139b089fcc6731d4f4f01"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/regression-v2.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "33164a08afea868f2911e7c8c65f63370f3af8e5b9d9b990a64c3b321b07fa16"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/release_gate.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f5333ec8043e382d83c9b03e74ed38f98622751501ef2cf1548b64cdfddfee9a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/resource_usage.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f8622830a2a24dd3d692af882a2497c64749a904645ba7ec12dce4bc9141462c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/root_correction.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "51f93d693e83a0f94e9889d7ef4431527d4b0d4712d075697c95b8b25a1ebaeb"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/stage_provenance.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "13ae676546807f637ddac040a1fde357c6c411f2092a4e66810949a9c6b3718e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/test_matrix.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "79c4f680a2dbd2a3ed44bab342787cb24d8268f739a052df1872330cf3f09f1c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/tests-final-release.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "951a51917a6e34fd2218778ebba4eade3b154668865276274c314e9a6dd7ab46"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/tests-integration.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6ef6c77c936439e7721eda616918f6acec73f2a1585ac40109087af305b368cf"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/tests-release-current.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b1ab0ad392e2356f9fb932c15ac65e6f366a12dc02a24784214151afa45b0f43"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/ties_summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cf7e6891d69433080c19001043909349393580b6e1c945eab457d18581ade6aa"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/weighted_cost.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d82f3e7c6a6429f67c3165d8771fb9f6f9b29c1a070aeb8fe1f1b4d7dd71a0f0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/comp_validation_v1/weighted_tie_summary.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5b8f3d37ae721317aae1be6f1fd26fa7daf8aa3a3e6fa24b40200ddea4cb3688"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1e927f03070c08a73306abea5a5f9b4425f19ea08817341a9912ecd476880713"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/STATUS-final.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e326007fd1ecb554511c72c7ccdd0f90644383c4a88271074977e8a6a821fde2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/STATUS-prepackage.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "625a59eb62d36368dfa22f9cea1f39c5a94715398fff3c98391d9bcd30a7b0fb"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/author-scope.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0f81053a0078c2be845950a7465eceb94a9299ca402b7f3e3a85b486809692b7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/baseline.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "90b29516b7b17cbb90fda1dc53aee35420df5258656c0a35cc5bf4d318887652"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/build-receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "41e878bb7e0d403a46415d82da0e309cb63b38ebc2f9d510892fd9dc019d19a7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/cell-status.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f7648df3fc650d7e225bb06de00b571e9982f6a5025a6e8c81dfda521e18f438"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/config.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a8582834f1282c190bf398ea10a8535846c36fc64130480f87b24dc3fff5a0fb"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/counterexamples.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "423fd1d140a5bd04d0d5ae8e318f6cc3efd48aa3c7e7301470832f637a1ab9f5"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/delivery-metadata-manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "be5bc1d4b8e40aafca5f1008597e4f6bd60de1a277437ac55018b2960fbba15a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/delivery-receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3ab55d8134092f965d55f7905a090b845879fafd401c4b1b3e5a6dd47fdb08fa"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/environment.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "070f23f2a25a5beeac6ec35d143c106f6ec3e25a5be7dd74617e49db1119b629"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/evidence-manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "90c7e6a1833f99e9913d30d0f55cbc5935f3069fc1127ef254ba8e2fbc8ad740"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/final-integration-check.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b4475520e88ffd917a361b066ad4ab67a0537d73b3209fe8190ae868d7d4bfef"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/gamma-density-quadrature.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d55687fe29ea3f1acf837f40e076383b106a6aefcb784577e542f1955d461fae"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/gamma-oracles.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f4ea0dd3aed2b8b70c97bf12537232edecccb7817add027389c695b949b2a862"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/gate-table.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4feca7fed07448ec4e8331e36c98cf5b35ad9e51310c616aa44cdd42f46450db"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/historical-index-reference.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fc89eebfbb58179f4343312091127ebf0c1ccfa927399f708e65323d0c54057e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/phase-status.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0d6ac18dcdc2510281812cfb600389cc29462ff24f2232f1aa5d67a95dc01010"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/power-feasibility.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "17a2005b8519850321fc908e5ec2c34f196689ca9943d5b040b95a3893e8ec34"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/preservation.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "344713c3845eff30a13e4f95a1bdfd74154523053290511314f4e50363c66199"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/prior-archive-check.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bdffa1c5ba83e908349de8a4663d94681b03c7bf70af3583b4af1554e8236870"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/prior-integrals.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1bc4390f601a3c31b567cfc06207ba47baf08143bdbadf7c1a96c8ce817a4343"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/resource-final.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6cbf9e8edc905327297ad406fe310aa8e8df9928e291c76c9779276bb298efe2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/resource-prepackage.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "780f293bc14df549e78d72d8075392cbc3adcd00881ef33bdaa2731394a7ecb8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/0/fixture.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3e7320656d22009467a26a0bf85a608aa2b2c8a4404104b36740e5e93b9546db"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/0/log.txt",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f059e480da38e3ec5c6e8499260de3cec0edadc1de32c47cc24c22f16c84dcd4"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/0/receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "366babb333c305a16389fba2dd25ecd0d8829247e768df5c0c6d306b4ed108ad"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/1/address-undefined.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f059e480da38e3ec5c6e8499260de3cec0edadc1de32c47cc24c22f16c84dcd4"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/1/fixture.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3e7320656d22009467a26a0bf85a608aa2b2c8a4404104b36740e5e93b9546db"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/1/receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e21e51178010b24d0376e01ddaa97732abff4453c13b74c97b55d02cb6c5e5e6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/sanitizer/1/undefined.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bd13c0032b688cecd0dd8cc353b209f6065785dec46cb82a4169450c524e4f1e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/source-lock.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "91fa66cc274377c43bf96e8620295a6b22ebe31f48c06335a66547f9dd500e3a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/target-diagnostics.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6f0a0ae4c758331aa5a7e46d0633ab78ca4307c64ffc5680ee0e2e92318e187f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-attempts/0/tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e7cb755996ed1f3859f467d36e332d0216fb50dd9e789a937672bf166acac614"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-attempts/0/verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2abaed6148cdec30cc71379842027c3cb8d2c78a700794b7ad530ab1e5be344b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-attempts/1/tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a680a4e418843302dbda8ce5dca769c74491ba4e98f0f88b12aa18f5f6993415"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-attempts/1/verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "887c96bfba7ac5d57002f168119190edeba6364a84bfc135f7adcddb0503d772"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-attempts/2/tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1d62511ed00affef7135697e9a58c0d8e58b8247e3d41a5b70599549c17a97c1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-attempts/2/verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "af5fd565a6270d240c0b0eb4dd79d07dbe755c817a631cd1de0c6abd021e3207"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/test-summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2eea4a633a9a4b2773e318fb944ff23475f0dc5a3aa95a17f391d8a75930e496"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/usage-final.jsonl",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "adcdc3f58686ae7c9b9a16dd9b6ce129d104b8507293714b8692548b27b49e28"
+    },
+    {
+      "path": "research/bayesian_population/evidence/dpm_target_qualification_v1/visual-inspection.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "79e79cc57be4209247f864412ac0d27ea9af8f5906129825a1d31b76087fbd6f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/engineering_gate.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "954468b97cafae3958fc9c111c3684103c6db2cd7fa6d3026364e5d6d704bb58"
+    },
+    {
+      "path": "research/bayesian_population/evidence/environment.lock",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "84fd175c9d9158607a971aae166713598445d6311751a8fa5a28ace626bbea8c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/MANIFEST.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fda0eeb38cc6a9525526564f421170134b61a05be9d4dc0f49f5df988f63549f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "490b832d9e18a37b4e131c595a10c83c20057feaa8bc347934cec241417ce3a5"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/allocation-failure-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4cd9c8bf9b5550ee546db14c88e0b333f7d59e93de9f81651d71ed4af509751a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/attempt1-accounting.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e78d171720beb5db06e16cd238b3bdb9907013a19d842cf15624d75f0b356b8a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/attempt2-prefix-parity.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9b23bbfed74b9285c0697b770d7a72653924e36533b2eb9ea5a6db2b63f1897b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/confirmation-feasibility.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "377a91ab4a16fae3c93d6c78b41279f18ab0afbbb4cd96abf1458087d8793dfa"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/controller-operational-recovery-tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "77672aa711c3b5dc5834f1ced1ea27db429fe62fb60d2ff97c9c71f14dc474ff"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/controller-scan-recovery/operational-tests.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4be6e97d2ceeecd776dda016b3502829978dcf2c3af67839809ef4516f676ee7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/controller-scan-recovery/plan.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2f720d42c400c7239f81fcae768c5ac0cb439c12a142d81189b8dcbe5ae699a6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/controller-scan-recovery/prepared.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6ddbcce85e5a29333dafec271f3cb857c3293a3550a1344539541407d7e9a78a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/controller-scan-recovery/resume-invocations.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "86600ca38ce427620ddea7b2d7c148735f5f8a719380c9136d1f38e9ed8d762a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/controller-scan-recovery/resume-receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cc122c60c0ac0391e0762877b3388529d0368a8b6858a2075d12426b8942a80b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/MANIFEST.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0570bb1be753f4486c2ddea04e8e7a8682efbad43c0d70bc5a03de7a84ec032e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bb46cadecf07c41f0ee7d5cbc52a91c2c989327470eba169b9140feae601a65f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/SAVED_BANK_REVIEW.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "538343d05091025d7395eab4328a9e71ce567a560f8aef64575c77d3a2625c2d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/archive-receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e7e3749b3ef88ffa0cc935b37f57baded4c15cb417ace3153295343ff3bce520"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/completion-review.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "795586c7e620e8f0e1f13e10476f87388755785ca4d5abeed89a933a2dea2f5d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/final-resource.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "243fa5dec36b8ecee422aeac94f140fe42f4bc868cc2154f68bdc562a9cef1b9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/health-completed-panel-20261218.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ade24e3c409bd34c143bb366c7254653d53cc9a0d5151654ff407317346d20e7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/offline-history-restore.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "48615bb6642f79eabc435b42c56b129696936537f6c0cb46b0f9bc094f5ec82b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/saved-bank-review.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fd5cd6ba9df04c97c7959aeb62206bbe2619886ee0b60957eecc8d00c12a1278"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/saved_bank_review.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "046b5ddb892b2933d4a2ed9f84e996a82afe5b4d455e6395a747f9aa2fdbdcd2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/delivery/usage-final.jsonl",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6b16f80bdfd55a296d4933ec3ec78b8b2c7365f78d8d0181b22c58053bd43aec"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/engineering-figure-inspection.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f500720a01e5276f1b571c1f668738ef6f49b8eea6eac5471c579deb59e5e18f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/engineering-transition-count-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c9dbf4be9baad4f28c9b067bcfb6b91a9cb1e9a56155f82fa1f9b1f71b224167"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/final-complete-tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c1bb4ca609697831b2ff62c1659d19fcb0840c9d7938905bd87d954d6a463983"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/final-descriptive-review.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "afc62ffe449fe2ea7bdd87a23ffc394d5d1c595a48e2ffa5e6cc2eefe366f35d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/final-descriptive-review.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0c8a4c568fe2e38783cbc60a530f83fad576626e1113c9751c499511206cbb30"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/fixed-population-numerical-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c98b9ab88225abe59c44bd9bfe2937833f0ab017d762e5573e82e57a4558aa48"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/fixed-truth-quadrature-audit-rechecked.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2ba6a2f5939024b26f433f81ac938fef7621d11dfafe21be68a181912031dfa9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/fixed-truth-quadrature-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "848a7d8004b7cd55c7637ad46432a6fbce57ee774f2682ae21bc12150f9b3c8c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/fixed-truth-quadrature-audit.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ec22d2ece64d8b8f00e990b3a1067d4abd7890ea79d30674bd949f1f336b2bf1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/functional-boundary-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ff5d238eb944a2238fe7d734822f9dd726f0d9ed355443e909ab9d6c67bb55e4"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/guarded-build/summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0c121c8a7cf474c193f72e0bc0842242b66dd7e8fc1b9305c9fbe9e56d5185c9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/historical_archive_check.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d1ffb7720f40d49ab0257bebc70f1c6701efc657cb8392c6c37cbe08e5e93e91"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/planning-paired-variances.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ef68a5625ab971a2f276d0ed003d9e1e9b1843e566ba6a28de4745a9b94eda6d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/policy-score-quadrature-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e5f567bc5f864453708a32e86410b176df07fceef8607b2bf59b397e8439424a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/release-checks.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ad02435e22fb834bdcd3efc66181646bac8759e8dbcb949d70e05cad42e638f8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/chains.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "71f9072f57d89c38b39d599a341038cd17d806c6611b6d8fd8fd67ce811593d8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/closed_gates.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "04c117b9cebfeb0e9dabd278ef16826158147da6a275943138dc9989d252265d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/closed_probabilities.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "397de7f8932983e37f69a30e16977296be04046cd5c53a67059847a9fbf7dce8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/cohorts.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c5ddcd0524c79852c4cb3103010f50a32b65d1922bbc178e6a321f52969d8b20"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/decision.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "117b734a1e510cb44d6071fa8abcde53857840bfb979b4cbb7c47a83b4f99501"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "07782374ed02ce28a764897e30f749b7f3d1caf30f79e7d8c9371c14a9f615de"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/efficiency.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b6da76a54eb2b715b87c8f2c7af9d9de7fb0ee519786086c8896c7a4eadde3f0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/ess_checkpoints.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "313213ec8c6e7efc15b373ff1632efa605e822966624955217c8c71af798771f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/ess_checkpoints.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7a3d3bbe6b1d313c1b9e82f32c004bbf191589d661aa7f91e4e824073d7a4b91"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/prior_moments.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3937f6d3182d3e1815c41f064951c7657bee528e2afb75545564b44647cc74a3"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/prior_moments.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0bb54f7f3e5b882445752d833b1f98cf0660d0e8dc9458fa3d83c28c35dea374"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/rhat_checkpoints.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "64961ee8001a5c2152f1e0d629e6d0e26275826b63a2a4edbb5725d8904c7941"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/rhat_checkpoints.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e255d36393a13d89e29115aaf8dc662b2b44fed30921d16b741d8eb647dcac79"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/scientific_width_reliability.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c8933d0c49d501e6fc18d146455dc06d4de4023cb7e6d7cc4cadae17b18b30b1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/scientific_width_reliability.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "091b0effc566fa47c201390758e2372cc3df3ee39570855e1623ad3e1985eff3"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_heavy100.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0b07880b58812255fa1d32de72f589e437a6cae0d4cae53aaa18a557a35268cc"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_heavy100.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2a4513f31a85975c6462373c563b54b15ff3aaf78fedf8f4e0e48a8564b412d7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_heavy500.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b795497f34eaabe97056558605c8d5ac575d93cb0518ba19bad5345882a1285a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_heavy500.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "dc91d3cb01513557bdf2e4a37da04dd1d0b0896c9224657ece7c7bb3a61075d1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_normal100.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "85661bbbf8fcc2a9155e66f338faabe3541709a7c5f2c30e6c098cc80ea909b8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_normal100.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "20fa7973a6f350d15651ee3f1389ac0ed735eff39c87c89198fb950727a3f8a0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_normal500.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "766eb2a111778e1031389c2edd68ff35bba72dc0d365de624d9c988f93e305cb"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/traces_normal500.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c601a4934c7c2677ff3a0f997e071f25e059b21fcaa1e971d121b1499a3c759a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/ess_checkpoints.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e41b7b110d2c5295838edec02c008d387a9cb4894bf732ce5de67b800d740c27"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/ess_checkpoints.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7a3d3bbe6b1d313c1b9e82f32c004bbf191589d661aa7f91e4e824073d7a4b91"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/prior_moments.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "762ac638c26c3eb5493bb416bf14ae8b218f6084b0bf392cd39d7958335bd3fd"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/prior_moments.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0bb54f7f3e5b882445752d833b1f98cf0660d0e8dc9458fa3d83c28c35dea374"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/rhat_checkpoints.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3faeea0fc7db2a26b9f74bb86fa70659f9f293063b5b77555219d9b16f2caaf2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/rhat_checkpoints.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e255d36393a13d89e29115aaf8dc662b2b44fed30921d16b741d8eb647dcac79"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_heavy100.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9065b1771ebb6b6913b143ffb01517880ca8bff58337efa4b5e86d5a076b3d5a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_heavy100.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2a4513f31a85975c6462373c563b54b15ff3aaf78fedf8f4e0e48a8564b412d7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_heavy500.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f6fe0766207abe5ff8cd4af39e4612c9ca96a4c3adc5ae0bf2be2dbab0c18b55"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_heavy500.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "dc91d3cb01513557bdf2e4a37da04dd1d0b0896c9224657ece7c7bb3a61075d1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_normal100.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1dfd788affd391b159e4508fe449632cb7941c70bb304de0bf7d511b2ca9d337"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_normal100.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "20fa7973a6f350d15651ee3f1389ac0ed735eff39c87c89198fb950727a3f8a0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_normal500.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fb27e05f69aa30737818fd0c087b60204553e45572dfec980cbea94141cacc6f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/figures/unit-corrected/traces_normal500.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c601a4934c7c2677ff3a0f997e071f25e059b21fcaa1e971d121b1499a3c759a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/fixed_population_numerical_sensitivity.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "da3a60ea7e1526ae84ac7b92e350dab6cdbd18b6ad67fb56eab796bdc7211324"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/functional_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ed4f9f040eb1d56fa812dc9072ee9e11395e5235862b6368827e39a949884e24"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/functional_gates.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "72bd88cfe7d37e778e2da07db02bc1ac595bc00b027cf1a31966d1f654dc5beb"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/latest_verdicts.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "933f5313e45eb6ae718ae7d58a345b7ef53c3d8e85768c295727d74ee6d18327"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "348471dd648113305162eb6fa47b177e08235c954e890e94e105d195296b7118"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/priors.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8663632e3b7c8f06a6375b10bd1ae6cd08232cbef025fd75fd154844c7bcc0ab"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/resources.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c2a718774982955a1c88c00c77fd2bdb50a15f8763830fd1300e896390120232"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scaling.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "788d2d4642252b0a4d5bd1359abd29dcd7b0cf5bd698c4eaa4c71bd28e37c3c8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_bank_consistency.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1ab87a100997b242d18607a0a4dbdb01a6e8b39ef629242d1e25bba2f141172d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_case_full_costs.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a1907544bcbe32feb062c72912abac2c84d1ae50278fd490ed368ae1c96f97fd"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_cases.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fa75d2cebf892c59e73584c52f4125476c55ea73faa67ad8d182f74e7903a7b6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_cells.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b416a1aa62348b909563664e2d9e265dad85dcbc7d868f7c71117f3600cc52f1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_errors.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4b76cc0b025d75940843c10397396347ecda0ff87f5ece1f7c0cb738f21fbc4e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_latent_strata_descriptive.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0f2fe9e70b64c49de6b22c6932301c1d69b8b87bcd22af6798e8c1373cd1703d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_paired.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f1c145483bba6a9fd750337b05483b29aa09e168f47f90b7ee5dcf17895e4b50"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_population_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6a2896d6fdeb72a8ffd08e3d8c470871adbbe1972cd13a9d8ddb54d79dcf1bcb"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_population_gates.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0eddf3ba844499b98d22dc3848b62861016ff49dbb98866ce479dadbfa7cdf7e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_probability_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "90ad13feee9bb6f02cd0b66b09591e24253e613b2909b272cf0ef55f5b3618ad"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/scientific_status_counts.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "18a321a5e2f484b82faed8174603582c5d81f5bc519c97773801d4f78c2dec6f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/unit_corrected_cohorts.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3245dd29f12cad46336e8426d86e3649b0a48fdd30ff04f0ff90f349aaf1e566"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/unit_corrected_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "655f992afa4d4e9299b04558221e1ea4b138b5c0bed10efeeb69fb5ef7406ccf"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/report/unit_corrected_efficiency.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ef9514836ee9962d3425e819426de2eba322966ab022c6d26cb903a101236dc0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/runtime-lock.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b6b893077d57298f1920c592533c098179ef18bb0bc6ae436e2e0188e2b75370"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/scientific-figure-inspection.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c2dd15692d5ce549e87b4b225a9426293b364752d6b4cd91455138fe2ee7daa3"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/scientific/comparison-lock.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "861230ad88d6402c8d98c03bd6392fea5adf78da86e0908145cee398b0c3f433"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/scientific/completed-registration.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e6e3e67352c7dae513a447960bbd83cf13f898b8a24b1d806d2505aade1ea0e7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/scientific/resource-forecast.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e5f22b7e9ac48fce96c5925423c11b32094037391e6cd35c496226d96b5e6329"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/scientific/summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e9264c2b1186292d3b888421e858d1ed4c4e43ed36541f4456404c44b2243a5b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/software-validation-verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f2adb9d47753a3bdc8b5a59ab5563adc7fd41231a8251c76cd8984715a30a8d0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/verification/cv1.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ed31c8262b9ae4b9c378c269b8b0a442c7ebba61461eb6272ee7dceb95253620"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/verification/oracles.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d9268016ee5a44118f9636eac29832eee25d1d4415c35d8aff3cd40a34ffe544"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/verification/original.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01845714ca51281b777eea8451be0222a3be692b398b851551cca7c3e6767d87"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/verification/pv2.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "43fb9bc2093bc22b73f6700f9c5d23ca2d59bf24972b416f70d3e700033fd10c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/verification/summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "60a7d1b4206e80375b45f20c3eedd16933c7045522226a11318cb6472b56862d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/extended_dpm_v1/verification/ubsan-build.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bd13c0032b688cecd0dd8cc353b209f6065785dec46cb82a4169450c524e4f1e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/functional_results.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0e134c44433991127fbaaadd617dbd276e9725a493ce336aa1562a507ca715df"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6c03b30954638a8321736b57d7acf2fccd17a863bf13ef7040ecafb9f2c1651a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/approved-n100-failures.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cd9d2795da9aa19097ed1f113fd40554fad2fc860ff4619dbc3230ea60111fb9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/build-final.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/calculations.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/figures.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/legacy-coordinator.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/legacy-recheck-coordinator.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/legacy-tests-prerequisite-recheck.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e778e0c486548259ba22f6fb80603a0cdb563099b702c14aa6914a92f7a7127a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/legacy-tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ed700f12a66d722301f415ff4373788ca267d3f73e08319bcc42584754662443"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/new-tests-final.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b4f91521d8581d5b84aa1a144f97b8685ef338a56f22941e3594f1789626604f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/new-tests-initial.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9e7fedd895836c1b3aa70622077dea6f997e2d07fd9d28bb03c98ea007278eab"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/new-tests-public-fixtures.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8d76f98db5e885aab9bed01bd17971145663a3836891475312d2e452f8d7e643"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/new-tests-reference-corrected.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cdeb09d8710d9077966062b98aa4403f0a30d7127f52422a667492aec5710378"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/new-tests-refined.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "eb509db786684b86b1dc36267d09169caff22c3bd4e666fe8f3614ca20f64c5f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/new-tests-release.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e16f032fabbec2948c75fa1561a2911ec719383c93c279443d671ef459580d01"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/summary-final.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/summary-initial.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "95242402d24e8680fdb3f1efa090a21842bd79c4358701b2182f3728c0ea89a5"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/attempt-logs/summary-retry.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/baseline.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fd7458e9aa998dd359ec82a17cc5dffcfc6e2fa45d7d0bbb788543d2d0e34720"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/below-oracle.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "33175ddbddfed467953d6af3c2c95c2d144b414079ada12698428736c899f2c1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/below10-actual-allocation-checkpoints.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3d9d27a1accedff2ef63e20153ea93331cce32bf59badde02c859d215ce6de04"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/below10-allocation-summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cabe551087867185cb5b51a969b2a864b6b4eabdcb64aa51591baa797144d01a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/below10-population-summary.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8c0ec785651fbf0e64608bd8a9075e57c7dbeda3bfa86cff73515dcc8589e55c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/case-review.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "01b0e60c81344040578e6ac629b25dac5e5e428c84d7947f79190a9d27109cc1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/completion-verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6bccf0f098f75aee167eeb534cc0aa6d6a59bea5bf041cee00ee5c47ca539798"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/delivery-receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0caeddfbc872f22ec976a30505385613b60cac7b990cfb222c5c8d10445fcf85"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/derived-bank-index.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "82752e2886384f190ad9cdfaf6d7a444c83cfa57a689bdd540897d01f551ebe7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/document-build.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6f5e173793669cabe2f9a3d6f04a17bbfcc0e74d8d601b248ed729070ec44472"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/evidence-manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "56874cc2e9df1c3dfc98b3d4714061a857477ef3e76cd34f17be0a81370b3b30"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/exact-calculations.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b28d994bf7ec26ed667067d0f3c486908e3c3b62b4292ec6ab476559febdbadd"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/kernel-profile.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f6e648434e16b46195ffd0ece1210be29db13af80cd2c1ccadbcc42ba3609111"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/legacy-verdict-prerequisite-recheck.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "252e9edf7c1e3d113f3df7ea2cdee966ee99ac0d268bc346b27ca3d6a3396cf9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/legacy-verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b372ae3b6da9ed733636ce227c661693542265e6bf6e98edf6a122dbc9d2592c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/preservation.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ce4d5f8e0d6fb902d11269aabcf52e89289b26b79f48b0e267ba0b39b6db39ef"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/prior-moment-oracles.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "968143ca6ffd37f07cd6c4ebb936f3da24456442281d50ddf81e0c5bc5fec567"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/resource-final.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9ffcc85b55d4bb29fe003a0e224426d20e113d3a213a0ca0f4f6c735dd0011f7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/resource-prepackage.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "04ef255cd320cfb655e78ad5088161461082afef797704a3714c16351727d6fd"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/retrospective-audit.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "52fa1ed855fb8a0e279e042e9b6bd9cb0fc0594711469dff4c6083936dbb021d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/retrospective-complete.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d78855f27b5389aa413f05f61d0a4c8ea51e228dbeb67b58a5b51f64b223b835"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/retrospective-density-quadrature.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cb80b282ad902da24039c295722cfed583a746c9ef820fd5fde80f68aa1e4a30"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/scientific-summary.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cfca4ab86e701a86df5419f37879d0f22d0af5eb3a74e2a943836d2cfd00b699"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/scientific-summary.png",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9a4ccb1fc923b12c0b2ab2abcf5f31b1ddbcf8cfefd8f29e38318c1451abb0af"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/source-lock.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7db7c3a903495e53b218d83000182e72c093e3f9ee91c0032054ee9ce74ec7f8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/usage-final.jsonl",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1f4e5b1e333a5d19270b2d619dab70afe6eb9f90f301f24634c13db72c836a03"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/usage-prepackage.jsonl",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0bf78763242d4172c3268452f656f8acfaeb610f388466b2cb5664d059680101"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/validation/gamma-density-quadrature.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d55687fe29ea3f1acf837f40e076383b106a6aefcb784577e542f1955d461fae"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/validation/gamma-oracles.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f4ea0dd3aed2b8b70c97bf12537232edecccb7817add027389c695b949b2a862"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/validation/new-test-verdict.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2e5b90d9d74b969f3190b014488e2f9e0dd162df815627f6d543362194f98eb1"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/validation/restricted-predictive-oracles.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7798cdfd1e5443cc61209e0c49faab0bd6fe0a3c314cd09314814b917b74ac67"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/validation/saved-functional-enclosures.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d5231e1d1056bec29858344ad8edb21ca399a19893e3f2128c871b7d973ab5b2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/minimax_followup_v1/visual-inspection.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e50a69582291bba92da33fc4578463be9fd6bf3a054ede4a299473865e56e1b7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/operational_results.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2ad2f275da3ea18800fb63c38b1c39d398678293d1b18db00b6e35a43a759cc8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/oracle_checks.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ad2304e59a27138d43c6e12832c7d92939f2d90413dcd81c2790b57a35c8a77c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/DPM_diagnostics.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fd4e3ca6deb44f6bc0d77f804854f5b54ee3c1bf36469bf9238c81c404e61f14"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/DPM_prior.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6cb35b6b388ba585b8406988a477fe0577e0357aeb9c047f687f150da4f58015"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/DPM_summary.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d58b2ee927c7eec3d77868f7a8a8900bdc4443fc4945b5571ee3611780b653bc"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/DPM_target_status.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "aafbc466bd46924ddfb65fc44c3cc67cab4b5d6f366729b0940cc74b17cb955f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/archive_manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "50e239696aa09ce67bc1bd8bdfdd6cb3b0d7be39bf195eb3d7e35e53064f98a8"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/claim_evidence.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "443b771f126d27b660a104977e59bcfb4b035d5b08f135f4f0208a305c062134"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/current_parity.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7e5351e046564196e7a7fefeb3221433d85e3997d7e99dd0bd80ca2cf7085934"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/decision_risk.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "39e6d45023dfe7ddac6d0bc12d983ec315d94862fdec5cf5082ffcac81cdd105"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/delivery_usage.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "59713373b30b604451bc16b565fa7ffbf07178c5b7a57e642d29e76773314a9d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/disabled_cost_forecast.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "86e7a2812b7676a5714fd975fca722e74cefaf09ffeda75aab9fecbcb73f0945"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/engineering_decisions.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e95ea694f86ba121373a313045bf0c7aa9bb11ac66d36fd4ae96dfc7c7aa4c92"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/evidence_manifest.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7cac1ce668212285fe3c9099e16c646bb6a829ce68aab8cdfb84643d5338d128"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/failed_stages.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5b51d56040c2e723e910bbc9366769561fa43d81b0b1330370018c02c1d7ac88"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/fixed_action.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "313cd2fd61d4aefd6fe366bb75812d83da213f89f2d867259f2f71add9186b0f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/full_BB.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ab55870caa1d1618941c2000783e0e8d141d73e8c862586f023f6595359fc051"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/gates.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b8f9d71f35893e6a48795a5d7ee86d9f37af173095bee141fdac2b9e23f96b75"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/historical_archives.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a1919ab7b888b753913f9ce750594a4e05f1b6f1a572293213fa8588f3b29eb2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/identities.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d64097393083d9d3fd20ce0319b8548d92fac8c26062f04a81000c34aa225b6e"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/integration_test_receipt.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "309576f7467a64b49c6933e3d06d7a1c5197c053bb0de0cac9e68e0ae5279980"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/legacy_critical_replay.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "923cb3aeaf17a258f2cb5e75e2bb639f40aca336778307cd9341edaffbd892e9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/measured_GO.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "14252914b3660439ef98d9f1f7bdb8e5c696b7174ae2e45b0fd86d7064a17030"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/performance.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "901bf9267722c35dd7564408bc75a2b346347cdae46e65abd42fc49766d18124"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/pilot_R.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "999b91f95575cd87030bd3bc21c088bcb55ab5f5f2d3680b2e46643b9ea1bd99"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/pilot_cases.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7e9d2bf45e483a217ca71e3d3d74e3fc283a5c26ae90b7c9c25002de0c8c2a3c"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/pilot_paired.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b63e295134e553f6f48ac5fdaefac7d2552592341991de3acb7f83403d267cc9"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/pilot_prerequisites.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "eac27d46ebee95b430c7d6b2295ffc6d44e1f9306d1b77243f5d06b4c778a2b7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/pilot_prior_sensitivity.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2852c2270b25f284cd2f9d50ac77c3eac6ef8f9906ed09261916555dadd26340"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/pilot_summary.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "80496f7812f6d7768e8bb14fa53b029044b5abc47e663433be7f8f190541c5bd"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/precision.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "6327ea702139196a9ebd38482fc154a04500bc0cf6ee7b4c13baf76aecff97f4"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/prior_populations.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b946b314bf74a17e38da1dd5398229367cf3d1850e55c6ca024d95dca050ea0d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/priors.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7b37638ef54195ef334ea2e2d65a24677454d688fd67071b975c0ef979195160"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/protected_files.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b8e456fe2e97a2546fd015867cf9444dc0f3b07a321b119da5f25a522a34849f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/refinement.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e4720c40936dd55516d8d42c7e4c9f6f49c726e6a83acd7f3d32028693d95cc2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/regression-integration.sanitized.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f23ec4339fc9a8ae2936ffb369945b0a0100494fc27cdd4bc56e71f05d7e37b6"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/release_gate.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "932b34467445d4d4e3739d8ce5003f55efff339a60e13fed836c9b7e4fe23d37"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/resources.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5b374200fa40114ea415d9e7a9bcc16be0248aebe2a201a95ee9d1174ac98f1d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/stage_provenance.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8e8d865c3660d413de5a5498d5c17a1bb297d17d510f49dfc28a40ed0e1b1ed2"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/test_log_receipts.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0ddb550cf2495d5809403fa51f634656defd24a8c44acd0461e3bec4b9f1ba9a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/test_matrix.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "21c1172c98cba17998fc4ef35c7dcd19a20c1504765a2cae92693b94af69eb3f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/population_validation_v2/tests-integration.sanitized.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8b5f114b9e9c66a76ed5cd8b6a132716e12e68fb1d21cb81fe0d0d523279443d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/preservation.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c781f22c81a8754ef40965cf5958270b59df14a9de03a516ad1ccdc7acb41cf0"
+    },
+    {
+      "path": "research/bayesian_population/evidence/prior_summary.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8acbb0d3879ee81f9fda87562e6f34d54499f1f608afb77d87d96a73e0b4e386"
+    },
+    {
+      "path": "research/bayesian_population/evidence/provenance.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ec6f307c8c6224da9029790dc984ba972b7cbba3f00ac53d05ccf7de8b46358d"
+    },
+    {
+      "path": "research/bayesian_population/evidence/rehearsal.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "92773b1598157b8d331b1bc3ad7853869a5d9e4bdf8ba158750344773c6ed52a"
+    },
+    {
+      "path": "research/bayesian_population/evidence/related_methods.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b87d1d6aaa7eb977c0bc593e65dd650771f9889577cbe5ec53a0171c29286bd7"
+    },
+    {
+      "path": "research/bayesian_population/evidence/release-tests.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ff409e60130328a74cad21262169e8a1e37785e696d681f95f79cd5ce94abddd"
+    },
+    {
+      "path": "research/bayesian_population/evidence/sbc_ranks.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "686d6d362f43ed16100c54e759077e3c558961b445e09ccf80f69f69d73d2d1f"
+    },
+    {
+      "path": "research/bayesian_population/evidence/test_matrix.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e2c718b84f2f210281d305424145f9fd8feea1271368a1e3dc349292b802eabb"
+    },
+    {
+      "path": "research/bayesian_population/export_evidence.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8c36811b98d64875a75a5d3550653551d9b2ead2844de86a0cbc3f4230554ea5"
+    },
+    {
+      "path": "research/bayesian_population/extended-dpm-v1.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e3ec6d827b0279192123a8d3ff35048ce82d3a445d7535973128d1cc106bd7cb"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fef0ca0beb1508fd72335d8c747003e368c79c82a2c3c9c8e196e420841163a3"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/__init__.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2871fbcdf50d10a5687af1e63c4dccf1a96e03d7a151da4be8c53767631a68b7"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/allocation.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fafda5cb57baf38003d28e924a0652938c9e3c08f0f2b37d14c7c4f102dcaf63"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/archive.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bb2546618ee1726770e0cda362845339c1a78d28c90409558371a61429d378e3"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/boundary_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "93b928814fb31ca10784253a6973116d21d539f4490237dfb1e5406714e2cef3"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/closed_decision.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d1fa1e24cbebdabe39d11d8af89aa981a84a4bbd76124dd7581a93af331da0cd"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/comparison.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "661e429970cba083d0c4664ef570b92ae512229288164782691d44b426ddfec2"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/comparison_fit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "afad9840e95a59bff2b47a9b3735618466676a544a1d5f3d83c7aa9bb063723d"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/comparison_report.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "360e4cc90629485593db5684ef08a80a28cfd6fa9e478234135e9619b16229bb"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/comparison_truth.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "dfcf28199c44999ae63f165eb7e08d2c970cbe60b3ccff4bfae2be6e1d074f6e"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/controller.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "871d7809249343a12600be11937296b1c66fd706a1b1c1611910682d3b790998"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/controller_tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b4f59599584901b7b161675fafc60a00975e9c2d1b8980b9a1334a15999ca17b"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/core.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "beea207801d95d93878409b0bcd0721f487d4cd0de596757b8dc1a0ce88b85e4"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/diagnostic_units.R",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d5dcae58f613553830f98c1a339278add6619e412b5ea2bca1fb920a8ed397b4"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/evidence.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1a73ca0b71168d43d49f1cd66f8d64801c61a5b4e67ec6fa06b2df3c7f5c9826"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/failure_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "efd87eb90044ff6d55518066fcbb91dfc2307c460c349770f145645af0403c58"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/fast.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7912183b6e7861e1ce0e7b1bf82a5e203d61a417445a06890ec8f40685e0f0d4"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/final_resource.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bdc7ebd39276477e1c416b01c0d7b41330eabd47aa3370f6208cc085aafd6b5d"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/final_review.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b41fb59c8788e5672097a44156c1d87f138c39e4413c82c92a634688fa81b3ea"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/moments.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e6b02f3999eba30fcc8629766c3df0a036bc414f8ef509354499fccd06fdbd92"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/numerical_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "eaf9173ec02d38659320efbd344704326f219c84bae1b1a50c4f58213ca816d4"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/numerics.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "64eded316bbec6acb1fe48c1d39fe53cea34513d425c49a2ffec86dc77be0052"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/planning.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "84a52e87c32a5ec169098da525d8c71c0758a4556d79098b062e019762416f2b"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/qualification.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "35e3de76936aca85fef13bec5285233a82a1922358833c15cfcb1429564865e4"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/quantile_mcse.R",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "182cd5719f7591e869e52798198fc9209c068b206ad3901c9de0bfa74be64ae8"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/release_checks.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "114ee7c2938a9e7d08e75f76b7e36ae533050ef1843b8acba14984422439a025"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/report.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "19955d35fa42813937fe63a9e8d723a837eada3e7a938a9c8e5c08ce6e7c7093"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/score_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0a35d47cee93527dc11251b16beec1083e2690c1cd9a359e36dadfdc104ec9d0"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/status.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7672104667745c3a96d7a5842fbf20b7444d4d16f9e2028739b486487ba204f3"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/targets.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0d7797714b3bb098bf873a30b9b5b3c8ee2a7b4d2c2494aa32fd3f892664803c"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/telemetry.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1fc2e94ce53b54a4c279cd8b7a189c37bbb98617ed46b159c180ded4e7294867"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c34c01b7b6da6304b36b03ce9687d4ffcfb313ac7baeacffc80d2ae16f6e432b"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/truth_audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "63158c4f08b297f57d2a899ecf70e82f1e135c213d36dace75e895e7767f66b4"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/unit_diagnostics.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "75fadeb699d58d8407fc338cbfe87d11d3e87c0aaaaf607923b993e8acdc33eb"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/validation_summary.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4466382a84b80854b252f4f8e62f8fa80b07b0619dc78d0c3413b7a2250857a8"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/verification.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "142ec519eadbd07905cfa48f5617fc41047196c2cb2e0f956a3724ee5bdc7c9d"
+    },
+    {
+      "path": "research/bayesian_population/extended_dpm/worker.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "dcf9065ac60ecc1d931d276af1513eb772d0a28e77288bbdcaca7c305dc86bb2"
+    },
+    {
+      "path": "research/bayesian_population/functional.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "110d69012fa3749d4f808d2de4341e07dfc6a3df85cc32102922f517da655a83"
+    },
+    {
+      "path": "research/bayesian_population/inference.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "50bbfbb1e06397a7726d441bed547e3b6b42dc1b6d69814eab3069e09c90393f"
+    },
+    {
+      "path": "research/bayesian_population/legacy_adapter.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "059f86c8673ff3c454fbb0b7ef58114b6378eeba5a67d08f24a06871aa037da6"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/DECISION.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cd5dfa0209610dd3ce528738c5197acac8df8da6128a5a800fc58642e1024bec"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/EXECUTIVE.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "df2e7b3f8c789143122d18ac001ad0c7a75c78db381f885427fae073c2ef4509"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/NOVELTY.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d40897416fc9816c849385782b382b99c0784797e7d935ce3d418e1b346900b2"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/NUMERICS.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ba7f262f1404a14562bd4c5178eb17ca051dd9a595d3812c23d814bee632f1f0"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/PRIOR_AND_FUNCTIONAL.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "941c8d17caa1f211f95fefd9248cba758033b48a69f8cc74ec7be7ba5040017c"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e0fa97b709a9e5d09688ba85a49e0c8d4dc8b9bb0538452e64fd81ff65bf18c5"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/SAVED_BANK_REVIEW.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "da3b9af26bfb79c20f6c3c9a84cca52057a1813c6da56087052293e625fc8619"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/__init__.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "97d678c695bd6cad60a6552376164a97424124e7e544278a9f427b8f3df32d41"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/analyze.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ba8b797e73985668c3550f204acfa002e4530501969093eef1c09793bc0404b6"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/build.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b3a76f94bcf8b1fe8adc75e8698c603d316ff1459bb7a1ab6bf73d7f41c4364c"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/calculations.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b2a275bc22481f63b9565de8fbf1e6ef5524a3e4edecaa534d62329b37abd073"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/common.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "53a43094b0ed30a54f0d590e7200efc8a003719afa6676a7df5e67844fc48fb4"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/doc/candidate-insert.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "013076ec69ef59ed427bd4bbb3b35e8187bf2207ce067e54958b3fb1d1f7c118"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/doc/sharp-reliability.pdf",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "544aa5c56853cf7333779f16c981774e946569fe4ca88a285720c91ad2b62edd"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/doc/sharp-reliability.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4f576a561c22d7b44a147e6c8b218d59a600f14eb5b85c6574682ce44cb25b82"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/export_evidence.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3ee1c628db4ae43ec1d4b4545efe764d2d9b108d0f2ba41306400af1f706e4ec"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/figures.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3e4be52d0d33c4669e845904799beb3e6faff4c3afdfb32bcb0541b530a1a812"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/fixtures/restricted-gamma-failures.json",
+      "git_mode": "100644",
+      "mode": 420,
+      "sha256": "4cd9c8bf9b5550ee546db14c88e0b333f7d59e93de9f81651d71ed4af509751a"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/gamma.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "04d236db325201ec46679081696774ac59eb18b186cd0d8b10762a04c9e22ca8"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/geometry.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "53331a5a1cbe3b7e0d4fcab9729a971cb38300dbec951c495b89d67970832be5"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/preservation.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9124377ec867541fe3814c4ed4fe5733fb057f781840848f3e4946a1b4d2a8de"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/retrospective.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1fce83cb96e53f03d0a6ce704b77c274143035f9be2455605c64216ceb3c0e66"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/run_retrospective.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3d14de59f27a907d51cb22d82af10436b3de1cec4284990761164ff529457fdb"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/sampler.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "89a5cdfaf3caa318cefd6f9189fc7797409589330b981f0c0b12aff641309118"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f6a130ea49601a4b1d01e0c512c4d9601f6125c303c2cab46cfe1fb9936b3432"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/theory.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b22ec73215cbe120cb1e4064cadc5dc62641f6145f34a8a030233621cd246285"
+    },
+    {
+      "path": "research/bayesian_population/minimax_followup/validate_legacy.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "61cef16ac44dbfbbedc60c9ffabbd1ca9842e3bd8e9c3a566f204cbaa74e10b5"
+    },
+    {
+      "path": "research/bayesian_population/native.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "69fe71ada7746e8751f76c74abd1230ac914ef216186b176d21e6d1b1ef8bfda"
+    },
+    {
+      "path": "research/bayesian_population/pipeline.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cbaabc831e6d5dd1ab144991f7a52d98b8e487cd9b0e30ab50f28c2f699d03d0"
+    },
+    {
+      "path": "research/bayesian_population/population-validation-v2.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1a0496ba2e7670aa5b84d51e6004616ea177d1b4b85ddcb0fe39b5c293b38ebe"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/__init__.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "69d946f8cf4352168efad05182aad67876c3d6e4f411dfd11bca256ca790db13"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/checkpoint.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fb92ebe165c0eeaf966c1b1d216fc1adea28b696c2c3c4b60d99b89bd16c0983"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/closed.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "add5ccf6dd269bf26e12d0d2a88f5b5da5c73201fca2e6fac4c4fb2b16af62a1"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/dp.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2ae0358421637d839e8d00faeb82c4814bd24939b172006aa5ab960418334561"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/experiments.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0e30a878cba0e58dfffdaa8da18128d3688fea58295f75b8c7b9e02191a72fe5"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/frozen.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5956d95bbc6fa8a160a461e984343f67a0198c12d0ac00451823105a34a8d97e"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/partition.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "28f686f1d51d8ae8034c1dec5e56f0f9c8c841793ff77e723b5e166d9ae96f60"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/pilot.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2b531e793bc14dfbeaa88750d540d0fe60ff287a72e2549d76078fb8bfe86a94"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/precision.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "35493c2e37414275314947e668ac5166b3d7e8c7474349775b1b762ecc8bda0a"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/prediction.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4be288ea04df898fa8628d5bdad61ad841e5ee717de90d3bc01ca763d4f34b74"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/publication.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cfd787de3cdbaa21c164a12bdd68b91f63866f2cad84dce0a98e4084217a23c1"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/resources.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "937823d94ab4fffdacd0cde4a648b193d8c71455f04040c86c4d21adab3d4c3e"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/runner.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8c0f6ddf5ee6baa0873434ee08965bb3e298478245509fc624a6fd1e9167dab0"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/shards.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "187b5cfb7619e0f54cd0686a1bd8d77d5d17f8750f4842ec361f47aab63b4691"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4660584101894fb90190c03785c31e002b8b8f93fbb1136d8112845392e0a2d5"
+    },
+    {
+      "path": "research/bayesian_population/population_validation_v2/weighted.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "a7e666736fb66aa672a7f96bd452dcf3171d92b6fadf6b156bcf4b9fa481be64"
+    },
+    {
+      "path": "research/bayesian_population/populations.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0772a6e33653206bf603e1c0c331cb36746bc8529bfd3f03c29c62ab05c249cc"
+    },
+    {
+      "path": "research/bayesian_population/priors.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e03fae23e8282455a13217a88741cb73d9012e640830a3dd21f70821d0159d9c"
+    },
+    {
+      "path": "research/bayesian_population/provenance.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e0b5a794c1eaa0a5c4cf0b32eb8ead2c7b2a173ff28fb0c4ec68bcc154721776"
+    },
+    {
+      "path": "research/bayesian_population/rehearsal.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "dbf1c5ff90eda39fec3f29d21bcc0beb5ab03170e73e98d980b4097aebb3c32d"
+    },
+    {
+      "path": "research/bayesian_population/report.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5ff17de57283c3fdb99b5da2e25df679dc16c0cbf001df0d6f4d312c6c55c693"
+    },
+    {
+      "path": "research/bayesian_population/report.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3f8c6eb4d10691b6592ed102ded6cb19f66169ce3968ef2bee4937fb96a66258"
+    },
+    {
+      "path": "research/bayesian_population/requirements.lock",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "0965d0d4b62f328f6c9d22eadd2bdfe3d79ea2a64c1cf8c56dcbad95ba99c4e0"
+    },
+    {
+      "path": "research/bayesian_population/sbc.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4e2c9a5d91b3763b985472201f7cc76e8659dd2d2146136a97ffd695e5cb12eb"
+    },
+    {
+      "path": "research/bayesian_population/storage.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "28fa371a090339190f0fe5ecd69c27f3b4f64a3f26a3ed77fe9e6999d5decd0c"
+    },
+    {
+      "path": "research/bayesian_population/tests.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7b053f33bb3d827c2c311341a1343e37d5cb43f19a93813cd76c9ae6d8e28189"
+    },
+    {
+      "path": "research/bayesian_population/validation_report.tex",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ebd5a9a813071027f9131d627d289b916aac7b4836b76ba833ab24f643d8bb48"
+    },
+    {
+      "path": "research/rb_decision/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "232d591b00519519a657265f9957bb0cec24dccdef4f8cd21d15b069c82e4d4b"
+    },
+    {
+      "path": "research/rb_decision/check.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7af16977c21bb3b3d319aea87aa8678777d6f226841420ad565b0b937000085f"
+    },
+    {
+      "path": "research/rb_decision/rb_probability.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5243208bc0a2a19f698c40a25b43562e6fc4ef9be12a0b5d2a19221d9bf0afb2"
+    },
+    {
+      "path": "run16/Clarifications.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3326680f9091c76858f4733c20111a2c9d8234050081d1be7207338569047d76"
+    },
+    {
+      "path": "run16/Plan.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b57a5d420fdff3d6bf360c8df6dacae365419130fc4dfbdcf1eb70a257c4ca21"
+    },
+    {
+      "path": "run16/README.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2b5482139f634a13dd0d8129bf119fda1548dbecc506d031d96c9c82a7a3d24c"
+    },
+    {
+      "path": "run16/Stage16_protocol.md",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "5fc59b5a328d0c5649f839ef92ef7e4ef94e8b642d8ea013bac502f97e3c9ea8"
+    },
+    {
+      "path": "run16/aggregate.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3b6baf6b6d985276d062bb78bff1443549409061679b22de35c9e768ba6d5b58"
+    },
+    {
+      "path": "run16/analysis.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1cfcd0da67dd49849b148092206b830f1e937b2577431316c438183b88a21f2f"
+    },
+    {
+      "path": "run16/audit.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1d555e13dabc9b3a875b0c0497014ca8feb93fdbca91559bf08899a0d4b613f2"
+    },
+    {
+      "path": "run16/book.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "f78a6577771c93c209196ece8b4893b03daf74e412f95b217b992d39f172c274"
+    },
+    {
+      "path": "run16/build.sh",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7ff7db7af19cd9d99970e9f5e1351e70ef6e2a0fb4899f73468dbcddd764c925"
+    },
+    {
+      "path": "run16/certificate.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "211232fd1b2baffbf6a4d74efeb5713e337829ae77507496d5b3d19c5684dc60"
+    },
+    {
+      "path": "run16/core.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "941c51f34deb8b49655ac68162af42be5b572668f4c9266bc42855ede467a552"
+    },
+    {
+      "path": "run16/decision.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7e2cffe867e3522cebd49206d57201dcb7870265e4ba4378f652ac43658a549a"
+    },
+    {
+      "path": "run16/design.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4f7182d6f4a37623f15a96e401096be9d4ce27841855e2ac39d3a7891191083f"
+    },
+    {
+      "path": "run16/engine.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fd3b5908fb6da29c6002743caac901b0161cbc0e113cfb94c6d7d159c40c4ed1"
+    },
+    {
+      "path": "run16/env",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bbd7e4d5d23ecdfba9e53f669d99bf4cf3cad2f76b4fb773267f039f75f2b263"
+    },
+    {
+      "path": "run16/fast.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d4c0a5743f90c7b45f6472166725ec07e5b5905d441f214c226235a140461b29"
+    },
+    {
+      "path": "run16/fits/ledger.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c036c9223656f10194f67a9f0ac19e605383b10bbb1e2c3a977de281885b8389"
+    },
+    {
+      "path": "run16/fixture_timing.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b37c3e94cd78351d1b060bdc9cb078280b6578ade2786505b097cf9426cec5e5"
+    },
+    {
+      "path": "run16/frozen.sha",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ae0b00cc5f24a9d6403b0a7bbd87ce97fe79f656dd75cc19f0723ce5f9d7cf4c"
+    },
+    {
+      "path": "run16/geometry.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9dc2235929c2575b6c5aa8eb6f9bb0d3dfecaea9604770ce56c1f0417711f3cd"
+    },
+    {
+      "path": "run16/layout.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "ddd4aa2de138ee84c473fdcfa8633f26b380593d21d82ddefa9f9605c786b4ed"
+    },
+    {
+      "path": "run16/legacy/C.json",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "55e0a5f89359ee05a94551b89c9927f6373644eaca147a17fad7724c676c9c86"
+    },
+    {
+      "path": "run16/legacy/dense.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "4ac959ecf086857a7499efdaa4bf7861c3514e33ee2cbf0d456bec1ab9c238d7"
+    },
+    {
+      "path": "run16/legacy/laws.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3fe2c0b8dde94405a67eef0fb2cd1d297d8ab53c6a961b143ca971374284b3fe"
+    },
+    {
+      "path": "run16/lock.txt",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "75792a7b2ef6c6e9368c6c90c62bbc6108da4b27d809c256f66d1671a2bfa4ea"
+    },
+    {
+      "path": "run16/mechanism.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "29ed02ee60fc97ede0311285409602e0e334831a9f5642bca4d0f5492c3b905d"
+    },
+    {
+      "path": "run16/moments.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "d1d4f4a90ba4f3076a8f162db1cf98d10872ae8fe11ca4ca72231cab56a38ff4"
+    },
+    {
+      "path": "run16/opening.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "356b6aa89b0c82e2d00380891e4460a3587eb2f01877a98bd5e97799be301fc4"
+    },
+    {
+      "path": "run16/out/bounds.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "7adcff168ef01772d75b489ba6b90d78f8def5193a89f97df0392ad462496009"
+    },
+    {
+      "path": "run16/out/checks.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "357241a27ccdbb0f2f896098ff08c5af90e21285d0dfdd435063e752c9abe33d"
+    },
+    {
+      "path": "run16/out/contrasts.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "bf2846f925f6704309b97d83b6091c1d5f09f76ce7e412b374b63031da4043c2"
+    },
+    {
+      "path": "run16/out/counts.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3e8fa82154646b1424b3010a88561da224764fce21bf17e2798a3e6cc30e8672"
+    },
+    {
+      "path": "run16/out/coverage.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8865c8d7ea04fde8a4eb46000f2af7b90d8cd0c8d45205758f280c4957c2c62d"
+    },
+    {
+      "path": "run16/out/exploratory_Below.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "1ca33d2d5fd2d37a7ffa045c15ee56e0a7e8bda08c48e9f3329e3d6d8a3ba609"
+    },
+    {
+      "path": "run16/out/function.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "2f1ac26efeb4b65a095f023e56df373a15061d6bb94ef347d05296808fb93fdb"
+    },
+    {
+      "path": "run16/out/groups.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "e6e2035d5df14720bfbba2a9c10e6963aad337f1694032efc9b2af8520909f10"
+    },
+    {
+      "path": "run16/out/near.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b1b34a23b6b99157991cce0e06f7ebed5d4eab05bf80fb6ae20f9c5d9f3b3b16"
+    },
+    {
+      "path": "run16/out/outliers.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "25ba3fd246143411ed84e1863f06705cc680e5017041ddc6540b973458ff0a53"
+    },
+    {
+      "path": "run16/out/protection.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "86174330e92a2ea22d1b4e501c68a6c216e057d0ea5c401d719933ccb4e7ba08"
+    },
+    {
+      "path": "run16/pilot.cpp",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "58ff020b3a49a7d20da578e0a42af8ece37a5fe9e5e8cdeedce0482c8d4bd9fa"
+    },
+    {
+      "path": "run16/pilot.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "493a409f3a003c69ced6f1f6b52536324845b715dcf1416f85b8cf0ed721f029"
+    },
+    {
+      "path": "run16/preflight.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fe0d1b61e64826b88b8818bb153320fcc20a37c0e00b8d570223ae2bfce406cd"
+    },
+    {
+      "path": "run16/production.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "c899d920e4966f3ed48c07502f358af27f50a9d5f22a1a1b7fa7d6fbc3ef2901"
+    },
+    {
+      "path": "run16/rehearsal.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8e117124af325662172c7b10bcb406cba84c9a4d797d11a48ad4917dad6fc357"
+    },
+    {
+      "path": "run16/release.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "44d83ad382f3135e1969bbe1d42345ca6b223a33f765f8b0945b40143f4d80ac"
+    },
+    {
+      "path": "run16/release_check.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "fc6ccfe6e494ba42b3d7d45cff6caffc3193c7360f0369f82d49727fbcc3afba"
+    },
+    {
+      "path": "run16/release_check.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "eed76bcd2f1d864bec9d83785058c4fa9db62e4055bf440b700782154a9a27e5"
+    },
+    {
+      "path": "run16/replay.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b9b1d4e600ba40bd2e80d4e2c2fb1d254a632b69f080ceea4d728e24b0dd22b9"
+    },
+    {
+      "path": "run16/report.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8fc952c872a9316a720f930ff88a34305ef646b793205f919d4c1dfc0e79ea94"
+    },
+    {
+      "path": "run16/requirements.txt",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "817ac2c16c72a99057323b3536ceddb51b3f8975f1e88e73fa0cb38f8c222616"
+    },
+    {
+      "path": "run16/runner.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "8b49f8d15367daf42655323442a9904fb5bb7b9751787155247610718f7eb887"
+    },
+    {
+      "path": "run16/scan.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "cfc2f02aca239bf176815af0e2cf4c3168abbe5d444906e8c8edbbfa79681eed"
+    },
+    {
+      "path": "run16/scoring.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "b6af84655a82b4f2f1d9e353d4e6463975cdd8d423acbce1b336a752e884c167"
+    },
+    {
+      "path": "run16/stage16.csv",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9c764da6b418a1a44f87f92ad50a347a8a86f774b3beaf0bb25f19a42480ff4f"
+    },
+    {
+      "path": "run16/study.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "50e2c86a2f7bdd2aa588bd9dac9835a87bb0b13da488052a9a325bac5ec217cd"
+    },
+    {
+      "path": "run16/supplemental.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "9712ce1829ce509a126b1754c8aedea9ddc41ec088e095ba838ba63013c24ddc"
+    },
+    {
+      "path": "run16/system.txt",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "3b7ce2ce86a1ad2d2de3f3fb8d80842cee0f2ca9a76be31221adc8592741c251"
+    },
+    {
+      "path": "run16/validate.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "52b4175d6203816aa2b0c8527974a97eb33c2cd92c608c8d74e11f356c29100c"
+    },
+    {
+      "path": "run16/validation.log",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "33f968fe53e85f02e981553f93ac9ad464ec42ca6f0a3e31bc2cbddf22b8b9b7"
+    },
+    {
+      "path": "run16/verify.py",
+      "git_mode": "100644",
+      "mode": 436,
+      "sha256": "95b6686878923cd56017024c008b50be42ce7476796dc4877edf1a9346fdb4c6"
+    }
+  ],
+  "original_checkout": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16",
+  "branch": "research/mti-stage-a-manuscript",
+  "engineering_CPU_hour_cap": 2,
+  "stochastic_allocation": 0
+}

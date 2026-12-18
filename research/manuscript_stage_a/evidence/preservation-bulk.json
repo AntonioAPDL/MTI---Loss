@@ -1,0 +1,190 @@
+{
+  "Stage16_checksum_passed": true,
+  "Stage16_log": "Plan.py: OK\naggregate.py: OK\nanalysis.py: OK\naudit.py: OK\ncertificate.py: OK\ncore.py: OK\ndecision.py: OK\ndesign.py: OK\ngeometry.py: OK\nlayout.py: OK\nmoments.py: OK\npilot.py: OK\npreflight.py: OK\nrehearsal.py: OK\nrelease.py: OK\nrunner.py: OK\nscan.py: OK\nscoring.py: OK\nstudy.py: OK\nvalidate.py: OK\nverify.py: OK\nengine.cpp: OK\nfast.cpp: OK\npilot.cpp: OK\nstage16.csv: OK\nStage16_protocol.md: OK\nClarifications.md: OK\nenv: OK\nbuild.sh: OK\nlegacy/dense.py: OK\nlegacy/laws.py: OK\nlegacy/C.json: OK\nlock.txt: OK\nsystem.txt: OK\n",
+  "allowlisted_existing_paths": [
+    "paper/abstract.tex",
+    "paper/contact-inference.tex",
+    "paper/contact.tex",
+    "paper/discussion.tex",
+    "paper/manuscript.tex",
+    "paper/references.tex",
+    "paper/supp-contact.tex",
+    "paper/supp-legacy.tex",
+    "paper/supp-rank.tex",
+    "paper/supplement.tex"
+  ],
+  "archives": [
+    {
+      "bytes": 17428470392,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/archives/mti-extended-dpm-v1-20261217.tar.gz",
+      "rehashed_this_task": true,
+      "sha256": "6bc3c858dfa8fd2aa0cb0d4adfa589a098a9c7310872af38f2cfbb5da529439f"
+    },
+    {
+      "bytes": 9285360,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/minimax_followup_v1/mti-sharp-minimax-v1-20261218.tar.gz",
+      "rehashed_this_task": true,
+      "sha256": "dbf54c60925695f581b8c3a9677b8205e272c5e9c06686fe038281cfb20ccb14"
+    },
+    {
+      "bytes": 3719513,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/dpm_target_qualification_v1/mti-target-theory-engineering-v1-20261218.tar.gz",
+      "rehashed_this_task": true,
+      "sha256": "1fca49d8f7e6242717174ec9286ba685fbe1af4e4a1b1bc8d90b9b84f70514e4"
+    }
+  ],
+  "baseline_commit": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+  "baseline_tracked_files": 640,
+  "changed": [
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "e2f1d3835b1b1d1f3cc48827f2cdd2e18d257372d35db970d4b6c027b31a640c"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/abstract.tex",
+        "sha256": "3629bf15d1dea18aa6dc4c549d2d0cbdf2bcd33e804da9814a0bcf739e7a2b63"
+      },
+      "intentional": true,
+      "path": "paper/abstract.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "c9580b325fbd2a0807bbac70a084170588fa3bdb6979193e0635220965cc547d"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/contact-inference.tex",
+        "sha256": "4d451b0ab285fbbc35c66d40ea09185a93359ff7b531f4006433920b1951038a"
+      },
+      "intentional": true,
+      "path": "paper/contact-inference.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "3041422d137ad93db740311a4993cbdd2aa737911ec23fbe5caa8df0531102a3"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/contact.tex",
+        "sha256": "f639dea52cd3b4b9be7c9cbdaaade44ab4df7278d5dc3dcb861279b72eff8ab6"
+      },
+      "intentional": true,
+      "path": "paper/contact.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "f17f33e7893714588b7f9c2fde08385152e0c160d1e1fc13b58b03d03ff3e3f8"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/discussion.tex",
+        "sha256": "03e65c789bd34a38051d41b46ee20df4bb482c26488865273423995cfd27b4ab"
+      },
+      "intentional": true,
+      "path": "paper/discussion.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "369127c0d0f68149361100d1e70ce1da00fa2b1e55d2e2ccc83d38be5a75f3a6"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/manuscript.tex",
+        "sha256": "de9ecc9b808e9ddf365139ffd86bdf94270e39c8538dfa4d7e154e7051d14a80"
+      },
+      "intentional": true,
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "441177d239ec20463bb6b7e591306bae0ea0819d491f8522e6218fa687b4fb95"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/references.tex",
+        "sha256": "c9d11d9f39fadbe4b4a1f094d43180274bc99bf41b53d5e21d95255ea9142445"
+      },
+      "intentional": true,
+      "path": "paper/references.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "92d33abc6f9a1df8b6604d1dd9c2fe4958324bdb137f60acbf1ade24657cd961"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/supp-contact.tex",
+        "sha256": "408998b4b44e55554306414a644e6ca1fd764bac0b48aba33d95e25f2903573b"
+      },
+      "intentional": true,
+      "path": "paper/supp-contact.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "56af3c4752010ccb09d2c6825d2c7003ce3507e8929183ba6a2048c7ccd13b4a"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/supp-legacy.tex",
+        "sha256": "a696ee828a056c28044767c8aa526b9220b65074b8c7fea63b8813418b1205f4"
+      },
+      "intentional": true,
+      "path": "paper/supp-legacy.tex"
+    },
+    {
+      "after": {
+        "mode": 436,
+        "sha256": "557ab7dd9ae2b716a975aa190f223b61dfa639b449ac87e8a6134f1403e82ed0"
+      },
+      "before": {
+        "git_mode": "100644",
+        "mode": 436,
+        "path": "paper/supplement.tex",
+        "sha256": "34da940ec701930d4aea5e1b94423861041de0c9c1d61cb2acc58c259f93dd86"
+      },
+      "intentional": true,
+      "path": "paper/supplement.tex"
+    }
+  ],
+  "companions": [
+    {
+      "clean": true,
+      "head": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+      "name": "RQR-GIBBS"
+    },
+    {
+      "clean": true,
+      "head": "488d072507f977362ba6c2890e02692e81df9d72",
+      "name": "MTI-EXTENSIONS"
+    }
+  ],
+  "historical_index_sha256": "4c9c252eec64b3eab6f22c95def5b94732b0090923fe11fbe9af798959c98044",
+  "indexed_historical_manifests_rehashed": 62920,
+  "inherited_not_rerun": "210,834 raw payload hashes and archive member-by-member/mode recovery from prior verified checkpoint; current archive bytes, 62,920 manifest bytes and tracked protected assets independently rehashed",
+  "new_paper_paths": [
+    "paper/supp-minimax.tex",
+    "paper/supp-stability.tex"
+  ],
+  "no_scientific_generation": true,
+  "off_scope_bytes_modes_passed": true,
+  "original_checkout_640_bytes_modes_unchanged": true,
+  "status": "PASS",
+  "unchanged_off_scope_paths": 630
+}

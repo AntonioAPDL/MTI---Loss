@@ -1,0 +1,27 @@
+{
+  "reason": "Verbatim supplied Markdown and TeX logs contain native trailing spaces. Preserve their exact SHA-identified bytes in deterministic gzip members rather than altering original evidence or weakening Git whitespace checks. Private originals retained. The initial Git whitespace rejection is retained privately.",
+  "files": [
+    {
+      "original": "review-input/MTI_StageA_Review.md",
+      "archive": "review-input/MTI_StageA_Review.md.gz",
+      "uncompressed_sha256": "542212e77c6d7804f8b4a2cd59ac9202d4144239f3b4119b7d1417fab2cc9228",
+      "compressed_sha256": "9bb2bf9f6d0430ff0fe17a82b1a040f3adaff1299b00efef734518c76549dea3",
+      "roundtrip_exact": true
+    },
+    {
+      "original": "tex-logs/MTI_Manuscript.log",
+      "archive": "tex-logs/MTI_Manuscript.log.gz",
+      "uncompressed_sha256": "7c694cdeb1d0d3d661ed41ea2fb5ff4341cf03c204005f004d4f699b1aea2359",
+      "compressed_sha256": "887315fe6b63311851bfb961257aa3fd482f1ebc82f8f260eaaf4dbca9132e6c",
+      "roundtrip_exact": true
+    },
+    {
+      "original": "tex-logs/MTI_Supplement.log",
+      "archive": "tex-logs/MTI_Supplement.log.gz",
+      "uncompressed_sha256": "40a548e5d31322c5fbc49592dfebf9c9d4001eeaa161e67f7b829388d38ee952",
+      "compressed_sha256": "35bf24827d104a8d5103160a8f4854b3a2ea6e527f3df6c20041a16963de33a1",
+      "roundtrip_exact": true
+    }
+  ],
+  "command": "gzip.decompress(Path(member).read_bytes())"
+}

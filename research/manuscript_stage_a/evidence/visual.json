@@ -1,0 +1,235 @@
+{
+  "build_receipt_sha256": "60834790428d763b1c4dec832c14aa6b829a6cdbe53a12080b58a37415a09b13",
+  "caveat": "Supplement contents continue on S2; reviewed ordinary pagination.",
+  "documents": {
+    "main": 19,
+    "supplement": 19
+  },
+  "inspection": [
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        1,
+        2
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-01.png",
+      "sha256": "d607c2b8b197a594dbff7acd896b91c38915343cecba1366ce6b9958be1d84d3",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        3,
+        4
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-02.png",
+      "sha256": "acb1801fb1443c4f6ca4f604b9d8f98ef4156d365f48ea998169a5ec4d6439e4",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        5,
+        6
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-03.png",
+      "sha256": "9c54bbab21df970ba5dc6be8d30b75c4cb4186a4cc3d26253bec48a9d44252cc",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        7,
+        8
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-04.png",
+      "sha256": "57438fde3145676176b65b117ef86510f1828af8d8628d2ec2fbde94deb038bc",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        9,
+        10
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-05.png",
+      "sha256": "d208fff3776b2226bdf9f0dc8fb8dcffa71159ce6864d423bd716f984da42ba3",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        11,
+        12
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-06.png",
+      "sha256": "380e263cd21edd6135b9688dfd06511ac0d31bdbb8dc4e972a3734b1c4b7f038",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        13,
+        14
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-07.png",
+      "sha256": "7bb5584f20c4a539d99560975fc07d9c464cb026e2676093a557d5f1f5f890a2",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        15,
+        16
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-08.png",
+      "sha256": "479dcfd5064fa747b456184dc8a26f3ff6ad5fd97d89cd07ff5d6a436b9fad1b",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        17,
+        18
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-09.png",
+      "sha256": "d11b20bf779a15a7cfaa848ed9a1b79608fbd093b91f7dd340fd3a1d8965de29",
+      "status": "PASS"
+    },
+    {
+      "document": "main",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        19
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/main-pair-10.png",
+      "sha256": "dca0be2c9a7b7908ac91c9c96f67ba5b3f6387c26666fca502ae39eeeead4942",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        1,
+        2
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-01.png",
+      "sha256": "9c374ebd3db5844bf32339a52c85901dde26af804ef2f21cbe48e3d8b659f381",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        3,
+        4
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-02.png",
+      "sha256": "3c044d1503f84d0dfeed81f5b39d4efb80552876f265e13f89d95ed96cf99457",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        5,
+        6
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-03.png",
+      "sha256": "38c98c3dbe92adabac9214105d05b38eb35208c47210047ab114c375f98bb839",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        7,
+        8
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-04.png",
+      "sha256": "b62a395787293313d2745ee95a33782cdf6e9f94ed48a2405aa4ca584d40eff5",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        9,
+        10
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-05.png",
+      "sha256": "c6397d9fcc364424cdd2442130a708aed569c3781354a0f26e79950b00ea2737",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        11,
+        12
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-06.png",
+      "sha256": "c6ef9a7d6eb7f074fd1e87f66d75bda4c6f6a0f950d3de3c50ffe134d1ec8941",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        13,
+        14
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-07.png",
+      "sha256": "9e5e73842f8ae8bd46bc71a3cbbea78431c972ea10c931bf9338fe880724598d",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        15,
+        16
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-08.png",
+      "sha256": "a60c5cd3516bd69f3c5822571b556e334926f7e04dfddd980cd4c825eff924f1",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        17,
+        18
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-09.png",
+      "sha256": "77ce0203899289b3873d4f1b1796a78a4857a13e32d8cccbfae8c3aea1fe62fa",
+      "status": "PASS"
+    },
+    {
+      "document": "supp",
+      "observation": "Inspected readable full-page render; equations, margins, captions, tables and bibliography intact.",
+      "pages": [
+        19
+      ],
+      "rendered_image": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_stage_a_20261218/visual-final/supp-pair-10.png",
+      "sha256": "dc8bd5387b40a744d80e92617d61f8076995134a9522ababf536c8f2df5cccba",
+      "status": "PASS"
+    }
+  ],
+  "method": "Manual visual inspection of every final rendered page; paired up to 1000 pixels/page, source scale 1400.",
+  "pages": 38,
+  "pdf_hashes": {
+    "MTI_Manuscript": "29fe08f17fe11dcfbcacd2f95bbc75a031d476fbfd9e0a90ff6d37341311f428",
+    "MTI_Supplement": "74093279868aefb070d9bc8311f8eb72504eefc50f4aeb1abd0c10c0c5a9e8ed"
+  },
+  "status": "PASS"
+}
