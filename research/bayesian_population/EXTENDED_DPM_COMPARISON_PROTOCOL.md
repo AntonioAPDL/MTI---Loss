@@ -80,3 +80,11 @@ Describe endpoint discreteness by the fraction of unique stored lower/upper
 endpoints and the fraction within1e-10 sample SD of an observation. This is a
 descriptive test of endpoint jumps, not evidence of better inference or qualified
 credible coverage. Retain each method's distinct draw count and qualification flag.
+
+Pre-data stream audit: the inherited BB/DP helper otherwise shares observed-weight
+streams when passed the same seed. Derive separate seeds from each registered
+IID-purpose seed using coordinates(771,model_index),0 for BB and1 for DP. Search,
+check and descriptive functional draws have separate purpose seeds; store the
+actual derived model seeds in predictions. Datasets remain paired, posterior
+streams are independent. The existing-data API rehearsal precedes this correction
+and is software evidence only; it contributes no scientific replication.
