@@ -50,15 +50,17 @@ def batch(jobs,workers=16):
             if available()<c['available_memory_min_GiB']*1024**3:launch=False
             else:launch=os.getloadavg()[0]<c['load_pause']
             while pending and len(running)<workers and launch and not failure:
-                job=dict(pending[0]);key=job.pop('_run_key',job['key']);requested_cpu=job.pop('_requested_cpu',None);path=out/(key+'.json');result=path.with_suffix('.result.json')
+                busy={r['cpu'] for r in running.values()}
+                position=next((i for i,j in enumerate(pending) if j.get('_requested_cpu') is None or j['_requested_cpu'] not in busy),None)
+                if position is None:break
+                job=dict(pending[position]);key=job.pop('_run_key',job['key']);requested_cpu=job.pop('_requested_cpu',None);path=out/(key+'.json');result=path.with_suffix('.result.json')
                 if result.exists():
                     priorrows=[r for r in records() if r.get('key')==key]
                     if not priorrows or priorrows[-1]['exit_code']!=0:raise RuntimeError('unaccounted or failed previous job')
-                    completed.append(key);pending.pop(0);continue
+                    completed.append(key);pending.pop(position);continue
                 if path.exists():raise RuntimeError('incomplete job: explicit reconciliation/resume required '+key)
                 reserve=job.get('cpu_reserve',7200)
                 if used+reserved+reserve+c['report_reserve_seconds']>c['cpu_cap_seconds']:raise RuntimeError('CPU reservation would exceed authorized budget')
-                busy={r['cpu'] for r in running.values()}
                 if requested_cpu is not None:
                     if requested_cpu not in cpus:raise RuntimeError('original checkpoint CPU is not available')
                     if requested_cpu in busy:break
@@ -67,7 +69,7 @@ def batch(jobs,workers=16):
                 job['affinity']=cpu;job['cpu_reserve']=reserve;write_json(path,job);log=(out/(key+'.log')).open('x')
                 p=subprocess.Popen([sys.executable,'-m','research.bayesian_population.extended_dpm.worker',str(path)],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
                 running[p.pid]=dict(p=p,log=log,key=key,path=path,reserve=reserve,start=time.monotonic(),cpu=cpu,peak=0,active_cpu=0)
-                reserved+=reserve;pending.pop(0)
+                reserved+=reserve;pending.pop(position)
             treeRSS=0;treeCPU=0
             for pid,r in list(running.items()):
                 rss,cpu=process_tree_usage(pid);r['peak']=max(r['peak'],rss);r['active_cpu']=max(r['active_cpu'],cpu);treeRSS+=rss;treeCPU+=cpu
