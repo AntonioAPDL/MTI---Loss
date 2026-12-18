@@ -24,6 +24,29 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_scientific_chain_failure_resume_prefix(self):
+        from . import comparison_fit as cf
+        from .worker import OUT
+        from .fast import build
+        build();x=np.array([.2,.5,1.,2.]);p=prior('fixed','real')
+        with tempfile.TemporaryDirectory(dir=str(OUT)) as tmp:
+            root=Path(tmp);original=Collapsed.step;counter=[0]
+            def interrupted(s):
+                counter[0]+=1
+                if counter[0]==260:raise ArithmeticError('injected checkpoint interruption')
+                return original(s)
+            with patch.object(Collapsed,'step',interrupted):
+                with self.assertRaises(ArithmeticError):cf.chain(x,'real',p,'collapsed',20,300,2,715,991,0,root/'resumed')
+            a,am=cf.chain(x,'real',p,'collapsed',20,300,2,715,991,0,root/'resumed')
+            b,bm=cf.chain(x,'real',p,'collapsed',20,300,2,715,991,0,root/'reference')
+            for key in ['weights','location','variance','values','draw_ids']:np.testing.assert_array_equal(a[key],b[key])
+            self.assertEqual(am,bm);self.assertTrue(list((root/'quarantine').glob('*/failure.json')))
+
+    def test_scientific_fit_refuses_truth_metadata(self):
+        from .comparison_fit import run
+        with self.assertRaisesRegex(ValueError,'scoring/generating'):
+            run(dict(law='Below',true_scale=3.))
+
     def test_random_global_slice_independent_gaussian_variance_oracle(self):
         x=np.array([-.4,.1,.3,.8]);p=prior('original','real');n=len(x)
         def density(v):

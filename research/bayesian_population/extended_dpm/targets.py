@@ -37,6 +37,9 @@ def fine_draws(key,ids):
 
 
 def run(job):
+    if job.get('target_stage')=='scientific':
+        from .comparison_fit import run as predict_case
+        return predict_case(job)
     if job.get('target_stage')=='units':
         from .unit_diagnostics import repair
         return repair(job)
