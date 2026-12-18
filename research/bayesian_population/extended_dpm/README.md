@@ -142,3 +142,19 @@ lock, preserves failed/incomplete evidence, includes source and exact inputs,
 and verifies every payload member plus the whole compressed-file hash. It omits
 rebuildable shared libraries/bytecode. Packaging writes its receipt AFTER the
 archive: an archive cannot contain its own final hash or completed CPU charge.
+
+The archive also includes work/source-history.bundle, verified complete Git
+history through its recorded packaging source commit. An offline checkout is:
+
+```bash
+mkdir replay-repository
+git -C replay-repository init
+git -C replay-repository fetch /absolute/archive/work/source-history.bundle HEAD
+git -C replay-repository checkout --detach FETCH_HEAD
+```
+
+Copy the archived inputs/pv2 and inputs/cv1 directories to a fresh MTI_BP_WORK.
+Install/use the recorded environment, explicitly build the native libraries, and
+use a fresh MTI_EDPM_WORK. The frozen comparator can be rebuilt from that checkout
+with `python -c 'from research.bayesian_population.population_validation_v2.frozen import build; build()'`;
+this uses the preserved historical Git commit and never edits run16 in place.

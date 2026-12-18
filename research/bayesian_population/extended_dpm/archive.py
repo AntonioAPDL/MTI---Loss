@@ -19,9 +19,13 @@ def run():
     for line in listing.splitlines():
         if any('-m research.bayesian_population.extended_dpm.'+name in line for name in ['worker ','telemetry']):raise RuntimeError('project jobs or telemetry still active')
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise RuntimeError('commit validated source/evidence before packaging')
-    start=time.process_time();commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();epoch=int(subprocess.check_output(['git','show','-s','--format=%ct','HEAD'],cwd=ROOT,text=True))
+    start=time.process_time();before=resource.getrusage(resource.RUSAGE_CHILDREN);commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();epoch=int(subprocess.check_output(['git','show','-s','--format=%ct','HEAD'],cwd=ROOT,text=True))
     dest=WORK/'archives/mti-extended-dpm-v1-20261217.tar.gz';dest.parent.mkdir(exist_ok=True)
     if dest.exists() or dest.with_suffix('.gz.part').exists():raise RuntimeError('archive already exists; never overwrite')
+    bundle=OUT/'source-history.bundle'
+    if bundle.exists():raise RuntimeError('history bundle already exists; inspect earlier packaging attempt')
+    subprocess.run(['git','bundle','create',str(bundle),'HEAD'],cwd=ROOT,check=True,capture_output=True,text=True)
+    subprocess.run(['git','bundle','verify',str(bundle)],cwd=ROOT,check=True,capture_output=True,text=True)
     files={}
     for p in sorted(OUT.rglob('*')):
         if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.so','.pyc'] and not p.name.endswith('.so.part'):
@@ -51,7 +55,7 @@ def run():
             h=hashlib.sha256();f=tar.extractfile(root+name)
             for block in iter(lambda:f.read(1024**2),b''):h.update(block)
             if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
-    os.rename(part,dest);digest=streaming_sha(dest);used=time.process_time()-start
+    os.rename(part,dest);digest=streaming_sha(dest);after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
     rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),all_members_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     write_json(OUT/'archive-receipt.json',rec);charge(dict(key='replication-archive-and-readback',exit_code=0,CPU_seconds=used+1));print(json.dumps(rec,indent=2));return rec
 
