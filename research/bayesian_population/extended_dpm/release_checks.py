@@ -1,9 +1,49 @@
 """Read-only protection, completed-artifact and gate-provenance audit."""
-import json,resource,stat,subprocess,time
+import hashlib,json,resource,stat,subprocess,time
 from pathlib import Path
+import numpy as np
 from .worker import ROOT,OUT
 from .controller import charge
 from ..storage import sha,verify,write_json
+
+
+def scientific_links(registrations=None,rows=None):
+    """Check registered identities and seal references, without fitting or scoring."""
+    from .comparison import validate_sources
+    from .comparison_fit import sources
+    from ..engines import generator
+    study=OUT/'scientific';lock=json.loads((study/'comparison-lock.json').read_text());validate_sources(lock)
+    if registrations is None:registrations=json.loads((study/'completed-registration.json').read_text())
+    if rows is None:rows=json.loads((study/'rows.json').read_text())
+    source=sources();errors=[];references={};seeds=[];models_by_case={}
+    for item in registrations:
+        case=item['case'];d=study/'cases'/case;prediction=json.loads((d/'prediction/prediction.json').read_text());identity=prediction['identity']
+        expected=dict(data_sha256=item['data_sha256'],domain=item['domain'],controls=lock['controls'],seeds=item['seeds'],sources=source)
+        if identity!=expected:errors.append(dict(case=case,error='prediction identity differs from registered data/domain/controls/seeds/sources'))
+        for p in [d/'data.npy',d/'prediction/data.npy']:
+            if hashlib.sha256(np.load(p,allow_pickle=False).tobytes()).hexdigest()!=item['data_sha256']:errors.append(dict(case=case,error='observation bytes differ',path=str(p.relative_to(OUT))))
+        by_model={r['model']:r for r in prediction['models']}
+        if set(by_model)!={'DPM','BB','DP'}:errors.append(dict(case=case,error='posterior model keys differ'))
+        for index,model in enumerate(['BB','DP']):
+            actual=by_model[model]['posterior_stream_seeds'];derived={purpose:int(generator(int(item['seeds'][purpose]),771,index).bit_generator.random_raw()) for purpose in ['iid_search','iid_check','iid_functional']}
+            if actual!=derived:errors.append(dict(case=case,error='model/purpose seed recipe differs',model=model))
+            seeds.extend(actual.values())
+        ref=json.loads((d/'reference-prediction.json').read_text());directory=d/('frozen' if (d/'frozen').exists() else 'generic-order-statistics');reference_sha=sha(directory/'manifest.json')
+        if ref['reference_manifest_sha256']!=reference_sha or ref['actions']!=json.loads((directory/'actions.json').read_text()):errors.append(dict(case=case,error='reference record differs from sealed actions/manifest'))
+        references[case]=dict(prediction_sha=sha(d/'prediction/manifest.json'),reference_sha=reference_sha,item=item);models_by_case[case]=[]
+    for row in rows:
+        case=row['case']
+        if case not in references:errors.append(dict(case=case,error='score has no registered prediction'));continue
+        r=references[case];models_by_case[case].append(row['model'])
+        if any(row[k]!=r['item'][k] for k in ['law','n','index']):errors.append(dict(case=case,error='score identity differs'))
+        if row['prediction_manifest_sha256']!=r['prediction_sha']:errors.append(dict(case=case,error='score prediction-manifest reference differs'))
+        if row.get('reference_manifest_sha256') is not None and row['reference_manifest_sha256']!=r['reference_sha']:errors.append(dict(case=case,error='score frozen/generic reference differs'))
+    expected_models={'DPM','BB','DP','Strict','Dense','Trim1','Range'}
+    for case,models in models_by_case.items():
+        if len(models)!=7 or set(models)!=expected_models:errors.append(dict(case=case,error='missing/duplicate method or silently omitted case'))
+    unique=len(seeds)==len(set(seeds))
+    if not unique:errors.append(dict(error='repeated IID model/purpose stream seed'))
+    return dict(passed=not errors,cases_checked=len(registrations),score_prediction_references_checked=len(rows),IID_model_purpose_seeds_checked=len(seeds),all_actual_IID_model_purpose_seeds_distinct=unique,comparison_lock_sha256=sha(study/'comparison-lock.json'),errors=errors,scope='data/control/source/seed identity and seal crosslinks; not a proof of model adequacy or RNG statistical independence')
 
 
 def run(label='release-checks'):
@@ -26,8 +66,10 @@ def run(label='release-checks'):
     for p in sorted((OUT/'targets').glob('*/summary.json')):
         r=json.loads(p.read_text());j=r['job'];actual=OUT/j.get('state_directory','diagnostics')/j['state_key']/'summary.json';s=json.loads(actual.read_text())
         provenance.append(dict(target=j['key'],directory_used=j.get('state_directory','diagnostics'),actual_gate_sha256=sha(actual),actual_gate_passed=s['passed'],recorded_raw_gate_sha256=r.get('state_gate_sha256'),note='original summary field hashes raw diagnostics; job explicitly selects corrected gate directory; both preserved'))
+    crosslinks=scientific_links() if (OUT/'scientific/manifest.json').exists() else dict(passed=bool(list((OUT/'scientific').glob('*NOT_RUN.json'))),scope='scientific study not run or not yet terminal')
     after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
     rec=dict(protected_files=len(baseline),protected_failures=bad,frozen_manifest_passed=frozen.returncode==0,frozen_log=frozen.stdout+frozen.stderr,companions=companions,completed_manifests_verified=len(seals),manifest_errors=errors,manifest_directories=seals,target_gate_provenance=provenance,passed=not bad and frozen.returncode==0 and all(r['passed'] for r in companions) and not errors and all(r['actual_gate_passed'] for r in provenance),CPU_seconds=used)
+    rec.update(scientific_crosslinks=crosslinks,passed=bool(rec['passed'] and crosslinks['passed']))
     write_json(OUT/(label+'.json'),rec);charge(dict(key=label,exit_code=0 if rec['passed'] else 1,CPU_seconds=used+1));print(json.dumps({k:v for k,v in rec.items() if k not in ['manifest_directories','target_gate_provenance','frozen_log']},indent=2));return rec
 
 
