@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\title{Target-aware population inference for MTI:\\deterministic stability, moment control and limitations}
+\author{MTI research engineering note}
+\date{18 December 2026; theory and engineering only}
+\begin{document}\maketitle
+\begin{abstract}
+This opt-in note gives sufficient deterministic conditions for continuity of
+minimum constrained width and its price, together with counterexamples for
+stronger target claims. It derives physical-unit moments, posterior residual
+bounds and the restricted normal--inverse-gamma hierarchy used in the analytical
+design. It proves neither posterior consistency of that design nor calibration
+of its credible intervals. No new stochastic study is reported. The principal
+article, its frozen validation and its defaults are unchanged.
+\end{abstract}
+
+\section{Targets and the exact-content qualification}
+Let $0<c<1$, $0<\sigma_F<\infty$, $\mu_F=\E_FY$. For intervals $I$ with
+positive mass set $p_F(I)=F(I)$, $m_F(I)=\E_F(Y\mid Y\in I)$ and
+$d_F(I)=(m_F(I)-\mu_F)/\sigma_F$. Define
+\[
+ W_F(c,\eta)=\inf\{|I|:p_F(I)\ge c,\ |d_F(I)|\le\eta\},\qquad
+ P_F=W_F(c,\eta)-W_F(c,\infty).
+\]
+The infimum is $+\infty$ if the feasible set is empty. When attained, optimal
+endpoints, signed displacement and standardized displacement refer to an
+explicitly selected optimum, or to the whole optimal set; they are different
+targets. An absolute tolerance $|m-\mu|\le\tau$ is a separate problem.
+
+For a continuous strictly increasing quantile function $Q$ on $(0,1)$ write
+\[
+ M(u)=c^{-1}\int_u^{u+c}Q(t)\,dt,\quad
+ w(u)=Q(u+c)-Q(u),\quad d(u)=(M(u)-\mu)/\sigma.
+\]
+Endpoint quantiles are support endpoints, possibly infinite. Suppose $I$
+has mass $p\ge c$. The means of its leftmost and rightmost mass-$c$ slices
+bracket its retained mean: deleting successively larger observations decreases
+the average, and deleting smaller ones increases it. The mean of a sliding
+mass-$c$ slice is continuous, since an indefinite integral of an integrable
+quantile is continuous. The intermediate value theorem supplies a subinterval
+with exactly the same mean and mass $c$, of width no larger than $I$.
+Thus exact-content minimization equals the displayed problem under these
+continuous-law assumptions. For atoms, fractional selection in latent quantile
+space remains meaningful, but closed intervals include entire endpoint atoms.
+Whole-unit inventories obey a different constraint. None of the following
+fractional calculations silently changes that reporting convention.
+
+\section{Moment and displacement stability}
+\begin{theorem}[Uniform displacement bound]
+Let $F,G$ have finite second moments and positive variances, let
+$e=W_2(F,G)$, and put $B_c=\sqrt{(1-c)/c}$. Then
+\begin{align*}
+ |\mu_F-\mu_G|&\le e,&|\sigma_F-\sigma_G|&\le e,\\
+ \sup_u|M_F(u)-M_G(u)|&\le e/\sqrt c,&
+ \sup_u|(M_F(u)-\mu_F)-(M_G(u)-\mu_G)|&\le B_ce,\\
+ \sup_u|d_F(u)-d_G(u)|&\le {2B_ce\over\max(\sigma_F,\sigma_G)}.
+\end{align*}
+The bounds concern fractional quantile windows with the same $u,c$.
+\end{theorem}
+\begin{proof}
+On $(0,1)$, $e=\|Q_F-Q_G\|_2$. Integration against $1$ proves the first
+bound. Centering is an orthogonal projection $Hq=q-\int q$, and
+$\sigma_F=\|HQ_F\|_2$, so the reverse triangle inequality gives the second.
+Cauchy--Schwarz against $c^{-1}1_{[u,u+c]}$ proves the third. For the fourth
+use $h_u=c^{-1}1_{[u,u+c]}-1$, whose squared norm is $(1-c)/c$.
+Also $|M_F-\mu_F|\le B_c\sigma_F$. Assume without loss that
+$\sigma_F\ge\sigma_G$. Subtract the two standardized displacements, using
+the $F$ denominator for their numerator difference. The remaining term is
+$|d_G||\sigma_F-\sigma_G|/\sigma_F\le B_ce/\sigma_F$; add the two bounds.
+\end{proof}
+An independent coupling proof takes any coupling $(X,Y)$, applies
+Cauchy--Schwarz to $\E(X-Y)$ and the reverse $L^2$ norm inequality to
+$X-\E X,Y-\E Y$, then minimizes its transport cost. For the sharper centered
+window bound the optimal monotone coupling and its centered selector give the
+same calculation. Neither proof supplies a uniform standardized bound when
+both variances tend to zero. The exact finite-law implementation and a separate
+linear-programming transport oracle test this algebra; finite tests do not prove
+the inequalities.
+
+\section{Width, price and optimal sets}
+\begin{theorem}[Compact feasible-window stability]\label{th:compact}
+Suppose $W_2(F_n,F)\to0$, $\sigma_F>0$, and $K=[a,b]\subset[0,1-c]$ is compact.
+Assume $Q_n\to Q$ uniformly on $K\cup(K+c)$, $Q$ is continuous there,
+and $M$ is strictly increasing on $K$. For $\eta>0$ assume $K$ contains a
+strictly feasible point $|d|<\eta$. For $\eta=0$ instead assume a unique
+root $d(u_0)=0$ in the interior of $K$, with strict signs on either side.
+Assume each $M_n$ is continuous and the feasible objectives admit minimizers
+or use $\epsilon_n$-minimizers with $\epsilon_n\downarrow0$.
+Then the constrained minimum values on $K$ converge, and every cluster point
+of near-optimal starts is an optimal start for $F$. If the limiting optimum is
+unique, starts and endpoints converge to it. The unconstrained minimum values
+on $K$ also converge, hence so do their differences (prices).
+\end{theorem}
+\begin{proof}
+The preceding bounds imply uniform convergence of $d_n$ to $d$; the endpoint
+assumption gives $\|w_n-w\|_\infty\to0$. Put
+$A=\{u\in K:|d(u)|\le\eta\}$ and define $A_n$ similarly.
+Any convergent sequence $u_n\in A_n$ has limit in $A$.
+For $\eta>0$, a point of $A$ with equality can be moved slightly toward the
+strictly feasible point, producing strictly feasible points approaching it,
+since $d$ is continuous and strictly increasing. These points eventually
+belong to $A_n$; a diagonal selection gives a recovery sequence for every
+point of $A$. Strictly feasible points recover directly. For $\eta=0$, the
+strict sign bracket and continuity of $M_n-\mu_n$ give a root by the
+intermediate value theorem; every such root converges to the unique root.
+Thus recovery holds for this case too.
+
+For an optimal $u\in A$, its recovery sequence bounds the limsup of minimum
+values by $w(u)$. Compactness gives a subsequence attaining the liminf for
+any near-minimizers; outer feasibility and uniform objective convergence bound
+that liminf below by the minimum on $A$. The same argument shows every cluster
+point of near-minimizers is optimal. Uniqueness and compactness give convergence
+of the whole sequence. Uniform endpoint convergence and continuity of $Q$
+then give endpoint convergence. For the unconstrained problem recovery is the
+constant sequence, so its values converge without the feasibility step.
+\end{proof}
+An alternative proof, independent of the subsequence argument, first proves
+Hausdorff convergence $A_n\to A$ from outer feasibility plus pointwise recovery
+on compact sets, and uses the value sandwich below. It then uses an objective
+separation gap outside any neighborhood of the limiting optimal set. This gives
+the same outer argmin conclusion. It gives no inner convergence of optimal
+sets: small perturbations can remove tied optimizers.
+
+\paragraph{When the endpoint assumption follows from $W_2$.}
+Weak convergence implies quantile convergence at continuity points of a strictly
+increasing continuous limit quantile in the interior. To see uniformity on a
+compact interior probability interval, choose a finite mesh making the oscillation
+of $Q$ on each mesh cell small; monotonicity traps every $Q_n$ between its mesh
+endpoint values. Thus no density lower bound is required for qualitative
+continuity. It is required for many useful quantitative inverse-CDF rates.
+
+If the limit has full real support, $Q(0)=-\infty,Q(1)=\infty$, then any starts
+$u_n\to0$ have $Q_n(u_n)\to-\infty$, while
+$Q_n(u_n+c)\to Q(c)$; widths diverge. The symmetric statement holds at
+$1-c$. A finite feasible recovery incumbent therefore localizes global
+near-minimizers in a common interior $K$, provided it contains the feasible
+recovery paths above. This proves a sufficient global version of the theorem.
+
+For a known common lower support endpoint $o$ and $Q(0)=o$ finite and
+continuous, with every $F_n$ supported in $[o,\infty)$, quantiles converge
+uniformly down to zero: the lower bound $o$ and weak convergence in every
+$(o,o+\delta)$ trap them there. A boundary optimum at $u=0$ is therefore
+allowed; coercivity is still needed at $1-c$ if $Q(1)=\infty$. For a common
+bounded support $[a,b]$ and continuous strictly increasing limit quantile on
+$[0,1]$, both endpoints are controlled in this way. Without common support
+bounds, $W_2$ does not alone imply endpoint quantile convergence at 0 or 1.
+At an artificially chosen boundary with $\eta=0$, the strict sign bracket may
+fail; a separate root-recovery assumption is needed. For support gaps, quantile
+jumps, zero variance or whole-atom decisions the displayed sufficient theorem
+does not apply automatically. Ties permit outer set consistency, not consistency
+of an arbitrary optimizer selector.
+
+\begin{proposition}[Conditional quantitative location bound]
+Suppose on compact $K$ that $\|w_n-w\|_\infty\le e_w$,
+$d_H(A_n,A)\le h$, and $|w(u)-w(v)|\le\omega(h)$ for $|u-v|\le h$.
+Then $|W_n-W|\le e_w+\omega(h)$. If in a verified neighborhood
+\[
+ w(v)-W\ge\lambda\,\operatorname{dist}(v,A^*)^r,
+\]
+and the objective gap outside that neighborhood exceeds
+$E=2(e_w+\omega(h))+\epsilon_n$, every $\epsilon_n$-optimal $u_n$ satisfies
+\[
+ \operatorname{dist}(u_n,A^*)\le h+(E/\lambda)^{1/r}.
+\]
+\end{proposition}
+\begin{proof}
+Map an optimum of either feasible set to a point of the other within $h$;
+the two objective differences are bounded by $e_w+\omega(h)$, proving the
+value sandwich. Map $u_n$ to $v\in A$ within $h$ and apply that sandwich to
+obtain $w(v)-W\le E$. The outside gap excludes that region; the growth bound
+and the triangle inequality give the radius.
+\end{proof}
+When $Q$ is continuous and strictly increasing,
+$d'(u)=w(u)/(c\sigma)$. A verified lower bound $d'\ge\beta>0$, together
+with the necessary brackets and nonempty sets, gives $h\le e_d/\beta$ by
+inverting the boundary equations, with clipping to $K$. Endpoint errors are at
+most $e_Q+\omega_Q(h+(E/\lambda)^{1/r})$ for matched optimal starts. If the
+relevant physical density is bounded below by $f_{\min}>0$, one may use
+$\omega_Q(t)\le t/f_{\min}$. A grid curvature estimate, a small objective
+gap or a tiny residual mass alone verifies none of these hypotheses.
+
+\section{Explicit counterexamples and posterior interpretation}
+\begin{example}[Regular limits, unstable selectors and contact indicators]
+Let $F_0$ be uniform on $[0,1]$ and let $F_\epsilon$ have density
+$1+\epsilon(2x-1)$ there, $0<\epsilon<1$. Its inverse CDF, mean and variance are
+\[
+ Q_\epsilon(t)={2t\over 1-\epsilon+
+ \sqrt{(1-\epsilon)^2+4\epsilon t}},\quad
+ \mu_\epsilon=\tfrac12+\epsilon/6,\quad
+ \sigma_\epsilon^2=\tfrac1{12}-\epsilon^2/36.
+\]
+Uniform quantile convergence gives $W_2\to0$. The increasing density makes
+$Q_\epsilon$ strictly concave, so $w_\epsilon(u)$ is strictly decreasing and
+its unique free optimum is $1-c$. At $\epsilon=0$, every start is freely
+optimal. The free-optimal sets therefore do not converge in Hausdorff distance.
+Define the critical allowance by $\eta_0=\min_{u\in A^*_{\infty}}|d(u)|$.
+For the uniform law it is zero, but
+$\eta_0(F_\epsilon)\to\sqrt3(1-c)>0$. A leftmost free-optimum selector
+has standardized tilt $-\sqrt3(1-c)$ at $F_0$, but tends to
+$+\sqrt3(1-c)$ along $F_\epsilon$. For a fixed
+$0<\eta<\sqrt3(1-c)$, the price is strictly positive for small
+$\epsilon>0$ and tends to zero; at $F_0$ it is exactly zero. Thus the
+zero-price indicator is discontinuous although width and price are continuous.
+These are actual MTI functionals, without a support-gap pathology.
+\end{example}
+
+\begin{example}[Density and weak consistency do not control MTI]
+Let $F_\epsilon=(1-\epsilon)\operatorname{Exp}(1)+
+\epsilon\{M+\operatorname{Exp}(1)\}$. Its total variation distance to the
+body is at most $\epsilon$, but
+\[
+ \mu=1+\epsilon M,\qquad \sigma^2=1+\epsilon(1-\epsilon)M^2.
+\]
+If $M=\epsilon^{-1/2}$, means converge to 1 while variances converge to 2.
+Body-window constraints approach the exponential problem with allowance
+$\eta\sqrt2$ in raw units rather than $\eta$. If $M=\epsilon^{-1}$,
+$\mu=2$ and $\sigma\to\infty$; the free shortest body interval is eventually
+feasible for every fixed positive $\eta$, and price tends to zero. For the
+uncontaminated exponential at $c=.9,\eta=.1$, the free interval is
+$[0,-\log(1-c)]$, with retained mean
+$1+(1-c)\log(1-c)/c$, so its displacement magnitude is $.25584\ldots>.1$;
+the constrained price is strictly positive. The body densities converge even
+in $L^1$, but the relevant price does not.
+
+These statements can be checked without sampling: put
+$A(t)=(1-t)\log(1-t)-(1-t)$, $A(1)=0$. Below the remote point,
+$Q_\epsilon(t)=-\log(1-t/(1-\epsilon))$ and
+$M(u)=(1-\epsilon)[A((u+c)/(1-\epsilon))-A(u/(1-\epsilon))]/c$.
+Its width increases in $u$, so the first feasible boundary is the optimum
+among body windows. For a proposed width $D<M$, every interval touching
+the remote region has mass at most
+$\epsilon+(1-\epsilon)e^{-(M-D)}$; when this is below $c$, that candidate
+is globally optimal. The supplied fixture oracle enforces this check and
+refuses unresolved cases. All individual distributions have finite moments
+of every order; uniform integrability is the missing property.
+\end{example}
+
+\paragraph{What a posterior claim would require.}
+If a separately proved posterior $W_2$ concentration result and the support,
+variance, localization and recovery hypotheses above hold with posterior
+probability tending to one, the deterministic theorem transfers concentration
+to width and price. Unique isolated optima additionally transfer endpoints.
+It does not transfer the discontinuous critical allowance or zero-price
+indicator in the example. This is a conditional mapping result, not a proof
+that our analytical prior has that concentration property. Chae, De Blasi and
+Walker (2021), Theorems 2.1--2.2, require KL support and appropriate posterior
+moment control; finite moments of each prior draw are insufficient. Neither
+their theorem nor this note gives a Bernstein--von Mises theorem or repeated-
+sampling calibration of MTI credible sets. First contact remains potentially
+nonregular; no $\sqrt n$ rate or Gaussian credible approximation is asserted.
+
+\section{Moments, transformations and the analytical hierarchy}
+In standardized real coordinates use $Y=o+sZ$, $s>0$, $Z\mid\theta,v\sim
+N(\theta,v)$. In the positive domain use $Y=o+s\exp Z$. The physical density
+Jacobian is $1/s$ in the real case and $1/(y-o)$ in the positive case.
+These terms must be in likelihoods and data-dependent SBC quantities.
+
+For a lognormal component, writing $a=\log((L-o)/s)$ and
+$b=\log((U-o)/s)$, with $-\infty$ below support,
+\[
+ \E[e^{kZ}1_{a\le Z\le b}]=
+ e^{k\theta+k^2v/2}
+ \left[\Phi\left({b-\theta-kv\over\sqrt v}\right)-
+ \Phi\left({a-\theta-kv\over\sqrt v}\right)\right].
+\]
+Completing the square proves the formula; binomial expansion of
+$(o+s e^Z)^k$ gives physical raw and partial moments. For Gaussian components,
+standardized truncated moments satisfy
+$H_0=\Phi(b)-\Phi(a)$, $H_1=\phi(a)-\phi(b)$ and
+$H_k=a^{k-1}\phi(a)-b^{k-1}\phi(b)+(k-1)H_{k-2}$ by integration by parts.
+Physical binomial expansion again applies. Mixture variance should be computed
+as within-component variance plus variance of component means, avoiding
+subtraction of nearly equal second moments. Tail CDF differences should use
+survival functions. The software implements floating queries, not formal
+outward-rounded kernel certificates; extreme cancellation remains unqualified.
+
+\paragraph{Design A, fully specified on a declared model scale.}
+Given $g\sim N(g_0,s_g^2)$ and $G\mid g\sim\mathrm{DP}(\alpha,H_g)$,
+let $H_g$ draw $v\sim\mathrm{IG}(a_0,b_0)$ restricted to $0<v\le v_{\max}$
+and $\theta\mid v,g\sim N(g,v/\kappa)$. There is no positive lower variance
+floor. The positive analytical fixture uses
+$(g_0,s_g,\kappa,a_0,b_0,v_{\max},\alpha,o,s)
+=(0,1,.25,3,.25,.25,1,0,1)$; the real fixture changes $s_g=2,v_{\max}=4$.
+These are declared synthetic model coordinates, not measurement-scale
+elicitation or a fit-selected recommendation. Affine unit changes transport
+$o,s$ to $a+bo,bs$ while retaining the standardized hierarchy.
+
+For cluster $z_1,\ldots,z_m$, set
+\[
+ \kappa_m=\kappa+m,\quad \bar\theta_m={\kappa g+\sum z_i\over\kappa_m},
+ \quad a_m=a_0+m/2,\quad
+ b_m=b_0+\tfrac12\left\{\sum(z_i-\bar z)^2+
+ {\kappa m\over\kappa+m}(\bar z-g)^2\right\}.
+\]
+Completing the normal square gives $\theta\mid v,z,g\sim
+N(\bar\theta_m,v/\kappa_m)$ and the same restricted IG law with $a_m,b_m$.
+Writing $Z(a,b)=P\{T\ge b/v_{\max}\}$ for $T\sim\mathrm{Gamma}(a,1)$,
+the cluster log marginal is
+\begin{align*}
+ \ell_m={}&-\tfrac m2\log(2\pi)+\tfrac12\log(\kappa/\kappa_m)
+ +a_0\log b_0-\log\Gamma(a_0)+\log\Gamma(a_m)-a_m\log b_m\\
+ &+\log Z(a_m,b_m)-\log Z(a_0,b_0).
+\end{align*}
+Integrating the conditional normal shows the occupied positive predictive
+$k$th moment is
+\[
+ e^{k\bar\theta_m}\,
+ \E_{v\mid z,g}\exp\{\tfrac{k^2}{2}(1+1/\kappa_m)v\}.
+\]
+The expectation is under the \emph{posterior} restricted variance, not under
+its prior or a plug-in variance. For a new atom replace the posterior parameters
+by prior parameters and $\bar\theta_m$ by $g$; integrating $g$ adds
+$k^2s_g^2/2$ to the log moment.
+
+For a partition $\mathcal C$ with $K$ occupied clusters, the collapsed joint
+target at fixed transformed data is proportional to
+\[
+ \phi(g;g_0,s_g^2)\,{\alpha^K\Gamma(\alpha)\over\Gamma(\alpha+n)}
+ \prod_{C\in\mathcal C}\Gamma(|C|)\exp(\ell_C)\,
+ \prod_i J(y_i).
+\]
+The common physical Jacobians cancel from allocation ratios but not from the
+data likelihood. Removing observation $i$, the conditional existing-cluster
+weights are $n_C\exp(\ell_{C\cup i}-\ell_C)$ and the new-cluster weight is
+$\alpha\exp(\ell_{\{i\}})$. Their normalization is a log-sum-exp. Exact
+enumeration at $n=4$ independently checks the ratios and random-scan detailed
+balance; it executes no chain. A collapsed global update must target its
+Gaussian prior times the cluster marginals, including $Z(a_m,b_m)$.
+If occupied $(\theta_j,v_j)$ are explicitly sampled instead, the full
+conditional of $g$ is normal with precision
+$s_g^{-2}+\kappa\sum_jv_j^{-1}$ and precision-weighted mean
+$g_0/s_g^2+\kappa\sum_j\theta_j/v_j$. This statement conditions on the
+occupied atoms only; extra explicitly represented unobserved atoms would
+also enter that conditioning. The normalizer of the variance prior is
+independent of $g$. Mixture CDFs use weighted component CDFs with the same
+physical transform as the likelihood and moments. A posterior predictive
+density averaged across iterations is not a random population draw and cannot
+be substituted for drawwise MTI extraction. No new sampler is implemented here.
+
+\begin{proposition}[Propriety and moment existence for design A]
+For any finite valid transformed dataset, the posterior is proper and its
+predictive absolute moments of every positive integer order are finite. The
+random population has those moments almost surely, both before and after data.
+These assertions do not establish posterior moment consistency as $n\to\infty$.
+\end{proposition}
+\begin{proof}
+The restricted IG and Gaussian distributions are proper. Bounded upper $v$
+and positive $\kappa$ make the conditional exponential moments at most
+$C_k\exp(k|g|)$; the Gaussian global prior integrates this bound. Real-domain
+absolute moments obey analogous polynomial bounds. For posterior propriety,
+integrate $v,\theta$ within each cluster. In the displayed marginal,
+$b_m\ge b_0>0$ and $Z(a_m,b_m)\le1$, so each marginal is bounded above by
+a finite constant independent of $g$. A finite dataset has finitely many
+partitions; summing their positive finite terms gives a positive finite
+normalizing constant and a marginal likelihood uniformly bounded in $g$.
+The posterior distribution of $g$ is therefore dominated by a constant times
+its Gaussian prior. For an occupied component,
+$|\bar\theta_m|\le |g|+|\sum z_i|/\kappa_m$ and $v\le v_{\max}$, so its
+predictive moment is bounded by $C(z,k)\exp(k|g|)$. New atoms have the same
+bound. Posterior DP weights are in $[0,1]$, so the predictive mixture has finite
+moments after integration over $g$ and the finite partition posterior.
+Tonelli then implies finite random-population moments almost surely.
+\end{proof}
+Finite predictive moment implies almost-sure population moment, but not
+conversely: a population $N(T,1)$ has finite variance and mean for every finite
+$T$, while a heavy-tailed prior on $T$ may have infinite predictive second
+moment. Unrestricted inverse-gamma variance in a lognormal kernel makes the
+predictive exponential moments infinite; this alone does not prove that every
+DP population draw has infinite moments. A log-Student kernel has infinite
+positive exponential moments even at the component level.
+
+\paragraph{A fixed lower variance floor is a support obstruction.}
+Any real Gaussian mixture with $v\ge v_{\min}>0$ has
+$\sigma^2\ge v_{\min}$, hence is at least
+$\sqrt{v_{\min}}-s_0$ in $W_2$ from $N(0,s_0^2)$ for
+$s_0<\sqrt{v_{\min}}$. For positive lognormal mixtures,
+\[
+ \E(Y-o)^2\ge e^{v_{\min}}\sum_j w_j\{\E_j(Y-o)\}^2
+ \ge e^{v_{\min}}\{\E(Y-o)\}^2,
+\]
+so the squared coefficient of variation relative to $Y-o$ is at least
+$e^{v_{\min}}-1$. The old restricted priors thus lack unrestricted $W_2$
+support. Allowing $v\downarrow0$ removes this particular obstruction, while
+the inverse-gamma factor $e^{-b_0/v}$ still controls the zero boundary. It does
+not verify KL support, posterior tail tightness or finite-sample adequacy.
+
+\section{Residual populations and nonlinear events}
+Suppose an actual posterior representation is $F=(1-r)G+rR$, $0\le r<1$.
+Suppose omitted absolute moments satisfy $r\E_R|Y|\le a_1$ and
+$r\E_RY^2\le a_2$ on a specified good event. If retained interval probability,
+first moment, global mean and second moment are $p,b,\mu_G,q_G$, respectively,
+then
+\begin{align*}
+ p_F(I)&\in[(1-r)p,(1-r)p+r],\\
+ \E_F[Y1_I]&\in[(1-r)b-a_1,(1-r)b+a_1],\\
+ \mu_F&\in[(1-r)\mu_G-a_1,(1-r)\mu_G+a_1],\\
+ \E_FY^2&\in[(1-r)q_G,(1-r)q_G+a_2].
+\end{align*}
+Use interval subtraction of the square of the mean interval to enclose variance,
+intersecting with $[0,\infty)$. Divide the interval first moment by the interval
+mass only if its lower endpoint is positive, evaluating all four corner ratios.
+Subtract the global mean interval. If the resulting displacement-square bounds
+are $[D_-,D_+]$, variance bounds $[V_-,V_+]$ and mass bounds $[p_-,p_+]$,
+the joint event is certainly true if $p_-\ge c,D_+\le\eta^2 V_-$, and can
+only be true if $p_+\ge c,D_-\le\eta^2 V_+$. Retain ambiguity otherwise.
+These statements follow by monotonicity and interval inclusion; dependence
+between terms only makes them conservative. Positive true variance is assumed.
+The code performs this algebra in exact rationals for supplied valid enclosures;
+floating kernel evaluations do not automatically constitute such enclosures.
+
+Couple mass $1-r$ identically under $G$ and couple the remaining mass using
+independent $G,R$ draws. Since $(x-y)^2\le2x^2+2y^2$,
+\[
+ W_2(F,G)^2\le2r\E_GY^2+2a_2.
+\]
+This gives distributional control, but endpoint/price certification still needs
+the stability and separation conditions above. Renormalizing the retained
+mixture and reporting its event without correction changes the target.
+
+For a DP mixture, conditional on the actual partition and global parameters,
+the occupied-atom weights and residual base weight have
+$\mathrm{Dirichlet}(n_1,\ldots,n_K,\alpha)$ law. The residual mixing measure
+has an independent $\mathrm{DP}(\alpha,H_g)$ law. If a prefix is expanded by
+its correct conditional sticks, with remaining weight $r$, the unexpanded
+population has expected $j$th absolute moment $B_j(g)$ under the base
+predictive distribution. Conditional Markov bounds give
+\[
+ r\E_R|Y|^j\le rB_j(g)/\xi_j
+\]
+except on a conditional event of probability at most $\xi_j$. A union bound
+adds these risks. This requires that stopping depends on the prefix and globals,
+not the unseen residual atoms; otherwise justify the conditioning separately.
+These are probabilistic bounds on an actual posterior construction, not
+deterministic tail envelopes. The prior identity
+$\E r_K=(\alpha/(1+\alpha))^K$ for independent prior sticks is not a generic
+posterior bound for a blocked sampler. Setting a final stick to one defines a
+different finite model; its missing infinite-population error is not certified
+by the expected prior residual.
+
+Missing a component of population mass $\epsilon$ in an iid sample has
+probability $(1-\epsilon)^n$. This event is separate from underrepresenting a
+component with an observed remote point. The already preserved sharp unrestricted
+finite-reporting minimax reliability ceiling is
+$1-\max\{c,(1+\eta^2)^{-1}\}^{\,n}$ on the stated continuous iid class with
+finite positive variance. This stage does not change that result or establish
+a width guarantee. In particular it does not explain away the observed-point
+Below10 failure or identify which prior feature caused it.
+
+\section{Integrability of optimized outputs and the alternative model}
+\begin{proposition}[A positive-allowance width envelope]
+For $\eta>0$ put $\rho=\max\{c,(1+\eta^2)^{-1}\}<1$. Every population
+with positive finite variance has a feasible interval of width at most
+\[
+ 2\sigma/\sqrt{1-\rho},\qquad
+ 0\le P_F\le W_F(c,\eta)\le2\sigma/\sqrt{1-\rho}.
+\]
+Every attained optimum has endpoint absolute values bounded by
+$|\mu|+\eta\sigma+W_F(c,\eta)$.
+\end{proposition}
+\begin{proof}
+Chebyshev gives probability at least $\rho$ in
+$[\mu-\sigma/\sqrt{1-\rho},\mu+\sigma/\sqrt{1-\rho}]$.
+For any interval of mass $p$, covariance with its indicator gives
+$|m-\mu|/\sigma\le\sqrt{(1-p)/p}\le\eta$ when $p\ge\rho$.
+Its retained mean lies between endpoints; their distances to that mean are at
+most its width. This proves the endpoint bound.
+\end{proof}
+Thus a finite posterior predictive second moment suffices for posterior first
+moments of optimal widths, prices and attained endpoints at positive allowance.
+For absolute tolerance $\tau>0$ the same proof uses
+$\rho=\max\{c,\sigma^2/(\sigma^2+\tau^2)\}$ and gives width at most
+$2\sigma\max\{(1-c)^{-1/2},\sqrt{1+\sigma^2/\tau^2}\}$; posterior
+second moments suffice for its expectation. This is a separate bound.
+At $\eta=0$ no universal width/$\sigma$ envelope exists: mix a uniform
+body $[0,1]$ with mass $\epsilon$ uniform on $[M,M+1]$, $M=\epsilon^{-2}$.
+For fixed $c>\epsilon$ and mean $1/2+\epsilon M>1$, exact mean matching
+forces inclusion of body and remote support, hence width at least $M-1$.
+But $\sigma\sim M\sqrt\epsilon$, so the ratio diverges. All individual
+moments are finite. Additional tail and inverse-geometry conditions are needed
+for stronger zero-allowance integrability conclusions.
+
+The only alternative structural model considered is a normalized bulk/tail
+splice at threshold $t$:
+\[
+ f(y)=\begin{cases}(1-\pi)f_B(y)/F_B(t),&y\le t,\\
+ \pi f_{\rm GPD}(y-t;\beta,\xi),&y>t.\end{cases}
+\]
+For GPD excess $Z$, $\E Z^k=\beta^k k!/\prod_{j=1}^k(1-j\xi)$ when
+the denominators are positive (the integral follows by the beta integral;
+$\xi=0$ is the exponential limit and $\xi<0$ has bounded support).
+Fourth moments require $\xi<1/4$ for positive shape; finiteness after integrating
+hyperparameters additionally needs bounds on threshold and scale and separation
+from $1/4$. A separated finite mode is not evidence of regular variation.
+No independent threshold, tail frequency or physical moment elicitation has
+been supplied. Consequently this alternative is not advanced to implementation
+or fitting. There is no third model and no outcome-based search.
+
+\section{Proof review and priority}
+The $L^2$ projection/coupling bounds, compact value/argmin reasoning,
+normal/lognormal moments, DP posterior decomposition and Markov inequalities
+are standard tools, not asserted new general theorems. This note supplies their
+MTI-specific assembly and explicit hypotheses/counterexamples. An independent
+human proof and priority review remains appropriate before using these as
+publishable new contributions. In-session second routes checked projection
+against coupling, sequence arguments against Hausdorff value sandwiches,
+restricted-NIG marginals against multivariate-normal quadrature, and interval
+moments against direct density integration. These are independent calculations,
+not an independent coauthor endorsement. See the theorem/fixture matrix and
+test evidence for scope and unresolved domains.
+\begin{thebibliography}{9}
+\bibitem{chae} Chae, De Blasi and Walker (2021). Posterior asymptotics in
+Wasserstein metrics on the real line. EJS 15, 3635--3677.
+\href{https://doi.org/10.1214/21-EJS1869}{doi:10.1214/21-EJS1869}.
+\bibitem{li} Li, Lin and Dunson (2019). On posterior consistency of tail index
+for Bayesian kernel mixture models. Bernoulli.
+\href{https://doi.org/10.3150/18-BEJ1043}{doi:10.3150/18-BEJ1043}.
+\bibitem{tokdar} Tokdar, Jiang and Cunningham (2024). Heavy-tailed density
+estimation. JASA. \href{https://doi.org/10.1080/01621459.2022.2104727}{doi:10.1080/01621459.2022.2104727}.
+\end{thebibliography}
+\end{document}
