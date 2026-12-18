@@ -57,7 +57,7 @@ def collect(destination):
     op=read('operational/results.json');table('fixed_action.csv',op)
     sensitivity=read('sensitivity-recovery-v2/results.json');table('prior_sensitivity.csv',[{k:v for k,v in r.items() if k!='state'} for r in sensitivity])
     safety=[]
-    for name in ['sanitizers/results.json','ubsan/results.json']:
+    for name in ['sanitizers/results.json','ubsan/results.json','debug-current/results.json']:
         for r in read(name):safety.append(dict(source=name,**r))
     table('compiler_checks.csv',safety)
     usage=w/'usage.jsonl';lineage['usage.jsonl']=sha(usage)
@@ -75,7 +75,7 @@ def collect(destination):
         text=re.sub(r'/home/[^/]+/projects/interval-coverage/MTI-Jerez/scratch/venv','$VENV',text)
         text=re.sub(r'(?<![A-Za-z0-9_$])/(?:home|data|usr|lib64|tmp|opt)/[^\s\"\',:]+',lambda m:'$SYSTEM/'+Path(m.group()).name,text)
         return text
-    for name in ['tests-final-release.log','regression-v2.log']:
+    for name in ['tests-release-current.log','regression-v2.log']:
         (out/name).write_text(portable_log(name));lineage[name]=sha(w/name)
     failed=[r for r in [json.loads(s) for s in usage.read_text().splitlines()] if r.get('exit_code',0)]
     (out/'failed-stages.log').write_text('\n'.join('STAGE '+r['stage']+'\n'+portable_log(r['stage']+'.log') for r in failed))

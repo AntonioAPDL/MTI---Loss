@@ -72,6 +72,9 @@ if __name__=='__main__':
     elif stage.startswith('parity'):
         from .experiments import final_parity
         final_parity("final-"+stage)
+    elif stage=='debug-current':
+        from .safety import debug_current
+        debug_current()
     elif stage=='ubsan':
         from .safety import run as check_sanitizers
         check_sanitizers('undefined')
