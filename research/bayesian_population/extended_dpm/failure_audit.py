@@ -13,7 +13,7 @@ def run(label='allocation-failure-audit'):
     for f in sorted((OUT/'scientific/cases').glob('*/prediction/DPM/search/chain0/chunk-*.working/failure.json')):
         r=json.loads(f.read_text())
         if r['iteration']!=0 or len(set(r['state']['labels']))!=1:continue
-        chain=f.parent.parent;identity=json.loads((chain/'identity.json').read_text());p=identity['prior'];x=np.load(chain.parents[1]/'data.npy')
+        chain=f.parent.parent;identity=json.loads((chain/'identity.json').read_text());p=identity['prior'];x=np.load(chain.parents[2]/'data.npy')
         y=(x-p['offset'])/p['anchor']
         if identity['domain']=='positive':y=np.log(y)
         n=len(y);g=r['state']['g'];mean=float(np.mean(y));ss=float(np.dot(y-mean,y-mean));a=p['variance_shape']+n/2;b=p['variance_scale']+ss/2+p['mean_precision']*n*(mean-g)**2/(2*(p['mean_precision']+n));lo=b/p['variance_max'];hi=b/p['variance_min']
