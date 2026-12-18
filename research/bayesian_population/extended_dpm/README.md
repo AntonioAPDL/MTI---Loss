@@ -113,6 +113,10 @@ conservative upper bounds distinctly from measured worker CPU.
   stratified draws, coupled100x moment/numerical refinement on64 draws/cohort.
 - target-diagnostics/: separate model, numerical, rank/ESS, mean precision and
   credible-limit precision outcomes. Optimizer success does not qualify MCMC.
+- functional-boundary-audit.json: later diagnostic interpretation, preserving
+  all original flags. Solver-tolerance variation at active tilt−.1 is not
+  qualified stochastic information. Six original engineering flags correspond
+  to zero interpreted full-functional passes; decision inference is separate.
 - closed-decisions/: optional independent-bank target checks. MCMC limits are
   approximate and dependence-aware; no IID binomial guarantee is available.
 - report/: read-only CSV/JSON/PNG/PDF export from preserved evidence.
