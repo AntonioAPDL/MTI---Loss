@@ -223,6 +223,10 @@ this is not evidence of smaller estimation error, calibrated UQ or stability
 under perturbations of the observations. Availability, paired truth errors and
 numerical sensitivity must be considered separately; this stage does not add a
 data-perturbation refitting study.
+Smooth populations also do not exclude optimizer mode switches or atoms in
+functional distributions. An active tilt can equal exactly plus or minus eta,
+and an inactive constraint can give an exactly zero width price. Population
+continuity is therefore insufficient for ordinary continuous-functional UQ.
 All three Bayesian decision policies use the same observed-data endpoint menu.
 Their selected actions therefore remain observation anchored even when their
 posterior population draws are continuous. Stored functional endpoint resolution
@@ -233,6 +237,11 @@ and the geometry of the final decision are distinct quantities.
 Every registered dataset remains in the decision-policy denominator, including
 numerical failures and Range backups. Thus policy width and joint reliability
 evaluate the deployed rule, not just successfully approved DPM intervals.
+The case-table `available` field means that a decision action was returned;
+it remains true for a Range backup after a failed DPM fit. Fit qualification,
+posterior approval, backup status and functional availability have separate
+fields. Error-inventory rows at different stages can describe the same failed
+case; their counts are not counts of independent scientific replications.
 Full-functional error and scalar credible-coverage summaries have a different
 availability denominator. They describe available draws from an unqualified
 inferential procedure; they cannot establish calibrated joint uncertainty or
