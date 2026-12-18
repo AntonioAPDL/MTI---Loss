@@ -158,6 +158,13 @@ the whole-case wait4 accounting for total expense. The additional resource table
 subtracts measured BB/DP process cost to give an upper bound for DPM plus shared
 startup/serialization cost, explicitly including failures and R diagnostics.
 
+Endpoint unique-value and observation-anchoring fractions describe stored-draw
+geometry. Continuous kernels can remove atomic anchoring by construction, but
+this is not evidence of smaller estimation error, calibrated UQ or stability
+under perturbations of the observations. Availability, paired truth errors and
+numerical sensitivity must be considered separately; this stage does not add a
+data-perturbation refitting study.
+
 ## Scientific comparison and recommendation
 
 The final comparison findings, answers to the ten scientific questions, resource
