@@ -14,6 +14,9 @@ def export(source,dest):
     if not p.exists():
         (dest/'scientific_status.json').write_text(json.dumps(dict(status='NOT RUN',evidence=[json.loads(q.read_text()) for q in source.glob('*NOT_RUN.json')]),indent=2)+'\n');return
     data=pd.DataFrame(json.loads(p.read_text()));data.to_csv(dest/'scientific_cases.csv',index=False);rows=[];pairs=[]
+    data.groupby(['law','n','model','status'],dropna=False).size().rename('cases').reset_index().to_csv(dest/'scientific_status_counts.csv',index=False)
+    latent=data.copy();latent['latent_stratum']=np.where(latent.latent_count<0,'not applicable',np.where(latent.latent_count==0,'zero represented rare-component observations','one or more represented rare-component observations'))
+    latent.groupby(['law','n','model','latent_stratum'],dropna=False).agg(cases=('case','count'),available=('available','sum'),joint_success=('joint_success','mean'),normalized_width=('normalized_width','mean')).reset_index().to_csv(dest/'scientific_latent_strata_descriptive.csv',index=False)
     for (law,n,model),df in data.groupby(['law','n','model']):
         row=dict(law=law,n=int(n),model=model,replications=len(df),available=int(df.available.sum()))
         for field in ['joint_success','content_success','mean_success']:

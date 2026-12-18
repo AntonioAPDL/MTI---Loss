@@ -16,6 +16,9 @@ def choose():
     for p in config()['priors']:
         for sampler in config()['samplers']:
             for K in ([20,40] if sampler=='blocked' else [20]):
+                if sampler=='blocked':
+                    checks=json.loads((OUT/'truncation.json').read_text())
+                    if any(not any(r['fixture']==f and r['prior']==p and r['passed'] for r in checks) for f in config()['fixtures']):continue
                 groups=[f'qualification-{f}-{p}-{sampler}-K{K}' for f in config()['fixtures']]
                 if any(g not in fresh or not independent_consistency(old.get(g.replace('qualification-','diagnosis-',1)),fresh[g])['passed'] for g in groups):continue
                 functional=True;decision=True;efficiency=[];retained=8000;proofs={}
