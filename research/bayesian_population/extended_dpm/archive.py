@@ -1,0 +1,49 @@
+"""Immutable external replication archive; only after all project jobs finish."""
+import fcntl,hashlib,io,json,os,resource,subprocess,tarfile,time
+from pathlib import Path
+from .worker import OUT,ROOT,WORK,CONFIG
+from .controller import charge
+from ..storage import sha,write_json,canonical
+
+
+def run():
+    lock=(OUT/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    listing=subprocess.check_output(['ps','-u',str(os.getuid()),'-o','args='],text=True)
+    for line in listing.splitlines():
+        if any('-m research.bayesian_population.extended_dpm.'+name in line for name in ['worker ','telemetry']):raise RuntimeError('project jobs or telemetry still active')
+    if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise RuntimeError('commit validated source/evidence before packaging')
+    start=time.process_time();commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip();epoch=int(subprocess.check_output(['git','show','-s','--format=%ct','HEAD'],cwd=ROOT,text=True))
+    dest=WORK/'archives/mti-extended-dpm-v1-20261217.tar.gz';dest.parent.mkdir(exist_ok=True)
+    if dest.exists() or dest.with_suffix('.gz.part').exists():raise RuntimeError('archive already exists; never overwrite')
+    files={}
+    for p in sorted(OUT.rglob('*')):
+        if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.so','.pyc'] and not p.name.endswith('.so.part'):
+            files['work/'+str(p.relative_to(OUT))]=p
+    for fixture in ['normal100','normal500','heavy100','heavy500']:
+        p=WORK/f'pv2/dpm-{fixture}/parameters.npz';files[f'inputs/pv2/dpm-{fixture}/parameters.npz']=p
+    # Include source for both old validated numerical engines and the new stage,
+    # avoiding a dependency on binary caches or an unrecorded local checkout.
+    for base in [ROOT/'research/bayesian_population',ROOT/'run16']:
+        for p in sorted(base.rglob('*')):
+            if p.is_file() and p.suffix in ['.py','.R','.cpp','.hpp','.h','.json','.md','.txt','.lock','.sh','.csv','.tex'] and '__pycache__' not in p.parts:
+                files['source/'+str(p.relative_to(ROOT))]=p
+    manifest=dict(schema='mti-extended-dpm-archive/1',source_commit=commit,config_sha256=sha(CONFIG),files={name:dict(sha256=sha(p),bytes=p.stat().st_size,mode=p.stat().st_mode&511) for name,p in files.items()},incomplete_artifacts='Preserved .working/.part files and failed attempts are evidence; never treat them as completed chains.',excluded='compiled shared objects and Python bytecode; explicit reproducible builds required')
+    root='mti-extended-dpm-v1/';part=dest.with_suffix('.gz.part')
+    with tarfile.open(part,'w:gz',compresslevel=3) as tar:
+        for name,p in files.items():
+            info=tarfile.TarInfo(root+name);info.size=p.stat().st_size;info.mode=p.stat().st_mode&511;info.mtime=epoch
+            with p.open('rb') as f:tar.addfile(info,f)
+        content=canonical(manifest)+b'\n';info=tarfile.TarInfo(root+'manifest.json');info.size=len(content);info.mode=0o644;info.mtime=epoch;tar.addfile(info,io.BytesIO(content))
+    with tarfile.open(part,'r:gz') as tar:
+        actual=[m.name for m in tar.getmembers() if m.isfile()]
+        if len(actual)!=len(set(actual)) or set(actual)!={root+n for n in files}|{root+'manifest.json'}:raise RuntimeError('archive member keys differ')
+        for name,record in manifest['files'].items():
+            h=hashlib.sha256();f=tar.extractfile(root+name)
+            for block in iter(lambda:f.read(1024**2),b''):h.update(block)
+            if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
+    os.rename(part,dest);digest=sha(dest);used=time.process_time()-start
+    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),all_members_verified=True,source_commit=commit,CPU_seconds=used)
+    write_json(OUT/'archive-receipt.json',rec);charge(dict(key='replication-archive-and-readback',exit_code=0,CPU_seconds=used+1));print(json.dumps(rec,indent=2));return rec
+
+
+if __name__=='__main__':run()
