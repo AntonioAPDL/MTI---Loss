@@ -59,8 +59,13 @@ def collect():
                 ki=int(round(k));lower=0 if ki==0 else float(beta.ppf(.025,ki,n-ki+1));upper=1 if ki==n else float(beta.isf(.025,ki+1,n-ki));kind='exact binomial95; unavailable counted against success'
             summaries.append(dict(law=law,model=model,R=n,available=len(available),joint_success_mean=k/n,lower95=lower,upper95=upper,interval_kind=kind,normalized_width_mean=float(np.mean([r['normalized_width'] for r in available])) if len(available)==n else None,posterior_approved=sum(r.get('posterior_approved') is True for r in a),fallback=sum(r.get('fallback') is True for r in a),content_failure=sum(1-float(r['content_success']) for r in available),mean_failure=sum(1-float(r['mean_success']) for r in available)))
         for target in ['normalized_width','joint_success']:
-            bb={r['index']:r for r in pilot if r['law']==law and r['model']=='BB'};dp={r['index']:r for r in pilot if r['law']==law and r['model']=='DP'};d=np.array([float(dp[i][target])-float(bb[i][target]) for i in sorted(bb) if bb[i]['available'] and dp[i]['available']]);n=len(d);mean=float(d.mean());pad=float(t.ppf(.975,n-1)*d.std(ddof=1)/math.sqrt(n)) if n>1 else None
-            pairs.append(dict(law=law,target=target,pairs=n,mean_DP_minus_BB=mean,exploratory_lower=None if pad is None else mean-pad,exploratory_upper=None if pad is None else mean+pad,interval_kind='descriptive paired Student; R4, not confirmatory'))
+            bb={r['index']:r for r in pilot if r['law']==law and r['model']=='BB'};dp={r['index']:r for r in pilot if r['law']==law and r['model']=='DP'};d=np.array([float(dp[i][target])-float(bb[i][target]) for i in sorted(bb) if bb[i]['available'] and dp[i]['available']]);n=len(d);mean=float(d.mean()) if n else None
+            if target=='joint_success' and n:
+                discordant=int(np.count_nonzero(d));upper=1. if discordant==n else float(beta.isf(.05,discordant+1,n-discordant));lower_bound,upper_bound=-upper,upper;kind='pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty'
+            elif n>1 and np.ptp(d)>0:
+                pad=float(t.ppf(.975,n-1)*d.std(ddof=1)/math.sqrt(n));lower_bound,upper_bound=mean-pad,mean+pad;kind='descriptive paired Student; R4, not confirmatory'
+            else:lower_bound=upper_bound=None;kind='UNRESOLVED: constant/insufficient paired sample; no informative Student interval'
+            pairs.append(dict(law=law,target=target,pairs=n,mean_DP_minus_BB=mean,exploratory_lower=lower_bound,exploratory_upper=upper_bound,interval_kind=kind))
     csvfile('pilot_summary.csv',summaries);csvfile('pilot_paired.csv',pairs)
     sensitivity=[]
     for path in sorted((w/'pilot-operational').glob('sensitivity-*-summary.json')):
@@ -246,12 +251,18 @@ it makes further DPM work unjustified in this bounded stage.
 All six methods and individual failures are in pilot_cases.csv/pilot_summary.csv.
 Dense outcomes integrate its declared randomization; use bounded Hoeffding rather
 than pretending fractional outcomes are Bernoulli. Paired DP-minus-BB widths and
-reliability differences with exploratory Student intervals are in pilot_paired.csv.
+reliability differences are in pilot_paired.csv. Variable width contrasts use
+exploratory Student intervals; constant width samples remain unresolved.
+Reliability uses a conservative exact discordance bound, so zero observed
+differences do not imply a zero-width uncertainty interval.
 R4 per law cannot establish a .95 floor, calibration, noninferiority, superiority
 or matched reliability. Inspect content/mean failures, latent-tail strata and
 backup rates before reading a width contrast. First two Below datasets have all
 four additional DP priors; these descriptive differences do not select a default.
-The four frozen procedures run only on NEW pilot observations in a disposable
+The numerical .02 risk is per dataset/model decision, with no simultaneous
+.02 guarantee across all pilot decisions. All144 observed scores are1; this small
+sample contains no observed content/mean failure and cannot erase earlier
+unfavorable results or demonstrate a .95 fixed-law floor. The four frozen procedures run only on NEW pilot observations in a disposable
 pinned Git export, never on the closed Stage16 schedule or protected tree.
 
 ## Resources, release and next step
