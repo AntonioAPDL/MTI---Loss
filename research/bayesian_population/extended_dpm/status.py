@@ -6,9 +6,9 @@ from .comparison import validate_sources
 
 
 def run():
-    study=OUT/'scientific';cells=[]
+    study=OUT/'scientific';cells=[];case_keys=set()
     for p in sorted(study.glob('cell-*-registered.json')):
-        rows=json.loads(p.read_text());search=[];checks=0;functional=0;completed=0
+        rows=json.loads(p.read_text());case_keys.update('scientific-'+r['case'] for r in rows);search=[];checks=0;functional=0;completed=0
         for r in rows:
             d=study/'cases'/r['case']/'prediction';g=d/'DPM/search/gate.json'
             if g.exists():search.append(json.loads(g.read_text())['passed'])
@@ -20,7 +20,7 @@ def run():
         if len(fields)==3 and fields[2].startswith(prefix):processes.append(dict(pid=int(fields[0]),worker_RSS_KiB=int(fields[1])))
     locked=None
     if (study/'comparison-lock.json').exists():validate_sources(json.loads((study/'comparison-lock.json').read_text()));locked=True
-    ledger=records();used=sum(r['CPU_seconds'] for r in ledger);casecost=[r['CPU_seconds'] for r in ledger if r['key'].startswith('scientific-') and r.get('exit_code')==0]
+    ledger=records();used=sum(r['CPU_seconds'] for r in ledger);casecost=[r['CPU_seconds'] for r in ledger if r['key'] in case_keys and r.get('exit_code')==0]
     forecast_path=study/'resource-forecast.json';projection=None
     if forecast_path.exists():
         forecast=json.loads(forecast_path.read_text());case_upper=1.5*max([forecast['case_measured_upper_forecast']]+casecost);remaining=max(0,forecast['planned_cases']-len(casecost))
