@@ -11,7 +11,7 @@ The induced response distribution is continuous even though the DP mixing
 measure is discrete. Collapsed allocation Gibbs and its split/merge extension
 target the infinite-DPM partition posterior under the declared restricted NIG
 base. The K20/K40 blocked references are finite last-stick-one approximations,
-not interchangeable exact samplers for that posterior. Alpha is fixed at1.
+not interchangeable exact samplers for that posterior. Alpha is fixed at 1.
 The K20 field retained in collapsed/split-merge job keys is bookkeeping only;
 it does not impose a20-cluster limit on their infinite-DPM allocation target.
 
@@ -26,8 +26,8 @@ as the complete Jain–Neal launch-state algorithm or new MCMC theory.
 The two predeclared proper priors use an external unit anchor1/offset0. Neither
 uses simulated truth, observed centering, or width/coverage selection. Neither
 is physically elicited. Positive-domain predictive fourth moments are
-1.1836244175e17 for the original hierarchical prior and133.6948279 for the
-fixed-global candidate. Predictive second moments are202.3687932 and1.5339436.
+1.1836244175e17 for the original hierarchical prior and 133.6948279 for the
+fixed-global candidate. Predictive second moments are202.3687932 and 1.5339436.
 Properness and finite moments therefore do not establish prior suitability.
 Bounds on component variance, fixed concentration and a smooth kernel remain
 modeling restrictions, particularly for gaps and poorly observed remote tails.
@@ -72,7 +72,7 @@ criterion. The original-prior heavy500 split/merge repeat failed global location
 occupancy and other state checks. Fixed-prior normal100 blocked K40 failed
 several population quantities and occupancy. Initial success alone is insufficient.
 
-The installed posterior1.7.0 package calls an absolute machine-epsilon range
+The installed posterior 1.7.0 package calls an absolute machine-epsilon range
 test for some diagnostics. A residual mass near1e-18 can be variable but falsely
 classified constant. A common exact power-of-two unit change per scalar fixes
 that numerical classification while preserving order and checked tail indicators;
@@ -82,7 +82,7 @@ undefined to20025.8; actual mixing failures remained. Truly constant traces
 remain unresolved. This is not a relaxed Rhat/ESS requirement.
 
 The accelerated allocation loop uses installed SciPy Gamma P/Q through its
-checked C API. An equal-work16-job benchmark was bitwise identical at1,4 and16
+checked C API. An equal-work16-job benchmark was bitwise identical at 1,4 and 16
 workers. The1-worker run took169.407 seconds; exact timings and speedups are in
 the scaling evidence. Jerez provided no scheduler/allocation mechanism on PATH;
 the investigation used16 low-priority single-thread workers, distinct physical
@@ -90,8 +90,8 @@ CPUs, resource reservations, checkpoints, monitoring and a persistent controller
 This is shared-server throughput, not an exclusive-allocation performance claim.
 
 The decision-eligible fixed-prior split/merge method attained median minimum
-population ESS per fit CPU second19.1730 across the four registered fixtures,
-versus8.65384 for plain collapsed Gibbs. Selection uses population information
+population ESS per fit CPU second 19.1730 across the four registered fixtures,
+versus 8.65384 for plain collapsed Gibbs. Selection uses population information
 per measured fit/reconstruction/summary cost, not interval widths or reliability.
 Complete extraction, diagnostics and checking cost extra and are charged separately.
 
@@ -111,7 +111,7 @@ unqualified descriptive BB/DP optimizer UQ; none is promoted by a favorable
 coverage fraction.
 
 A later, explicitly post-gate audit identifies another limitation in all six
-heavy-tail cohorts. Their primary tilt traces remain at−.1 within about2e-13,
+heavy-tail cohorts. Their primary tilt traces remain at−.1 within about 2e-13,
 matching the optimizer's standardized root-residual tolerance. Rank/ESS on that
 residual variation is not evidence of resolved stochastic tilt information.
 Unobserved departures from the boundary remain unresolved; they are not proved
@@ -134,9 +134,9 @@ populations gives essentially identical reconstructed means/SDs, but tightening
 the optimizer's objective gap can move endpoints more than the registered1e-6
 sample-SD tolerance. A separate fixed-population audit used objective tolerances
 1e-6/1e-8/1e-10 without generating MCMC draws or changing gates. For original
-normal100 chain0 draw0, coarse versus tight lower endpoint differs by2.01e-4
-sample SD while width differs by6.97e-8. For fixed normal500 draw0 the analogous
-differences are1.07e-4 and2.08e-8. Objective accuracy does not certify argmin
+normal100 chain0 draw0, coarse versus tight lower endpoint differs by 2.01e-4
+sample SD while width differs by 6.97e-8. For fixed normal500 draw0 the analogous
+differences are1.07e-4 and 2.08e-8. Objective accuracy does not certify argmin
 accuracy near flat minima. There are also preserved original-normal numerical
 inversion failures. These findings do not retrospectively invalidate tested
 width bounds or establish that every normal endpoint is inaccurate.
@@ -156,7 +156,7 @@ and Bayesian signed displacement, integrating the frozen comparator's represente
 randomization weights exactly. It calls neither the analytic truth functions nor
 the fitting/optimization code. On the complete192-case panel, all1,120 available policy scores at1,135
 represented actions agree, with maximum numerical difference7.11e-15 and no
-success-flag mismatch. The release gate verifies all1,344 score references. Its first prefix-audit invocation rejected the frozen
+success-flag mismatch. The release gate verifies all 1,344 score references. Its first prefix-audit invocation rejected the frozen
 action format's extra metadata columns; the reader was corrected without changing
 any scientific record. The failed receipt and conservative CPU charge remain.
 
@@ -192,7 +192,7 @@ UNAVAILABLE, not PASS. The available STL assertion/debug build passed1000 native
 allocation sweeps. It does not substitute for a sanitizer proof. The earlier
 verification summary faithfully retains the unavailable build failure.
 
-Every one of325 previously tracked files retains its baseline bytes and mode.
+Every one of 325 previously tracked files retains its baseline bytes and mode.
 The final release audit also links every method's score to its sealed prediction
 and frozen/generic reference, verifies registered observation bytes, domain,
 controls, sources and seeds, and checks the recorded BB/DP model-purpose stream
@@ -425,18 +425,18 @@ Case `8893cd9afb65a156e3af` (replicate2) has actual content .9024235005 but
 signed displacement +.1040426843 SD, beyond eta=.1. Case
 `81ae0893f115691f7297` (replicate13) has content .8961053739 and displacement
 +.0044218770 SD: the content constraint fails. BB, direct DP, Range and Trim1
-succeed in both cases. Their respective DPM widths are3.4640048 and3.2527310
+succeed in both cases. Their respective DPM widths are3.4640048 and 3.2527310
 population SD. The independent density-integral audit reproduces these scores;
 the failures are not floating-point ambiguity at a true constraint boundary.
-The samples' independent multipliers are2.8098166 and2.3158060. These two
+The samples' independent multipliers are2.8098166 and 2.3158060. These two
 observations do not identify a causal prior-scale mechanism or estimate a
 population-wide failure rate precisely, but they directly demonstrate that
 posterior approval is not a guarantee of joint frequentist success.
 
 ### Complete independent panel
 
-The final study seal was written18 December2026 at10:00:14 AM Boston. All192
-datasets,12 cells and1,344 method records are present. The following table is
+The final study seal was written18 December2026 at 10:00:14 AM Boston. All 192
+datasets,12 cells and 1,344 method records are present. The following table is
 recomputed directly from all sealed case records by extended_dpm/final_review.py;
 it checks agreement against the exported cell table. Widths are in true SD units.
 All failed fits/gates and backups are included.
@@ -458,9 +458,9 @@ All failed fits/gates and backups are included.
 
 For n500, DPM approves74/96 actions and backs up22; all96 succeed. For n100 it
 approves49/96 and backs up47. Of its17 small-sample joint failures,10 are approved
-and7 are backups. These pooled counts describe workflow composition ONLY;
+and 7 are backups. These pooled counts describe workflow composition ONLY;
 different laws must not be pooled to claim a common reliability parameter.
-All four approved split100 actions fail mean, one also content; its12 backups
+All four approved split100 actions fail mean, one also content; its 12 backups
 all succeed. Thus rejecting fewer fits is not itself a performance objective.
 
 The n100 content/mean/joint counts for DPM are respectively:
@@ -470,12 +470,12 @@ mode, but content failures are scientifically important too. All are independent
 reproduced by density quadrature. Both Mixture100 failures have displacement
 about-.130 SD; one is an approved action and one a no-candidate Range backup.
 DPM's small width difference versus BB/DP there is inconclusive and accompanied
-by an additional observed failure. Below100's approved replicate10 has content
+by an additional observed failure. Below100's approved replicate 10 has content
 .8681000482 at width10.01066946 SD even though a remote observation is present.
 
 ### Missing-tail and boundary analysis
 
-Below100 contains7 zero-remote,7 one-remote and2 three-remote samples. Exact-count
+Below100 contains 7 zero-remote,7 one-remote and 2 three-remote samples. Exact-count
 stratification is post hoc; the pre-existing zero/nonzero strata remain separately
 exported. DPM joint success is2/7,6/7 and2/2 respectively. Its zero-remote
 approvals both succeed, but all five zero-remote backups fail the true mean
@@ -483,8 +483,8 @@ constraint. A no-candidate backup offers no uniform guarantee at this sample
 size. BB/DP zero-remote success is3/7. Unconditional reliability stays primary.
 
 The remote-count zero probability is .99^100=.366032 and .99^500=.00657048.
-Seven observed zeros out of16 at n100 are compatible with a material missing-tail
-risk; no formal post hoc model-selection test is inferred. All16 n500 samples
+Seven observed zeros out of 16 at n100 are compatible with a material missing-tail
+risk; no formal post hoc model-selection test is inferred. All 16 n500 samples
 include at least three remote observations, so the n500 width benefit does not
 establish missing-tail robustness. Eight DPM n500 actions are short body-only
 intervals, with true signed displacement close to-.0995; the other eight span
@@ -521,16 +521,16 @@ contrasts remain unresolved, never a zero-uncertainty design estimate.
 
 ### Final verification and continuation decision
 
-The final release gate passes with62,920 completed manifests,325 protected
+The final release gate passes with 62,920 completed manifests,325 protected
 files/modes, Stage16 and both companions unchanged. It checks192 scientific
 identities,1,152 distinct BB/DP purpose seeds and1,344 prediction-score references.
 The final density audit agrees on1,120 available policies,1,135 represented
-actions, maximum absolute numerical difference7.11e-15. All6 normal initialization
+actions, maximum absolute numerical difference7.11e-15. All 6 normal initialization
 failures have finite independent110-digit restricted-IG log masses, down to
 -2745.0141. This is a numerical defect; posterior adequacy remains separate.
 Required software checks pass, optional UBSan is unavailable.
 
-The full192-case cost is65.93771286 charged CPU hours, median1225.090954 and
+The full192-case cost is 65.93771286 charged CPU hours, median 1225.090954 and
 maximum1902.071489 CPU seconds/case. The pre-packaging total is78.4223 CPU hours;
 later final-resource.json includes reporting and archive/readback. The study
 summary wall clock covers only the continuation invocation. The final resource
@@ -544,3 +544,33 @@ under stated assumed alternatives and multiplicity, projecting2225 or5497 CPU
 hours; neither fits the current remaining ceiling. No new experiment is run or
 authorized by these calculations. See the detailed next-stage plan for gates,
 deliverables, parallel tasks, stopping rules and article/coauthor implications.
+
+## Supplemental saved-population moment investigation
+
+A deterministic post hoc review now covers all ten approved n=100 failures and
+nine first-index reference successes/backups within their five laws. All ten
+failed cases' saved posterior median SDs lie below both true and observed sample
+SDs. Seven descriptive 95% SD ranges and five mean ranges exclude truth; these
+post-selected counts are not a calibration test. In Below replicate 10 the
+sample SD/true SD is .9954, versus posterior median .1642, despite an observed
+remote value. Its selected action has stored q=.99871875 but true content
+.8681000482. Some successes also underestimate spread, so this is a lead for
+explanation, not a sufficient causal rule. See
+[evidence and replay](evidence/extended_dpm_v1/delivery/SAVED_BANK_REVIEW.md).
+
+The fixed-global positive-domain prior gives a concrete mechanism to audit.
+For a singleton cluster, g=0 and kappa=2 imply location|v,y ~ N(y/3,v/3)
+on the log scale; its conditional posterior predictive component mean is
+exp(y/3+2v/3)<=exp(y/3+2/3), since v<=1. This conditional identity is not a
+description of every allocation. Inspect actual allocations, weights, residual
+moments and the selected interval's q/r/mu/sigma decomposition before attributing
+the full failure to prior shrinkage. The observed tail datum28.8263 gives a
+singleton mean bound5.9721. Separately, zero-observed-tail cases pose an
+information problem. More iterations and smoother densities cannot be presumed
+to solve either problem.
+
+Raw archive source: 7d5f231707d3dc55da56fc9382e88a3b35db0e60;
+final charged CPU 79.032464924 hours. All archive
+readback/offline-restore gates pass. The supplementary deterministic review is
+delivered with final metadata after that packaging source commit; its raw inputs
+are included in the archive and all original scientific records remain unchanged.

@@ -1,7 +1,7 @@
 # Extended DPM v1: advisor report
 
 Complete panel reviewed 18 December 2026. Scientific seal: 10:00:14 AM Boston
-(EST); automatic reports and verification ready: 10:08:32 AM. All192 independent
+(EST); automatic reports and verification ready: 10:08:32 AM. All 192 independent
 paired datasets and all12 law/sample-size cells are complete. No simulations
 remain and no MTI workers are active. Archive/delivery identities are recorded
 in the handoff and compact evidence's delivery receipts.
@@ -14,7 +14,7 @@ evidence, including its negative findings.
 
 ## Complete policy results
 
-Every cell contains16 independent datasets. Joint success requires both true
+Every cell contains 16 independent datasets. Joint success requires both true
 content>=.9 and absolute standardized retained-mean displacement<=.1. Width is
 in true population SD units. Results include all numerical failures, rejected
 checks and Range backups. Reliability is marginal over sampling AND the
@@ -48,17 +48,17 @@ not gold standards.
    collapsed Gibbs and reversible sequential split/merge passed population/state
    and independent fixed-action checks on all four archived engineering fixtures.
    Eligible split/merge attained median minimum population ESS/fit CPU second
-   19.1730 versus8.65384 for collapsed Gibbs. It was selected before generating
+   19.1730 versus 8.65384 for collapsed Gibbs. It was selected before generating
    these192 datasets. This is a within-DPM efficiency comparison on four
    datasets, not superiority over all samplers or BB/DP.
 2. **Large-sample width gains are scenario-dependent.** All three Bayesian
    policies succeeded16/16 in each n500 cell. DPM was narrower than BB for heavy,
    Below and Mixture, and wider for normal, split and Exp. Even16/16 gives an
-   exact pointwise95% reliability interval [.79409,1]. Equal observed success
+   exact pointwise 95% reliability interval [.79409,1]. Equal observed success
    counts do not establish matched reliability or a .95 floor.
 3. **Small-sample results argue against promotion.** Every n100 DPM joint rate
    is no higher than direct DP's, and five are lower. Both normal failures and
-   all four split failures were posterior-approved actions. All12 split backups
+   all four split failures were posterior-approved actions. All 12 split backups
    succeeded. Exp's16/16 relied on12 backups. Approval is not a frequentist
    guarantee; successful fallback is not evidence that the posterior solved
    the problem. These are exploratory observations, not simultaneous proof of
@@ -68,7 +68,7 @@ not gold standards.
    Range2/7. When at least one remote observation occurs, DPM/BB/DP succeed8/9,
    Range9/9. The unconditional counts10/16,11/16,11/16 remain primary.
    The exact-count strata are post hoc descriptions, never routing inputs.
-   At n500 every sample has3–8 remote observations; the apparent width gain
+   At n500 every sample has 3–8 remote observations; the apparent width gain
    there did not test missing-tail robustness.
 5. **Full functional inference remains unresolved.** Six raw engineering
    functional flags are preserved, but their active-boundary tilt variation is
@@ -90,16 +90,27 @@ is UNAVAILABLE because the host runtime is missing; it is not called a pass.
 The final release gate verifies325 protected files including modes, Stage16,
 both unchanged companion checkouts,62,920 completed manifests,192 data/control/
 source identities,1,152 distinct actual BB/DP purpose seeds and1,344 score links.
-Independent density quadrature reproduces1,120 available policy scores at1,135
+Independent density quadrature reproduces1,120 available policy scores at 1,135
 represented actions, with zero success-flag mismatches and maximum numerical
 difference7.11e-15.
 
-Charged CPU before final packaging was78.4223 hours out of256 authorized.
-The192 whole research cases used65.9377 hours; median case cost1225.09 CPU seconds,
-maximum1902.07. These include attempted functional extraction, common overhead
+Charged CPU before final packaging was78.4223 hours out of 256 authorized.
+The192 whole research cases used65.9377 hours; median case cost 1225.09 CPU seconds,
+maximum 1902.07. These include attempted functional extraction, common overhead
 and conservative interruption charges; they are not decision-only deployment
 latencies. See final-resource.json for the later total including packaging.
 All failed evidence and the verified same-seed recovery are retained.
+
+## Saved-output diagnostic follow-up
+
+The supplemental19-case review includes every approved n100 failure. Saved
+posterior median SD is below both truth and sample SD in all ten. In Below
+replicate 10, sample SD is 99.5% of truth but posterior median is 16.4%, despite
+an observed remote value. Its selected action's estimated joint feasibility
+is 99.87%, while actual content is 86.81%. This makes observed-tail representation
+and prior/partition moment behavior a priority. Successful reference cases can
+also underestimate spread; these post-selected findings do not isolate a cause
+or establish calibration. See the supplemental saved-bank report in delivery/.
 
 ## Recommended next step
 
@@ -119,3 +130,14 @@ are planning examples, not a registered design or permission to run them.
 
 The completed negative findings are a useful research outcome. The evidence is
 ready to discuss with coauthors; a calibrated DPM superiority claim is not.
+
+## Final delivery verification
+
+Verified archive source: 7d5f231707d3dc55da56fc9382e88a3b35db0e60.
+Archive SHA256: 6bc3c858dfa8fd2aa0cb0d4adfa589a098a9c7310872af38f2cfbb5da529439f.
+Compressed size: 16.2315 GiB; payload members:
+277,918. Full member/mode/manifest readback and offline
+source/frozen-reference restore pass. Final charged CPU:
+79.032465 hours, within 256. Final resource and replay
+receipts are in evidence/extended_dpm_v1/delivery/. Publication identities are
+recorded after the authorized push in the external receipt named in the handoff.

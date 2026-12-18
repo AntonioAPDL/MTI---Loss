@@ -1,6 +1,6 @@
 # Extended DPM: decision plan after the current investigation
 
-Updated18 December2026 after review of all192 independent datasets.
+Updated18 December2026 after review of all 192 independent datasets.
 Status: final analysis and prospective follow-up plan. The study was sealed at
 10:00:14 AM Boston time (EST); automated reports/checks finished at10:08:32 AM.
 No simulations remain. This plan introduces no new experimental registration
@@ -69,14 +69,14 @@ Interpretation:
   not a full deployment-cost comparison against BB/DP.
 - Both normal100 failures were approved DPM actions. One missed the mean bound;
   the other retained content .8961054. All four approved split100 actions failed
-  the true mean bound, one also content; all12 Range backups succeeded. These
+  the true mean bound, one also content; all 12 Range backups succeeded. These
   are important counterexamples to treating posterior approval as a frequentist
   guarantee. They do not isolate one causal explanation among prior/model fit,
   finite-sample behavior or limitations undetected by finite diagnostics.
 - The Exp100 policy achieved16/16 primarily through backups: only4 were approved.
   It was also slightly wider than DP. Its success is not evidence that the DPM
   posterior alone solved the decision problem.
-- Sixteen successes yield an exact pointwise95% reliability interval
+- Sixteen successes yield an exact pointwise 95% reliability interval
   [.79409,1]. Twelve successes yield [.47623,.92734]. These are exploratory
   pointwise intervals across many cells, not simultaneous confirmatory claims.
   Do not pool different laws to claim a common .95 floor or infer equivalence
@@ -98,7 +98,7 @@ prediction-before-scoring evidence, and the full independent density-integral
 score audit (1,120 available policy scores; maximum difference7.11e-15). Read numerical failures, functional availability, probability gates,
 approval/backup counts and paired contrasts together. Preserve unfavorable cases.
 
-Below100 has7 zero-remote,7 one-remote and2 three-remote observations; DPM
+Below100 has 7 zero-remote,7 one-remote and 2 three-remote observations; DPM
 succeeds2/7,6/7 and2/2 respectively. These finer strata are post hoc. In the
 pre-existing zero/nonzero split, BB/DP succeed3/7 and8/9, versus DPM2/7 and8/9.
 Keep the unconditional10/16 DPM result primary; strata never become fitting
@@ -149,6 +149,11 @@ declared ratio and conditional-draw checks; this is a proposed future criterion,
 not a relaxed v1 threshold or an already achieved result. Benchmark the repair's
 cost before extending it to long chains. If the repair fails accuracy, preserves
 the wrong target or makes the cost unaffordable, stop and document it.
+
+Do not clamp underflowed masses to zero, take log of an already underflowed
+probability, or remove valid all-in-one states merely to hide the failure. A
+changed initialization alone cannot qualify transitions that may revisit those
+positive-probability states.
 
 The numerical literature treats evaluation and inversion jointly; it motivates
 this narrow task, but does not certify a particular unimplemented patch.
@@ -211,10 +216,34 @@ SBC does not establish reliability under arbitrary DGPs. Account for MCMC
 dependence and atom/tie handling in any SBC design.
 [Talts et al.](https://arxiv.org/abs/1804.06788).
 
+### Supplemental saved-bank result and next diagnostic
+
+A deterministic post hoc review now covers all ten approved n=100 failures and
+nine first-index reference successes/backups within their five laws. All ten
+failed cases' saved posterior median SDs lie below both true and observed sample
+SDs. Seven descriptive 95% SD ranges and five mean ranges exclude truth; these
+post-selected counts are not a calibration test. In Below replicate 10 the
+sample SD/true SD is .9954, versus posterior median .1642, despite an observed
+remote value. Its selected action has stored q=.99871875 but true content
+.8681000482. Some successes also underestimate spread, so this is a lead for
+explanation, not a sufficient causal rule. See
+[evidence and replay](evidence/extended_dpm_v1/delivery/SAVED_BANK_REVIEW.md).
+
+The fixed-global positive-domain prior gives a concrete mechanism to audit.
+For a singleton cluster, g=0 and kappa=2 imply location|v,y ~ N(y/3,v/3)
+on the log scale; its conditional posterior predictive component mean is
+exp(y/3+2v/3)<=exp(y/3+2/3), since v<=1. This conditional identity is not a
+description of every allocation. Inspect actual allocations, weights, residual
+moments and the selected interval's q/r/mu/sigma decomposition before attributing
+the full failure to prior shrinkage. The observed tail datum28.8263 gives a
+singleton mean bound5.9721. Separately, zero-observed-tail cases pose an
+information problem. More iterations and smoother densities cannot be presumed
+to solve either problem.
+
 ## 8. Use an analytic tail calculation before buying more simulations
 
 For a remote component with probability.01, the probability of observing none is
-.99^100=.36603 at n100 and .99^500=.0065705 at n500. The chance that all16 n500
+.99^100=.36603 at n100 and .99^500=.0065705 at n500. The chance that all 16 n500
 datasets contain at least one is about.89990. Thus the absence of missed-tail
 samples in the completed n500 panel is unsurprising; it is not a robustness test.
 These are deterministic calculations from the existing registered generator.
@@ -244,15 +273,15 @@ The present16 replicates are exploratory. Seventy-two all-success replicates is
 the mathematical best case for a two-sided95% lower bound reaching.95; it is
 not an adequately powered design by itself. An illustrative one-sided test of
 p<=.95 against ASSUMED p=.98 at alpha.05 needs234 independent datasets per cell
-for about80.9% power. An illustrative36-test Bonferroni version needs578 for
-about81.2%. Those assumptions are not estimates or commitments from this panel.
+for about 80.9% power. An illustrative36-test Bonferroni version needs578 for
+about 81.2%. Those assumptions are not estimates or commitments from this panel.
 
-Using the current maximum completed whole-research-case CPU cost with50%
-headroom, the12-cell examples cost roughly2225 and5497 CPU-hours. These are
+Using the current maximum completed whole-research-case CPU cost with 50%
+headroom, the12-cell examples cost roughly2225 and 5497 CPU-hours. These are
 planning extrapolations, not guaranteed upper bounds: repair and qualification
 can change cost, and current runs include costly attempted functional work.
 Benchmark a minimal decision-only implementation separately if that is the next
-scientific target. Do not turn unused budget under256 hours into authorization
+scientific target. Do not turn unused budget under 256 hours into authorization
 for a new production study. Commit an independent design and approved resources
 before generating any confirmation observations.
 
@@ -282,14 +311,16 @@ unchanged by this planning document.
 - Completed per-cell records: `scientific/cell-*-scored.json` and registrations.
 - Runtime/status: `extended_dpm/status.py`; current log
   `scientific-comparison-continuation.log`.
-- Fresh health receipt:
+- Historical health receipt:
   `/home/jaguir26/projects/interval-coverage/MTI-Jerez/notes/bayesian_population/extended_dpm/health-20261218-0848-Boston.json`.
 - Deterministic calculations:
   `/home/jaguir26/projects/interval-coverage/MTI-Jerez/notes/bayesian_population/extended_dpm/health-planning-deterministic-20261218.json`.
 - Full background continuation instructions:
   `/home/jaguir26/projects/interval-coverage/MTI-Jerez/notes/bayesian_population/extended_dpm/BACKGROUND_HANDOFF.md`.
+- Completed-panel health and final resource receipts are also in
+  evidence/extended_dpm_v1/delivery/.
 - Final descriptive review: raw final-descriptive-review.json, with source hashes,
-  all12 cell summaries, all17 DPM failures and post hoc exact rare-count strata.
+  all 12 cell summaries, all 17 DPM failures and post hoc exact rare-count strata.
 - Final executive/technical reports, delivery receipts and publication identity:
   see EXTENDED_DPM_HANDOFF.md; older health receipts are historical snapshots.
 

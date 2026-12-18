@@ -5,9 +5,9 @@ A running controller or a successful software test is not scientific qualificati
 
 ## Complete-panel verdict, 18 December 2026
 
-All192 independent datasets and12 cells are complete; zero simulation runs remain.
+All 192 independent datasets and 12 cells are complete; zero simulation runs remain.
 The study seal is10:00:14 AM Boston (EST), and automatic reports/checks were ready
-at10:08:32 AM. No MTI simulation worker remains active. The full scientific panel,
+at 10:08:32 AM. No MTI simulation worker remains active. The full scientific panel,
 final figure and tables have been reviewed. Required software and final protection/
 crosslink/quadrature checks pass. Optional UBSan remains unavailable.
 
@@ -22,7 +22,7 @@ Large-sample widths improve in three laws and worsen in three relative to BB;
 small-sample failures include approved actions. R16 provides no matched-reliability
 advantage or common .95 floor. Keep all failures and Range backups.
 
-The pre-packaging governed cost was78.4223 CPU hours out of256; measured peak
+The pre-packaging governed cost was78.4223 CPU hours out of 256; measured peak
 aggregate worker-tree memory was6.3964 GiB. Final delivery receipts supersede
 that cost snapshot. The archive contains the clean source/evidence packaging
 commit; subsequent receipt/publication metadata have their own release commit.
@@ -130,7 +130,7 @@ The general controller deliberately refuses an unexplained incomplete job record
 do not delete it to bypass reconciliation. Keep all charges, failed states and
 source identities. Repeated same-seed draws are not independent observations.
 
-The whole-case budget is7200CPU seconds; functional extraction has a separately
+The whole-case budget is 7200CPU seconds; functional extraction has a separately
 registered1800CPU-second cap. Whole16-case cells must fit the remaining allocation
 before launch. The global ceiling remains256 aggregateCPU hours including failures,
 verification and packaging. No user approval is needed merely to continue within
@@ -172,3 +172,27 @@ Any future log-domain truncated-Gamma repair, different prior, adaptive procedur
 broader numerical qualification or confirmatory experiment must preserve this
 study and use a separately committed design. A specific repair candidate is not
 permission to replace unfavorable recorded outcomes.
+
+## Verified final delivery identities
+
+- Raw packaging source commit: 7d5f231707d3dc55da56fc9382e88a3b35db0e60.
+- Archive: /data/muscat_data/jaguir26/mti_bayesian_population_runs/archives/mti-extended-dpm-v1-20261217.tar.gz.
+- Archive whole SHA256: 6bc3c858dfa8fd2aa0cb0d4adfa589a098a9c7310872af38f2cfbb5da529439f.
+- Compressed bytes: 17428470392; payload members: 277918.
+- Member hashes, sizes, modes, embedded manifest, fresh offline source restore
+  and frozen-reference history/tree: PASS.
+- Final CPU charge: 79.032464924 hours, within 256.
+- Sampled peak aggregate worker-tree memory:
+  6.396420 GiB.
+- Final ledger and receipt copies: evidence/extended_dpm_v1/delivery/.
+- Full historical bundle is in the archive's work/source-history.bundle.
+- Supplementary19-case saved-bank review and portable replay script:
+  evidence/extended_dpm_v1/delivery/SAVED_BANK_REVIEW.md. It is later
+  deterministic postprocessing of archived raw inputs, not a new fitted result.
+
+The final release commit is the Git commit carrying these receipts, intentionally
+later than the archive's source commit. After committing, verify main and
+research/mti-extended-dpm against origin. The external publication receipt is
+/data/muscat_data/jaguir26/mti_bayesian_population_runs/edpm1/publication-20261218.json.
+It records exact final local and remote hashes and clean-tree status after push.
+No self-containing commit/archive hash is claimed.
