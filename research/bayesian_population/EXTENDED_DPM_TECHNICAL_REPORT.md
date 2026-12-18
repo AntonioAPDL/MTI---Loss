@@ -50,6 +50,12 @@ or observed data. It is consequently not a scale-invariant procedure, and this
 panel tests its transport across that registered scale range. A numerical
 all-in-one initialization failure at a large scale must not be mistaken for a
 proof that the posterior itself has zero probability or cannot fit the data.
+Per-cell reliability therefore averages over both independent samples and the
+registered random multiplier distribution. It is not an estimate conditional
+on one fixed physical scale. Normalizing widths by true SD does not make the
+fixed-unit prior or its decisions scale invariant. The comparison is a transport
+assessment of that frozen policy, not prior-predictive calibration under data
+generated from the DPM's own prior.
 
 ## What the expanded chains established
 
