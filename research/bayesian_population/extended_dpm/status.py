@@ -1,6 +1,6 @@
 """Read-only progress; completed ledger CPU excludes currently active jobs."""
 import json,os,subprocess,sys
-from .worker import OUT
+from .worker import OUT,config
 from .controller import records
 from .comparison import validate_sources
 
@@ -20,7 +20,12 @@ def run():
         if len(fields)==3 and fields[2].startswith(prefix):processes.append(dict(pid=int(fields[0]),worker_RSS_KiB=int(fields[1])))
     locked=None
     if (study/'comparison-lock.json').exists():validate_sources(json.loads((study/'comparison-lock.json').read_text()));locked=True
-    result=dict(cells=cells,source_lock_matches=locked,active_workers=len(processes),worker_RSS_without_children_GiB=sum(r['worker_RSS_KiB'] for r in processes)/1024**2,charged_completed_CPU_hours=sum(r['CPU_seconds'] for r in records())/3600,active_CPU_charged_on_completion=True,completed_study_summary=(study/'summary.json').exists(),completed_study_seal=(study/'manifest.json').exists())
+    ledger=records();used=sum(r['CPU_seconds'] for r in ledger);casecost=[r['CPU_seconds'] for r in ledger if r['key'].startswith('scientific-') and r.get('exit_code')==0]
+    forecast_path=study/'resource-forecast.json';projection=None
+    if forecast_path.exists():
+        forecast=json.loads(forecast_path.read_text());case_upper=1.5*max([forecast['case_measured_upper_forecast']]+casecost);remaining=max(0,forecast['planned_cases']-len(casecost))
+        projection=dict(completed_case_receipts=len(casecost),observed_case_CPU_max=max(casecost) if casecost else None,remaining_registered_panel_cases=remaining,case_CPU_upper_with_headroom=case_upper,projected_total_CPU_hours_including_report_reserve=(used+remaining*case_upper+config()['report_reserve_seconds'])/3600,scope='resource forecast only, not an allocation increase; active cases included among remaining; measured maximum/headroom is not a guaranteed upper bound; hard reservations enforce the ceiling')
+    result=dict(cells=cells,source_lock_matches=locked,active_workers=len(processes),worker_RSS_without_children_GiB=sum(r['worker_RSS_KiB'] for r in processes)/1024**2,charged_completed_CPU_hours=used/3600,active_CPU_charged_on_completion=True,resource_projection=projection,completed_study_summary=(study/'summary.json').exists(),completed_study_seal=(study/'manifest.json').exists())
     print(json.dumps(result,indent=2));return result
 
 
