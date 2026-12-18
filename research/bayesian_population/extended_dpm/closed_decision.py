@@ -55,7 +55,7 @@ def audit(job):
     out=OUT/'closed-decisions'/job['key'];out.mkdir(parents=True,exist_ok=False)
     if len(job['search_keys'])!=4 or len(job['check_keys'])!=4 or len(job['state_keys'])!=2:raise ValueError('two independent four-chain banks required')
     for state_key,keys in zip(job['state_keys'],[job['search_keys'],job['check_keys']]):
-        state=json.loads((OUT/'diagnostics'/state_key/'summary.json').read_text())
+        state=json.loads((OUT/job.get('state_directory','diagnostics')/state_key/'summary.json').read_text())
         if not state['passed']:raise RuntimeError('population/state qualification required in BOTH independent banks')
         if set(state['job']['chain_keys'])!=set(keys):raise ValueError('state gate belongs to different chains')
     if set(job['search_keys'])&set(job['check_keys']):raise ValueError('independent banks required')
@@ -63,6 +63,9 @@ def audit(job):
     coordinates=[{(a['seed'],a['job']['chain']) for a in bank} for bank in identities]
     if coordinates[0]&coordinates[1] or any(len(a)!=4 for a in coordinates):raise ValueError('duplicated random streams')
     if len({a['data_sha256'] for bank in identities for a in bank})!=1:raise ValueError('banks use different observations')
+    if job['sampler']=='blocked':
+        checks=json.loads((OUT/'truncation.json').read_text())
+        if not any(a['fixture']==job['fixture'] and a['prior']==job['prior'] and a['passed'] for a in checks):raise RuntimeError('blocked K20/K40 truncation qualification required')
     x,_,_=fixture(job['fixture']);menu=observed_menu(x,int(np.ceil(.934*len(x))))
     search,_,searchrisk=evaluate(job['search_keys'],menu,limit=1024);searchq=search.mean(axis=(0,1));candidates=[]
     for threshold in [.99,.997]:
@@ -70,6 +73,19 @@ def audit(job):
         if len(eligible) and int(eligible[0]) not in candidates:candidates.append(int(eligible[0]))
     write_json(out/'selected-before-check.json',dict(menu=menu.tolist(),search_q=searchq.tolist(),candidates=candidates,search_bank_residual_union_risk=searchrisk,search_retained_per_chain=1024))
     if candidates:
+        from .targets import fine_draws
+        refinement=[]
+        for key in job['check_keys']:
+            z,identity,metadata=load_chain(key);_,domain,_=fixture(job['fixture']);p=prior(job['prior'],domain)
+            ids=np.linspace(0,len(z['draw_ids'])-1,16,dtype=int)
+            for i,(coarse,fine) in fine_draws(key,ids).items():
+                saved=unpack(z,i,domain,p,metadata[i]['population'])
+                parity=np.array_equal(coarse.weights,saved.weights) and np.array_equal(coarse.loc,saved.loc) and np.array_equal(coarse.variance,saved.variance)
+                lo,hi=bounds(coarse,menu[candidates]);fl,fh=bounds(fine,menu[candidates])
+                compatible=bool(np.all(~lo|fh) and np.all(~fl|hi))
+                refinement.append(dict(chain=identity['job']['chain'],draw=i,replay_parity=bool(parity),event_enclosures_compatible=compatible,mean_change=abs(coarse.mu-fine.mu),SD_change=abs(coarse.sigma-fine.sigma)))
+        write_json(out/'refinement.json',refinement)
+        if not all(r['replay_parity'] and r['event_enclosures_compatible'] for r in refinement):raise ArithmeticError('closed-action coupled reconstruction audit failed')
         lower,upper,risk=evaluate(job['check_keys'],menu[candidates]);np.savez_compressed(out/'indicators.npz',lower=lower,upper=upper)
         gate=assess(lower.astype(float),[f'candidate{i}' for i in candidates],out/'rank',includes_functionals=True)
         B=lower.shape[1];mcse=batch_mcse(lower.reshape(-1,len(candidates)).astype(float),4);attempts=[];chosen=None

@@ -56,10 +56,27 @@ def run_targets():
     write_json(OUT/'truncation.json',truncation())
 
 
+def closed_jobs():
+    from .unit_diagnostics import latest
+    initial=latest('diagnosis');fresh=latest('qualification');jobs=[];trunc=truncation()
+    for group,r in fresh.items():
+        oldgroup=group.replace('qualification-','diagnosis-',1);old=initial.get(oldgroup);j=r['job']
+        if not r['passed'] or not old or not old['passed']:continue
+        if j['sampler']=='blocked' and not any(t['fixture']==j['fixture'] and t['prior']==j['prior'] and t['passed'] for t in trunc):continue
+        jobs.append(dict(kind='targets',target_stage='closed',key='closed-'+group,fixture=j['fixture'],prior=j['prior'],sampler=j['sampler'],K=j['K'],search_keys=old['job']['chain_keys'],check_keys=j['chain_keys'],state_keys=[old['job']['key'],j['key']],state_directory='unit-diagnostics',cpu_reserve=7200))
+    return jobs
+
+
+def run_closed():
+    write_json(OUT/'truncation.json',truncation());jobs=closed_jobs();write_json(OUT/'closed-plan.json',dict(jobs=jobs,independent_search_check=True,scientific_observations=0));print(batch(jobs,16))
+
+
 if __name__=='__main__':
     import sys
     lock=(OUT/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if sys.argv[1]=='plan':print(json.dumps(functional_jobs(),indent=2))
     elif sys.argv[1]=='targets':run_targets()
+    elif sys.argv[1]=='closed-plan':print(json.dumps(closed_jobs(),indent=2))
+    elif sys.argv[1]=='closed':run_closed()
     elif sys.argv[1]=='truncation':write_json(OUT/'truncation.json',truncation())
     else:raise ValueError('unknown stage')
