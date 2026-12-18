@@ -1,0 +1,5 @@
+fixture,reason,status
+normal100,state/terminal gate failed; no K40 or scientific fit,NOT RUN
+normal500,state/terminal gate failed; no K40 or scientific fit,NOT RUN
+heavy100,state/terminal gate failed; no K40 or scientific fit,NOT RUN
+heavy500,state/terminal gate failed; no K40 or scientific fit,NOT RUN

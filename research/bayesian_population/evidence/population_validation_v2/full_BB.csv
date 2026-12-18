@@ -1,0 +1,5 @@
+backend,draws,extraction_CPU_seconds,extraction_wall_seconds,fit_CPU_seconds,fixture,solves,endpoint_changed_rows,maximum_scaled_objective_difference,same_exact_support_policy
+integer,1000,6.400526909,6.4249100014567375,0.32663848799999995,normal500,13000,,,
+frozen weighted old ordering;separate baseline,64,0.8894350480000011,0.8964920714497566,,normal500,832,0,2.1096616365781424e-15,False
+integer,1000,7.163009229999998,7.19213379919529,0.32753584800000013,heavy500,13000,,,
+frozen weighted old ordering;separate baseline,64,0.8712184709999988,0.8777803331613541,,heavy500,832,0,2.4982687132622176e-15,False

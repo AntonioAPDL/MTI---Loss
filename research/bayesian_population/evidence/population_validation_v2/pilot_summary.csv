@@ -1,0 +1,37 @@
+law,model,R,available,joint_success_mean,lower95,upper95,interval_kind,normalized_width_mean,posterior_approved,fallback,content_failure,mean_failure
+Exp,BB,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,3.9864045854016856,4,0,0.0,0.0
+Exp,DP,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,3.999249963856404,4,0,0.0,0.0
+Exp,Strict,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,3.9720123894676735,0,0,0.0,0.0
+Exp,Dense,4,4,1.0,0.3209492421296902,1,bounded integrated randomization Hoeffding95,3.7855523054166955,0,0,0.0,0.0
+Exp,Trim1,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,6.248267428876004,0,0,0.0,0.0
+Exp,Range,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,6.9386431892423674,0,0,0.0,0.0
+Stretch,BB,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,7.685617954844696,4,0,0.0,0.0
+Stretch,DP,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,7.685625587287867,4,0,0.0,0.0
+Stretch,Strict,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,7.644155308378124,0,0,0.0,0.0
+Stretch,Dense,4,4,1.0,0.3209492421296902,1,bounded integrated randomization Hoeffding95,7.591210658175859,0,0,0.0,0.0
+Stretch,Trim1,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,8.634934036950433,0,0,0.0,0.0
+Stretch,Range,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,13.355370786571932,0,0,0.0,0.0
+Below,BB,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,10.042711092097765,4,0,0.0,0.0
+Below,DP,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,10.042711092097765,4,0,0.0,0.0
+Below,Strict,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,10.047166903187824,0,0,0.0,0.0
+Below,Dense,4,4,1.0,0.3209492421296902,1,bounded integrated randomization Hoeffding95,10.042631504394517,0,0,0.0,0.0
+Below,Trim1,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,10.079291514691493,0,0,0.0,0.0
+Below,Range,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,10.146137751461566,0,0,0.0,0.0
+LN160,BB,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,4.68021712494021,4,0,0.0,0.0
+LN160,DP,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,4.68021712494021,4,0,0.0,0.0
+LN160,Strict,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,4.636580178349357,0,0,0.0,0.0
+LN160,Dense,4,4,1.0,0.3209492421296902,1,bounded integrated randomization Hoeffding95,3.6486275850536547,0,0,0.0,0.0
+LN160,Trim1,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,7.446894255891687,0,0,0.0,0.0
+LN160,Range,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,12.37355064889959,0,0,0.0,0.0
+Mixture,BB,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,4.968507984150377,4,0,0.0,0.0
+Mixture,DP,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,5.132450022764409,4,0,0.0,0.0
+Mixture,Strict,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,4.966127979585682,0,0,0.0,0.0
+Mixture,Dense,4,4,1.0,0.3209492421296902,1,bounded integrated randomization Hoeffding95,6.991960379093152,0,0,0.0,0.0
+Mixture,Trim1,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,7.419426034135726,0,0,0.0,0.0
+Mixture,Range,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,11.805481703357685,0,0,0.0,0.0
+Diffuse,BB,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,8.521598534710444,4,0,0.0,0.0
+Diffuse,DP,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,8.521598534710444,4,0,0.0,0.0
+Diffuse,Strict,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,8.521598534710444,0,0,0.0,0.0
+Diffuse,Dense,4,4,1.0,0.3209492421296902,1,bounded integrated randomization Hoeffding95,7.856018740857972,0,0,0.0,0.0
+Diffuse,Trim1,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,9.1079493592421,0,0,0.0,0.0
+Diffuse,Range,4,4,1.0,0.3976353643835253,1,exact binomial95; unavailable counted against success,9.917841633194236,0,0,0.0,0.0

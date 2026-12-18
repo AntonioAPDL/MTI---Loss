@@ -1,0 +1,20 @@
+{
+  "version": "population-validation-v2",
+  "seeds": {"exact": 202612170301, "identity": 202612170302, "refinement": 202612170303, "prior": 202612170304, "q": 202612170305, "dpm": 202612170306, "pilot_functional": 202612170307, "pilot_operational": 202612170308, "risk": 202612170309},
+  "cpu_cap_seconds": 57600, "checkpoint_cpu_seconds": 7200,
+  "invocation_cpu_seconds": 1800, "invocation_wall_seconds": 1800,
+  "max_RSS_MiB": 2048, "max_scratch_GiB": 8, "processes": 1, "threads": 1,
+  "content": 0.9, "etas": [0,0.03,0.05,0.08,0.1,0.12,0.15,0.2,0.25,0.3,0.4,1],
+  "dp": {"residual_mass": 1e-12, "absolute_moment_error": 1e-8, "moment_risk_per_draw": 1e-8, "atom_cap": 2048, "refinement_factor": 100},
+  "priors": {"primary": {"alpha":1,"real_sd":2,"log_sd":1}, "alpha_low":{"alpha":0.25}, "alpha_high":{"alpha":4}, "scale_low":{"real_sd":1,"log_sd":0.5}, "scale_high":{"real_sd":4,"log_sd":1.5}},
+  "identity_draws": 4096, "identity_simultaneous_alpha": 0.001,
+  "refinement_draws": 1000, "engineering_mc_draws": [1000,2000,4000],
+  "refinement_tolerance_SD": 1e-6,
+  "functional_MC": {"mean_mcse_SD":0.01,"quantile_bracket_width_SD":0.1,"order_statistic_confidence":0.95,"maximum_draws":4000},
+  "decision": {"count":467,"target":0.95,"search":[0.99,0.997],"draws":768,"looks":[768,1536,3072,6144],"max_attempts":2,"acceptance_alpha":0.015,"rejection_alpha":0.015,"residual_risk_reserve":0.005,"total_acceptance_risk":0.02},
+  "dpm": {"route":"fixed_global_stick","center":0,"global_sd":0,"mean_precision":2,"variance_shape":3,"variance_scale":0.25,"variance_min":0.0009,"variance_max":1,"alpha":1,"anchor":1,"offset":0,"chains":4,"warmup":1000,"retained":1000,"K":20,"check_K":40,"rhat":1.01,"ess":400,"terminal_mass_max":0.001,"near_rhat":1.03,"near_ess":200,"single_extension_retained":2000,"K_target_tolerance_SD":0.01},
+  "pilot": {"tier":"reduced","functional_R_per_law":4,"operational_R_per_law":4,"n":500,"optional_n100":false,"posterior_draws":[1000,2000,4000],"functional_gate":"P1+P2+P4","operational_gate":"P3+P4","prior_subset":"first 2 heavy functional and first 2 Below operational datasets; all five specs","refinement":"all primary DP draws coarse/fine; sensitivity 64 paired draws minimum numerical diagnostic, not endpoint qualification","stop":"no pilot if corresponding engineering gate unresolved; no truth-dependent escalation","production":false,"confirmation":false},
+  "checkpoint_policy":"written GO/NO-GO before expansion and by 7200 CPU seconds",
+  "parallel_policy":"serial only; no allocation; deterministic scheduling tests only",
+  "release":"safe scoped opt-in engineering and labeled pilot; no scientific default or manuscript changes"
+}

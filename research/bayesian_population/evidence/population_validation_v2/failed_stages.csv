@@ -1,0 +1,2 @@
+stage,exit_code,cpu_seconds,raw_log,reason
+identities,1,60.635976,identities.log,NumPy boolean JSON export; same seeds replayed with explicit portable encoding

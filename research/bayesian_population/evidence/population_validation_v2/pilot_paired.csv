@@ -1,0 +1,13 @@
+law,target,pairs,mean_DP_minus_BB,exploratory_lower,exploratory_upper,interval_kind
+Exp,normalized_width,4,0.012845378454718004,-0.02803434874847025,0.05372510565790626,"descriptive paired Student; R4, not confirmatory"
+Exp,joint_success,4,0.0,-0.5271291954984121,0.5271291954984121,pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty
+Stretch,normalized_width,4,7.632443171146086e-06,-1.6657397399155643e-05,3.1922283741447815e-05,"descriptive paired Student; R4, not confirmatory"
+Stretch,joint_success,4,0.0,-0.5271291954984121,0.5271291954984121,pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty
+Below,normalized_width,4,0.0,,,UNRESOLVED: constant/insufficient paired sample; no informative Student interval
+Below,joint_success,4,0.0,-0.5271291954984121,0.5271291954984121,pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty
+LN160,normalized_width,4,0.0,,,UNRESOLVED: constant/insufficient paired sample; no informative Student interval
+LN160,joint_success,4,0.0,-0.5271291954984121,0.5271291954984121,pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty
+Mixture,normalized_width,4,0.16394203861403278,-0.35779469645387474,0.6856787736819403,"descriptive paired Student; R4, not confirmatory"
+Mixture,joint_success,4,0.0,-0.5271291954984121,0.5271291954984121,pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty
+Diffuse,normalized_width,4,0.0,,,UNRESOLVED: constant/insufficient paired sample; no informative Student interval
+Diffuse,joint_success,4,0.0,-0.5271291954984121,0.5271291954984121,pointwise95 exact discordance bound: abs(mean difference)<=Pr(discordance); no zero-variance certainty
