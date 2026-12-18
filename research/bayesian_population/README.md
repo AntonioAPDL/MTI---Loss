@@ -1,6 +1,17 @@
 # Bayesian population models for MTI functionals
 
-Current bounded follow-up: [VALIDATION_DECISION.md](VALIDATION_DECISION.md),
+Latest bounded stage: [POPULATION_V2_DECISION.md](POPULATION_V2_DECISION.md)
+(short findings), [POPULATION_V2_REPORT.md](POPULATION_V2_REPORT.md),
+[POPULATION_V2_THEORY.md](POPULATION_V2_THEORY.md),
+[POPULATION_V2_API.md](POPULATION_V2_API.md) and
+[evidence/population_validation_v2](evidence/population_validation_v2/).
+Direct-DP closed-action validation and the independent24-dataset pilot are
+complete. Full functional precision remains unresolved; the one new DPM
+candidate fails qualification. No scientific default or original study opens.
+The historical sections and artifacts below remain preserved.
+
+
+Previous bounded follow-up: [VALIDATION_DECISION.md](VALIDATION_DECISION.md),
 [VALIDATION_REPORT.md](VALIDATION_REPORT.md), [THEORY.md](THEORY.md) and
 [VALIDATION_API.md](VALIDATION_API.md). Numerical backends are experimental;
 DPM scientific eligibility remains unresolved, development/confirmation R=0.

@@ -1,0 +1,65 @@
+{
+  "route": "ONE fixed-global stick; no replacement after failures",
+  "rows": [
+    {
+      "SD_range": [
+        0.20455409096195654,
+        0.6876591152216079
+      ],
+      "domain": "real",
+      "fit_allowed": true,
+      "mean_range": [
+        -0.28919301882359183,
+        0.30603194566452263
+      ],
+      "moments": {
+        "1": 0,
+        "2": 0.1829268292682927,
+        "4": 0.16463414634146345
+      },
+      "prior": {
+        "alpha": 1,
+        "anchor": 1,
+        "center": 0,
+        "global_sd": 0,
+        "mean_precision": 2,
+        "offset": 0,
+        "variance_max": 1,
+        "variance_min": 0.0009,
+        "variance_scale": 0.25,
+        "variance_shape": 3
+      },
+      "role": "fixed external unit engineering prior; not scientifically elicited"
+    },
+    {
+      "SD_range": [
+        0.19854537965062358,
+        0.8732377655403117
+      ],
+      "domain": "positive",
+      "fit_allowed": true,
+      "mean_range": [
+        0.7896499927171384,
+        1.4285560424587522
+      ],
+      "moments": {
+        "1": 1.0989570125619168,
+        "2": 1.5339435581319634,
+        "4": 133.69482790424883
+      },
+      "prior": {
+        "alpha": 1,
+        "anchor": 1,
+        "center": 0,
+        "global_sd": 0,
+        "mean_precision": 2,
+        "offset": 0,
+        "variance_max": 1,
+        "variance_min": 0.0009,
+        "variance_scale": 0.25,
+        "variance_shape": 3
+      },
+      "role": "fixed external unit engineering prior; not scientifically elicited"
+    }
+  ]
+}

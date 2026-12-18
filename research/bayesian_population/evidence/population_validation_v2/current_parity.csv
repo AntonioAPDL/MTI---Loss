@@ -1,0 +1,4 @@
+bitwise_targets_equal,draws,fields,model,source_fit_sha256,tier
+True,1000,"[""L"", ""U"", ""width"", ""price"", ""displacement"", ""standardized_displacement"", ""closed_mass""]",BB,786b7a6b639d011ccb5d7960203c9332b0efd81f7adad15fcf439376be123f4c,coarse
+True,1000,"[""L"", ""U"", ""width"", ""price"", ""displacement"", ""standardized_displacement"", ""closed_mass""]",DP,7a678ff960ce5d8135c7bc8ba924f13651b591bc0814bf449e047c35cba34337,coarse
+True,1000,"[""L"", ""U"", ""width"", ""price"", ""displacement"", ""standardized_displacement"", ""closed_mass""]",DP,499674abf2f9cd385deaf68703120a2300128ac621825452fba6b67f221ce209,fine

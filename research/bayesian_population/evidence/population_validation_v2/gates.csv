@@ -1,0 +1,17 @@
+gate,status,denominator,evidence
+P0 protection/provenance,PASS,105 bytes/modes;2 archive whole/member manifests,protected_files.csv;historical_archives.json
+P1 exact weighted/DP identities,PASS,3000 signed draws across3 archived banks+128 positive draws; current deterministic suite;28+12 identity rows,performance.csv;identities.csv;current_parity.csv
+P2 truncation refinement,PASS,6 fixtures x1000 coupled pairs x13 paths; tolerance1e-6 dataSD;all max0,refinement.csv
+P2 full functional MC precision,UNRESOLVED,0/6 full-grid passes at1000/2000/4000; means .01 dataSD;quantile uncertainty .1 dataSD; empirical constants unresolved,precision.csv
+prior elicitation,UNRESOLVED,"5 DP specs x3 posterior fixtures;10 prior populations; fixed engineering units, not elicited",priors.csv;prior_populations.csv
+P3 reference closed actions,PASS,12 actions x768: exact bounds parity/refinement; Beta and binomial risk checks,fixed_action.csv;decision_risk.csv
+RB identity/numerical diagnostic,PASS,12 independent comparisons; formal outward-rounded kernel absent,fixed_action.csv
+RB approval/adoption,UNRESOLVED,disabled; numerical-only Beta/restricted-moment kernel,fixed_action.csv
+P4 affordability,PASS,measured full banks and reduced pilot; serial16 CPUh cap,resources.csv;performance.csv;full_BB.csv
+P5 DPM posterior,FAIL,4 new4x1000 fits;1 allowed4x2000 extension;0 qualified; no further extension,DPM_diagnostics.csv;DPM_summary.csv
+DPM full targets/K40,NOT RUN,0 state/terminal-qualified cohorts,DPM_target_status.csv
+actual parallel execution,NOT RUN,no allocation;1/2/4 serial grouping/resume/corruption tests only,test_matrix.csv
+new weighted native/sanitizers,N/A,Python arbitrary integers; continuous native unchanged; old host sanitizer unavailability preserved,test_matrix.csv
+P6 independent operational pilot,PASS,24 paired datasets;48 primary+96 frozen comparator attempts;no calibration/superiority claim,pilot_cases.csv;pilot_summary.csv
+P6 functional pilot,NOT RUN,R0;P2 failed full MC precision;no post-hoc target narrowing,pilot_R.csv
+scientific default/confirmation,NOT RUN,no adoption; original512/192 development and all confirmation R0; no lock,pilot_R.csv

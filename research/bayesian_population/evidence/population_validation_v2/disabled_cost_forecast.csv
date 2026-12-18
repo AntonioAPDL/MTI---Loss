@@ -1,0 +1,7 @@
+task,datasets,seconds_per_fit,projected_serial_CPU_hours,enabled,scope
+original functional development,512,19.524364472000002,2.7767985026844446,False,numerical pair paths only;MC gate failed
+original operational development,192,6.8132637354166645,0.36337406588888876,False,qualified reference rule timing;no scientific approval
+functional confirmation reduced,3200,19.524364472000002,17.35499064177778,False,numerical lower planning scenario;not qualified
+functional confirmation full,6400,19.524364472000002,34.70998128355556,False,numerical lower planning scenario;not qualified
+operational confirmation reduced,9000,6.8132637354166645,17.03315933854166,False,iid768 reference only;power/prior/allocation unresolved
+operational confirmation full,18000,6.8132637354166645,34.06631867708332,False,iid768 reference only;power/prior/allocation unresolved
