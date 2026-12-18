@@ -8,12 +8,26 @@ from .controller import batch
 from ..storage import write_json
 
 
+def independent_consistency(old,fresh):
+    if not old or not old['passed'] or not fresh['passed']:return dict(passed=False,reason='both population/state banks must pass',comparisons=[])
+    x,_,_=fixture(fresh['job']['fixture']);sd=float(np.std(x,ddof=1));by={r['variable']:r for r in old['variables']};rows=[]
+    for v in fresh['variables']:
+        name=v['variable'];other=by[name]
+        scale=sd*sd if name=='tail_second' else sd if name in ['mu','sigma','Q05','Q50','Q95','tail_first'] else 1.
+        available=v['mcse_mean'] is not None and other['mcse_mean'] is not None
+        limit=.01*scale+3*np.hypot(v['mcse_mean'],other['mcse_mean']) if available else None;difference=abs(v['mean']-other['mean'])
+        rows.append(dict(variable=name,difference=difference,limit=limit,passed=bool(available and difference<=limit)))
+    return dict(passed=all(r['passed'] for r in rows),comparisons=rows,criterion='fresh independent phase5 vs phase4; .01 target scale+3 combined MCSE')
+
+
 def functional_jobs():
     jobs=[]
     from .unit_diagnostics import latest
+    initial=latest('diagnosis')
     for group,summary in latest('qualification').items():
         row=summary['job']
-        if not summary['passed']:continue
+        consistency=independent_consistency(initial.get(group.replace('qualification-','diagnosis-',1)),summary)
+        if not consistency['passed']:continue
         state_key=row['key']
         for chain in range(4):
             key=group+f'-c{chain}'
@@ -43,7 +57,10 @@ def truncation():
 
 
 def run_targets():
-    jobs=functional_jobs();write_json(OUT/'functional-plan.json',dict(jobs=jobs,scope='only population/state survivors; no new observations'))
+    from .unit_diagnostics import latest
+    old=latest('diagnosis');checks={g:independent_consistency(old.get(g.replace('qualification-','diagnosis-',1)),r) for g,r in latest('qualification').items()}
+    write_json(OUT/'independent-consistency.json',checks)
+    jobs=functional_jobs();write_json(OUT/'functional-plan.json',dict(jobs=jobs,scope='only independently consistent population/state survivors; no new observations'))
     print(batch(jobs,16))
     from .targets import aggregate
     groups={}
@@ -61,7 +78,7 @@ def closed_jobs():
     initial=latest('diagnosis');fresh=latest('qualification');jobs=[];trunc=truncation()
     for group,r in fresh.items():
         oldgroup=group.replace('qualification-','diagnosis-',1);old=initial.get(oldgroup);j=r['job']
-        if not r['passed'] or not old or not old['passed']:continue
+        if not independent_consistency(old,r)['passed']:continue
         if j['sampler']=='blocked' and not any(t['fixture']==j['fixture'] and t['prior']==j['prior'] and t['passed'] for t in trunc):continue
         jobs.append(dict(kind='targets',target_stage='closed',key='closed-'+group,fixture=j['fixture'],prior=j['prior'],sampler=j['sampler'],K=j['K'],search_keys=old['job']['chain_keys'],check_keys=j['chain_keys'],state_keys=[old['job']['key'],j['key']],state_directory='unit-diagnostics',cpu_reserve=7200))
     return jobs
