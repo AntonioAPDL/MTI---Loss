@@ -1,5 +1,5 @@
 """Immutable external replication archive; only after all project jobs finish."""
-import fcntl,hashlib,io,json,os,resource,shutil,subprocess,tarfile,time
+import fcntl,hashlib,io,json,os,resource,shutil,subprocess,tarfile,tempfile,time
 from pathlib import Path
 from .worker import OUT,ROOT,WORK,CONFIG
 from .controller import charge
@@ -26,6 +26,14 @@ def run():
     if bundle.exists():raise RuntimeError('history bundle already exists; inspect earlier packaging attempt')
     subprocess.run(['git','bundle','create',str(bundle),'HEAD'],cwd=ROOT,check=True,capture_output=True,text=True)
     subprocess.run(['git','bundle','verify',str(bundle)],cwd=ROOT,check=True,capture_output=True,text=True)
+    with tempfile.TemporaryDirectory(prefix='mti-bundle-restore-',dir=WORK) as temporary:
+        subprocess.run(['git','init','-q',temporary],check=True,capture_output=True,text=True)
+        subprocess.run(['git','fetch','-q',str(bundle),'HEAD'],cwd=temporary,check=True,capture_output=True,text=True)
+        restored=subprocess.check_output(['git','rev-parse','FETCH_HEAD'],cwd=temporary,text=True).strip()
+        if restored!=commit:raise RuntimeError('offline history restore HEAD differs')
+        subprocess.run(['git','update-ref','refs/heads/replay',restored],cwd=temporary,check=True,capture_output=True,text=True)
+        checked=subprocess.run(['git','fsck','--full','--strict'],cwd=temporary,check=True,capture_output=True,text=True)
+        write_json(OUT/'offline-history-restore.json',dict(restored_commit=restored,bundle_sha256=streaming_sha(bundle),fsck_passed=True,fsck_stdout=checked.stdout,fsck_stderr=checked.stderr,scope='fresh local repository; no network or existing checkout modification'))
     files={}
     for p in sorted(OUT.rglob('*')):
         if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.so','.pyc'] and not p.name.endswith('.so.part'):
@@ -58,7 +66,7 @@ def run():
             for block in iter(lambda:f.read(1024**2),b''):h.update(block)
             if h.hexdigest()!=record['sha256']:raise RuntimeError('archive member readback differs: '+name)
     os.rename(part,dest);digest=streaming_sha(dest);after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
-    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),uncompressed_payload_bytes=payload_bytes,raw_work_bytes=raw_bytes,raw_plus_uncompressed_archive_forecast_bytes=raw_bytes+payload_bytes,all_members_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    rec=dict(archive=dest.name,bytes=dest.stat().st_size,sha256=digest,payload_members=len(files),uncompressed_payload_bytes=payload_bytes,raw_work_bytes=raw_bytes,raw_plus_uncompressed_archive_forecast_bytes=raw_bytes+payload_bytes,all_members_verified=True,offline_history_restore_verified=True,source_commit=commit,CPU_seconds=used,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     write_json(OUT/'archive-receipt.json',rec);charge(dict(key='replication-archive-and-readback',exit_code=0,CPU_seconds=used+1));print(json.dumps(rec,indent=2));return rec
 
 
