@@ -34,6 +34,7 @@ def run():
         'attempt2-prefix-parity.json', 'engineering-transition-count-audit.json',
         'fixed-population-numerical-audit.json', 'functional-boundary-audit.json',
         'fixed-truth-quadrature-audit.json',
+        'policy-score-quadrature-audit.json',
         'fixed-truth-quadrature-audit.log', 'fixed-truth-quadrature-audit-rechecked.log',
         'allocation-failure-audit.json', 'confirmation-feasibility.json',
         'planning-paired-variances.csv', 'release-checks.json',

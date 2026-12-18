@@ -164,6 +164,13 @@ The archive's 20261217 filename is the registered stage identifier; actual job
 and completion timestamps are recorded independently. Redirect packaging output
 outside MTI_EDPM_WORK so an actively written log is not part of its own payload.
 
+The release gate includes `score_audit.py`: independent density quadrature at
+every available sealed policy action, including the exact normalized represented
+weights of randomized comparators. It verifies numerical scores and constraint
+classifications without calling the analytic truth scorer, fitting or optimization.
+The receipt is `policy-score-quadrature-audit.json`; this is a verification of
+existing results, not another scientific replication or a calibration test.
+
 The archive also includes work/source-history.bundle, verified complete Git
 history through its recorded packaging source commit. An offline checkout is:
 

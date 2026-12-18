@@ -87,10 +87,15 @@ def run(label='release-checks'):
         r=json.loads(p.read_text());j=r['job'];actual=OUT/j.get('state_directory','diagnostics')/j['state_key']/'summary.json';s=json.loads(actual.read_text())
         provenance.append(dict(target=j['key'],directory_used=j.get('state_directory','diagnostics'),actual_gate_sha256=sha(actual),actual_gate_passed=s['passed'],recorded_raw_gate_sha256=r.get('state_gate_sha256'),note='original summary field hashes raw diagnostics; job explicitly selects corrected gate directory; both preserved'))
     crosslinks=scientific_links() if (OUT/'scientific/manifest.json').exists() else dict(passed=bool(list((OUT/'scientific').glob('*NOT_RUN.json'))),scope='scientific study not run or not yet terminal')
+    if (OUT/'scientific/manifest.json').exists():
+        from .score_audit import run as policy_score_audit
+        independent_scores=policy_score_audit()
+    else:
+        independent_scores=dict(passed=crosslinks['passed'],scope='scientific study not run or not yet terminal')
     recovery=recovery_verification()
     after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
     rec=dict(protected_files=len(baseline),protected_failures=bad,frozen_manifest_passed=frozen.returncode==0,frozen_log=frozen.stdout+frozen.stderr,companions=companions,completed_manifests_verified=len(seals),manifest_errors=errors,manifest_directories=seals,target_gate_provenance=provenance,passed=not bad and frozen.returncode==0 and all(r['passed'] for r in companions) and not errors and all(r['actual_gate_passed'] for r in provenance),CPU_seconds=used)
-    rec.update(scientific_crosslinks=crosslinks,operational_recovery=recovery,passed=bool(rec['passed'] and crosslinks['passed'] and recovery['passed']))
+    rec.update(scientific_crosslinks=crosslinks,independent_policy_scores=independent_scores,operational_recovery=recovery,passed=bool(rec['passed'] and crosslinks['passed'] and independent_scores['passed'] and recovery['passed']))
     write_json(OUT/(label+'.json'),rec);charge(dict(key=label,exit_code=0 if rec['passed'] else 1,CPU_seconds=used+1));print(json.dumps({k:v for k,v in rec.items() if k not in ['manifest_directories','target_gate_provenance','frozen_log']},indent=2));return rec
 
 

@@ -144,6 +144,16 @@ feasibility; the global optimizer arguments are separate. The first standalone
 invocation omitted MTI_BP_WORK and correctly refused an unbuilt default cache;
 the failed log and conservative charge remain alongside the successful recheck.
 
+The release gate additionally integrates the registered densities at the actual
+sealed decision endpoints. It recomputes policy width, content/mean/joint success
+and Bayesian signed displacement, integrating the frozen comparator's represented
+randomization weights exactly. It calls neither the analytic truth functions nor
+the fitting/optimization code. On the first 112 completed cases, all720 available
+policy scores agree, with maximum numerical difference7.11e-15. The final gate
+checks the complete panel. Its first prefix-audit invocation rejected the frozen
+action format's extra metadata columns; the reader was corrected without changing
+any scientific record. The failed receipt and conservative CPU charge remain.
+
 Closed-interval decision inference is distinct. Fourteen eligible fixture/
 sampler/prior cohorts passed their separate dependence-aware probability check
 and approved a candidate. Both fixed-prior infinite samplers passed all four
