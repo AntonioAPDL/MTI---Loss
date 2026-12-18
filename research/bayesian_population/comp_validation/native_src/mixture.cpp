@@ -26,7 +26,7 @@ class Solver{
  int K,domain,certificate;double c;ld mu,sd,tol;int cap;long eval=0,hits=0,prunes=0,quantiles=0,budget_start=0;
  std::vector<ld>w,m,v,s;std::map<double,Node>cache;bool have_mode=false;double u_mode=0;ld root_error=0,mode_error=0;
  Solver(int k,const double*ww,const double*mm,const double*vv,int dd,double cc,double sig,double rel,int budget):K(k),domain(dd),c(cc),sd(sig),tol(rel*sig),cap(budget){
-  if(k<1||k>100000||dd<0||dd>1||!(cc>0&&cc<1)||!(sig>0)||!(rel>0)||budget<3)throw std::runtime_error("controls");
+  if(k<1||k>100000||dd<0||dd>1||!(cc>0&&cc<1)||!(sig>0)||!std::isfinite(sig)||!(rel>0)||!std::isfinite(rel)||budget<3)throw std::runtime_error("controls");
   ld total=0;for(int i=0;i<K;++i){if(!std::isfinite(ww[i])||!std::isfinite(mm[i])||!std::isfinite(vv[i])||ww[i]<0||vv[i]<=0)throw std::runtime_error("parameters");total+=ww[i];}
   if(std::abs(total-1)>1e-12L)throw std::runtime_error("weights");
   for(int i=0;i<K;++i)if(ww[i]>0){w.push_back(ww[i]/total);m.push_back(mm[i]);v.push_back(vv[i]);s.push_back(std::sqrt(vv[i]));}

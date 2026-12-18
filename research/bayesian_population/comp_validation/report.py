@@ -21,7 +21,7 @@ def collect(destination):
         with (out/name).open('w',newline='') as f:
             wr=csv.DictWriter(f,fields,lineterminator='\n');wr.writeheader();wr.writerows(rows)
     comparison=read('compare/results.json');table('backend_comparison.csv',comparison)
-    final=read('final-parity-v2/results.json');table('final_parity.csv',final)
+    final=read('final-parity-v3/results.json');table('final_parity.csv',final)
     table('full_paths.csv',read('fullpaths-v2/results.json'))
     table('full_paths_initial.csv',read('fullpaths/results.json'))
     table('root_correction.csv',read('failure-recheck-v2/results.json'))
@@ -68,11 +68,12 @@ def collect(destination):
     targets=read('targets-audit-v2/results.json')
     table('normal500_complete_targets.csv',targets['quality']['variables'])
     table('normal500_fixed_action_diagnostics.csv',targets['fixed_action_quality']['variables'])
-    (out/'normal500_target_summary.json').write_text(json.dumps({k:v for k,v in targets.items() if k not in ['quality','fixed_action_quality']},indent=2)+'\n')
+    (out/'normal500_target_summary.json').write_text(json.dumps({k:v for k,v in targets.items() if k not in ['quality','fixed_action_quality','heavy_full_targets']},indent=2)+'\n')
     root=PACKAGE.parents[1]
     def portable_log(name):
         text=(w/name).read_text().replace(str(root),'$REPO').replace(str(w.parent),'$WORK')
         text=re.sub(r'/home/[^/]+/projects/interval-coverage/MTI-Jerez/scratch/venv','$VENV',text)
+        text=re.sub(r'(?<![A-Za-z0-9_$])/(?:home|data|usr|lib64|tmp|opt)/[^\s\"\',:]+',lambda m:'$SYSTEM/'+Path(m.group()).name,text)
         return text
     for name in ['tests-final-release.log','regression-v2.log']:
         (out/name).write_text(portable_log(name));lineage[name]=sha(w/name)

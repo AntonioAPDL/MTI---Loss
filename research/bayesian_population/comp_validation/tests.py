@@ -95,7 +95,7 @@ class GeometryTests(unittest.TestCase):
     def test_tightening_and_invalid(self):
         d=MixtureDraw([.4,.6],[-2,2],[.2,.7]);a=path(d,[.1,np.inf]);b=path(d,[.1,np.inf],relative_gap=1e-8)
         for x,y in zip(a,b):self.assertLessEqual(abs(x['width']-y['width']),x['numerical_gap']+y['numerical_gap']+1e-9)
-        for args in [dict(c=0),dict(c=1),dict(relative_gap=0),dict(max_evaluations=0)]:
+        for args in [dict(c=0),dict(c=1),dict(relative_gap=0),dict(relative_gap=np.inf),dict(relative_gap=np.nan),dict(max_evaluations=3.5),dict(max_evaluations=0)]:
             with self.assertRaises(ValueError):path(d,[.1],**args)
         with self.assertRaises(ValueError):path(d,[-.1])
         with self.assertRaises(ArithmeticError):path(d,[.1],max_evaluations=3)
@@ -247,6 +247,8 @@ class DecisionAndAPITests(unittest.TestCase):
         s=fixed_shift(d,0,.7);self.assertAlmostEqual(s['displacement'],0)
         with self.assertRaises(ValueError):fixed_shift(d,100,.7)
         with self.assertRaises(ValueError):solve(d,eta=.1,epsilon=.1,backend='rational')
+        with self.assertRaises(ValueError):solve(d,eta=None,epsilon=.1,backend='native')
+        with self.assertRaises(ValueError):explicit_path(d,[],backend='rational')
         paths=explicit_path(d,[0,.1,1],backend='rational')
         self.assertTrue(all('price' in r and r['price']>=0 for r in paths))
         x=MixtureDraw([1],[0],[1]);s=fixed_shift(x,.1);self.assertLess(abs(s['displacement']-.1),1e-10)

@@ -62,7 +62,7 @@ def parameters(draw):
 def path(draw,etas,c=.9,relative_gap=1e-6,max_evaluations=65536):
     if not isinstance(draw,MixtureDraw):raise ValueError('mixture draw required')
     e=np.ascontiguousarray(np.r_[np.inf,np.asarray(etas,float)])
-    if (e.ndim!=1 or len(e)<2 or np.isnan(e).any() or (e<0).any() or not 0<c<1 or relative_gap<=0 or max_evaluations<3):raise ValueError('invalid controls')
+    if (e.ndim!=1 or len(e)<2 or np.isnan(e).any() or (e<0).any() or not 0<c<1 or not np.isfinite(relative_gap) or relative_gap<=0 or not isinstance(max_evaluations,(int,np.integer)) or not 3<=max_evaluations<=2147483647):raise ValueError('invalid controls')
     output=np.empty((len(e),16));params=parameters(draw)
     rc=library()(len(draw.weights),*params,int(draw.domain=='positive'),c,draw.sigma/draw.scale,relative_gap,max_evaluations,len(e),e,output)
     if rc:raise ArithmeticError('native mixture path unresolved: '+{2:'invalid or unrepresentable input',3:'numerical inversion/feasibility unresolved',4:'evaluation budget exhausted',5:'numeric overflow'}.get(rc,'unknown status '+str(rc)))

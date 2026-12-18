@@ -51,7 +51,7 @@ if __name__=='__main__':
         from .blocks import run as run_blocks
         plan=json.loads((directory()/'block-plan.json').read_text())
         print(run_blocks(plan['jobs'],plan['fit'],plan['domain'],directory()/'planned-blocks',plan['etas'],workers=plan['workers'],resume=True,execute_requested=True))
-    elif stage=='report':
+    elif stage.startswith('report'):
         from .report import generate
         print(generate())
     elif stage=='baseline':baseline()
@@ -71,7 +71,7 @@ if __name__=='__main__':
         collapsed_check()
     elif stage.startswith('parity'):
         from .experiments import final_parity
-        final_parity("final-parity-v2" if stage.endswith("v2") else "final-parity")
+        final_parity("final-"+stage)
     elif stage=='ubsan':
         from .safety import run as check_sanitizers
         check_sanitizers('undefined')

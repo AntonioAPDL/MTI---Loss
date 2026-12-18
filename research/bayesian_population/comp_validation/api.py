@@ -15,7 +15,9 @@ def path(draw,etas,c=.9,backend='native',**controls):
         return out
     if isinstance(draw,WeightedDraw):
         if backend!='rational':raise ValueError('weighted draws require explicit rational backend')
-        values=list(etas);extra=not any(math.isinf(v) for v in values)
+        values=list(etas)
+        if not values:raise ValueError('nonempty allowance path required')
+        extra=not any(math.isinf(v) for v in values)
         out=ExactSweep(draw,c).path(values+([np.inf] if extra else []))
         return out[:-1] if extra else out
     if backend=='native':return native_path(draw,etas,c,**controls)
@@ -26,7 +28,9 @@ def path(draw,etas,c=.9,backend='native',**controls):
 def solve(draw,c=.9,eta=.1,epsilon=None,backend='native',**controls):
     if epsilon is not None:
         if eta is not None or np.isnan(epsilon) or epsilon<0:raise ValueError('choose eta or finite absolute epsilon')
-        if isinstance(draw,WeightedDraw):return ExactSweep(draw,c).path([epsilon,np.inf],absolute=True)[0]
+        if isinstance(draw,WeightedDraw):
+            if backend!='rational':raise ValueError('weighted draws require explicit rational backend')
+            return ExactSweep(draw,c).path([epsilon,np.inf],absolute=True)[0]
         result=path(draw,[epsilon/draw.sigma],c,backend,**controls)[0]
         result.update(allowance_type='absolute',epsilon=float(epsilon));return result
     return path(draw,[eta],c,backend,**controls)[0]
