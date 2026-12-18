@@ -129,10 +129,10 @@ def main():
         jobs=[dict(kind='prior',key='prior',cpu_reserve=300)]+[dict(kind='reproduce',fixture=f,key='reproduce-'+f,cpu_reserve=300) for f in config()['fixtures']]
         print(batch(jobs,4))
     elif stage=='audit-original':print(batch([dict(kind='reproduce-original',key='reproduce-original',cpu_reserve=300)],1))
-    elif stage in ['scaling','scaling-long']:
+    elif stage in ['scaling','scaling-long','scaling-final']:
         rows=[]
         for workers in [1,4,16]:
-            jobs=[dict(kind='benchmark',key=f'{stage}-w{workers}-r{r}',replicate=r,sweeps=1000 if stage=='scaling-long' else 25,cpu_reserve=300) for r in range(16)]
+            jobs=[dict(kind='benchmark',key=f'{stage}-w{workers}-r{r}',replicate=r,sweeps=25 if stage=='scaling' else 1000,cpu_reserve=300) for r in range(16)]
             rows.append(batch(jobs,workers))
         hashes=[[json.loads((OUT/f'jobs/{stage}-w{w}-r{r}.result.json').read_text())['result']['state_sha256'] for r in range(16)] for w in [1,4,16]]
         if not hashes[0]==hashes[1]==hashes[2]:raise RuntimeError('parallel stream identity failed')
@@ -145,7 +145,8 @@ def main():
         jobs=[];eligible=[]
         for p in sorted((OUT/'diagnostics').glob('*B8000/summary.json')):
             r=json.loads(p.read_text())
-            if not r['passed'] and r['maximum_Rhat']<=1.03 and r['minimum_ESS']>=200:
+            estimable=all(all(v[k] is not None for k in ['rhat','ess_bulk','ess_tail']) for v in r['variables'])
+            if not r['passed'] and estimable and r['maximum_Rhat']<=1.03 and r['minimum_ESS']>=200:
                 eligible.append(p.parent.name)
                 group=r['job'];base=chain_jobs(16000,group['K'],samplers=[group['sampler']])
                 for j in base:

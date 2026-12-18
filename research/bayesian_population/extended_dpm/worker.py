@@ -7,7 +7,8 @@ from ..storage import write_json,sha,seal,verify,canonical
 from ..engines import generator,dpm
 from ..diagnostics import assess
 from ..distributions import MixtureDraw
-from ..comp_validation.native import queries,quantiles
+from ..comp_validation.native import queries
+from .numerics import quantiles
 from .core import prior,Collapsed,Blocked
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -21,7 +22,7 @@ def config():return json.loads(CONFIG.read_text())
 
 def source_map():
     base=Path(__file__).parent
-    return {str(p.relative_to(ROOT)):sha(p) for p in sorted(base.iterdir()) if p.name in ['core.py','moments.py','worker.py','fast.py','allocation.cpp']}
+    return {str(p.relative_to(ROOT)):sha(p) for p in sorted(base.iterdir()) if p.name in ['core.py','moments.py','worker.py','fast.py','allocation.cpp','numerics.py']}
 
 
 def fixture(name):
@@ -97,9 +98,11 @@ def chain(job):
         for it in range(iteration,stop):
             sampler.step()
             if it>=warmup:
+                from .numerics import COUNTS
+                before_repairs=COUNTS['repairs']
                 d,state=sampler.population(seed_for('qualification',seed,job['chain']),it-warmup)
                 draws.append(d);rows.append(summaries(d,state,thresholds));ids.append(it-warmup)
-                metadata.append(dict(state=state,population=d.metadata))
+                metadata.append(dict(state=state,population=d.metadata,diagnostic_quantile_repaired=COUNTS['repairs']>before_repairs))
         np.savez_compressed(part/'parameters.npz',**pack(draws),values=np.asarray(rows).reshape(-1,len(POP_NAMES+MODEL_NAMES)),draw_ids=np.asarray(ids,int))
         write_json(part/'population-metadata.json',metadata)
         write_json(part/'state.json',dict(iteration=stop,state=sampler.state()))
@@ -192,7 +195,8 @@ def main():
         from .targets import run
         rec=run(job)
     else:rec={'chain':chain,'diagnose':diagnose,'prior':prior_job,'reproduce':reproduce,'reproduce-original':reproduce_original,'benchmark':benchmark}[job['kind']](job)
-    write_json(path.with_suffix('.result.json'),dict(result=rec,CPU_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-start,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
+    from .numerics import COUNTS
+    write_json(path.with_suffix('.result.json'),dict(result=rec,CPU_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-start,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,diagnostic_quantile_repairs=COUNTS['repairs']))
 
 
 if __name__=='__main__':main()

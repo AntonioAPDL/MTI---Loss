@@ -149,6 +149,21 @@ class Tests(unittest.TestCase):
                 np.testing.assert_array_equal(d.weights,restored.weights)
                 self.assertEqual((d.mu,d.sigma,d.metadata),(restored.mu,restored.sigma,restored.metadata))
 
+    def test_independent_diagnostic_quantile_repair(self):
+        from .numerics import quantiles
+        from ..distributions import MixtureDraw
+        from scipy.special import ndtri
+        probs=np.array([.05,.5,.95])
+        for domain in ['real','positive']:
+            sd=.1 if domain=='positive' else .001
+            d=MixtureDraw([1.],[.001],[sd*sd],domain)
+            with patch('research.bayesian_population.extended_dpm.numerics.native_quantiles',side_effect=ArithmeticError('forced guard test')):
+                q=quantiles(d,probs)[:,0]
+            target=.001+sd*ndtri(probs)
+            if domain=='positive':target=np.exp(target)
+            np.testing.assert_allclose(q,target,rtol=1e-13,atol=1e-16)
+            np.testing.assert_allclose(d.cdf(q),probs,atol=2e-14)
+
     def test_reconstruction_stream_refinement(self):
         for domain in ['real','positive']:
             c=Collapsed(np.array([.2,.8,1,2]),domain,prior('fixed',domain),18,0);c.step();before=c.state()
