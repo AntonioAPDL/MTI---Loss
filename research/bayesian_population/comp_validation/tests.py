@@ -146,6 +146,9 @@ class BridgeTests(unittest.TestCase):
         with self.assertRaises(ValueError):quantiles(good,[np.nan])
         with self.assertRaises(ValueError):queries(good,[np.nan])
         with self.assertRaises(ArithmeticError):path(MixtureDraw([1],[0],[1e-10],offset=1e14),[0])
+        underflow=MixtureDraw([.1,.9],[-1000,0],[1,1],'positive')
+        with self.assertRaises(ArithmeticError):underflow.quantile(.05)
+        with self.assertRaises(ArithmeticError):quantiles(underflow,[.05])
 
     def test_sampler_instrumentation_keeps_exact_seed_prefix(self):
         from ..engines import dpm,Prior
@@ -157,6 +160,8 @@ class BridgeTests(unittest.TestCase):
         second=dpm(-5+3*x,draws=8,warmup=5,chains=4,K=1,seed=562,domain='positive',prior=prior.transformed(-5,3))
         np.testing.assert_allclose(first['location'],second['location'],atol=1e-13)
         np.testing.assert_allclose(first['variance'],second['variance'],atol=1e-13)
+        pieces=[dpm([-1.,0.,1.],draws=12,warmup=8,chains=1,K=2,seed=231,prior=Prior(),chain_offset=i) for i in range(4)]
+        for key in ['weights','location','variance','trace']:np.testing.assert_array_equal(a[key],np.concatenate([part[key] for part in pieces]))
         self.assertEqual(b['sampler_states'].shape,(4,12,5))
         self.assertTrue(np.all(b['allocation_counts'].sum(axis=2)==3))
 

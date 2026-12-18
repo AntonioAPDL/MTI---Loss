@@ -182,7 +182,7 @@ def collapsed_global_posterior(n,sums,variance,prior):
 
 
 def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
-        domain='real', prior=None, diagnostic_state=False, global_update='conditional'):
+        domain='real', prior=None, diagnostic_state=False, global_update='conditional', chain_offset=0):
     """Finite stick approximation; diagnostics are separate and mandatory for use.
 
     Returns parameter arrays [chain,draw,component], actual distribution draws,
@@ -191,6 +191,7 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
     # A shifted lognormal's physical support begins at prior.offset, which
     # may be negative after an authorized affine unit transformation.
     x=sample_input(data,'real' if domain=='positive' else domain); p=prior or Prior()
+    if not isinstance(chain_offset,int) or chain_offset<0:raise ValueError('nonnegative chain offset required')
     if global_update not in ('conditional','collapsed'):raise ValueError('unknown global-location update')
     if any(not isinstance(v,int) or v<1 for v in (draws,chains,K)) or warmup<0:
         raise ValueError('invalid MCMC counts')
@@ -203,7 +204,7 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
     extra=np.empty((chains,draws,5)) if diagnostic_state else None
     allocation_counts=np.empty((chains,draws,K),int) if diagnostic_state else None
     for chain in range(chains):
-        g=generator(seed,chain)
+        g=generator(seed,chain+chain_offset)
         global_mean=p.center+p.global_sd*g.normal()
         variance=truncated_ig(g,np.full(K,p.variance_shape),np.full(K,p.variance_scale),p.variance_min,p.variance_max)
         means=global_mean+np.sqrt(variance/p.mean_precision)*g.normal(size=K)
@@ -233,7 +234,7 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
                 j=iteration-warmup
                 W[chain,j],M[chain,j],V[chain,j]=weights,means,variance
                 d=MixtureDraw(weights,means,variance,domain,p.offset,p.anchor,
-                     {'model':'DPM','chain':chain,'draw':j,'K':K,'seed':int(seed),
+                     {'model':'DPM','chain':chain+chain_offset,'draw':j,'K':K,'seed':int(seed),
                       'terminal_weight':float(weights[-1]),'approximation':'last stick = 1',
                       'prior':asdict(p),'response_likelihood':True})
                 populations.append(d)
@@ -250,4 +251,4 @@ def dpm(data, draws=1000, warmup=1000, chains=4, K=20, seed=1,
                 sampler_states=extra,allocation_counts=allocation_counts,
                 metadata={'model':'DPM','seed':int(seed),'prior':asdict(p),'domain':domain,
                           'K':K,'warmup':warmup,'retained':draws,'chains':chains,
-                          'global_update':global_update,'parameter_sha256':digest,'diagnostics_status':'not yet checked'})
+                          'chain_offset':chain_offset,'global_update':global_update,'parameter_sha256':digest,'diagnostics_status':'not yet checked'})
