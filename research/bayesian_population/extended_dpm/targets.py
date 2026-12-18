@@ -47,7 +47,7 @@ def run(job):
     state=json.loads((OUT/job.get('state_directory','diagnostics')/job['state_key']/'summary.json').read_text())
     if not state['passed']:raise RuntimeError('population/state gate blocks full target extraction')
     key=job['chain_key'];z,identity,metadata=load_chain(key,job['draws']);x,domain,_=fixture(job['fixture']);p=prior(job['prior'],domain)
-    dest=OUT/'targets'/job['key'];dest.mkdir(parents=True,exist_ok=False);rows=[];errors=[];refinements=[];subset=[]
+    dest=OUT/'targets'/job['key'];dest.mkdir(parents=True,exist_ok=False);rows=[];numerical_bounds=[];errors=[];refinements=[];subset=[]
     B=job['draws'];subset_ids=set(map(int,np.linspace(0,B-1,32,dtype=int)));refine_ids=set(map(int,np.linspace(0,B-1,16,dtype=int)))
     fine={} if job['sampler']=='blocked' else fine_draws(key,refine_ids)
     for i in range(B):
@@ -55,7 +55,7 @@ def run(job):
         try:
             r=path(d,[.1])[0]
             if r['status']!='numerical_gap_met':raise ArithmeticError(r['status'])
-            v=values(r,d);rows.append(v)
+            v=values(r,d);rows.append(v);numerical_bounds.append([r['numerical_gap'],r['price_error_bound']])
             if i in subset_ids:
                 rr=path(d,config()['etas']);subset.append(dict(draw=i,rows=rr))
                 if any(a['status']!='numerical_gap_met' for a in rr):errors.append(dict(draw=i,scope='13-point subset',error='unresolved gap'))
@@ -70,9 +70,9 @@ def run(job):
                 ok=tight['status']=='numerical_gap_met' and bool(np.all(diff[[0,1,2,4]]/scale[[0,1,2,4]]<=1e-6))
                 refinements.append(dict(draw=i,replay_parity=parity,maximum_scaled_endpoint_width_price_difference=float(max(diff[[0,1,2,4]]/scale[[0,1,2,4]])),passed=ok,coarse_population_mu=d.mu,fine_population_mu=dd.mu,coarse_population_sd=d.sigma,fine_population_sd=dd.sigma))
         except (ArithmeticError,ValueError) as exc:
-            if len(rows)<=i:rows.append([float('nan')]*len(NAMES))
+            if len(rows)<=i:rows.append([float('nan')]*len(NAMES));numerical_bounds.append([float('nan')]*2)
             errors.append(dict(draw=i,error=repr(exc)))
-    np.savez_compressed(dest/'values.npz',values=np.asarray(rows),names=np.asarray(NAMES),draw_ids=z['draw_ids'])
+    np.savez_compressed(dest/'values.npz',values=np.asarray(rows),numerical_bounds=np.asarray(numerical_bounds),bound_names=np.array(['primary_gap','price_error_bound']),names=np.asarray(NAMES),draw_ids=z['draw_ids'])
     # Keep rich per-draw dictionaries with NumPy/infinity encoded consistently.
     from ..comp_validation.portable import encode
     write_json(dest/'subset.json',encode(subset));write_json(dest/'errors.json',errors);write_json(dest/'refinement.json',refinements)
@@ -81,20 +81,27 @@ def run(job):
 
 
 def aggregate(group,keys,draws):
-    dest=OUT/'target-diagnostics'/(group+f'-B{draws}');dest.mkdir(parents=True,exist_ok=False);summaries=[];arrays=[]
+    dest=OUT/'target-diagnostics'/(group+f'-B{draws}');dest.mkdir(parents=True,exist_ok=False);summaries=[];arrays=[];bounds=[]
     for key in keys:
-        d=OUT/'targets'/key;verify(d);summaries.append(json.loads((d/'summary.json').read_text()));arrays.append(np.load(d/'values.npz')['values'])
+        d=OUT/'targets'/key;verify(d);summaries.append(json.loads((d/'summary.json').read_text()));z=np.load(d/'values.npz');arrays.append(z['values']);bounds.append(z['numerical_bounds'])
     job=summaries[0]['job'];x,_,_=fixture(job['fixture']);sd=float(np.std(x,ddof=1));a=np.stack(arrays)
     numeric=all(s['numerical_passed'] and s['refinement_passed'] for s in summaries)
-    gate=None;precision=False;credible=False;quantile_rows=[]
+    gate=None;raw_gate=None;precision=False;credible=False;quantile_rows=[];positive_counts=[0]*4
     if np.isfinite(a).all():
-        gate=assess(a,NAMES,dest/'rank',includes_functionals=True)
+        raw_gate=assess(a,NAMES,dest/'rank',includes_functionals=True)
+        subprocess.run(['Rscript',str(Path(__file__).with_name('diagnostic_units.R')),str(dest/'rank/diagnostic_input.csv'),str(dest/'unit_diagnostics.csv')],check=True,capture_output=True,text=True)
+        import pandas as pd
+        dd=pd.read_csv(dest/'unit_diagnostics.csv');variables=dd.astype(object).where(pd.notna(dd),None).to_dict('records')
+        passed=bool(np.isfinite(dd[['rhat','ess_bulk','ess_tail','mcse_mean']]).all().all() and (dd.rhat<=1.01).all() and (dd.ess_bulk>=400).all() and (dd.ess_tail>=400).all())
+        gate=dict(passed=passed,variables=variables,includes_functionals=True,scope='unit-invariant registered scalar diagnostics; original raw results retained')
         precision=all(r['mcse_mean'] is not None and r['mcse_mean']<=.01*(1 if r['variable'] in ['tilt','free_tilt'] else sd) for r in gate['variables'])
         subprocess.run(['Rscript',str(Path(__file__).with_name('quantile_mcse.R')),str(dest/'rank/diagnostic_input.csv'),str(dest/'quantile_mcse.csv')],check=True,capture_output=True,text=True)
         import pandas as pd
         q=pd.read_csv(dest/'quantile_mcse.csv');quantile_rows=q.astype(object).where(pd.notna(q),None).to_dict('records')
         credible=all(r['mcse'] is not None and 3.92*r['mcse']<=.1*(1 if r['variable'] in ['tilt','free_tilt'] else sd) for r in quantile_rows)
-    rec=dict(group=group,fixture=job['fixture'],prior=job['prior'],sampler=job['sampler'],draws=draws,chains=4,numerical_passed=numeric,rank_gate=gate,mean_precision_passed=precision,credible_limit_precision_passed=credible,credible_limit_precision_scope='dependence-adjusted asymptotic MC uncertainty; not an IID order-statistic certificate',passed=bool(numeric and gate and gate['passed'] and precision and credible),quantile_rows=quantile_rows)
+        positive_counts=np.sum(a[:,:,4]-np.stack(bounds)[:,:,1]>0,axis=1).astype(int).tolist()
+    rare_price_resolved=all(n>0 for n in positive_counts)
+    rec=dict(group=group,fixture=job['fixture'],prior=job['prior'],sampler=job['sampler'],draws=draws,chains=4,numerical_passed=numeric,raw_rank_gate=raw_gate,rank_gate=gate,mean_precision_passed=precision,credible_limit_precision_passed=credible,price_resolved_above_numerical_error_each_chain=rare_price_resolved,certified_positive_prices_per_chain=positive_counts,credible_limit_precision_scope='dependence-adjusted asymptotic MC uncertainty; not an IID order-statistic certificate',passed=bool(numeric and gate and gate['passed'] and precision and credible and rare_price_resolved),quantile_rows=quantile_rows)
     write_json(dest/'summary.json',rec);seal(dest,dict(group=group));return rec
 
 
