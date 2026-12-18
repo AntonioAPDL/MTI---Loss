@@ -97,6 +97,8 @@ class GeometryTests(unittest.TestCase):
         for x,y in zip(a,b):self.assertLessEqual(abs(x['width']-y['width']),x['numerical_gap']+y['numerical_gap']+1e-9)
         for args in [dict(c=0),dict(c=1),dict(relative_gap=0),dict(relative_gap=np.inf),dict(relative_gap=np.nan),dict(max_evaluations=3.5),dict(max_evaluations=0)]:
             with self.assertRaises(ValueError):path(d,[.1],**args)
+        for controls in [dict(gap=np.inf),dict(gap=np.nan),dict(cap=3.5)]:
+            with self.assertRaises(ValueError):CachedSolver(d,**controls)
         with self.assertRaises(ValueError):path(d,[-.1])
         with self.assertRaises(ArithmeticError):path(d,[.1],max_evaluations=3)
 
