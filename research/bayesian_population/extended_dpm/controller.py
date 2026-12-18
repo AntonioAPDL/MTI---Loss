@@ -33,6 +33,22 @@ def available():
     return next(iter(d.values()))
 
 
+def scratch_size(root):
+    """Sample current bytes while atomic checkpoint names are changing.
+
+    A completed directory can replace its .working name between scandir/stat.
+    Only ENOENT is transient; permission and I/O errors remain fatal.
+    """
+    def onerror(error):
+        if not isinstance(error,FileNotFoundError):raise error
+    total=0
+    for directory,_,files in os.walk(root,onerror=onerror):
+        for name in files:
+            try:total+=(Path(directory)/name).stat().st_size
+            except FileNotFoundError:continue
+    return total
+
+
 def batch(jobs,workers=16):
     c=config();cpus=physical_cpus();workers=min(workers,c['workers'],len(cpus));out=OUT/'jobs';out.mkdir(exist_ok=True)
     running={};pending=list(jobs);completed=[];t=time.monotonic();parent_cpu=time.process_time();lastsize=0;failure=False;peak_total=0
@@ -91,7 +107,7 @@ def batch(jobs,workers=16):
             peak_total=max(peak_total,treeRSS)
             if used+treeCPU+c['report_reserve_seconds']>=c['cpu_cap_seconds'] or treeRSS>c['tree_memory_MiB']*1024:raise RuntimeError('aggregate resource ceiling reached')
             if time.monotonic()-lastsize>60:
-                lastsize=time.monotonic();size=sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())
+                lastsize=time.monotonic();size=scratch_size(OUT)
                 if size>c['scratch_GiB']*1024**3:raise RuntimeError('scratch ceiling reached')
             if failure and not running:raise RuntimeError('failed jobs preserved; inspect before continuation')
             if pending or running:time.sleep(.5)
