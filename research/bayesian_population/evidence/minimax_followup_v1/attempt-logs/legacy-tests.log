@@ -1,0 +1,137 @@
+test_analysis_bounds (research.bayesian_population.tests.InfrastructureTests.test_analysis_bounds) ... ok
+test_atomic_corrupt_missing_and_stale_lock (research.bayesian_population.tests.InfrastructureTests.test_atomic_corrupt_missing_and_stale_lock) ... ok
+test_frozen_path_compatibility_and_actions (research.bayesian_population.tests.InfrastructureTests.test_frozen_path_compatibility_and_actions) ... /usr/lib64/python3.11/tarfile.py:2303: RuntimeWarning: The default behavior of tarfile extraction has been changed to disallow common exploits (including CVE-2007-4559). By default, absolute/parent paths are disallowed and some mode bits are cleared. See https://access.redhat.com/articles/7004769 for more details.
+  warnings.warn(
+ERROR
+test_generator_and_oracles (research.bayesian_population.tests.InfrastructureTests.test_generator_and_oracles) ... ok
+test_study_gate_and_missing_aggregation_never_fit (research.bayesian_population.tests.InfrastructureTests.test_study_gate_and_missing_aggregation_never_fit) ... ok
+test_terminal_mass_gate_and_stale_scoring (research.bayesian_population.tests.InfrastructureTests.test_terminal_mass_gate_and_stale_scoring) ... ERROR
+test_transformed_prior_fit_and_predictor_boundary (research.bayesian_population.tests.InfrastructureTests.test_transformed_prior_fit_and_predictor_boundary) ... ok
+test_atoms_closed_ties (research.bayesian_population.tests.PopulationTests.test_atoms_closed_ties) ... ok
+test_bb_replay_and_rng (research.bayesian_population.tests.PopulationTests.test_bb_replay_and_rng) ... ok
+test_component_conditional_and_one_component_posterior (research.bayesian_population.tests.PopulationTests.test_component_conditional_and_one_component_posterior) ... ok
+test_continuous_global_multimode (research.bayesian_population.tests.PopulationTests.test_continuous_global_multimode) ... ok
+test_dp_exact_beta_and_moment_identities (research.bayesian_population.tests.PopulationTests.test_dp_exact_beta_and_moment_identities) ... ok
+test_fractional_vs_closed_and_lp (research.bayesian_population.tests.PopulationTests.test_fractional_vs_closed_and_lp) ... /home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/tests.py:82: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  r=linprog(np.zeros(n),A_ub=a or None,b_ub=b or None,
+ok
+test_input_validation (research.bayesian_population.tests.PopulationTests.test_input_validation) ... ok
+test_joint_is_not_product_of_marginals_and_dp_limit (research.bayesian_population.tests.PopulationTests.test_joint_is_not_product_of_marginals_and_dp_limit) ... ok
+test_loss_gradient_and_sliding_mean (research.bayesian_population.tests.PopulationTests.test_loss_gradient_and_sliding_mean) ... ok
+test_menu_joint_checks_fallback (research.bayesian_population.tests.PopulationTests.test_menu_joint_checks_fallback) ... ok
+test_mixture_moments_independent_quadrature (research.bayesian_population.tests.PopulationTests.test_mixture_moments_independent_quadrature) ... ok
+test_solver_cap_and_affine (research.bayesian_population.tests.PopulationTests.test_solver_cap_and_affine) ... ok
+test_tail_subtraction (research.bayesian_population.tests.PopulationTests.test_tail_subtraction) ... ok
+test_truncated_ig_independent_density (research.bayesian_population.tests.PopulationTests.test_truncated_ig_independent_density) ... ok
+test_invalid_mutated_input_and_unrepresentable_units (research.bayesian_population.comp_validation.tests.BridgeTests.test_invalid_mutated_input_and_unrepresentable_units) ... ok
+test_quantiles_moments_and_tail_brackets (research.bayesian_population.comp_validation.tests.BridgeTests.test_quantiles_moments_and_tail_brackets) ... ok
+test_sampler_instrumentation_keeps_exact_seed_prefix (research.bayesian_population.comp_validation.tests.BridgeTests.test_sampler_instrumentation_keeps_exact_seed_prefix) ... ok
+test_serial_emulated_parallel_resume_and_stale_inputs (research.bayesian_population.comp_validation.tests.BridgeTests.test_serial_emulated_parallel_resume_and_stale_inputs) ... ok
+test_global_conditional_independent_integration (research.bayesian_population.comp_validation.tests.CollapsedBlockTests.test_global_conditional_independent_integration) ... ok
+test_random_global_K1_against_marginal_quadrature (research.bayesian_population.comp_validation.tests.CollapsedBlockTests.test_random_global_K1_against_marginal_quadrature) ... ok
+test_absolute_fixed_shift_and_prices (research.bayesian_population.comp_validation.tests.DecisionAndAPITests.test_absolute_fixed_shift_and_prices) ... ok
+test_full_closed_menu_cache_and_same_draw_events (research.bayesian_population.comp_validation.tests.DecisionAndAPITests.test_full_closed_menu_cache_and_same_draw_events) ... ok
+test_uniform_exponential_gamma_geometry (research.bayesian_population.comp_validation.tests.DecisionAndAPITests.test_uniform_exponential_gamma_geometry) ... ok
+test_covariance_bound_and_proof_exceptions (research.bayesian_population.comp_validation.tests.DeterministicTargetTests.test_covariance_bound_and_proof_exceptions) ... ok
+test_analytic_normal_lognormal_all_content (research.bayesian_population.comp_validation.tests.GeometryTests.test_analytic_normal_lognormal_all_content) ... ok
+test_bound_enclosures_and_derivative (research.bayesian_population.comp_validation.tests.GeometryTests.test_bound_enclosures_and_derivative) ... ok
+test_full_grid_pairing_monotonic_affine_reflection (research.bayesian_population.comp_validation.tests.GeometryTests.test_full_grid_pairing_monotonic_affine_reflection) ... ok
+test_multibasin_native_python_and_independent_minima (research.bayesian_population.comp_validation.tests.GeometryTests.test_multibasin_native_python_and_independent_minima) ... ok
+test_near_boundary_shift_bracket (research.bayesian_population.comp_validation.tests.GeometryTests.test_near_boundary_shift_bracket) ... ok
+test_polynomial_counterexample (research.bayesian_population.comp_validation.tests.GeometryTests.test_polynomial_counterexample) ... ok
+test_shape_dispatch (research.bayesian_population.comp_validation.tests.GeometryTests.test_shape_dispatch) ... ok
+test_tightening_and_invalid (research.bayesian_population.comp_validation.tests.GeometryTests.test_tightening_and_invalid) ... ok
+test_unresolved_free_path_cannot_validate_price (research.bayesian_population.comp_validation.tests.GeometryTests.test_unresolved_free_path_cannot_validate_price) ... ok
+test_breakpoint_small_weights_and_closed (research.bayesian_population.comp_validation.tests.WeightedTests.test_breakpoint_small_weights_and_closed) ... ok
+test_exact_pair_oracle_bank (research.bayesian_population.comp_validation.tests.WeightedTests.test_exact_pair_oracle_bank) ... ok
+test_affine_reflection (research.bayesian_population.population_validation_v2.tests.Tests.test_affine_reflection) ... ok
+test_beta_and_covariance_limit (research.bayesian_population.population_validation_v2.tests.Tests.test_beta_and_covariance_limit) ... ok
+test_closed_exact_moment_enclosure (research.bayesian_population.population_validation_v2.tests.Tests.test_closed_exact_moment_enclosure) ... ok
+test_coupling_prefix_schedule (research.bayesian_population.population_validation_v2.tests.Tests.test_coupling_prefix_schedule) ... ok
+test_exact_exhaustive_dyadic (research.bayesian_population.population_validation_v2.tests.Tests.test_exact_exhaustive_dyadic) ... ok
+test_fixed_global_component_algebra (research.bayesian_population.population_validation_v2.tests.Tests.test_fixed_global_component_algebra) ... ok
+test_fixed_global_conditional_integration (research.bayesian_population.population_validation_v2.tests.Tests.test_fixed_global_conditional_integration) ... ok
+test_fixed_shift (research.bayesian_population.population_validation_v2.tests.Tests.test_fixed_shift) ... ok
+test_no_truth_predictor_and_cli_dry_run (research.bayesian_population.population_validation_v2.tests.Tests.test_no_truth_predictor_and_cli_dry_run) ... ok
+test_open_boundary_and_single_atom (research.bayesian_population.population_validation_v2.tests.Tests.test_open_boundary_and_single_atom) ... ok
+test_order_statistics_ties (research.bayesian_population.population_validation_v2.tests.Tests.test_order_statistics_ties) ... ok
+test_partition_independent_quadrature (research.bayesian_population.population_validation_v2.tests.Tests.test_partition_independent_quadrature) ... ok
+test_precision_and_all_successes (research.bayesian_population.population_validation_v2.tests.Tests.test_precision_and_all_successes) ... ok
+test_randomized_thousands (research.bayesian_population.population_validation_v2.tests.Tests.test_randomized_thousands) ... ok
+test_residual_bounds_refined_groups (research.bayesian_population.population_validation_v2.tests.Tests.test_residual_bounds_refined_groups) ... ok
+test_restricted_base_integrals (research.bayesian_population.population_validation_v2.tests.Tests.test_restricted_base_integrals) ... ok
+test_resume_corrupt_stale_and_grouping (research.bayesian_population.population_validation_v2.tests.Tests.test_resume_corrupt_stale_and_grouping) ... ok
+test_same_draw_joint_not_marginal_product (research.bayesian_population.population_validation_v2.tests.Tests.test_same_draw_joint_not_marginal_product) ... ok
+test_tiny_concentration_log_residual (research.bayesian_population.population_validation_v2.tests.Tests.test_tiny_concentration_log_residual) ... ok
+test_tiny_mass_gaps_and_units (research.bayesian_population.population_validation_v2.tests.Tests.test_tiny_mass_gaps_and_units) ... ok
+test_two_point_closed_form (research.bayesian_population.population_validation_v2.tests.Tests.test_two_point_closed_form) ... ok
+test_validation (research.bayesian_population.population_validation_v2.tests.Tests.test_validation) ... ok
+test_checkpoint_prefix (research.bayesian_population.extended_dpm.tests.Tests.test_checkpoint_prefix) ... ok
+test_closed_moment_residual_bounds (research.bayesian_population.extended_dpm.tests.Tests.test_closed_moment_residual_bounds) ... ok
+test_diagnostic_units_and_true_constants (research.bayesian_population.extended_dpm.tests.Tests.test_diagnostic_units_and_true_constants) ... ok
+test_empirical_partition_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_empirical_partition_oracle) ... ok
+test_exploratory_constant_contrasts_are_not_equivalence (research.bayesian_population.extended_dpm.tests.Tests.test_exploratory_constant_contrasts_are_not_equivalence) ... ok
+test_exploratory_exact_interval_zero_successes (research.bayesian_population.extended_dpm.tests.Tests.test_exploratory_exact_interval_zero_successes) ... ok
+test_gibbs_exact_partition_stationarity (research.bayesian_population.extended_dpm.tests.Tests.test_gibbs_exact_partition_stationarity) ... ok
+test_independent_diagnostic_quantile_repair (research.bayesian_population.extended_dpm.tests.Tests.test_independent_diagnostic_quantile_repair) ... ok
+test_k1_conditional_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_k1_conditional_oracle) ... ok
+test_long_allocation_statistics_and_native_resume (research.bayesian_population.extended_dpm.tests.Tests.test_long_allocation_statistics_and_native_resume) ... ok
+test_marginal_quadrature (research.bayesian_population.extended_dpm.tests.Tests.test_marginal_quadrature) ... ok
+test_native_target_and_proposal_parity (research.bayesian_population.extended_dpm.tests.Tests.test_native_target_and_proposal_parity) ... ok
+test_prior_quadrature (research.bayesian_population.extended_dpm.tests.Tests.test_prior_quadrature) ... ok
+test_random_global_slice_independent_gaussian_variance_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_random_global_slice_independent_gaussian_variance_oracle) ... ok
+test_reconstructed_population_posterior_moment_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_reconstructed_population_posterior_moment_oracle) ... ok
+test_reconstruction_stream_refinement (research.bayesian_population.extended_dpm.tests.Tests.test_reconstruction_stream_refinement) ... ok
+test_resource_reservation_and_failed_job (research.bayesian_population.extended_dpm.tests.Tests.test_resource_reservation_and_failed_job) ... {"key": "intentional-bad-job", "exit_code": 1, "CPU_seconds": 1.412687, "measured_worker_CPU": null, "reservation_seconds": 10, "wall_seconds": 1.5030958466231823, "sampled_peak_tree_KiB": 114780, "peak_RSS_KiB": null, "worker_cpu": 0, "time_UTC": "2026-12-18T18:25:46Z"}
+ok
+test_scientific_chain_failure_resume_prefix (research.bayesian_population.extended_dpm.tests.Tests.test_scientific_chain_failure_resume_prefix) ... ok
+test_scientific_coupled_replay (research.bayesian_population.extended_dpm.tests.Tests.test_scientific_coupled_replay) ... ok
+test_scientific_fit_refuses_truth_metadata (research.bayesian_population.extended_dpm.tests.Tests.test_scientific_fit_refuses_truth_metadata) ... ok
+test_sealed_population_exact_restoration (research.bayesian_population.extended_dpm.tests.Tests.test_sealed_population_exact_restoration) ... ok
+test_small_partition_simulation_based_calibration (research.bayesian_population.extended_dpm.tests.Tests.test_small_partition_simulation_based_calibration) ... ok
+test_split_merge_exhaustive_detailed_balance (research.bayesian_population.extended_dpm.tests.Tests.test_split_merge_exhaustive_detailed_balance) ... ok
+test_worker_chunk_resume_and_corruption (research.bayesian_population.extended_dpm.tests.Tests.test_worker_chunk_resume_and_corruption) ... tiny 6
+tiny 10
+ok
+test_atomic_directory_rename_during_walk (research.bayesian_population.extended_dpm.controller_tests.MonitorTests.test_atomic_directory_rename_during_walk) ... ok
+test_file_rename_between_listing_and_stat (research.bayesian_population.extended_dpm.controller_tests.MonitorTests.test_file_rename_between_listing_and_stat) ... ok
+test_nontransient_filesystem_error_is_not_hidden (research.bayesian_population.extended_dpm.controller_tests.MonitorTests.test_nontransient_filesystem_error_is_not_hidden) ... ok
+
+======================================================================
+ERROR: test_frozen_path_compatibility_and_actions (research.bayesian_population.tests.InfrastructureTests.test_frozen_path_compatibility_and_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/tests.py", line 310, in test_frozen_path_compatibility_and_actions
+    s=optimum(draw,eta=eta)
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/functional.py", line 68, in optimum
+    z=profile(draw,c,allow)
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/native.py", line 31, in profile
+    raise RuntimeError('build the extension kernel first; no automatic compilation during fitting')
+RuntimeError: build the extension kernel first; no automatic compilation during fitting
+
+======================================================================
+ERROR: test_terminal_mass_gate_and_stale_scoring (research.bayesian_population.tests.InfrastructureTests.test_terminal_mass_gate_and_stale_scoring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/tests.py", line 235, in test_terminal_mass_gate_and_stale_scoring
+    result=functional_prediction(fit,c,Path(temp)/'diagnostics')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/inference.py", line 27, in functional_prediction
+    rows=path(fit['draws'],config['etas'],config['content'],**config['solver'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/functional.py", line 125, in path
+    free=optimum(draw,c,eta=np.inf,**controls)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/functional.py", line 68, in optimum
+    z=profile(draw,c,allow)
+      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/native.py", line 31, in profile
+    raise RuntimeError('build the extension kernel first; no automatic compilation during fitting')
+RuntimeError: build the extension kernel first; no automatic compilation during fitting
+
+----------------------------------------------------------------------
+Ran 91 tests in 131.754s
+
+FAILED (errors=2)

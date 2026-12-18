@@ -1,0 +1,17 @@
+test_independent_density_quadrature (__main__.Gamma.test_independent_density_quadrature) ... ok
+test_ordinary_parity_and_sampler_recovery (__main__.Gamma.test_ordinary_parity_and_sampler_recovery) ... ok
+test_ported_independent_partition_and_variance_oracles (__main__.Gamma.test_ported_independent_partition_and_variance_oracles) ... ok
+test_registered_mass_ratio_quantiles (__main__.Gamma.test_registered_mass_ratio_quantiles) ... ok
+test_enclosures_and_unresolved_targets (__main__.Geometry.test_enclosures_and_unresolved_targets) ... ok
+test_saved_functional_enclosures (__main__.Geometry.test_saved_functional_enclosures) ... ok
+test_reader_recovery_and_missing_child_charge (__main__.Operations.test_reader_recovery_and_missing_child_charge) ... ok
+test_anchor_and_atoms (__main__.Theory.test_anchor_and_atoms) ... ok
+test_degeneracies_derivative_nonmonotonic (__main__.Theory.test_degeneracies_derivative_nonmonotonic) ... ok
+test_exact_thresholds (__main__.Theory.test_exact_thresholds) ... ok
+test_finite_moments_independent (__main__.Theory.test_finite_moments_independent) ... ok
+test_scale_transport (__main__.Theory.test_scale_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 23.747s
+
+OK

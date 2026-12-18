@@ -1,0 +1,23 @@
+test_independent_density_quadrature (__main__.Gamma.test_independent_density_quadrature) ... ok
+test_ordinary_parity_and_sampler_recovery (__main__.Gamma.test_ordinary_parity_and_sampler_recovery) ... ok
+test_ported_independent_partition_and_variance_oracles (__main__.Gamma.test_ported_independent_partition_and_variance_oracles) ... ok
+test_registered_mass_ratio_quantiles (__main__.Gamma.test_registered_mass_ratio_quantiles) ... ok
+test_anchor_and_atoms (__main__.Theory.test_anchor_and_atoms) ... ok
+test_degeneracies_derivative_nonmonotonic (__main__.Theory.test_degeneracies_derivative_nonmonotonic) ... ok
+test_exact_thresholds (__main__.Theory.test_exact_thresholds) ... ok
+test_finite_moments_independent (__main__.Theory.test_finite_moments_independent) ... ok
+test_scale_transport (__main__.Theory.test_scale_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 20.028s
+
+OK
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/minimax_followup/tests.py", line 136, in <module>
+    write_json(OUT/'new-test-verdict.json',dict(tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),passed=result.wasSuccessful()))
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/storage.py", line 16, in write_json
+    if path.read_bytes()!=data:raise RuntimeError('refusing to overwrite different immutable record: '+str(path))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: refusing to overwrite different immutable record: /data/muscat_data/jaguir26/mti_bayesian_population_runs/minimax_followup_v1/new-test-verdict.json

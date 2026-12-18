@@ -1,0 +1,25 @@
+test_independent_density_quadrature (__main__.Gamma.test_independent_density_quadrature) ... ok
+test_ordinary_parity_and_sampler_recovery (__main__.Gamma.test_ordinary_parity_and_sampler_recovery) ... ok
+test_ported_independent_partition_and_variance_oracles (__main__.Gamma.test_ported_independent_partition_and_variance_oracles) ... ok
+test_registered_mass_ratio_quantiles (__main__.Gamma.test_registered_mass_ratio_quantiles) ... ok
+test_enclosures_and_unresolved_targets (__main__.Geometry.test_enclosures_and_unresolved_targets) ... ok
+test_saved_functional_enclosures (__main__.Geometry.test_saved_functional_enclosures) ... FAIL
+test_anchor_and_atoms (__main__.Theory.test_anchor_and_atoms) ... ok
+test_degeneracies_derivative_nonmonotonic (__main__.Theory.test_degeneracies_derivative_nonmonotonic) ... ok
+test_exact_thresholds (__main__.Theory.test_exact_thresholds) ... ok
+test_finite_moments_independent (__main__.Theory.test_finite_moments_independent) ... ok
+test_scale_transport (__main__.Theory.test_scale_transport) ... ok
+
+======================================================================
+FAIL: test_saved_functional_enclosures (__main__.Geometry.test_saved_functional_enclosures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/minimax_followup/tests.py", line 92, in test_saved_functional_enclosures
+    self.assertEqual(len(rows),84);write_json(RUN/'saved-functional-enclosures.json',rows)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 172 != 84
+
+----------------------------------------------------------------------
+Ran 11 tests in 24.948s
+
+FAILED (failures=1)

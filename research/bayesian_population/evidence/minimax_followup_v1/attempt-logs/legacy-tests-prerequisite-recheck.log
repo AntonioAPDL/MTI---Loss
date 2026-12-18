@@ -1,0 +1,9 @@
+test_frozen_path_compatibility_and_actions (research.bayesian_population.tests.InfrastructureTests.test_frozen_path_compatibility_and_actions) ... /usr/lib64/python3.11/tarfile.py:2303: RuntimeWarning: The default behavior of tarfile extraction has been changed to disallow common exploits (including CVE-2007-4559). By default, absolute/parent paths are disallowed and some mode bits are cleared. See https://access.redhat.com/articles/7004769 for more details.
+  warnings.warn(
+ok
+test_terminal_mass_gate_and_stale_scoring (research.bayesian_population.tests.InfrastructureTests.test_terminal_mass_gate_and_stale_scoring) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.642s
+
+OK

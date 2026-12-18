@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/minimax_followup/analyze.py", line 68, in <module>
+    with accounting('retrospective-summary-'+str(time.time_ns())):main()
+                                                                  ^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/minimax_followup/analyze.py", line 21, in main
+    r['posterior_median_'+name]=v(name)
+                                ^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/minimax_followup/analyze.py", line 18, in <lambda>
+    v=lambda name,k=1:b['summaries'][name]['quantiles'][k] if b else None
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

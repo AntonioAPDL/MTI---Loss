@@ -1,0 +1,13 @@
+{
+  "reviewed_all_pages": true,
+  "theory_pages": 6,
+  "manuscript_pages": 17,
+  "supplement_pages": 14,
+  "method": "Rendered all pages; visually inspected three contact sheets and the scientific summary figure. No obvious clipping/overlap; final theory log has no overfull/undefined warnings. Original paper sources were unchanged.",
+  "contact_sheets": {
+    "theory-contact.png": "11e3060daed33b14d1fa7bc016fee5bd368e02b92be35ee7c9e136619f76fb1f",
+    "supplement-contact.png": "3b361b82afda25d11e1ec7a0cb6c960734ff431bf623308e3ad95d978853eefd",
+    "manuscript-contact.png": "4c8ca21474518cc7afe99604338476d05ccdb73c3f024726b5ab1b51070d2ae4"
+  },
+  "figure_note": "SD histogram displays through the .999 quantile, omitting the upper .1% of saved draws; descriptive represented posterior, not qualified inference."
+}
