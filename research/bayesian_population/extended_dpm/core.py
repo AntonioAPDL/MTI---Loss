@@ -38,7 +38,7 @@ def log_marginal(n, sums, squares, g, p):
     a = p.variance_shape + n/2
     # Centered identity avoids subtracting two large sums for tiny clusters.
     mean = np.divide(sums, n, out=np.zeros_like(sums, dtype=float), where=n>0)
-    ss = squares - sums*mean
+    ss = np.where(n<=1,0.,squares - sums*mean)
     tol = 128*np.finfo(float).eps*np.maximum(1, np.abs(squares))
     if np.any(ss < -tol):
         raise ArithmeticError('negative cluster sum of squares')
@@ -112,6 +112,10 @@ class Collapsed:
 
     def step(self):
         x=self.x;p=self.p
+        # Rebase sufficient statistics from the actual partition every sweep.
+        # Checkpoint restore and uninterrupted execution therefore begin from
+        # the same sums; incremental subtraction error cannot accumulate.
+        self._stats()
         if self.native:
             from .fast import sweep
             sweep(self)
@@ -121,6 +125,9 @@ class Collapsed:
             old=self.labels[i];y=x[i];self.n[old]-=1;self.s[old]-=y;self.t[old]-=y*y
             # Reset sufficient statistics for truly empty groups, never weights.
             if self.n[old]==0:self.s[old]=self.t[old]=0.
+            elif self.n[old]==1:
+                remaining=np.flatnonzero((self.labels==old)&(np.arange(len(x))!=i))
+                value=x[int(remaining[0])];self.s[old]=value;self.t[old]=value*value
             active=np.flatnonzero(self.n);new=int(np.flatnonzero(self.n==0)[0])
             ids=np.r_[active,new];ns=self.n[ids];ss=self.s[ids];ts=self.t[ids]
             lp=np.log(np.r_[ns[:-1],p.alpha])+log_marginal(ns+1,ss+y,ts+y*y,self.g,p)-log_marginal(ns,ss,ts,self.g,p)

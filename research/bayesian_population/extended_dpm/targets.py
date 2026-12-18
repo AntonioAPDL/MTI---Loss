@@ -45,7 +45,7 @@ def run(job):
     B=job['draws'];subset_ids=set(map(int,np.linspace(0,B-1,32,dtype=int)));refine_ids=set(map(int,np.linspace(0,B-1,16,dtype=int)))
     fine={} if job['sampler']=='blocked' else fine_draws(key,refine_ids)
     for i in range(B):
-        d=unpack(z,i,domain,p)
+        d=unpack(z,i,domain,p,metadata[i]['population'])
         try:
             r=path(d,[.1])[0]
             if r['status']!='numerical_gap_met':raise ArithmeticError(r['status'])

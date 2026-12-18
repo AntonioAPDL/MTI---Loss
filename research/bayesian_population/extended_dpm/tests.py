@@ -45,6 +45,16 @@ class Tests(unittest.TestCase):
             a.step();b.step();np.testing.assert_array_equal(a.labels,b.labels)
             np.testing.assert_allclose(a.n,b.n,atol=0);np.testing.assert_allclose(a.s,b.s,atol=1e-14)
 
+    def test_long_allocation_statistics_and_native_resume(self):
+        from .fast import build
+        build();x=np.sort(generator(591).normal(size=100)*2)
+        for chain in range(4):
+            p=prior('original','real');a=Collapsed(x,'real',p,712901,chain,True,native=True)
+            for _ in range(128):a.step()
+            b=Collapsed(x,'real',p,712901,chain,True,native=True);b.restore(json.loads(json.dumps(a.state())))
+            for _ in range(128):a.step();b.step()
+            self.assertEqual(a.state(),b.state())
+
     def test_marginal_quadrature(self):
         for pname,domain in itertools.product(['fixed','original'],['real','positive']):
             p=prior(pname,domain);x=np.array([-.4,.2,1.3]);g=.3
@@ -130,6 +140,15 @@ class Tests(unittest.TestCase):
                 for _ in range(10):a.step();b.step()
                 self.assertEqual(a.state(),b.state())
 
+    def test_sealed_population_exact_restoration(self):
+        from .worker import pack,unpack
+        for domain in ['real','positive']:
+            p=prior('fixed',domain);c=Collapsed(np.array([.2,.5,1.,2.]),domain,p,13,0)
+            for i in range(20):
+                d,_=c.population(119,i);restored=unpack(pack([d]),0,domain,p,d.metadata)
+                np.testing.assert_array_equal(d.weights,restored.weights)
+                self.assertEqual((d.mu,d.sigma,d.metadata),(restored.mu,restored.sigma,restored.metadata))
+
     def test_reconstruction_stream_refinement(self):
         for domain in ['real','positive']:
             c=Collapsed(np.array([.2,.8,1,2]),domain,prior('fixed',domain),18,0);c.step();before=c.state()
@@ -173,7 +192,7 @@ class Tests(unittest.TestCase):
                     controller.batch([dict(key='overbudget',kind='benchmark',cpu_reserve=controller.config()['cpu_cap_seconds'])],1)
                 with self.assertRaisesRegex(RuntimeError,'failed jobs'):
                     controller.batch([dict(key='intentional-bad-job',kind='invalid-kind',cpu_reserve=10)],1)
-                r=controller.records();self.assertEqual(len(r),1);self.assertNotEqual(r[0]['exit_code'],0);self.assertEqual(r[0]['CPU_seconds'],10)
+                r=[a for a in controller.records() if a['key']=='intentional-bad-job'];self.assertEqual(len(r),1);self.assertNotEqual(r[0]['exit_code'],0);self.assertGreater(r[0]['CPU_seconds'],0);self.assertLessEqual(r[0]['CPU_seconds'],10)
 
     def test_small_partition_simulation_based_calibration(self):
         from scipy.stats import chisquare

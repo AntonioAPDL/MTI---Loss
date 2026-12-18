@@ -8,7 +8,7 @@ using GammaFn=double(*)(double,double,int);
 
 static double lm(double n,double s,double t,double g,const double*p,GammaFn P,GammaFn Q){
   if(n==0)return 0;
-  double k=p[0]+n,a=p[1]+n/2,mean=s/n,ss=t-s*mean;
+  double k=p[0]+n,a=p[1]+n/2,mean=s/n,ss=n<=1?0:t-s*mean;
   if(ss < -128*std::numeric_limits<double>::epsilon()*std::max(1.,std::abs(t)))return NAN;
   double b=p[2]+std::max(0.,ss)/2+p[0]*n*(mean-g)*(mean-g)/(2*k);
   double lo=b/p[4],hi=b/p[3],pl=P(a,lo,0);
@@ -24,6 +24,11 @@ extern "C" int edpm_sweep(int N,const double*x,int*labels,double*n,double*s,doub
     int i=order[a],old=labels[i];if(i<0||i>=N||old<0||old>=N)return 2;
     double y=x[i];n[old]--;s[old]-=y;t[old]-=y*y;
     if(n[old]==0)s[old]=t[old]=0;
+    else if(n[old]==1){
+      bool found=false;
+      for(int k=0;k<N;k++)if(k!=i && labels[k]==old){s[old]=x[k];t[old]=x[k]*x[k];found=true;break;}
+      if(!found)return 2;
+    }
     ids.clear();lp.clear();int fresh=-1;
     for(int k=0;k<N;k++){if(n[k]>0)ids.push_back(k);else if(fresh<0)fresh=k;}
     if(fresh<0)return 2;

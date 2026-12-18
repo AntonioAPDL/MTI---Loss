@@ -34,7 +34,7 @@ def available():
 
 def batch(jobs,workers=16):
     c=config();cpus=physical_cpus();workers=min(workers,c['workers'],len(cpus));out=OUT/'jobs';out.mkdir(exist_ok=True)
-    running={};pending=list(jobs);completed=[];t=time.monotonic();lastsize=0;failure=False
+    running={};pending=list(jobs);completed=[];t=time.monotonic();parent_cpu=time.process_time();lastsize=0;failure=False
     env=os.environ.copy()
     for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:env[name]='1'
     env['MTI_BP_WORK']=str(OUT.parent);env['MTI_EDPM_WORK']=str(OUT)
@@ -48,7 +48,7 @@ def batch(jobs,workers=16):
             reserved=sum(r['reserve'] for r in running.values())
             if available()<c['available_memory_min_GiB']*1024**3:launch=False
             else:launch=os.getloadavg()[0]<c['load_pause']
-            while pending and len(running)<workers and launch:
+            while pending and len(running)<workers and launch and not failure:
                 job=dict(pending[0]);key=job.pop('_run_key',job['key']);path=out/(key+'.json');result=path.with_suffix('.result.json')
                 if result.exists():
                     priorrows=[r for r in records() if r.get('key')==key]
@@ -68,13 +68,15 @@ def batch(jobs,workers=16):
                 if rss>c['worker_memory_MiB']*1024 or cpu>r['reserve']-2 or time.monotonic()-r['start']>max(3600,4*r['reserve']):
                     try:os.killpg(pid,signal.SIGTERM)
                     except ProcessLookupError:pass
-                rc=r['p'].poll()
-                if rc is not None:
+                waited,status,ru=os.wait4(pid,os.WNOHANG)
+                if waited:
+                    rc=os.waitstatus_to_exitcode(status);r['p'].returncode=rc
                     r['log'].close();result=r['path'].with_suffix('.result.json')
                     resultdata=json.loads(result.read_text()) if result.exists() else {}
-                    # Reservation is charged for unclean termination: child
-                    # disappearance cannot create falsely free CPU allowance.
-                    actual=max(r['active_cpu'],resultdata.get('CPU_seconds',0))+.5 if rc==0 else r['reserve']
+                    # wait4 retains actual child/awaited-descendant rusage even
+                    # on exceptions or signals. Reservations remain in force
+                    # until this authoritative accounting releases the job.
+                    actual=max(r['active_cpu'],ru.ru_utime+ru.ru_stime)+.05
                     row=dict(key=r['key'],exit_code=rc,CPU_seconds=actual,measured_worker_CPU=resultdata.get('CPU_seconds'),reservation_seconds=r['reserve'],wall_seconds=time.monotonic()-r['start'],sampled_peak_tree_KiB=r['peak'],peak_RSS_KiB=resultdata.get('peak_RSS_KiB'),worker_cpu=r['cpu'],time_UTC=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),source_map=source_map())
                     charge(row);completed.append(r['key']);print(json.dumps({k:v for k,v in row.items() if k!='source_map'}),flush=True);del running[pid]
                     if rc:failure=True
@@ -91,6 +93,8 @@ def batch(jobs,workers=16):
             except subprocess.TimeoutExpired:os.killpg(r['p'].pid,signal.SIGKILL);r['p'].wait()
             r['log'].close();charge(dict(key=r['key'],exit_code=r['p'].returncode,CPU_seconds=r['reserve'],wall_seconds=time.monotonic()-r['start'],reason='controller interruption; full reservation charged'))
         raise
+    finally:
+        charge(dict(key='controller-overhead',exit_code=0,CPU_seconds=time.process_time()-parent_cpu+.05,wall_seconds=time.monotonic()-t))
     return dict(jobs=completed,workers=workers,wall_seconds=time.monotonic()-t)
 
 

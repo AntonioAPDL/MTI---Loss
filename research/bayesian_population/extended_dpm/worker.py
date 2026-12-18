@@ -46,9 +46,19 @@ def pack(draws):
     return dict(weights=w,location=m,variance=v)
 
 
-def unpack(z,i,domain,p):
+def unpack(z,i,domain,p,metadata=None):
     keep=z['weights'][i]>0
-    return MixtureDraw(z['weights'][i,keep],z['location'][i,keep],z['variance'][i,keep],domain,p.offset,p.anchor)
+    saved=z['weights'][i,keep].copy()
+    d=MixtureDraw(saved,z['location'][i,keep],z['variance'][i,keep],domain,p.offset,p.anchor,metadata)
+    # The bank already contains normalized binary64 populations. Restore their
+    # exact masses instead of silently normalizing them a second time.
+    d.weights=saved
+    means=d.loc if domain=='real' else np.exp(d.loc+d.variance/2)
+    variances=d.variance if domain=='real' else np.exp(2*d.loc+d.variance)*np.expm1(d.variance)
+    d.mu=float(p.offset+p.anchor*(d.weights@means))
+    d.sigma=float(p.anchor*np.sqrt(d.weights@(variances+(means-d.weights@means)**2)))
+    if not np.isfinite([d.mu,d.sigma]).all() or d.sigma<=0:raise ArithmeticError('invalid sealed population moments')
+    return d
 
 
 POP_NAMES=['mu','sigma','CDF_q10','CDF_q50','CDF_q90','density_median','Q05','Q50','Q95','tail_mass','tail_first','tail_second']
