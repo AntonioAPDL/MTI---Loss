@@ -1,0 +1,117 @@
+law,n,contrast,target,paired_cases,mean,lower,upper,uncertainty,exploratory
+Below,100,DPM-BB,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+Below,100,DPM-BB,normalized_width,16,-0.03297172424188789,-0.07999892747421258,0.014055478990436791,descriptive paired Student95%,True
+Below,100,DPM-DP,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+Below,100,DPM-DP,normalized_width,16,-0.03363455348499435,-0.08053620344775969,0.013267096477770995,descriptive paired Student95%,True
+Below,100,DPM-Trim1,joint_success,16,0.25,-0.24518807884320987,0.6192510344468817,conservative exact paired discordance95%,True
+Below,100,DPM-Trim1,normalized_width,16,4.192811344836452,1.5829938494203413,6.802628840252562,descriptive paired Student95%,True
+Below,100,DPM-Range,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+Below,100,DPM-Range,normalized_width,16,-0.036692335302722215,-0.08349927974890936,0.010114609143464938,descriptive paired Student95%,True
+Below,500,DPM-BB,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Below,500,DPM-BB,normalized_width,16,-4.748724625772557,-7.367089227030421,-2.130360024514692,descriptive paired Student95%,True
+Below,500,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Below,500,DPM-DP,normalized_width,16,-4.747259228778511,-7.366232275207254,-2.1282861823497683,descriptive paired Student95%,True
+Below,500,DPM-Strict,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Below,500,DPM-Strict,normalized_width,16,-4.748722949808555,-7.3668877952473,-2.1305581043698103,descriptive paired Student95%,True
+Below,500,DPM-Dense,joint_success,16,0.0,,,unresolved constant contrast,True
+Below,500,DPM-Dense,normalized_width,16,-4.748012770641147,-7.366537276833279,-2.1294882644490136,descriptive paired Student95%,True
+Below,500,DPM-Trim1,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Below,500,DPM-Trim1,normalized_width,16,-4.785295502973721,-7.400921386859773,-2.169669619087669,descriptive paired Student95%,True
+Below,500,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Below,500,DPM-Range,normalized_width,16,-4.859213684474728,-7.4620488142402674,-2.2563785547091886,descriptive paired Student95%,True
+Exp,100,DPM-BB,joint_success,16,0.0625,-0.2387882782121347,0.3379028704916095,conservative exact paired discordance95%,True
+Exp,100,DPM-BB,normalized_width,16,0.02763991711704339,0.009154804091865549,0.04612503014222123,descriptive paired Student95%,True
+Exp,100,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,100,DPM-DP,normalized_width,16,0.015304806021189499,-0.0017034673718619338,0.03231307941424093,descriptive paired Student95%,True
+Exp,100,DPM-Trim1,joint_success,16,0.0625,-0.2387882782121347,0.3379028704916095,conservative exact paired discordance95%,True
+Exp,100,DPM-Trim1,normalized_width,16,1.00493691139292,0.3321365343599437,1.6777372884258965,descriptive paired Student95%,True
+Exp,100,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,100,DPM-Range,normalized_width,16,-0.008131363883479181,-0.017407776691275065,0.001145048924316704,descriptive paired Student95%,True
+Exp,500,DPM-BB,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,500,DPM-BB,normalized_width,16,0.6041037438457451,0.3081443552638036,0.9000631324276864,descriptive paired Student95%,True
+Exp,500,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,500,DPM-DP,normalized_width,16,0.5677995858146996,0.27142046028888805,0.864178711340511,descriptive paired Student95%,True
+Exp,500,DPM-Strict,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,500,DPM-Strict,normalized_width,16,0.6251380897337293,0.32090653779930073,0.9293696416681578,descriptive paired Student95%,True
+Exp,500,DPM-Dense,joint_success,16,0.0,,,unresolved constant contrast,True
+Exp,500,DPM-Dense,normalized_width,16,0.6863921470585792,0.38422338013388685,0.9885609139832716,descriptive paired Student95%,True
+Exp,500,DPM-Trim1,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,500,DPM-Trim1,normalized_width,16,-1.1423549259122403,-1.635961115858156,-0.6487487359663247,descriptive paired Student95%,True
+Exp,500,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Exp,500,DPM-Range,normalized_width,16,-2.1083989738493822,-2.6423528207384837,-1.5744451269602808,descriptive paired Student95%,True
+Mixture,100,DPM-BB,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+Mixture,100,DPM-BB,normalized_width,16,-0.0801805035601024,-0.3236402508134425,0.16327924369323768,descriptive paired Student95%,True
+Mixture,100,DPM-DP,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+Mixture,100,DPM-DP,normalized_width,16,-0.11450323301968182,-0.356825580057012,0.12781911401764834,descriptive paired Student95%,True
+Mixture,100,DPM-Trim1,joint_success,16,0.3125,-0.14685935149794188,0.6200368993810885,conservative exact paired discordance95%,True
+Mixture,100,DPM-Trim1,normalized_width,16,1.8232571561729225,0.9392285830566212,2.707285729289224,descriptive paired Student95%,True
+Mixture,100,DPM-Range,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+Mixture,100,DPM-Range,normalized_width,16,-0.14837064957489368,-0.3959928798209923,0.09925158067120496,descriptive paired Student95%,True
+Mixture,500,DPM-BB,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Mixture,500,DPM-BB,normalized_width,16,-0.3978546951161167,-0.6216642820234388,-0.17404510820879462,descriptive paired Student95%,True
+Mixture,500,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Mixture,500,DPM-DP,normalized_width,16,-0.5092654034912325,-0.7881546941458679,-0.23037611283659704,descriptive paired Student95%,True
+Mixture,500,DPM-Strict,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Mixture,500,DPM-Strict,normalized_width,16,-0.35390279314013623,-0.5662507435799994,-0.14155484270027308,descriptive paired Student95%,True
+Mixture,500,DPM-Dense,joint_success,16,0.0,,,unresolved constant contrast,True
+Mixture,500,DPM-Dense,normalized_width,16,-1.7642010794537688,-2.6247503283610794,-0.903651830546458,descriptive paired Student95%,True
+Mixture,500,DPM-Trim1,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Mixture,500,DPM-Trim1,normalized_width,16,-2.8402915334621994,-3.5455011991633576,-2.1350818677610413,descriptive paired Student95%,True
+Mixture,500,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+Mixture,500,DPM-Range,normalized_width,16,-5.730349289139081,-7.107451386611011,-4.353247191667151,descriptive paired Student95%,True
+heavy,100,DPM-BB,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+heavy,100,DPM-BB,normalized_width,16,-0.11968650721661545,-0.35672591729273195,0.11735290285950109,descriptive paired Student95%,True
+heavy,100,DPM-DP,joint_success,16,-0.0625,-0.3379028704916095,0.2387882782121347,conservative exact paired discordance95%,True
+heavy,100,DPM-DP,normalized_width,16,-0.12240837624118592,-0.35905882370087017,0.11424207121849833,descriptive paired Student95%,True
+heavy,100,DPM-Trim1,joint_success,16,0.25,-0.18047964576543696,0.5585735313283158,conservative exact paired discordance95%,True
+heavy,100,DPM-Trim1,normalized_width,16,1.6487398652756786,0.3936744623383328,2.9038052682130244,descriptive paired Student95%,True
+heavy,100,DPM-Range,joint_success,16,0.125,-0.2288451716667765,0.41953609681893633,conservative exact paired discordance95%,True
+heavy,100,DPM-Range,normalized_width,16,-0.13535874580715498,-0.374364900157733,0.10364740854342303,descriptive paired Student95%,True
+heavy,500,DPM-BB,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+heavy,500,DPM-BB,normalized_width,16,-1.8952623148744734,-3.2119015168001837,-0.5786231129487631,descriptive paired Student95%,True
+heavy,500,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+heavy,500,DPM-DP,normalized_width,16,-2.0940561159967253,-3.3176388729722044,-0.8704733590212459,descriptive paired Student95%,True
+heavy,500,DPM-Strict,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+heavy,500,DPM-Strict,normalized_width,16,-2.0527826398461624,-3.4960809526507366,-0.6094843270415882,descriptive paired Student95%,True
+heavy,500,DPM-Dense,joint_success,16,0.0,,,unresolved constant contrast,True
+heavy,500,DPM-Dense,normalized_width,16,-1.6669027847558122,-3.2449410712314615,-0.08886449828016274,descriptive paired Student95%,True
+heavy,500,DPM-Trim1,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+heavy,500,DPM-Trim1,normalized_width,16,-4.59916309344997,-6.329528392351078,-2.868797794548863,descriptive paired Student95%,True
+heavy,500,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+heavy,500,DPM-Range,normalized_width,16,-8.950398847385351,-12.70919747932621,-5.191600215444492,descriptive paired Student95%,True
+normal,100,DPM-BB,joint_success,16,-0.125,-0.41953609681893633,0.2288451716667765,conservative exact paired discordance95%,True
+normal,100,DPM-BB,normalized_width,16,-0.39910476109936865,-0.724585426129897,-0.0736240960688404,descriptive paired Student95%,True
+normal,100,DPM-DP,joint_success,16,-0.125,-0.41953609681893633,0.2288451716667765,conservative exact paired discordance95%,True
+normal,100,DPM-DP,normalized_width,16,-0.48123068420009296,-0.7225224650401206,-0.23993890336006532,descriptive paired Student95%,True
+normal,100,DPM-Trim1,joint_success,16,-0.125,-0.41953609681893633,0.2288451716667765,conservative exact paired discordance95%,True
+normal,100,DPM-Trim1,normalized_width,16,0.009887974552706652,-0.28538891523336674,0.3051648643387801,descriptive paired Student95%,True
+normal,100,DPM-Range,joint_success,16,-0.125,-0.41953609681893633,0.2288451716667765,conservative exact paired discordance95%,True
+normal,100,DPM-Range,normalized_width,16,-0.5769290746694377,-0.8447788654666131,-0.3090792838722623,descriptive paired Student95%,True
+normal,500,DPM-BB,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+normal,500,DPM-BB,normalized_width,16,1.1527618160267914,0.40167431760829264,1.9038493144452902,descriptive paired Student95%,True
+normal,500,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+normal,500,DPM-DP,normalized_width,16,1.1413752709114662,0.3895950738703413,1.893155467952591,descriptive paired Student95%,True
+normal,500,DPM-Trim1,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+normal,500,DPM-Trim1,normalized_width,16,-0.7475492022616879,-1.5331185644551284,0.03802015993175256,descriptive paired Student95%,True
+normal,500,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+normal,500,DPM-Range,normalized_width,16,-1.4948157409549476,-2.2573980312406037,-0.7322334506692916,descriptive paired Student95%,True
+split,100,DPM-BB,joint_success,16,-0.1875,-0.4921791157404672,0.20841092005569875,conservative exact paired discordance95%,True
+split,100,DPM-BB,normalized_width,16,-0.128872095437965,-0.3132449482542056,0.055500757378275645,descriptive paired Student95%,True
+split,100,DPM-DP,joint_success,16,-0.1875,-0.4921791157404672,0.20841092005569875,conservative exact paired discordance95%,True
+split,100,DPM-DP,normalized_width,16,-0.1503050995436858,-0.32947230553472856,0.028862106447356983,descriptive paired Student95%,True
+split,100,DPM-Trim1,joint_success,16,-0.125,-0.4913932508062604,0.30673964740096676,conservative exact paired discordance95%,True
+split,100,DPM-Trim1,normalized_width,16,0.055837724728482335,-0.16669282839525393,0.2783682778522186,descriptive paired Student95%,True
+split,100,DPM-Range,joint_success,16,-0.1875,-0.4921791157404672,0.20841092005569875,conservative exact paired discordance95%,True
+split,100,DPM-Range,normalized_width,16,-0.17525264566262658,-0.3606938278615261,0.01018853653627294,descriptive paired Student95%,True
+split,500,DPM-BB,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+split,500,DPM-BB,normalized_width,16,0.36225420830645794,0.2905704351401823,0.43393798147273355,descriptive paired Student95%,True
+split,500,DPM-DP,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+split,500,DPM-DP,normalized_width,16,0.3625004477281661,0.2837447685561219,0.44125612690021027,descriptive paired Student95%,True
+split,500,DPM-Strict,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+split,500,DPM-Strict,normalized_width,16,0.3786880957253148,0.30660713607403134,0.4507690553765983,descriptive paired Student95%,True
+split,500,DPM-Dense,joint_success,16,0.0625,-0.070715596597486,0.195715596597486,descriptive paired Student95%,True
+split,500,DPM-Dense,normalized_width,16,0.4049644923324728,0.3344641209460213,0.47546486371892427,descriptive paired Student95%,True
+split,500,DPM-Trim1,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+split,500,DPM-Trim1,normalized_width,16,-0.022810660555642348,-0.07566090804445472,0.030039586933170027,descriptive paired Student95%,True
+split,500,DPM-Range,joint_success,16,0.0,-0.2395741431463415,0.2395741431463415,conservative exact paired discordance95%,True
+split,500,DPM-Range,normalized_width,16,-0.06016994719195584,-0.10500512107416013,-0.01533477330975156,descriptive paired Student95%,True

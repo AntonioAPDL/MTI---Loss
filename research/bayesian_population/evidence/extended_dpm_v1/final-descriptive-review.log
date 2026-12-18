@@ -1,0 +1,24 @@
+{
+  "schema": "mti-edpm-final-descriptive-review/1",
+  "cases": 192,
+  "cells": 12,
+  "replications_per_cell": 16,
+  "simulation_runs_remaining": 0,
+  "scope": "All cases and backups; exploratory, pointwise, marginal over registered random scale and sampling. No tuning, new observations, fits, stochastic experiments or causal attribution.",
+  "report_sources": {
+    "scientific_cases.csv": "fa75d2cebf892c59e73584c52f4125476c55ea73faa67ad8d182f74e7903a7b6",
+    "scientific_cells.csv": "b416a1aa62348b909563664e2d9e265dad85dcbc7d868f7c71117f3600cc52f1",
+    "scientific_case_full_costs.csv": "a1907544bcbe32feb062c72912abac2c84d1ae50278fd490ed368ae1c96f97fd"
+  },
+  "table_consistency_passed": true,
+  "whole_research_case_cost": {
+    "cases": 192,
+    "CPU_hours": 65.9377128603165,
+    "median_CPU_seconds": 1225.0909539999998,
+    "minimum_CPU_seconds": 12.75014,
+    "maximum_CPU_seconds": 1902.071489,
+    "scope": "Includes attempted functional extraction, common overhead and conservative interruption charges; not decision-only deployment latency."
+  },
+  "study_seal_Boston": "2026-12-18T10:00:14.886675-05:00",
+  "CPU_seconds": 0.03460317600000007
+}

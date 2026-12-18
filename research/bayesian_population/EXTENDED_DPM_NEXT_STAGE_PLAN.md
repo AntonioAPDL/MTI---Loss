@@ -1,9 +1,10 @@
 # Extended DPM: decision plan after the current investigation
 
-Prepared 18 December 2026, about 8:55 AM Boston time (EST).
-Status: provisional, based on 160 of 192 completed independent datasets.
-The remaining Below and Mixture n=100 cells can change the assessment. This is
-a planning document; it introduces no new experimental registration or execution.
+Updated18 December2026 after review of all192 independent datasets.
+Status: final analysis and prospective follow-up plan. The study was sealed at
+10:00:14 AM Boston time (EST); automated reports/checks finished at10:08:32 AM.
+No simulations remain. This plan introduces no new experimental registration
+or execution; a future version must retain all v1 observations and failures.
 
 The immediate recommendation is to finish and preserve the registered study,
 then distinguish numerical repair, functional qualification and model adequacy.
@@ -20,16 +21,16 @@ The current study remains closed to tuning, replacement datasets and new priors.
 
 | Item | State at this review | Required next outcome |
 |---|---|---|
-| Independent paired datasets | 160/192 scored, 83.3% | Finish remaining 32 |
+| Independent paired datasets | 192/192 scored, 100% | Preserve all immutable seals |
 | Large samples, n=500 | All six laws complete, 96/96 datasets | Preserve seals and all failures/backups |
-| Small samples, n=100 | Four laws complete, 64/96 datasets | Below16 active, Mixture16 queued |
-| Workers | 16 progressing, one thread/core affinity each | Retain the existing resource controls |
-| Required software tests | Passed; fitter source hashes unchanged | Final complete-artifact verification |
-| Protected work | 325 files retain bytes/modes; Stage16 and companions unchanged | Repeat final protection gate |
+| Small samples, n=100 | All six laws complete, 96/96 datasets | Analyze all failures and backups |
+| MTI workers | 0 active, all registered work finished | No duplicate launch or new panel |
+| Required software tests | Passed; fitter source hashes unchanged | Retain required/optional distinction |
+| Protected work | Final gate PASS:325 files/modes, Stage16 and companions unchanged | Preserve protection receipts |
 | Full optimizer-functional qualification | Zero interpreted passes | Report this scientific limitation explicitly |
 | Fixed-action qualification | Both fixed-prior infinite samplers passed four engineering fixtures | Keep this narrower qualification distinct |
-| Reports and deterministic planning | Queued after study completion | Inspect final results and figures |
-| Raw archive, final receipts and publication | Pending | Complete these after review |
+| Automatic reports and planning | Complete; full results and final figure inspected | Finish advisor report and delivery |
+| Raw archive, final receipts and Git integration | Recorded in final handoff/delivery receipts | Verify archive and remote identities |
 
 Software success is not a promise of statistical superiority. A complete,
 reproducible negative finding also completes the investigation successfully.
@@ -56,6 +57,8 @@ content >=.9 and absolute standardized retained-mean displacement <=.1.
 | heavy | 100 | 13 | 14 | 14 | 4.906 / 5.026 / 5.029 | 13 |
 | split | 100 | 12 | 15 | 15 | 4.801 / 4.929 / 4.951 | 4 |
 | Exp | 100 | 16 | 15 | 16 | 5.151 / 5.124 / 5.136 | 4 |
+| Below | 100 | 10 | 11 | 11 | 5.876 / 5.909 / 5.910 | 8 |
+| Mixture | 100 | 14 | 15 | 15 | 5.827 / 5.907 / 5.941 | 8 |
 
 Interpretation:
 
@@ -88,18 +91,20 @@ Interpretation:
 
 ## 3. Finish v1 before choosing a new experiment
 
-Run the existing queue only. Require the study seal, 192 registrations, all seven
+The existing queue has finished. The final release gate passes: study seal,192
+registrations, all seven
 method records per case including unavailable comparators, source/seed/data links,
 prediction-before-scoring evidence, and the full independent density-integral
-score audit. Read numerical failures, functional availability, probability gates,
+score audit (1,120 available policy scores; maximum difference7.11e-15). Read numerical failures, functional availability, probability gates,
 approval/backup counts and paired contrasts together. Preserve unfavorable cases.
 
-For Below100, inspect zero, one, two and at-least-three remote-observation cases
-descriptively, retaining the unconditional denominator. Finer strata added after
-seeing results must be labeled post hoc. They cannot become fitting inputs,
-procedure-routing rules or a reason to generate replacement observations.
-For Mixture100, check whether the favorable n500 finding persists in the actual
-policy, including its backups and failures. Neither remaining cell is optional.
+Below100 has7 zero-remote,7 one-remote and2 three-remote observations; DPM
+succeeds2/7,6/7 and2/2 respectively. These finer strata are post hoc. In the
+pre-existing zero/nonzero split, BB/DP succeed3/7 and8/9, versus DPM2/7 and8/9.
+Keep the unconditional10/16 DPM result primary; strata never become fitting
+inputs, routing rules or a reason to replace observations. Mixture100 DPM has
+14/16 versus15/16 BB/DP; one approved and one backup failure both miss mean.
+The n500 benefit therefore does not establish a general small-sample benefit.
 
 Inspect the final scientific figure and engineering diagnostics. Complete the
 ten-question technical assessment and concise advisor report. Archive the exact
@@ -115,12 +120,12 @@ UBSan runtime remains UNAVAILABLE; it must not be silently marked PASS.
 
 | Problem | Evidence already established | First worthwhile task | Success / stop rule |
 |---|---|---|---|
-| Restricted-Gamma arithmetic | Four scaled normal500 initial partitions have float probability0 but finite110-digit log masses down to about-2153.5 | Test log normalizers, their ratios and conditional truncated draws together | Independent extreme-tail/ordinary-range agreement; otherwise retain numerical unqualification |
+| Restricted-Gamma arithmetic | Six normal100/500 initial partitions have float probability0 but finite110-digit log masses down to-2745.0 | Test log normalizers, their ratios and conditional truncated draws together | Independent extreme-tail/ordinary-range agreement; otherwise retain numerical unqualification |
 | Active-boundary tilt | Six original functional flags are dominated by root residuals near-.1 | Define boundary probability and conditional interior targets, with certified numerical classification | No solver noise counted as stochastic information; unobserved interior events remain unresolved |
 | Near-zero width price | Zero atoms and small unresolved positive prices | Separate zero-price probability from positive-price size | Numerical bounds distinguish states; rare events require their own precision |
 | Flat endpoint objectives | Endpoint movement exceeds1e-6 sample SD despite tiny width changes | Certify endpoint location or an explicit near-optimal set on saved populations | Meet the declared location target, or retain set/endpoint uncertainty rather than claiming a point certificate |
-| Approved but failing actions | Normal100 and split100 examples | Decompose population mean, SD, retained moments and event probabilities using saved banks | Evidence-backed failure explanation; no assumed causal cure from one prior change |
-| Unobserved tails | Below500 has3-8 remote observations in every sample | Examine the remaining n100 strata and derive contamination sensitivity | Application assumptions stated explicitly; no claim that smooth density fitting identifies an unseen tail |
+| Approved but failing actions | Ten approved n100 failures across five laws, including all four split approvals | Decompose population mean, SD, retained moments and event probabilities using saved banks | Evidence-backed failure explanation; no assumed causal cure from one prior change |
+| Unobserved tails | Below500 has3-8 remote observations per sample; Below100 DPM succeeds2/7 when the tail is unseen | Use saved-bank contrasts and derive contamination sensitivity | Application assumptions stated explicitly; no claim that smooth density fitting identifies an unseen tail |
 
 These are separate problems. Fixing initial underflow cannot by itself explain
 or cure the four approved split100 failures. More MCMC iterations cannot by
@@ -253,11 +258,11 @@ before generating any confirmation observations.
 
 ## 10. Parallel work and stopping rules
 
-While the current16-worker study runs, useful parallel work is writing the advisor
-summary, reviewing the arithmetic/boundary proofs, checking citations and preparing
-read-only case analyses. Keep these light enough to avoid delaying the experiment.
-The automatic exports/audits/planning are already queued; launching duplicates
-would conflict with immutable output records and the controller's ownership.
+The registered study is complete. There is no simulation to wait for and no
+reason to restart the controller. After v1 delivery, the following bounded work
+packages can proceed independently as research planning or separately scoped
+engineering; this document does not launch them. Do not duplicate completed
+exports/audits/planning or overwrite their immutable records.
 
 Defer additional prior grids, sampler families/HMC/slice implementations, larger
 panels and confirmatory simulations. There is no demonstrated need for those to
@@ -283,5 +288,66 @@ unchanged by this planning document.
   `/home/jaguir26/projects/interval-coverage/MTI-Jerez/notes/bayesian_population/extended_dpm/health-planning-deterministic-20261218.json`.
 - Full background continuation instructions:
   `/home/jaguir26/projects/interval-coverage/MTI-Jerez/notes/bayesian_population/extended_dpm/BACKGROUND_HANDOFF.md`.
-- Final v1 analysis must also read the last two cells, complete exported diagnostics,
-  rare-count strata and final resource/confirmation-feasibility receipts.
+- Final descriptive review: raw final-descriptive-review.json, with source hashes,
+  all12 cell summaries, all17 DPM failures and post hoc exact rare-count strata.
+- Final executive/technical reports, delivery receipts and publication identity:
+  see EXTENDED_DPM_HANDOFF.md; older health receipts are historical snapshots.
+
+## 11. Concrete work packages and decision gates
+
+| Priority / package | Inputs and exact output | Evidence required to close | Dependence / stop condition |
+|---|---|---|---|
+| P0: finish v1 delivery | Sealed192 cases, reports, independent audits; verified archive, offline Git history, ledger and clean published branches | Every receipt accounted for, source vs release commits explicit, no old scientific changes | Finish before editing a new scientific version; engineering release is valid despite scientific nonqualification |
+| P1A: numerical kernel | Six saved normal failures and ordinary/extreme restricted-Gamma fixtures; independently reviewed log-mass/ratio/conditional-draw specification and minimal implementation | Prospective accuracy targets, independent high-precision agreement, ordinary parity, conditional law correctness, detailed balance, checkpoint identity and measured cost | Separate branch/root; do not replace v1 scores. Stop on target disagreement or unacceptable cost |
+| P1B: boundary/argmin mathematics | Saved troublesome populations; boundary-event, zero-price and interior/set estimands with computable enclosures | Correct event definitions; explicit unresolved classification; endpoint-location or near-optimal-set certificate; no noise-derived ESS | Can run alongside P1A. No long chains until the intended estimand/precision is defensible |
+| P1C: retrospective model criticism | Saved independent banks, same selected intervals; case dossier for all ten approved n100 failures, paired successes and backups | Posterior vs true mean/SD/mass/retained-moment decomposition, actual event probability and bank agreement; demonstrated vs hypothesized causes labeled | Read-only v1; can run alongside P1A/B. Never tune on these192 cases |
+| P2: model and application decision | P1 outputs plus physical scale/tail knowledge; one proposed candidate or decision to stop DPM work | Externally justified prior, clear decision-only vs functional target, practical benefit and cost threshold | No broad prior/sampler sweep. If no defensible advantage, stop expansion and report negative result |
+| P3: prospective qualification | Changed implementation and locked target/specification; small deterministic/oracle and own-model calibration design | Numerical and target-specific posterior checks pass on preregistered fixtures | A new stochastic SBC/qualification run needs its own explicit scope; do not reuse these192 as independent validation |
+| P4: independent confirmation | Qualified version, resource benchmark and independent analysis plan | Prespecified simultaneous reliability/noninferiority and width/loss criteria, independent datasets, adequate power and budget | Current floor examples exceed available ceiling. No launch without a new design/allocation |
+
+P1C should report full-case cost separately from minimum decision-only cost.
+For the selected interval I and every saved posterior population draw, compute
+q=F(U)-F(L), retained first moment r, mu and sigma, and d=(r/q-mu)/sigma.
+Compare distributions of q and d and the joint event to their true values.
+Also compare the draw-wise terms r/q, mu and sigma; do not reconstruct E[d]
+from ratios of posterior means. This separates posterior overconfidence or
+moment bias from a failure of the actual interval scorer. Posterior diagnostics
+and bank checks can reduce some computational doubts, but finite diagnostics
+cannot prove model adequacy or rule out all unvisited modes.
+
+The current three-quantile CDF fit summary cannot resolve tail-moment adequacy.
+A tail can be practically invisible in the empirical CDF yet dominate retained-
+mean displacement. Prior physical scale, component gaps and remote-tail mass
+must therefore be addressed explicitly, rather than by visual density smoothness.
+The conditional split failures are particularly useful counterexamples for
+P1C; they remain a small post-selection set, not an independent causal experiment.
+
+## 12. Article strategy and satisfaction criteria
+
+The main manuscript and closed Stage16 remain unchanged by this extension.
+For coauthor discussion, separate three supported contributions: computational
+recovery for selected DPM population/fixed-action targets; the distinction between
+posterior-probability precision and repeated-sampling reliability; and failure
+mechanisms in optimizer functionals and missing-tail decisions. Do not claim
+a new general DPM algorithm or a calibrated model-based replacement for the
+existing procedures. Any article revision needs its own agreed scope.
+
+A satisfactory v1 outcome is an auditable answer even if DPM is not promoted.
+That answer is now: computation improved on four fixtures, full-functional
+qualification failed, the complete exploratory panel shows heterogeneous
+large-sample width behavior and concerning small-sample reliability, and no
+matched-reliability advantage was established.
+
+A satisfactory next stage need not make DPM win. It must either:
+(a) qualify a scientifically useful target, identify a justified application
+benefit and afford independent assessment; or
+(b) provide a clear negative conclusion with bounded effort and preserve the
+simpler methods and limitations. Stop when a proposed repair cannot address the
+actual blocker, the prior lacks application justification, functional targets
+remain unresolvable at affordable precision, or confirmation cost exceeds the
+scientific value. Unused CPU allowance is not an objective.
+
+There is no honest completion ETA for an unregistered future model study.
+The v1 simulation ETA is already achieved; only delivery work has a near-term
+estimate. Kernel mathematics, boundary definitions and saved-evidence criticism
+are useful parallel tasks. Additional production simulations currently are not.

@@ -1,0 +1,8 @@
+{
+  "key": "attempt1-reservation-reconciliation",
+  "exit_code": 0,
+  "CPU_seconds": -175271.22035000846,
+  "attempt_CPU_upper_bound": 1128.779649991542,
+  "original_reservation_charge": 176400,
+  "reason": "Replace provisional full-reservation charges by conservative sum of single-core job wall durations plus60s; original rows preserved. No completed outcomes; bookkeeping defect replay uses same seeds."
+}

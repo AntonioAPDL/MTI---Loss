@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "law": "normal",
+      "points": 15,
+      "CDF_max_absolute_error": 2.220446049250313e-16,
+      "first_moment_max_absolute_error": 6.331740687315346e-17,
+      "mean_absolute_error": 0.0,
+      "variance_absolute_error": 2.220446049250313e-16,
+      "oracle_mass": 0.9000000000000004,
+      "oracle_standardized_displacement": 9.251858538542968e-17,
+      "registered_oracle_standardized_displacement": 7.709882115452476e-17,
+      "oracle_width": 3.289707253902946,
+      "passed": true
+    },
+    {
+      "law": "heavy",
+      "points": 15,
+      "CDF_max_absolute_error": 2.220446049250313e-16,
+      "first_moment_max_absolute_error": 2.220446049250313e-16,
+      "mean_absolute_error": 0.0,
+      "variance_absolute_error": 4.440892098500626e-16,
+      "oracle_mass": 0.9,
+      "oracle_standardized_displacement": -0.10000000000000026,
+      "registered_oracle_standardized_displacement": -0.1000000000000002,
+      "oracle_width": 4.597741255512501,
+      "passed": true
+    },
+    {
+      "law": "split",
+      "points": 15,
+      "CDF_max_absolute_error": 0.0,
+      "first_moment_max_absolute_error": 8.673617379884035e-19,
+      "mean_absolute_error": 1.1102230246251565e-16,
+      "variance_absolute_error": 0.0,
+      "oracle_mass": 0.9,
+      "oracle_standardized_displacement": -0.0999999999999997,
+      "registered_oracle_standardized_displacement": -0.09999999999999984,
+      "oracle_width": 3.3234457620034137,
+      "passed": true
+    },
+    {
+      "law": "Exp",
+      "points": 15,
+      "CDF_max_absolute_error": 2.220446049250313e-16,
+      "first_moment_max_absolute_error": 2.220446049250313e-16,
+      "mean_absolute_error": 0.0,
+      "variance_absolute_error": 2.220446049250313e-16,
+      "oracle_mass": 0.9000000000000001,
+      "oracle_standardized_displacement": -0.09999999999999999,
+      "registered_oracle_standardized_displacement": -0.09999999999999998,
+      "oracle_width": 3.017624425297664,
+      "passed": true
+    },
+    {
+      "law": "Below",
+      "points": 15,
+      "CDF_max_absolute_error": 1.1102230246251565e-16,
+      "first_moment_max_absolute_error": 1.1102230246251565e-16,
+      "mean_absolute_error": 0.0,
+      "variance_absolute_error": 2.842170943040401e-14,
+      "oracle_mass": 0.8999999999999999,
+      "oracle_standardized_displacement": -0.09999999999999999,
+      "registered_oracle_standardized_displacement": -0.10000000000000002,
+      "oracle_width": 3.9653270991774194,
+      "passed": true
+    },
+    {
+      "law": "Mixture",
+      "points": 15,
+      "CDF_max_absolute_error": 3.3306690738754696e-16,
+      "first_moment_max_absolute_error": 2.220446049250313e-16,
+      "mean_absolute_error": 2.220446049250313e-16,
+      "variance_absolute_error": 4.440892098500626e-16,
+      "oracle_mass": 0.9000000000000001,
+      "oracle_standardized_displacement": -0.09999999999999537,
+      "registered_oracle_standardized_displacement": -0.09999999999999519,
+      "oracle_width": 3.50822822839804,
+      "passed": true
+    }
+  ],
+  "scope": "independent density quadrature validates CDF, partial/population moments and stated oracle feasibility; it is not by itself a proof of global optimizer uniqueness or a new scientific dataset",
+  "scoring_sources": {
+    "comparison_truth.py": "dfcf28199c44999ae63f165eb7e08d2c970cbe60b3ccff4bfae2be6e1d074f6e",
+    "populations.py": "0772a6e33653206bf603e1c0c331cb36746bc8529bfd3f03c29c62ab05c249cc"
+  },
+  "audit_source_sha256": "63158c4f08b297f57d2a899ecf70e82f1e135c213d36dace75e895e7767f66b4",
+  "CPU_seconds": 1.126171003
+}

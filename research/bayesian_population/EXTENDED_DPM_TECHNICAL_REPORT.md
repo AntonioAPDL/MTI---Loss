@@ -154,9 +154,9 @@ The release gate additionally integrates the registered densities at the actual
 sealed decision endpoints. It recomputes policy width, content/mean/joint success
 and Bayesian signed displacement, integrating the frozen comparator's represented
 randomization weights exactly. It calls neither the analytic truth functions nor
-the fitting/optimization code. On the first 112 completed cases, all720 available
-policy scores agree, with maximum numerical difference7.11e-15. The final gate
-checks the complete panel. Its first prefix-audit invocation rejected the frozen
+the fitting/optimization code. On the complete192-case panel, all1,120 available policy scores at1,135
+represented actions agree, with maximum numerical difference7.11e-15 and no
+success-flag mismatch. The release gate verifies all1,344 score references. Its first prefix-audit invocation rejected the frozen
 action format's extra metadata columns; the reader was corrected without changing
 any scientific record. The failed receipt and conservative CPU charge remain.
 
@@ -432,3 +432,115 @@ The samples' independent multipliers are2.8098166 and2.3158060. These two
 observations do not identify a causal prior-scale mechanism or estimate a
 population-wide failure rate precisely, but they directly demonstrate that
 posterior approval is not a guarantee of joint frequentist success.
+
+### Complete independent panel
+
+The final study seal was written18 December2026 at10:00:14 AM Boston. All192
+datasets,12 cells and1,344 method records are present. The following table is
+recomputed directly from all sealed case records by extended_dpm/final_review.py;
+it checks agreement against the exported cell table. Widths are in true SD units.
+All failed fits/gates and backups are included.
+
+| Law | n | Joint successes DPM / BB / DP | Mean width DPM / BB / DP | DPM approved / backup |
+|---|---:|---|---|---|
+| normal | 500 | 16 / 16 / 16 | 4.804 / 3.651 / 3.662 | 9 / 7 |
+| normal | 100 | 14 / 16 / 16 | 4.298 / 4.697 / 4.779 | 12 / 4 |
+| heavy | 500 | 16 / 16 / 16 | 3.830 / 5.726 / 5.924 | 15 / 1 |
+| heavy | 100 | 13 / 14 / 14 | 4.906 / 5.026 / 5.029 | 13 / 3 |
+| split | 500 | 16 / 16 / 16 | 5.096 / 4.734 / 4.734 | 6 / 10 |
+| split | 100 | 12 / 15 / 15 | 4.801 / 4.929 / 4.951 | 4 / 12 |
+| Exp | 500 | 16 / 16 / 16 | 4.353 / 3.749 / 3.785 | 15 / 1 |
+| Exp | 100 | 16 / 15 / 16 | 5.151 / 5.124 / 5.136 | 4 / 12 |
+| Below | 500 | 16 / 16 / 16 | 5.313 / 10.062 / 10.060 | 13 / 3 |
+| Below | 100 | 10 / 11 / 11 | 5.876 / 5.909 / 5.910 | 8 / 8 |
+| Mixture | 500 | 16 / 16 / 16 | 4.601 / 4.999 / 5.111 | 16 / 0 |
+| Mixture | 100 | 14 / 15 / 15 | 5.827 / 5.907 / 5.941 | 8 / 8 |
+
+For n500, DPM approves74/96 actions and backs up22; all96 succeed. For n100 it
+approves49/96 and backs up47. Of its17 small-sample joint failures,10 are approved
+and7 are backups. These pooled counts describe workflow composition ONLY;
+different laws must not be pooled to claim a common reliability parameter.
+All four approved split100 actions fail mean, one also content; its12 backups
+all succeed. Thus rejecting fewer fits is not itself a performance objective.
+
+The n100 content/mean/joint counts for DPM are respectively:
+normal15/15/14; heavy16/13/13; split15/12/12; Exp16/16/16;
+Below15/11/10; Mixture16/14/14. Mean displacement is the recurring failure
+mode, but content failures are scientifically important too. All are independently
+reproduced by density quadrature. Both Mixture100 failures have displacement
+about-.130 SD; one is an approved action and one a no-candidate Range backup.
+DPM's small width difference versus BB/DP there is inconclusive and accompanied
+by an additional observed failure. Below100's approved replicate10 has content
+.8681000482 at width10.01066946 SD even though a remote observation is present.
+
+### Missing-tail and boundary analysis
+
+Below100 contains7 zero-remote,7 one-remote and2 three-remote samples. Exact-count
+stratification is post hoc; the pre-existing zero/nonzero strata remain separately
+exported. DPM joint success is2/7,6/7 and2/2 respectively. Its zero-remote
+approvals both succeed, but all five zero-remote backups fail the true mean
+constraint. A no-candidate backup offers no uniform guarantee at this sample
+size. BB/DP zero-remote success is3/7. Unconditional reliability stays primary.
+
+The remote-count zero probability is .99^100=.366032 and .99^500=.00657048.
+Seven observed zeros out of16 at n100 are compatible with a material missing-tail
+risk; no formal post hoc model-selection test is inferred. All16 n500 samples
+include at least three remote observations, so the n500 width benefit does not
+establish missing-tail robustness. Eight DPM n500 actions are short body-only
+intervals, with true signed displacement close to-.0995; the other eight span
+the remote region, including three backups. Their mean width hides this mixture
+of behavior. Avoid interpreting the average as a uniformly moderate interval.
+
+For a finite-variance body and a remote component of mass epsilon translated
+by M, with bounded within-component variances, the standardized displacement of
+a bounded body interval tends to -sqrt(epsilon/(1-epsilon)) as M tends to
+infinity. The eta=.1 critical mass is .1²/(1+.1²)=.00990099. This elementary
+limit explains why a1% tail is near the tolerance boundary. It is a proposed
+theoretical follow-up, not a universal finite-M impossibility result: the actual
+Below law at M100 has a feasible short-body population oracle. The sign,
+finite-M correction and retained body mean matter.
+
+### Endpoint errors, qualification and reporting limits
+
+DPM functional summaries are available for84/192 cases (47/96 at n500,
+37/96 at n100). Its global interpreted full-functional qualification is zero.
+Successful per-case numerical flags do not override the boundary audit.
+BB/DP have192 descriptive summaries, also with unqualified full-functional UQ.
+Different availability and unequal posterior draw counts prevent interpreting
+a smaller conditional endpoint MAE or fewer observation-anchored draws as a
+general inference advantage. Continuous kernels remove discrete support
+anchoring but leave boundary atoms, flat minima and possible mode switches.
+
+For binary policies, even16/16 has a pointwise exact95% interval [.79409,1].
+For12/16 the interval is [.47623,.92734]; for10/16 it is approximately
+[.35435,.84802]. These are pointwise exploratory intervals across many cells.
+No simultaneous floor, superiority, equivalence or noninferiority claim follows.
+Dense scores integrate represented randomization weights and use bounded-score
+uncertainty, not independent Bernoulli intervals. Constant observed paired
+contrasts remain unresolved, never a zero-uncertainty design estimate.
+
+### Final verification and continuation decision
+
+The final release gate passes with62,920 completed manifests,325 protected
+files/modes, Stage16 and both companions unchanged. It checks192 scientific
+identities,1,152 distinct BB/DP purpose seeds and1,344 prediction-score references.
+The final density audit agrees on1,120 available policies,1,135 represented
+actions, maximum absolute numerical difference7.11e-15. All6 normal initialization
+failures have finite independent110-digit restricted-IG log masses, down to
+-2745.0141. This is a numerical defect; posterior adequacy remains separate.
+Required software checks pass, optional UBSan is unavailable.
+
+The full192-case cost is65.93771286 charged CPU hours, median1225.090954 and
+maximum1902.071489 CPU seconds/case. The pre-packaging total is78.4223 CPU hours;
+later final-resource.json includes reporting and archive/readback. The study
+summary wall clock covers only the continuation invocation. The final resource
+receipt records first registration through final seal, including recovery.
+Prediction and data seals, failed attempts, source locks and original unfavorable
+results have not changed.
+
+Prefer a bounded next version for arithmetic/functional qualification and saved-
+bank adequacy analysis. Confirmation examples need234 or578 datasets per cell
+under stated assumed alternatives and multiplicity, projecting2225 or5497 CPU
+hours; neither fits the current remaining ceiling. No new experiment is run or
+authorized by these calculations. See the detailed next-stage plan for gates,
+deliverables, parallel tasks, stopping rules and article/coauthor implications.

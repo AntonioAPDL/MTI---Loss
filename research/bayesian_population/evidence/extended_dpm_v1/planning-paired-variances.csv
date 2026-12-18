@@ -1,0 +1,117 @@
+law,n,target,contrast,paired_cases,sample_variance,constant,planning_status
+Below,100,joint_success,DPM-BB,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,joint_success,DPM-DP,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,joint_success,DPM-Trim1,16,0.3333333333333333,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,joint_success,DPM-Range,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,normalized_width,DPM-BB,16,0.007788757314578982,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,normalized_width,DPM-DP,16,0.007747223968978733,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,normalized_width,DPM-Trim1,16,23.98778488361339,False,exploratory variance estimate; small-sample uncertainty remains
+Below,100,normalized_width,DPM-Range,16,0.007715968604322667,False,exploratory variance estimate; small-sample uncertainty remains
+Below,500,joint_success,DPM-BB,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Below,500,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Below,500,joint_success,DPM-Strict,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Below,500,joint_success,DPM-Dense,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Below,500,joint_success,DPM-Trim1,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Below,500,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Below,500,normalized_width,DPM-BB,16,24.145161301806315,False,exploratory variance estimate; small-sample uncertainty remains
+Below,500,normalized_width,DPM-DP,16,24.15638411906104,False,exploratory variance estimate; small-sample uncertainty remains
+Below,500,normalized_width,DPM-Strict,16,24.14147735917125,False,exploratory variance estimate; small-sample uncertainty remains
+Below,500,normalized_width,DPM-Dense,16,24.148110507828697,False,exploratory variance estimate; small-sample uncertainty remains
+Below,500,normalized_width,DPM-Trim1,16,24.094677736965618,False,exploratory variance estimate; small-sample uncertainty remains
+Below,500,normalized_width,DPM-Range,16,23.8596016445817,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,100,joint_success,DPM-BB,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,100,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,100,joint_success,DPM-Trim1,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,100,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,100,normalized_width,DPM-BB,16,0.0012034113130755747,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,100,normalized_width,DPM-DP,16,0.0010188032588111465,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,100,normalized_width,DPM-Trim1,16,1.5941982259827696,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,100,normalized_width,DPM-Range,16,0.00030306096577369546,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,500,joint_success,DPM-BB,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,500,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,500,joint_success,DPM-Strict,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,500,joint_success,DPM-Dense,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,500,joint_success,DPM-Trim1,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,500,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Exp,500,normalized_width,DPM-BB,16,0.3084850430785909,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,500,normalized_width,DPM-DP,16,0.30936066582891164,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,500,normalized_width,DPM-Strict,16,0.32597055722514207,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,500,normalized_width,DPM-Dense,16,0.3215651784313848,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,500,normalized_width,DPM-Trim1,16,0.8580864885700625,False,exploratory variance estimate; small-sample uncertainty remains
+Exp,500,normalized_width,DPM-Range,16,1.0041007897902716,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,joint_success,DPM-BB,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,joint_success,DPM-DP,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,joint_success,DPM-Trim1,16,0.22916666666666666,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,joint_success,DPM-Range,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,normalized_width,DPM-BB,16,0.2087489034465548,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,normalized_width,DPM-DP,16,0.20680298480549208,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,normalized_width,DPM-Trim1,16,2.7523424838507875,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,100,normalized_width,DPM-Range,16,0.2159479724653053,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,500,joint_success,DPM-BB,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Mixture,500,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Mixture,500,joint_success,DPM-Strict,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Mixture,500,joint_success,DPM-Dense,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Mixture,500,joint_success,DPM-Trim1,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Mixture,500,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+Mixture,500,normalized_width,DPM-BB,16,0.17641164125349407,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,500,normalized_width,DPM-DP,16,0.2739261821445202,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,500,normalized_width,DPM-Strict,16,0.15880567435921422,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,500,normalized_width,DPM-Dense,16,2.6080825232962317,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,500,normalized_width,DPM-Trim1,16,1.751484835522451,False,exploratory variance estimate; small-sample uncertainty remains
+Mixture,500,normalized_width,DPM-Range,16,6.678857057890697,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,joint_success,DPM-BB,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,joint_success,DPM-DP,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,joint_success,DPM-Trim1,16,0.2,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,joint_success,DPM-Range,16,0.11666666666666667,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,normalized_width,DPM-BB,16,0.19788413847355443,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,normalized_width,DPM-DP,16,0.19723524737296497,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,normalized_width,DPM-Trim1,16,5.547567371976049,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,100,normalized_width,DPM-Range,16,0.20118149787700704,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,500,joint_success,DPM-BB,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+heavy,500,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+heavy,500,joint_success,DPM-Strict,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+heavy,500,joint_success,DPM-Dense,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+heavy,500,joint_success,DPM-Trim1,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+heavy,500,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+heavy,500,normalized_width,DPM-BB,16,6.105249723868862,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,500,normalized_width,DPM-DP,16,5.272742535350651,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,500,normalized_width,DPM-Strict,16,7.336384371968697,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,500,normalized_width,DPM-Dense,16,8.770107988026364,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,500,normalized_width,DPM-Trim1,16,10.544972788161447,False,exploratory variance estimate; small-sample uncertainty remains
+heavy,500,normalized_width,DPM-Range,16,49.75858130166789,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,joint_success,DPM-BB,16,0.11666666666666667,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,joint_success,DPM-DP,16,0.11666666666666667,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,joint_success,DPM-Trim1,16,0.11666666666666667,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,joint_success,DPM-Range,16,0.11666666666666667,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,normalized_width,DPM-BB,16,0.37309571272488645,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,normalized_width,DPM-DP,16,0.20504771152406528,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,normalized_width,DPM-Trim1,16,0.3070639162665011,False,exploratory variance estimate; small-sample uncertainty remains
+normal,100,normalized_width,DPM-Range,16,0.2526693087358099,False,exploratory variance estimate; small-sample uncertainty remains
+normal,500,joint_success,DPM-BB,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+normal,500,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+normal,500,joint_success,DPM-Trim1,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+normal,500,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+normal,500,normalized_width,DPM-BB,16,1.9867852902644918,False,exploratory variance estimate; small-sample uncertainty remains
+normal,500,normalized_width,DPM-DP,16,1.990451648883599,False,exploratory variance estimate; small-sample uncertainty remains
+normal,500,normalized_width,DPM-Trim1,16,2.173396402015966,False,exploratory variance estimate; small-sample uncertainty remains
+normal,500,normalized_width,DPM-Range,16,2.048062943427967,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,joint_success,DPM-BB,16,0.1625,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,joint_success,DPM-DP,16,0.1625,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,joint_success,DPM-Trim1,16,0.25,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,joint_success,DPM-Range,16,0.1625,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,normalized_width,DPM-BB,16,0.11971920394568604,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,normalized_width,DPM-DP,16,0.11305425476126714,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,normalized_width,DPM-Trim1,16,0.1744010775855566,False,exploratory variance estimate; small-sample uncertainty remains
+split,100,normalized_width,DPM-Range,16,0.12111062455459605,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,joint_success,DPM-BB,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+split,500,joint_success,DPM-DP,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+split,500,joint_success,DPM-Strict,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+split,500,joint_success,DPM-Dense,16,0.0625,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,joint_success,DPM-Trim1,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+split,500,joint_success,DPM-Range,16,0.0,True,UNRESOLVED: zero empirical variance is not zero uncertainty
+split,500,normalized_width,DPM-BB,16,0.018097208208180067,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,normalized_width,DPM-DP,16,0.021844073613433213,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,normalized_width,DPM-Strict,16,0.018298310348667402,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,normalized_width,DPM-Dense,16,0.01750461965692103,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,normalized_width,DPM-Trim1,16,0.009837028280243455,False,exploratory variance estimate; small-sample uncertainty remains
+split,500,normalized_width,DPM-Range,16,0.0070795815045042974,False,exploratory variance estimate; small-sample uncertainty remains

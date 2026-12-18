@@ -1,0 +1,18 @@
+{
+  "check": "STL bounds/assertion build1000 allocation sweeps",
+  "passed": true,
+  "source_sha256": "fafda5cb57baf38003d28e924a0652938c9e3c08f0f2b37d14c7c4f102dcaf63",
+  "flags": [
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-shared",
+    "-fPIC",
+    "-O1",
+    "-D_GLIBCXX_ASSERTIONS",
+    "-D_GLIBCXX_DEBUG"
+  ],
+  "binary_sha256": "c48654421992e124795ffab2a50c0f9b58c14f9d89bbf6ff3b1dded0678dc701",
+  "UBSan": "unavailable: host libubsan missing, earlier linker log preserved"
+}

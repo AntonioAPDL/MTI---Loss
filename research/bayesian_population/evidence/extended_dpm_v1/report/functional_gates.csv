@@ -1,0 +1,16 @@
+group,fixture,prior,sampler,draws,numerical_passed,mean_precision_passed,credible_limit_precision_passed,price_resolved_above_numerical_error_each_chain,certified_positive_prices_per_chain,passed,rank_passed,raw_rank_passed,numerical_error_entries,refinements_completed,refinements_failed,post_gate_boundary_locked,interpreted_full_functional_pass
+qualification-heavy100-fixed-blocked-K20,heavy100,fixed,blocked,16000,True,True,True,True,"[16000, 16000, 16000, 16000]",True,True,True,0,64,0,True,False
+qualification-heavy100-fixed-blocked-K40,heavy100,fixed,blocked,16000,True,True,True,True,"[16000, 16000, 16000, 16000]",True,True,True,0,64,0,True,False
+qualification-heavy100-fixed-collapsed-K20,heavy100,fixed,collapsed,8000,True,True,True,True,"[8000, 8000, 8000, 8000]",True,True,True,0,64,0,True,False
+qualification-heavy100-fixed-splitmerge-K20,heavy100,fixed,splitmerge,8000,True,True,True,True,"[8000, 8000, 8000, 8000]",True,True,True,0,64,0,True,False
+qualification-heavy500-fixed-collapsed-K20,heavy500,fixed,collapsed,8000,True,True,True,True,"[8000, 8000, 8000, 8000]",True,True,True,0,64,0,True,False
+qualification-heavy500-fixed-splitmerge-K20,heavy500,fixed,splitmerge,8000,True,True,True,True,"[8000, 8000, 8000, 8000]",True,True,True,0,64,0,True,False
+qualification-normal100-fixed-collapsed-K20,normal100,fixed,collapsed,8000,False,True,True,True,"[1552, 1437, 1556, 1274]",False,True,True,0,64,50,False,False
+qualification-normal100-fixed-splitmerge-K20,normal100,fixed,splitmerge,8000,False,True,True,True,"[1565, 1635, 1449, 1408]",False,True,True,0,64,45,False,False
+qualification-normal100-original-collapsed-K20,normal100,original,collapsed,8000,False,False,False,False,"[0, 0, 0, 0]",False,False,False,2,64,51,False,False
+qualification-normal100-original-splitmerge-K20,normal100,original,splitmerge,8000,False,False,False,False,"[0, 0, 0, 0]",False,False,False,1,64,54,False,False
+qualification-normal500-fixed-blocked-K40,normal500,fixed,blocked,16000,False,True,True,False,"[1, 2, 0, 2]",False,True,True,0,64,59,False,False
+qualification-normal500-fixed-collapsed-K20,normal500,fixed,collapsed,8000,False,True,True,True,"[1, 1, 1, 2]",False,True,True,0,64,56,False,False
+qualification-normal500-fixed-splitmerge-K20,normal500,fixed,splitmerge,8000,False,True,True,False,"[0, 2, 1, 0]",False,True,True,0,64,58,False,False
+qualification-normal500-original-collapsed-K20,normal500,original,collapsed,8000,False,True,True,True,"[6, 4, 5, 6]",False,True,True,0,64,59,False,False
+qualification-normal500-original-splitmerge-K20,normal500,original,splitmerge,8000,False,True,True,True,"[4, 4, 2, 6]",False,True,True,0,64,55,False,False

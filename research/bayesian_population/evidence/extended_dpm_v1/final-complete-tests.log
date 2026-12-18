@@ -1,0 +1,32 @@
+test_checkpoint_prefix (research.bayesian_population.extended_dpm.tests.Tests.test_checkpoint_prefix) ... ok
+test_closed_moment_residual_bounds (research.bayesian_population.extended_dpm.tests.Tests.test_closed_moment_residual_bounds) ... ok
+test_diagnostic_units_and_true_constants (research.bayesian_population.extended_dpm.tests.Tests.test_diagnostic_units_and_true_constants) ... ok
+test_empirical_partition_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_empirical_partition_oracle) ... ok
+test_exploratory_constant_contrasts_are_not_equivalence (research.bayesian_population.extended_dpm.tests.Tests.test_exploratory_constant_contrasts_are_not_equivalence) ... ok
+test_exploratory_exact_interval_zero_successes (research.bayesian_population.extended_dpm.tests.Tests.test_exploratory_exact_interval_zero_successes) ... ok
+test_gibbs_exact_partition_stationarity (research.bayesian_population.extended_dpm.tests.Tests.test_gibbs_exact_partition_stationarity) ... ok
+test_independent_diagnostic_quantile_repair (research.bayesian_population.extended_dpm.tests.Tests.test_independent_diagnostic_quantile_repair) ... ok
+test_k1_conditional_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_k1_conditional_oracle) ... ok
+test_long_allocation_statistics_and_native_resume (research.bayesian_population.extended_dpm.tests.Tests.test_long_allocation_statistics_and_native_resume) ... ok
+test_marginal_quadrature (research.bayesian_population.extended_dpm.tests.Tests.test_marginal_quadrature) ... ok
+test_native_target_and_proposal_parity (research.bayesian_population.extended_dpm.tests.Tests.test_native_target_and_proposal_parity) ... ok
+test_prior_quadrature (research.bayesian_population.extended_dpm.tests.Tests.test_prior_quadrature) ... ok
+test_random_global_slice_independent_gaussian_variance_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_random_global_slice_independent_gaussian_variance_oracle) ... ok
+test_reconstructed_population_posterior_moment_oracle (research.bayesian_population.extended_dpm.tests.Tests.test_reconstructed_population_posterior_moment_oracle) ... ok
+test_reconstruction_stream_refinement (research.bayesian_population.extended_dpm.tests.Tests.test_reconstruction_stream_refinement) ... ok
+test_resource_reservation_and_failed_job (research.bayesian_population.extended_dpm.tests.Tests.test_resource_reservation_and_failed_job) ... {"key": "intentional-bad-job", "exit_code": 1, "CPU_seconds": 1.275952, "measured_worker_CPU": null, "reservation_seconds": 10, "wall_seconds": 1.5030049495398998, "sampled_peak_tree_KiB": 118468, "peak_RSS_KiB": null, "worker_cpu": 0, "time_UTC": "2026-12-18T06:39:45Z"}
+ok
+test_scientific_chain_failure_resume_prefix (research.bayesian_population.extended_dpm.tests.Tests.test_scientific_chain_failure_resume_prefix) ... ok
+test_scientific_coupled_replay (research.bayesian_population.extended_dpm.tests.Tests.test_scientific_coupled_replay) ... ok
+test_scientific_fit_refuses_truth_metadata (research.bayesian_population.extended_dpm.tests.Tests.test_scientific_fit_refuses_truth_metadata) ... ok
+test_sealed_population_exact_restoration (research.bayesian_population.extended_dpm.tests.Tests.test_sealed_population_exact_restoration) ... ok
+test_small_partition_simulation_based_calibration (research.bayesian_population.extended_dpm.tests.Tests.test_small_partition_simulation_based_calibration) ... ok
+test_split_merge_exhaustive_detailed_balance (research.bayesian_population.extended_dpm.tests.Tests.test_split_merge_exhaustive_detailed_balance) ... ok
+test_worker_chunk_resume_and_corruption (research.bayesian_population.extended_dpm.tests.Tests.test_worker_chunk_resume_and_corruption) ... tiny 6
+tiny 10
+ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 69.799s
+
+OK

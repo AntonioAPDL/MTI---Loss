@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/extended_dpm/truth_audit.py", line 77, in <module>
+    if not run()['passed']:
+           ^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/extended_dpm/truth_audit.py", line 56, in run
+    o = oracle(law)
+        ^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/extended_dpm/comparison_truth.py", line 52, in oracle
+    W,u=solve(a,b);free,ufree=solve(0,1-c);native=path(MixtureDraw(w,m,v,'positive'),[.1],relative_gap=1e-8)[0]
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/comp_validation/native.py", line 67, in path
+    rc=library()(len(draw.weights),*params,int(draw.domain=='positive'),c,draw.sigma/draw.scale,relative_gap,max_evaluations,len(e),e,output)
+       ^^^^^^^^^
+  File "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16/research/bayesian_population/comp_validation/native.py", line 43, in library
+    if not lib.exists():raise RuntimeError('explicit native build required')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: explicit native build required

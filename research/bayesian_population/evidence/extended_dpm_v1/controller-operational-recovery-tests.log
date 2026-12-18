@@ -1,0 +1,10 @@
+test_atomic_directory_rename_during_walk (research.bayesian_population.extended_dpm.controller_tests.MonitorTests.test_atomic_directory_rename_during_walk) ... ok
+test_file_rename_between_listing_and_stat (research.bayesian_population.extended_dpm.controller_tests.MonitorTests.test_file_rename_between_listing_and_stat) ... ok
+test_nontransient_filesystem_error_is_not_hidden (research.bayesian_population.extended_dpm.controller_tests.MonitorTests.test_nontransient_filesystem_error_is_not_hidden) ... ok
+test_resource_reservation_and_failed_job (research.bayesian_population.extended_dpm.tests.Tests.test_resource_reservation_and_failed_job) ... {"key": "intentional-bad-job", "exit_code": 1, "CPU_seconds": 1.417181, "measured_worker_CPU": null, "reservation_seconds": 10, "wall_seconds": 1.5028660483658314, "sampled_peak_tree_KiB": 119860, "peak_RSS_KiB": null, "worker_cpu": 0, "time_UTC": "2026-12-18T11:22:00Z"}
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.913s
+
+OK

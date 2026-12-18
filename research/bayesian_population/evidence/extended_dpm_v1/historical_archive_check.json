@@ -1,0 +1,20 @@
+[
+  {
+    "name": "mti-bp-engineering-20261217.tar.gz",
+    "sha256": "8214007b3a4465de0a2a2bce3daf80910de557643513a67f4f98dc6b501f7f8f",
+    "whole_match": true,
+    "members_readable": 201
+  },
+  {
+    "name": "mti-bp-validation-cv1-20261217.tar.gz",
+    "sha256": "5ad562fb0c7bd854a8e5be1eb107b65c20f088fe1dde69e6ec367d73e0efefb0",
+    "whole_match": true,
+    "members_readable": 1714
+  },
+  {
+    "name": "mti-population-validation-v2-20261217.tar.gz",
+    "sha256": "3e5f59032ea9c396d15c91961b1b82ee960ae4a44ecfd067c9c9673ee5f41505",
+    "whole_match": true,
+    "members_readable": 699
+  }
+]

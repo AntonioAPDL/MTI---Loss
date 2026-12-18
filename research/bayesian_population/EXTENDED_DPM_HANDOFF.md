@@ -3,6 +3,33 @@
 Use the final executive report and evidence receipts for the completion verdict.
 A running controller or a successful software test is not scientific qualification.
 
+## Complete-panel verdict, 18 December 2026
+
+All192 independent datasets and12 cells are complete; zero simulation runs remain.
+The study seal is10:00:14 AM Boston (EST), and automatic reports/checks were ready
+at10:08:32 AM. No MTI simulation worker remains active. The full scientific panel,
+final figure and tables have been reviewed. Required software and final protection/
+crosslink/quadrature checks pass. Optional UBSan remains unavailable.
+
+Read `EXTENDED_DPM_EXECUTIVE_REPORT.md` for all12 cell results and
+`EXTENDED_DPM_NEXT_STAGE_PLAN.md` for the completed analysis and proposed follow-up.
+The latter replaces the earlier160-case provisional recommendation. Numerical
+transport, boundary/argmin qualification and saved-bank model criticism are the
+worthwhile next tasks. No larger stochastic study is launched by that plan.
+
+No DPM default is promoted. Full-functional inference remains unqualified.
+Large-sample widths improve in three laws and worsen in three relative to BB;
+small-sample failures include approved actions. R16 provides no matched-reliability
+advantage or common .95 floor. Keep all failures and Range backups.
+
+The pre-packaging governed cost was78.4223 CPU hours out of256; measured peak
+aggregate worker-tree memory was6.3964 GiB. Final delivery receipts supersede
+that cost snapshot. The archive contains the clean source/evidence packaging
+commit; subsequent receipt/publication metadata have their own release commit.
+The external archive receipt and compact `delivery/` records provide the exact
+source, archive SHA, resource total and offline-restore evidence. The remote
+publication receipt is recorded after pushing and independently checking refs.
+
 ## Exact locations and lineage
 
 - Checkout: `/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16`.

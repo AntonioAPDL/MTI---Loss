@@ -1,0 +1,26 @@
+test_invalid_mutated_input_and_unrepresentable_units (__main__.BridgeTests.test_invalid_mutated_input_and_unrepresentable_units) ... ok
+test_quantiles_moments_and_tail_brackets (__main__.BridgeTests.test_quantiles_moments_and_tail_brackets) ... ok
+test_sampler_instrumentation_keeps_exact_seed_prefix (__main__.BridgeTests.test_sampler_instrumentation_keeps_exact_seed_prefix) ... ok
+test_serial_emulated_parallel_resume_and_stale_inputs (__main__.BridgeTests.test_serial_emulated_parallel_resume_and_stale_inputs) ... ok
+test_global_conditional_independent_integration (__main__.CollapsedBlockTests.test_global_conditional_independent_integration) ... ok
+test_random_global_K1_against_marginal_quadrature (__main__.CollapsedBlockTests.test_random_global_K1_against_marginal_quadrature) ... ok
+test_absolute_fixed_shift_and_prices (__main__.DecisionAndAPITests.test_absolute_fixed_shift_and_prices) ... ok
+test_full_closed_menu_cache_and_same_draw_events (__main__.DecisionAndAPITests.test_full_closed_menu_cache_and_same_draw_events) ... ok
+test_uniform_exponential_gamma_geometry (__main__.DecisionAndAPITests.test_uniform_exponential_gamma_geometry) ... ok
+test_covariance_bound_and_proof_exceptions (__main__.DeterministicTargetTests.test_covariance_bound_and_proof_exceptions) ... ok
+test_analytic_normal_lognormal_all_content (__main__.GeometryTests.test_analytic_normal_lognormal_all_content) ... ok
+test_bound_enclosures_and_derivative (__main__.GeometryTests.test_bound_enclosures_and_derivative) ... ok
+test_full_grid_pairing_monotonic_affine_reflection (__main__.GeometryTests.test_full_grid_pairing_monotonic_affine_reflection) ... ok
+test_multibasin_native_python_and_independent_minima (__main__.GeometryTests.test_multibasin_native_python_and_independent_minima) ... ok
+test_near_boundary_shift_bracket (__main__.GeometryTests.test_near_boundary_shift_bracket) ... ok
+test_polynomial_counterexample (__main__.GeometryTests.test_polynomial_counterexample) ... ok
+test_shape_dispatch (__main__.GeometryTests.test_shape_dispatch) ... ok
+test_tightening_and_invalid (__main__.GeometryTests.test_tightening_and_invalid) ... ok
+test_unresolved_free_path_cannot_validate_price (__main__.GeometryTests.test_unresolved_free_path_cannot_validate_price) ... ok
+test_breakpoint_small_weights_and_closed (__main__.WeightedTests.test_breakpoint_small_weights_and_closed) ... ok
+test_exact_pair_oracle_bank (__main__.WeightedTests.test_exact_pair_oracle_bank) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 21.295s
+
+OK

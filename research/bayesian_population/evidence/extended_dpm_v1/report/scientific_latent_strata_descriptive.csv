@@ -1,0 +1,92 @@
+law,n,model,latent_stratum,cases,available,joint_success,normalized_width
+Below,100,BB,one or more represented rare-component observations,9,9,0.8888888888888888,10.11914663177081
+Below,100,BB,zero represented rare-component observations,7,7,0.42857142857142855,0.4968756721699023
+Below,100,DP,one or more represented rare-component observations,9,9,0.8888888888888888,10.119719635721696
+Below,100,DP,zero represented rare-component observations,7,7,0.42857142857142855,0.4976539910744347
+Below,100,DPM,one or more represented rare-component observations,9,9,0.8888888888888888,10.068013619687454
+Below,100,DPM,zero represented rare-component observations,7,7,0.2857142857142857,0.487254175152759
+Below,100,Dense,one or more represented rare-component observations,9,0,,
+Below,100,Dense,zero represented rare-component observations,7,0,,
+Below,100,Range,one or more represented rare-component observations,9,9,1.0,10.123425010095795
+Below,100,Range,zero represented rare-component observations,7,7,0.2857142857142857,0.4998791538911112
+Below,100,Strict,one or more represented rare-component observations,9,0,,
+Below,100,Strict,zero represented rare-component observations,7,0,,
+Below,100,Trim1,one or more represented rare-component observations,9,9,0.5555555555555556,2.652060771181615
+Below,100,Trim1,zero represented rare-component observations,7,7,0.14285714285714285,0.438481906462662
+Below,500,BB,one or more represented rare-component observations,16,16,1.0,10.061510519986909
+Below,500,DP,one or more represented rare-component observations,16,16,1.0,10.060045122992864
+Below,500,DPM,one or more represented rare-component observations,16,16,1.0,5.312785894214352
+Below,500,Dense,one or more represented rare-component observations,16,16,1.0,10.060798664855499
+Below,500,Range,one or more represented rare-component observations,16,16,1.0,10.17199957868908
+Below,500,Strict,one or more represented rare-component observations,16,16,1.0,10.061508844022907
+Below,500,Trim1,one or more represented rare-component observations,16,16,1.0,10.098081397188073
+Exp,100,BB,not applicable,16,16,0.9375,5.123734448178955
+Exp,100,DP,not applicable,16,16,1.0,5.13606955927481
+Exp,100,DPM,not applicable,16,16,1.0,5.1513743652959985
+Exp,100,Dense,not applicable,16,0,,
+Exp,100,Range,not applicable,16,16,1.0,5.159505729179478
+Exp,100,Strict,not applicable,16,0,,
+Exp,100,Trim1,not applicable,16,16,0.9375,4.146437453903078
+Exp,500,BB,not applicable,16,16,1.0,3.748697034175436
+Exp,500,DP,not applicable,16,16,1.0,3.7850011922064812
+Exp,500,DPM,not applicable,16,16,1.0,4.352800778021181
+Exp,500,Dense,not applicable,16,16,1.0,3.666408630962602
+Exp,500,Range,not applicable,16,16,1.0,6.461199751870563
+Exp,500,Strict,not applicable,16,16,1.0,3.7276626882874515
+Exp,500,Trim1,not applicable,16,16,1.0,5.495155703933421
+Mixture,100,BB,one or more represented rare-component observations,16,16,0.9375,5.906721054069939
+Mixture,100,DP,one or more represented rare-component observations,16,16,0.9375,5.941043783529518
+Mixture,100,DPM,one or more represented rare-component observations,16,16,0.875,5.826540550509836
+Mixture,100,Dense,one or more represented rare-component observations,16,0,,
+Mixture,100,Range,one or more represented rare-component observations,16,16,0.9375,5.97491120008473
+Mixture,100,Strict,one or more represented rare-component observations,16,0,,
+Mixture,100,Trim1,one or more represented rare-component observations,16,16,0.5625,4.003283394336913
+Mixture,500,BB,one or more represented rare-component observations,16,16,1.0,4.999160324198805
+Mixture,500,DP,one or more represented rare-component observations,16,16,1.0,5.1105710325739215
+Mixture,500,DPM,one or more represented rare-component observations,16,16,1.0,4.601305629082689
+Mixture,500,Dense,one or more represented rare-component observations,16,16,1.0,6.365506708536458
+Mixture,500,Range,one or more represented rare-component observations,16,16,1.0,10.331654918221771
+Mixture,500,Strict,one or more represented rare-component observations,16,16,1.0,4.9552084222228245
+Mixture,500,Trim1,one or more represented rare-component observations,16,16,1.0,7.4415971625448885
+heavy,100,BB,not applicable,16,16,0.875,5.026000332083856
+heavy,100,DP,not applicable,16,16,0.875,5.028722201108427
+heavy,100,DPM,not applicable,16,16,0.8125,4.906313824867241
+heavy,100,Dense,not applicable,16,0,,
+heavy,100,Range,not applicable,16,16,0.6875,5.041672570674396
+heavy,100,Strict,not applicable,16,0,,
+heavy,100,Trim1,not applicable,16,16,0.5625,3.257573959591562
+heavy,500,BB,not applicable,16,16,1.0,5.725550018078993
+heavy,500,DP,not applicable,16,16,1.0,5.924343819201244
+heavy,500,DPM,not applicable,16,16,1.0,3.8302877032045193
+heavy,500,Dense,not applicable,16,16,1.0,5.4971904879603315
+heavy,500,Range,not applicable,16,16,1.0,12.780686550589872
+heavy,500,Strict,not applicable,16,16,1.0,5.883070343050682
+heavy,500,Trim1,not applicable,16,16,1.0,8.42945079665449
+normal,100,BB,not applicable,16,16,1.0,4.696678274053275
+normal,100,DP,not applicable,16,16,1.0,4.778804197153998
+normal,100,DPM,not applicable,16,16,0.875,4.297573512953905
+normal,100,Dense,not applicable,16,0,,
+normal,100,Range,not applicable,16,16,1.0,4.874502587623343
+normal,100,Strict,not applicable,16,0,,
+normal,100,Trim1,not applicable,16,16,1.0,4.287685538401199
+normal,500,BB,not applicable,16,16,1.0,3.650988293392353
+normal,500,DP,not applicable,16,16,1.0,3.662374838507678
+normal,500,DPM,not applicable,16,16,1.0,4.803750109419144
+normal,500,Dense,not applicable,16,0,,
+normal,500,Range,not applicable,16,16,1.0,6.298565850374092
+normal,500,Strict,not applicable,16,0,,
+normal,500,Trim1,not applicable,16,16,1.0,5.5512993116808325
+split,100,BB,not applicable,16,16,0.9375,4.9294121727618885
+split,100,DP,not applicable,16,16,0.9375,4.95084517686761
+split,100,DPM,not applicable,16,16,0.75,4.800540077323923
+split,100,Dense,not applicable,16,0,,
+split,100,Range,not applicable,16,16,0.9375,4.97579272298655
+split,100,Strict,not applicable,16,0,,
+split,100,Trim1,not applicable,16,16,0.875,4.744702352595441
+split,500,BB,not applicable,16,16,1.0,4.733772850439539
+split,500,DP,not applicable,16,16,1.0,4.733526611017831
+split,500,DPM,not applicable,16,16,1.0,5.096027058745998
+split,500,Dense,not applicable,16,16,0.9375,4.691062566413525
+split,500,Range,not applicable,16,16,1.0,5.156197005937953
+split,500,Strict,not applicable,16,16,1.0,4.717338963020683
+split,500,Trim1,not applicable,16,16,1.0,5.11883771930164

@@ -1,0 +1,27 @@
+test_affine_reflection (__main__.Tests.test_affine_reflection) ... ok
+test_beta_and_covariance_limit (__main__.Tests.test_beta_and_covariance_limit) ... ok
+test_closed_exact_moment_enclosure (__main__.Tests.test_closed_exact_moment_enclosure) ... ok
+test_coupling_prefix_schedule (__main__.Tests.test_coupling_prefix_schedule) ... ok
+test_exact_exhaustive_dyadic (__main__.Tests.test_exact_exhaustive_dyadic) ... ok
+test_fixed_global_component_algebra (__main__.Tests.test_fixed_global_component_algebra) ... ok
+test_fixed_global_conditional_integration (__main__.Tests.test_fixed_global_conditional_integration) ... ok
+test_fixed_shift (__main__.Tests.test_fixed_shift) ... ok
+test_no_truth_predictor_and_cli_dry_run (__main__.Tests.test_no_truth_predictor_and_cli_dry_run) ... ok
+test_open_boundary_and_single_atom (__main__.Tests.test_open_boundary_and_single_atom) ... ok
+test_order_statistics_ties (__main__.Tests.test_order_statistics_ties) ... ok
+test_partition_independent_quadrature (__main__.Tests.test_partition_independent_quadrature) ... ok
+test_precision_and_all_successes (__main__.Tests.test_precision_and_all_successes) ... ok
+test_randomized_thousands (__main__.Tests.test_randomized_thousands) ... ok
+test_residual_bounds_refined_groups (__main__.Tests.test_residual_bounds_refined_groups) ... ok
+test_restricted_base_integrals (__main__.Tests.test_restricted_base_integrals) ... ok
+test_resume_corrupt_stale_and_grouping (__main__.Tests.test_resume_corrupt_stale_and_grouping) ... ok
+test_same_draw_joint_not_marginal_product (__main__.Tests.test_same_draw_joint_not_marginal_product) ... ok
+test_tiny_concentration_log_residual (__main__.Tests.test_tiny_concentration_log_residual) ... ok
+test_tiny_mass_gaps_and_units (__main__.Tests.test_tiny_mass_gaps_and_units) ... ok
+test_two_point_closed_form (__main__.Tests.test_two_point_closed_form) ... ok
+test_validation (__main__.Tests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 31.371s
+
+OK

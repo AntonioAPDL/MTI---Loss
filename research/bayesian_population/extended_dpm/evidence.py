@@ -37,6 +37,7 @@ def run():
         'policy-score-quadrature-audit.json',
         'fixed-truth-quadrature-audit.log', 'fixed-truth-quadrature-audit-rechecked.log',
         'allocation-failure-audit.json', 'confirmation-feasibility.json',
+        'final-descriptive-review.json', 'final-descriptive-review.log',
         'planning-paired-variances.csv', 'release-checks.json',
         'final-complete-tests.log', 'guarded-build/summary.json',
         'verification/summary.json', 'verification/ubsan-build.log',
