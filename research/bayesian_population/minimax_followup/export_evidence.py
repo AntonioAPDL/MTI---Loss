@@ -25,6 +25,10 @@ def main():
  write_json(dest/'resource-prepackage.json',dict(CPU_seconds=used,CPU_hours=used/3600,cap_hours=32,includes_failed_attempts=True,administrative_reserve_seconds=600,peak_recorded_RSS_KiB=max(x.get('peak_RSS_KiB',0) for x in r),memory_note='Earlier entries measure self RSS; later entries also include child peak. This is recorded maximum, not an assertion of complete subprocess memory telemetry.',ledger_sha256=sha(OUT/'usage.jsonl'),scope='Snapshot before evidence export/package accounting; final delivery resource receipt includes the remaining work.'))
  shutil.copy2(OUT/'usage.jsonl',dest/'usage-prepackage.jsonl')
  (dest/'README.md').write_text('Compact evidence for the opt-in sharp-minimax follow-up. Raw inputs and all derived per-draw arrays stay on the server. Derived-bank-index hashes identify those arrays; below10 summary preserves its complete original-input manifest links. All case summaries/input links and historical manifest index are in the incremental private archive. Attempt logs retain initial setup/reference failures. Source-lock covers only the extension and protocol; baseline records all483 protected old tracked files. Final delivery/resource receipts are added after packaging; they are excluded from the prepackage evidence manifest to avoid self-reference.\n')
+ # Public text copies use LF and trim nonsemantic line-end whitespace;
+ # the original raw logs/CSV bytes remain untouched in OUT.
+ for text in dest.rglob('*'):
+  if text.is_file() and text.suffix in ['.csv','.log']:text.write_text('\n'.join(line.rstrip() for line in text.read_text().splitlines())+'\n')
  manifest={str(p.relative_to(dest)):dict(sha256=sha(p),mode=stat.S_IMODE(p.stat().st_mode)) for p in sorted(dest.rglob('*')) if p.is_file()}
  write_json(dest/'evidence-manifest.json',manifest)
  print(json.dumps(dict(files=len(manifest),bytes=sum(p.stat().st_size for p in dest.rglob('*') if p.is_file()),resource_hours=used/3600)),flush=True)
