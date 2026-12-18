@@ -1,0 +1,142 @@
+# Extended DPM investigation: technical evidence
+
+Baseline: `a663b38d5f6f6b00cbcf62a1b61c95869841f1ff`. Initial registration:
+`7b02289`. Corrected sampling implementation: `d39ab0e`. Diagnostic-unit
+amendment: `978d3a2`, before any comparative observations. This research adds
+opt-in code and evidence; it changes no manuscript, frozen result or default.
+
+## Interpretation and models
+
+The induced response distribution is continuous even though the DP mixing
+measure is discrete. Collapsed allocation Gibbs and its split/merge extension
+target the infinite-DPM partition posterior under the declared restricted NIG
+base. The K20/K40 blocked references are finite last-stick-one approximations,
+not interchangeable exact samplers for that posterior. Alpha is fixed at1.
+
+See [mathematical derivations](EXTENDED_DPM_THEORY.md),
+[prospective protocol](EXTENDED_DPM_PROTOCOL.md),
+[initial audit and incidents](EXTENDED_DPM_AUDIT.md) and
+[diagnostic-unit amendment](EXTENDED_DPM_DIAGNOSTIC_UNITS.md). The restricted
+variance normalizer in each cluster's integrated likelihood is essential.
+Split/merge uses a simple reversible sequential proposal; it is not advertised
+as the complete Jain–Neal launch-state algorithm or new MCMC theory.
+
+The two predeclared proper priors use an external unit anchor1/offset0. Neither
+uses simulated truth, observed centering, or width/coverage selection. Neither
+is physically elicited. Positive-domain predictive fourth moments are
+1.1836244175e17 for the original hierarchical prior and133.6948279 for the
+fixed-global candidate. Predictive second moments are202.3687932 and1.5339436.
+Properness and finite moments therefore do not establish prior suitability.
+Bounds on component variance, fixed concentration and a smooth kernel remain
+modeling restrictions, particularly for gaps and poorly observed remote tails.
+
+## What the expanded chains established
+
+All four earlier fixed-global convergence failures and the original hierarchical
+normal100 failure reproduce bitwise. The new investigation then used four
+overdispersed chains for every sampler/prior/fixture combination,2000 warmup,
+unthinned1000/2000/4000/8000 checkpoints, K40 blocked checks and registered
+near-gate16000 extensions. All failed/incomplete attempts are retained.
+
+Under the diagnostic-unit correction,17 of32 initial population/state cohorts
+passed. Fresh independent four-chain banks confirmed15 of those17, including
+agreement of target means with the initial banks under the registered MCSE
+criterion. The original-prior heavy500 split/merge repeat failed global location,
+occupancy and other state checks. Fixed-prior normal100 blocked K40 failed
+several population quantities and occupancy. Initial success alone is insufficient.
+
+The installed posterior1.7.0 package calls an absolute machine-epsilon range
+test for some diagnostics. A residual mass near1e-18 can be variable but falsely
+classified constant. A common exact power-of-two unit change per scalar fixes
+that numerical classification while preserving order and checked tail indicators;
+MCSE is converted back to physical units. Raw diagnostics remain available.
+For one original-prior normal100 collapsed bank, residual tail ESS changed from
+undefined to20025.8; actual mixing failures remained. Truly constant traces
+remain unresolved. This is not a relaxed Rhat/ESS requirement.
+
+The accelerated allocation loop uses installed SciPy Gamma P/Q through its
+checked C API. An equal-work16-job benchmark was bitwise identical at1,4 and16
+workers. The1-worker run took169.407 seconds; exact timings and speedups are in
+the scaling evidence. Jerez provided no scheduler/allocation mechanism on PATH;
+the investigation used16 low-priority single-thread workers, distinct physical
+CPUs, resource reservations, checkpoints, monitoring and a persistent controller.
+This is shared-server throughput, not an exclusive-allocation performance claim.
+
+The decision-eligible fixed-prior split/merge method attained median minimum
+population ESS per fit CPU second19.1730 across the four registered fixtures,
+versus8.65384 for plain collapsed Gibbs. Selection uses population information
+per measured fit/reconstruction/summary cost, not interval widths or reliability.
+Complete extraction, diagnostics and checking cost extra and are charged separately.
+
+## Separate inferential gates
+
+Six heavy-tail cohorts passed the full functional gate: fixed-prior blocked
+K20/K40 at n100, and collapsed/splitmerge at n100 and n500. Normal cohorts did
+not pass the complete numerical/functional gate. Consequently no configuration
+qualified for full functional inference across all four registered fixtures.
+Near-zero prices also expose unresolved rare-event or numerical variation;
+roundoff is not counted as substantive price uncertainty.
+
+The normal failures have an interpretable numerical component. Replaying saved
+populations gives essentially identical reconstructed means/SDs, but tightening
+the optimizer's objective gap can move endpoints more than the registered1e-6
+sample-SD tolerance. A separate fixed-population audit used objective tolerances
+1e-6/1e-8/1e-10 without generating MCMC draws or changing gates. For original
+normal100 chain0 draw0, coarse versus tight lower endpoint differs by2.01e-4
+sample SD while width differs by6.97e-8. For fixed normal500 draw0 the analogous
+differences are1.07e-4 and2.08e-8. Objective accuracy does not certify argmin
+accuracy near flat minima. There are also preserved original-normal numerical
+inversion failures. These findings do not retrospectively invalidate tested
+width bounds or establish that every normal endpoint is inaccurate.
+
+Closed-interval decision inference is distinct. Fourteen eligible fixture/
+sampler/prior cohorts passed their separate dependence-aware probability check
+and approved a candidate. Both fixed-prior infinite samplers passed all four
+fixtures. Search uses independent phase4 chains; checking uses phase5 chains.
+Both banks must pass population/state and consistency gates. The policy uses
+the predeclared observed-count guard, candidate menu and .99/.997 search ladder;
+no shortest-feasible-action certificate is claimed.
+
+Check criteria are rank Rhat<=1.01, bulk and mean-indicator ESS>=1000,
+MCSE<=.005, and qhat−2.576MCSE>=.95 for approval. MCSE is the larger of R's
+dependence-aware estimate and chain batch MCSE. Binary quantile-tail ESS is
+reported separately; all-success constant indicators remain unresolved. Coupled
+residual reconstruction, explicit retained-mass rescaling and joint content/mean
+events use the same population realization. These are approximate asymptotic
+MCMC limits, not IID binomial guarantees or frequentist reliability guarantees.
+
+## Validation and audit boundaries
+
+Independent checks cover restricted marginal likelihood quadrature, Gaussian/
+variance posterior integration with random global location, exact small-partition
+invariance and detailed balance, K1 conditional inference, reconstructed posterior
+moments, prior moments, small-model simulation-based calibration, native/Python
+equivalence, checkpoint/failure recovery, serial/parallel identity, residual bounds,
+quantile repair and source/seed separation. Original research regression suites
+passed without source changes. A standalone replay test initially omitted its
+explicit numerical build; its failed log and successful corrected recheck remain.
+
+UBSan could not link because the host runtime library is absent. This is
+UNAVAILABLE, not PASS. The available STL assertion/debug build passed1000 native
+allocation sweeps. It does not substitute for a sanitizer proof. The earlier
+verification summary faithfully retains the unavailable build failure.
+
+Every one of325 previously tracked files retains its baseline bytes and mode.
+All three historical replication archives passed compressed-member readback and
+whole SHA256 verification. The two companions remain unchanged. The second
+failed attempt's1024 completed chunks match same-seed replayed parameter arrays
+bitwise; duplicated draws are never pooled. The first sufficient-statistic
+roundoff failure and the later diagnostic-quantile failure remain in the archive.
+Ledger reconciliation releases erroneous provisional reservations only; spent
+CPU and failures remain charged. Actual wait4/tree CPU, conservative administrative
+allowances and packaging charges are distinguished in the resource evidence.
+
+One target-summary field originally hashed the raw diagnostic record although
+the immutable job explicitly selected the corrected gate directory. The final
+release audit records both hashes and verifies the actual corrected gate for
+every target; it does not overwrite the original summaries.
+
+## Scientific comparison and recommendation
+
+The final comparison findings, answers to the ten scientific questions, resource
+receipt and release lineage are completed alongside the sealed panel evidence.
