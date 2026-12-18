@@ -110,6 +110,24 @@ verification and packaging. No user approval is needed merely to continue within
 the existing authorization; exceeding it or changing scientific scope needs a
 new decision.
 
+## Recorded monitoring interruption
+
+The first n=100 cell required an operational continuation after a live scratch
+scan raced an atomic checkpoint-directory rename. Inspect external
+`controller-scan-recovery/plan.json`, `prepared.json`, `operational-tests.json`,
+`resume-invocations.json` and `resume-receipt.json`. The original failed log is
+`scientific-comparison-final.log`; the continuation log is
+`scientific-comparison-continuation.log`. The intermediate resume log is
+`controller-scan-recovery/resume.log`. Never overwrite those records.
+
+All interrupted cases retain their original data, seeds, controls and affinities;
+completed prefixes are verified before and after resumption. The two original
+completed n=100 cases are reused. Resource reconciliation retains a conservative
+one-core wall bound and reduces remaining per-invocation reservations so the
+original total case cap is unchanged. The final release gate verifies this
+history and all completed-prefix hashes. Total elapsed study time is recorded
+separately from the frozen continuation summary's wall clock.
+
 ## Completion checks
 
 After all production exits, export/inspect the evidence, run `release_checks`,

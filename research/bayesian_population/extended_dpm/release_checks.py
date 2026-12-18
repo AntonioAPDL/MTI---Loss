@@ -57,6 +57,7 @@ def recovery_verification():
         if sha(OUT/'scientific'/name)!=digest:errors.append('completed cell changed: '+name)
     for v in p['original_completed_cases']:
         if sha(OUT/'scientific/cases'/v['case']/'prediction/manifest.json')!=v['prediction_manifest_sha256']:errors.append('original completed prediction changed: '+v['case'])
+        if sha(OUT/'jobs'/('scientific-'+v['case']+'.result.json'))!=v['job_result_sha256']:errors.append('original completed job receipt changed: '+v['case'])
     if not r['passed'] or sha(d/'plan.json')!=r['plan_sha256'] or sha(d/'resume-invocations.json')!=r['resume_invocations_sha256']:errors.append('recovery receipt/plan/invocations differ')
     if sha(d/'resume.py')!=r['resume_source_sha256'] or sha(d/'prepare.py')!=p['recovery_source_sha256']:errors.append('recovery source differs')
     if not tests['passed'] or sha(OUT/'controller-operational-recovery-tests.log')!=tests['log_sha256'] or sha(Path(__file__).with_name('controller.py'))!=tests['controller_source_sha256'] or sha(Path(__file__).with_name('controller_tests.py'))!=tests['tests_source_sha256']:errors.append('operational regression receipt is stale/failed')

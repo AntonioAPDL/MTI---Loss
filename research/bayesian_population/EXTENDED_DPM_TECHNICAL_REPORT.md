@@ -298,6 +298,36 @@ coverage, relax a nuisance diagnostic after failure, or rerun difficult datasets
 until they pass. BB/direct DP remain useful simpler references; their unresolved
 full-functional UQ must remain explicit too.
 
+## Operational checkpoint recovery
+
+After the six n=500 cells, a sampled storage scan raced an atomic checkpoint
+rename in the first n=100 cell. The controller encountered a disappearing
+`.working` directory and stopped its 14 active workers. This was an operational
+monitor failure, not a posterior diagnostic failure. The two already completed
+cases, including their original numerical model failures, were retained.
+
+The monitor now tolerates only missing paths during a live scan; permission and
+other I/O errors still propagate. Four operational regression checks pass.
+The recovery plan preserves all old job/log files, incomplete directories and
+3,822 completed prefix files. It resumes all 14 interrupted cases from the same
+sealed states, using the original observations, seeds, scientific controls and
+physical CPU affinities. The final release gate requires byte identity of those
+prefixes, the six completed cells and the two completed cases and job receipts.
+No interrupted attempt is counted as a new dataset or independent posterior bank.
+
+The original interruption provisionally charged 100,800 CPU seconds of full
+reservations. The retained one-core wall-time upper bound is 4,523.914762 seconds,
+including a 60-second margin; only unused reservations are released through
+explicit per-case negative ledger entries. Each resumed invocation has its
+remaining CPU reservation reduced by that bound, preserving the original
+7,200-second total case cap. Failed work remains charged. Case cost tables use
+charged CPU, including these conservative interrupted-prefix bounds.
+
+The frozen study summary's wall clock covers its continuation invocation.
+`final-resource.json` separately records total elapsed time from first cell
+registration to final study sealing, including the interruption and recovery.
+All sampler, fitter, scorer, protocol and configuration hashes remain frozen.
+
 ## Scientific comparison and recommendation
 
 The final comparison findings, answers to the ten scientific questions, resource
