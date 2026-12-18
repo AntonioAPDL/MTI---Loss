@@ -83,6 +83,15 @@ if __name__=='__main__':
         subprocess.run([sys.executable,'-m','research.bayesian_population.tests'],check=True)
         from ..check_oracles import run as oracle_checks
         write_json(directory()/'regression-oracles.json',oracle_checks())
+    elif stage=='targets-heavy':
+        from .target_audit import run as audit_targets
+        audit_targets(stage,law='heavy')
+    elif stage=='decision-cost':
+        from .decision_cost import run as decision_cost
+        decision_cost()
+    elif stage=='archive':
+        from .archive import run as pack_archive
+        pack_archive()
     elif stage.startswith('targets-audit'):
         from .target_audit import run as audit_targets
         audit_targets(stage)

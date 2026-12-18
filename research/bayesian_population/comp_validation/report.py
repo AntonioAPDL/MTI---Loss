@@ -21,8 +21,12 @@ def collect(destination):
         with (out/name).open('w',newline='') as f:
             wr=csv.DictWriter(f,fields,lineterminator='\n');wr.writeheader();wr.writerows(rows)
     comparison=read('compare/results.json');table('backend_comparison.csv',comparison)
-    final=read('final-parity/results.json');table('final_parity.csv',final)
-    table('full_paths.csv',read('fullpaths/results.json'))
+    final=read('final-parity-v2/results.json');table('final_parity.csv',final)
+    table('full_paths.csv',read('fullpaths-v2/results.json'))
+    table('full_paths_initial.csv',read('fullpaths/results.json'))
+    table('root_correction.csv',read('failure-recheck-v2/results.json'))
+    table('native_failures.csv',read('native-failures/results.json'))
+    table('weighted_cost.csv',read('weighted-cost-v2/results.json'))
     dp=read('dp/summary.json');(out/'dp_summary.json').write_text(json.dumps(dp,indent=2)+'\n')
     ties=read('ties/summary.json');(out/'ties_summary.json').write_text(json.dumps(ties,indent=2)+'\n')
     table('dp_refinement.csv',read('dp/rows.json'))
@@ -46,18 +50,31 @@ def collect(destination):
     table('prior_moments.csv',rows)
     table('prior_paths.csv',[{k:v for k,v in r.items() if k not in ['widths','prices','etas']} for r in read('prior/paths.json')])
     op=read('operational/results.json');table('fixed_action.csv',op)
-    sensitivity=read('sensitivity/results.json');table('prior_sensitivity.csv',[{k:v for k,v in r.items() if k!='state'} for r in sensitivity])
+    sensitivity=read('sensitivity-recovery-v2/results.json');table('prior_sensitivity.csv',[{k:v for k,v in r.items() if k!='state'} for r in sensitivity])
     safety=[]
     for name in ['sanitizers/results.json','ubsan/results.json']:
         for r in read(name):safety.append(dict(source=name,**r))
     table('compiler_checks.csv',safety)
     usage=w/'usage.jsonl';lineage['usage.jsonl']=sha(usage)
     table('resource_usage.csv',[json.loads(s) for s in usage.read_text().splitlines()])
-    gate_paths=list((w/'fullpaths').glob('*-target-quality.json'))
+    gate_paths=list((w/'fullpaths-v2').glob('*-target-quality.json'))
     for p in gate_paths:
         z=json.loads(p.read_text());table(p.stem+'.csv',z['variables'])
-    for name in ['tests-release.log','regression.log']:
-        shutil.copy2(w/name,out/name);lineage[name]=sha(w/name)
+    targets=read('targets-audit-v2/results.json')
+    table('normal500_complete_targets.csv',targets['quality']['variables'])
+    table('normal500_fixed_action_diagnostics.csv',targets['fixed_action_quality']['variables'])
+    (out/'normal500_target_summary.json').write_text(json.dumps({k:v for k,v in targets.items() if k not in ['quality','fixed_action_quality']},indent=2)+'\n')
+    root=PACKAGE.parents[1]
+    def portable_log(name):
+        text=(w/name).read_text().replace(str(root),'$REPO').replace(str(w.parent),'$WORK')
+        text=re.sub(r'/home/[^/]+/projects/interval-coverage/MTI-Jerez/scratch/venv','$VENV',text)
+        return text
+    for name in ['tests-final-release.log','regression-v2.log']:
+        (out/name).write_text(portable_log(name));lineage[name]=sha(w/name)
+    failed=[r for r in [json.loads(s) for s in usage.read_text().splitlines()] if r.get('exit_code',0)]
+    (out/'failed-stages.log').write_text('\n'.join('STAGE '+r['stage']+'\n'+portable_log(r['stage']+'.log') for r in failed))
+    provenance={p.name:json.loads(p.read_text()) for p in sorted(w.glob('*-provenance.json'))}
+    (out/'stage_provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
     oracles=read('regression-oracles.json');table('oracle_checks.csv',oracles)
     (out/'lineage.json').write_text(json.dumps(dict(schema='mti-cv1-evidence/1',sources=lineage,config=config(),scientific_R=0,confirmation_lock=False),indent=2)+'\n')
     return out
