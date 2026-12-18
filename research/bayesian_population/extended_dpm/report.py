@@ -63,6 +63,12 @@ def export(label='report'):
     pd.DataFrame(closed).to_csv(dest/'closed_gates.csv',index=False);pd.DataFrame(attempts).to_csv(dest/'closed_probabilities.csv',index=False)
     from .comparison_report import export as scientific_export
     scientific_export(OUT/'scientific',dest)
+    numerical=OUT/'fixed-population-numerical-audit.json'
+    if numerical.exists():
+        rows=[]
+        for r in json.loads(numerical.read_text())['rows']:
+            for v in r['results']:rows.append(dict(group=r['group'],draw=r['draw'],sample_SD=r['sample_SD'],**v))
+        pd.DataFrame(rows).to_csv(dest/'fixed_population_numerical_sensitivity.csv',index=False)
     priors=json.loads((OUT/'prior/summary.json').read_text());priorrows=[]
     for p in priors:
         raw=json.loads((OUT/f'prior/{p["prior"]}-{p["domain"]}.json').read_text());draws=raw['rows']
