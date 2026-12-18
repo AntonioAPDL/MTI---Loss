@@ -89,14 +89,25 @@ def export(label='report'):
         priorrows.append(dict(prior=p['prior'],domain=p['domain'],predictive_moment1=p['moments']['1'],predictive_moment2=p['moments']['2'],predictive_moment4=p['moments']['4'],population_mean_median=float(np.median([v['mu'] for v in draws])),population_SD_median=float(np.median([v['sd'] for v in draws])),population_Q999_median=float(np.median([v['Q999'] for v in draws])),elicited=False))
     pd.DataFrame(priorrows).to_csv(dest/'priors.csv',index=False)
     use=pd.read_json(OUT/'usage.jsonl',lines=True);use.to_csv(dest/'resources.csv',index=False)
-    casecost=[]
+    casecost=[];scientific_gates=[];scientific_variables=[];scientific_probabilities=[];scientific_consistency=[]
+    registration=OUT/'scientific/completed-registration.json';caseinfo={r['case']:{k:r[k] for k in ['law','n','index']} for r in json.loads(registration.read_text())} if registration.exists() else {}
     for key,receipts in use[use.key.str.startswith('scientific-')].groupby('key'):
         case=key.removeprefix('scientific-');p=OUT/'scientific/cases'/case/'prediction/prediction.json'
         if not p.exists():continue
         models={r['model']:r for r in json.loads(p.read_text())['models']};cpu=float(receipts.CPU_seconds.sum());iid=sum(float(models[m]['CPU_seconds']) for m in ['BB','DP'])
+        common=dict(case=case,**caseinfo.get(case,{}),DPM_status=models['DPM']['status'])
+        for bank in ['search','check']:
+            gate_path=p.parent/'DPM'/bank/'gate.json'
+            if not gate_path.exists():continue
+            g=json.loads(gate_path.read_text());base=dict(common,bank=bank,population_state_passed=g['passed'],rank_passed=g['rank']['passed'],precision_passed=g['precision_passed'],terminal_max=g['terminal_max'])
+            scientific_gates.append(base);scientific_variables.extend(dict(base,**v) for v in g['rank']['variables'])
+        for a in models['DPM'].get('attempts',[]):
+            scientific_probabilities.append(dict(common,**{k:v for k,v in a.items() if k!='rank'},**{'rank_'+k:v for k,v in a['rank'].items()},approximate_MCMC_lower=a['q_lower']-2.576*a['mcse'],scope='checked candidates only; no IID binomial guarantee; all cases remain in status/outcome tables'))
+        scientific_consistency.extend(dict(common,**v) for v in models['DPM'].get('bank_consistency',[]))
         reference=float(use[use.key==('frozen-reference-child-'+case)].CPU_seconds.sum())
         casecost.append(dict(case=case,whole_case_measured_CPU_seconds=cpu,population_models_worker_CPU_seconds=cpu,frozen_reference_child_CPU_seconds=reference,worker_and_reference_child_CPU_seconds=cpu+reference,BB_process_CPU_seconds=models['BB']['CPU_seconds'],DP_process_CPU_seconds=models['DP']['CPU_seconds'],DPM_plus_common_overhead_CPU_upper=max(0.,cpu-iid),DPM_status=models['DPM']['status'],scope='population-model worker wait4 includes R children/failures; frozen children separate; common parent scoring/source-check overhead charged globally; DPM residual is an upper bound including startup/serialization, not a causal pure-sampler timing'))
     pd.DataFrame(casecost).to_csv(dest/'scientific_case_full_costs.csv',index=False)
+    pd.DataFrame(scientific_gates).to_csv(dest/'scientific_population_gates.csv',index=False);pd.DataFrame(scientific_variables).to_csv(dest/'scientific_population_diagnostics.csv',index=False);pd.DataFrame(scientific_probabilities).to_csv(dest/'scientific_probability_diagnostics.csv',index=False);pd.DataFrame(scientific_consistency).to_csv(dest/'scientific_bank_consistency.csv',index=False)
     scal=json.loads((OUT/'scaling-final.json').read_text());base=scal['rows'][0]['wall_seconds'];scaling=[dict(workers=r['workers'],wall_seconds=r['wall_seconds'],speedup=base/r['wall_seconds'],serial_parallel_bitwise_equal=scal['bitwise_identical']) for r in scal['rows']];pd.DataFrame(scaling).to_csv(dest/'scaling.csv',index=False)
     source={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/'research/bayesian_population/extended_dpm').iterdir()) if p.is_file()}
     latest_targets={}
