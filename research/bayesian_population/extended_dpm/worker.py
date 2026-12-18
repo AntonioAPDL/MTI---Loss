@@ -178,7 +178,10 @@ def main():
     try:os.nice(10)
     except PermissionError:pass
     cap=int(job.get('cpu_reserve',7200));resource.setrlimit(resource.RLIMIT_CPU,(cap,cap+1));resource.setrlimit(resource.RLIMIT_AS,(config()['worker_memory_MiB']*1024**2,)*2)
-    rec={'chain':chain,'diagnose':diagnose,'prior':prior_job,'reproduce':reproduce,'reproduce-original':reproduce_original,'benchmark':benchmark}[job['kind']](job)
+    if job['kind']=='targets':
+        from .targets import run
+        rec=run(job)
+    else:rec={'chain':chain,'diagnose':diagnose,'prior':prior_job,'reproduce':reproduce,'reproduce-original':reproduce_original,'benchmark':benchmark}[job['kind']](job)
     write_json(path.with_suffix('.result.json'),dict(result=rec,CPU_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-start,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 
