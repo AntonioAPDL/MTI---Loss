@@ -68,6 +68,7 @@ def export(label='report'):
     pd.DataFrame(closed).to_csv(dest/'closed_gates.csv',index=False);pd.DataFrame(attempts).to_csv(dest/'closed_probabilities.csv',index=False)
     from .comparison_report import export as scientific_export
     scientific_export(OUT/'scientific',dest)
+    if (dest/'scientific_cells.csv').exists():scientific_plot(fig,pd.read_csv(dest/'scientific_cells.csv'))
     numerical=OUT/'fixed-population-numerical-audit.json'
     if numerical.exists():
         rows=[]
@@ -153,6 +154,27 @@ def plots(dest,states,variables,priors,latest):
                     axes[row,col].plot(idx,z['values'][idx,k],lw=.5,alpha=.7,label=f'chain{chain+1}')
                     axes[row,col].set_title(f'{sampler}: {name}');axes[row,col].set_xlabel('retained iteration')
         axes[0,0].legend();fig.suptitle(f'{fixture}, fixed-global base; display subsampled, diagnostics unthinned');fig.tight_layout();fig.savefig(dest/f'traces_{fixture}.pdf');fig.savefig(dest/f'traces_{fixture}.png',dpi=130);plt.close(fig)
+
+
+def scientific_plot(dest,table):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    colors={'DPM':'#b05328','BB':'#1b7792','DP':'#37724c','Strict':'#6c5899','Dense':'#bd659a','Trim1':'#8b782d','Range':'#444444'}
+    markers={'DPM':'o','BB':'s','DP':'^','Strict':'D','Dense':'v','Trim1':'P','Range':'X'}
+    fig,axes=plt.subplots(3,4,figsize=(17,10))
+    for i,(law,n) in enumerate((law,n) for law in config()['comparison_laws'] for n in config()['comparison_n']):
+        ax=axes.flat[i];sub=table[(table.law==law)&(table.n==n)];count=0
+        for r in sub.to_dict('records'):
+            y=r.get('joint_success');x=r.get('normalized_width_mean');lo=r.get('joint_success_lower');hi=r.get('joint_success_upper')
+            if any(v is None or not np.isfinite(v) for v in [x,y,lo,hi]):continue
+            model=r['model'];error=np.maximum(0,np.array([[y-lo],[hi-y]]));ax.errorbar(x,y,yerr=error,fmt=markers[model],color=colors[model],capsize=3,markersize=6);count+=1
+        if not count:ax.text(.5,.5,'No completed cell',ha='center',va='center',transform=ax.transAxes)
+        ax.axhline(.95,ls=':',lw=.8,color='black');ax.set_title(f'{law}, n={n}');ax.set_ylim(-.02,1.04);ax.set_xlim(left=0);ax.set_xlabel('Mean width / true population SD');ax.set_ylabel('Joint success')
+    handles=[Line2D([],[],color=colors[m],marker=markers[m],ls='',label=m) for m in colors]
+    fig.legend(handles=handles,loc='upper center',ncol=7);fig.text(.02,.015,'Exploratory R16 per cell. Vertical bars: pointwise exact binary / bounded Dense uncertainty. Dotted .95 is nominal, not an established floor. Unavailable methods are omitted.',fontsize=9)
+    fig.tight_layout(rect=(0,.04,1,.95));fig.savefig(dest/'scientific_width_reliability.pdf');fig.savefig(dest/'scientific_width_reliability.png',dpi=150);plt.close(fig)
 
 
 if __name__=='__main__':
