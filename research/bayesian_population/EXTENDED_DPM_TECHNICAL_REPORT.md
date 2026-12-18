@@ -184,6 +184,61 @@ under perturbations of the observations. Availability, paired truth errors and
 numerical sensitivity must be considered separately; this stage does not add a
 data-perturbation refitting study.
 
+## What the exploratory panel can establish
+
+Every registered dataset remains in the decision-policy denominator, including
+numerical failures and Range backups. Thus policy width and joint reliability
+evaluate the deployed rule, not just successfully approved DPM intervals.
+Full-functional error and scalar credible-coverage summaries have a different
+availability denominator. They describe available draws from an unqualified
+inferential procedure; they cannot establish calibrated joint uncertainty or
+rank methods after silently conditioning on successful extraction.
+
+With 16 successes in 16 independent datasets, the two-sided exact 95% reliability
+interval still has lower limit about 0.794. Equal observed successes therefore do
+not establish equal reliability, noninferiority, a common 0.95 reliability floor,
+or a width advantage at matched reliability. Pointwise intervals and paired
+contrasts remain exploratory across the 12 law/sample-size cells. The Dense
+comparator integrates its represented randomization weights and is a bounded
+score; treating its fractional outcomes as independent binary successes would
+be incorrect. Constant paired contrasts retain uncertainty.
+
+The in-sample three-quantile posterior-predictive CDF discrepancy is descriptive.
+It is neither a posterior-predictive adequacy test nor evidence that the prior
+correctly represents unobserved remote tails. Rare-component strata are scored
+only after predictions are sealed and never supplied to the fitting procedure.
+Between-prior engineering comparisons and analytic predictive moments describe
+prior sensitivity; the selected-prior panel is not a full factorial comparison
+of statistical performance under both priors.
+
+## Conditions for worthwhile further work
+
+The concrete allocation failure suggests a bounded engineering task: evaluate
+restricted inverse-gamma normalizers and their ratios in the log domain against
+the saved high-precision failures and independent quadrature. A repair would
+need ordinary-range parity, extreme-tail accuracy, transition checks and renewed
+qualification under a new version. Replacing the current failed cases after
+seeing their outcomes would invalidate this comparison.
+
+Full-functional work needs a separate prospective definition of meaningful
+precision at an active constraint. A boundary-event indicator and conditional
+interior tilt summaries could distinguish real boundary mass from root residual
+noise. No observed interior draws would leave the event probability unresolved;
+it would not create a mathematically constant tilt. Such a design must account
+for MCMC dependence and rare transitions. Width-price atoms near zero need the
+same care. For flat objective minima, tighten and verify endpoint enclosures or
+report a certified near-optimal endpoint set; a small width gap alone cannot
+certify the optimizer's location. These are future design options, not changes
+to this stage's functional or decision gates.
+
+A larger scientific comparison is worthwhile only after numerical transport and
+the required target qualification are established, a practically relevant gain
+is specified, and an independent reliability/power/resource design is committed.
+Do not expand because one law has attractive widths, add priors selected by
+coverage, relax a nuisance diagnostic after failure, or rerun difficult datasets
+until they pass. BB/direct DP remain useful simpler references; their unresolved
+full-functional UQ must remain explicit too.
+
 ## Scientific comparison and recommendation
 
 The final comparison findings, answers to the ten scientific questions, resource
