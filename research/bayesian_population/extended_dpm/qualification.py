@@ -56,11 +56,11 @@ def truncation():
     return rows
 
 
-def run_targets():
+def run_targets(plan_name='functional-plan.json'):
     from .unit_diagnostics import latest
     old=latest('diagnosis');checks={g:independent_consistency(old.get(g.replace('qualification-','diagnosis-',1)),r) for g,r in latest('qualification').items()}
-    write_json(OUT/'independent-consistency.json',checks)
-    jobs=functional_jobs();write_json(OUT/'functional-plan.json',dict(jobs=jobs,scope='only independently consistent population/state survivors; no new observations'))
+    write_json(OUT/('independent-consistency-'+plan_name),checks)
+    jobs=functional_jobs();write_json(OUT/plan_name,dict(jobs=jobs,scope='only independently consistent population/state survivors; no new observations'))
     print(batch(jobs,16))
     from .targets import aggregate
     groups={}
@@ -70,7 +70,27 @@ def run_targets():
         B=next(j['draws'] for j in jobs if j['key']==keys[0])
         if (OUT/'target-diagnostics'/(group+f'-B{B}')/'summary.json').exists():continue
         aggregate(group,keys,B)
-    write_json(OUT/'truncation.json',truncation())
+    if not (OUT/'truncation.json').exists():write_json(OUT/'truncation.json',truncation())
+
+
+def functional_extensions():
+    from .controller import chain_jobs
+    from .unit_diagnostics import latest,repair_jobs
+    fresh=latest('qualification');jobs=[];diagnostics=[];eligible=[]
+    for p in sorted((OUT/'target-diagnostics').glob('*-B8000/summary.json')):
+        r=json.loads(p.read_text());gate=r.get('rank_gate');group=r['group']
+        if r['passed'] or not r['numerical_passed'] or not gate or not r['price_resolved_above_numerical_error_each_chain']:continue
+        vv=gate['variables'];estimable=all(all(v[k] is not None for k in ['rhat','ess_bulk','ess_tail']) for v in vv)
+        if not estimable or max(v['rhat'] for v in vv)>1.03 or min(min(v['ess_bulk'],v['ess_tail']) for v in vv)<200:continue
+        if fresh[group]['job']['draws']!=8000:continue
+        j=fresh[group]['job'];eligible.append(group)
+        for base in chain_jobs(16000,j['K'],'qualification',[j['sampler']]):
+            if base['fixture']==j['fixture'] and base['prior']==j['prior']:
+                identity=json.loads((OUT/'chains'/base['key']/'identity.json').read_text());base['_run_key']=base['key']+'-extend16000';base['_requested_cpu']=identity['job']['affinity'];jobs.append(base)
+        diagnostics.append(dict(j,key=group+'-B16000',draws=16000))
+    write_json(OUT/'functional-extension-plan.json',dict(eligible=eligible,jobs=jobs,rule='registered single16000 near-gate escalation; no numerically unresolved/constant-price extension'))
+    if jobs:
+        print(batch(jobs,16));print(batch(diagnostics,4));print(batch(repair_jobs([j['key'] for j in diagnostics]),4));run_targets('functional-plan-extended.json')
 
 
 def closed_jobs():
@@ -92,7 +112,7 @@ if __name__=='__main__':
     import sys
     lock=(OUT/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if sys.argv[1]=='plan':print(json.dumps(functional_jobs(),indent=2))
-    elif sys.argv[1]=='targets':run_targets()
+    elif sys.argv[1]=='targets':run_targets();functional_extensions()
     elif sys.argv[1]=='closed-plan':print(json.dumps(closed_jobs(),indent=2))
     elif sys.argv[1]=='closed':run_closed()
     elif sys.argv[1]=='truncation':write_json(OUT/'truncation.json',truncation())
