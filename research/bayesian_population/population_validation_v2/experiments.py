@@ -1,0 +1,248 @@
+"""Bounded independent measurements. Fits never import pilot truth."""
+import json,math,time,resource
+from pathlib import Path
+import numpy as np
+from scipy.stats import beta,binom
+from .resources import directory,inputs,config,ROOT
+from .weighted import IntegerSweep
+from .dp import sample,Base,prior_spec,content
+from .precision import quantile_bracket
+from ..comp_validation.weighted import ExactSweep
+from ..comp_validation.dp_diagnostic import restore
+from ..comp_validation.portable import encode
+from ..storage import write_json,sha,seal,verify
+from ..inference import save_fit
+from ..engines import generator
+
+FIELDS=['L','U','width','price','displacement','standardized_displacement','closed_mass']
+
+
+def output(label):
+    p=directory()/label;p.mkdir(exist_ok=False);return p
+
+
+def arrays(ds,etas=None):
+    etas=config()['etas']+[math.inf] if etas is None else etas
+    a=[];ties=[]
+    for d in ds:
+        r=IntegerSweep(d).path(etas);a.append([[r0[k] for k in FIELDS] for r0 in r]);ties.append([r0['tie'] for r0 in r])
+    return np.array(a),np.array(ties)
+
+
+def matched(ds,label,out,rational_count=None):
+    rows=[];etas=config()['etas']+[math.inf]
+    for name,cls in [('integer',IntegerSweep),('rational',ExactSweep)]:
+        used=ds if name=='integer' or rational_count is None else ds[:rational_count]
+        start=time.perf_counter();cpu=time.process_time();results=[];bits=[]
+        for d in used:
+            solver=cls(d);results.append(solver.path(etas));bits.append(getattr(solver,'bitlength',0))
+        rec=dict(label=label,backend=name,draws=len(used),solves=13*len(used),cpu_seconds=time.process_time()-cpu,wall_seconds=time.perf_counter()-start,maximum_bitlength=max(bits),max_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+        rows.append(rec)
+        if name=='integer':first=results
+        else:
+            for a,b in zip(first,results):
+                for r,s in zip(a,b):
+                    for k in ['support_ids','tied_support_ids','optimal_cell_constraints','start_rational','closed_mass','closed_displacement','L','U','width','displacement']:
+                        if r[k]!=s[k]:raise AssertionError((label,k,r[k],s[k]))
+            rows[-1]['full_exact_equivalence']=True
+        print(rec,flush=True)
+    write_json(out/(label+'-timing.json'),rows)
+    return first,rows
+
+
+def exact():
+    out=output('exact');timings=[];summary=[]
+    root=inputs()/'engineering-rehearsal-release'
+    for model in ['BB','DP']:
+        banks=[('coarse',root/model/'draws.npz')]+([('fine',root/model/'refinement/draws.npz')] if model=='DP' else [])
+        previous=None
+        for tier,p in banks:
+            bank=dict(np.load(p));ds=[restore(bank,j,model) for j in range(1000)]
+            result,rows=matched(ds,f'historical-{model}-{tier}',out);timings+=rows
+            a=np.array([[[r[k] for k in FIELDS] for r in rs] for rs in result]);np.savez_compressed(out/f'{model}-{tier}.npz',values=a)
+            if previous is not None:summary.append(dict(label='historical-DP-refinement',draws=1000,max_scaled=float(np.max(abs(a[:,:,:4]-previous[:,:,:4])/np.array([d.sigma for d in ds])[:,None,None])),source_sha256=sha(p)))
+            previous=a
+    from ..inference import load_fit
+    # Historical positive bank stored by the v1 sampler; do not re-normalize.
+    for tier in ['coarse','fine']:
+        p=inputs()/f'cv1/positive-dp/{tier}/draws.npz';bank=dict(np.load(p));ds=[restore(bank,j) for j in range(64)]
+        rs,rows=matched(ds,f'historical-positive-{tier}',out);timings+=rows
+        aa=np.array([[[r[k] for k in FIELDS] for r in rr] for rr in rs])
+        if tier=='coarse':prev=aa
+        else:summary.append(dict(label='historical-positive-refinement',draws=64,max_scaled=float(np.max(abs(aa[:,:,:4]-prev[:,:,:4])/np.array([d.sigma for d in ds])[:,None,None])),source_sha256=sha(p)))
+    # Matched 64 saved n500 costs, same draw IDs as v1 (not projections).
+    for law in ['normal','heavy']:
+        for model in ['BB','DP']:
+            p=inputs()/f'cv1/weighted-cost-v3/{law}-{model}/draws.npz'
+            if not p.exists():p=inputs()/f'cv1/weighted-cost/{law}-{model}/draws.npz'
+            bank=dict(np.load(p));ds=[restore(bank,j,model) for j in range(64)];rs,rows=matched(ds,f'saved500-{law}-{model}',out);timings+=rows
+    write_json(out/'summary.json',dict(refinement=summary,timing=timings,passed=all(r['max_scaled']<=1e-6 for r in summary)))
+
+
+def fixtures():
+    for law,domain in [('normal','real'),('heavy','positive')]:
+        for n in [100,500]:
+            p=inputs()/f'engineering-benchmark-v3/{law}-{n}/parameters.npz';yield f'{law}{n}',domain,np.load(p)['data']
+    yield 'remote100','positive',np.r_[np.linspace(.2,2,99),101.]
+    yield 'lattice100','real',np.repeat([-2.,-1.,0.,1.,2.],20)
+
+
+def identities():
+    out=output('identities');c=config();B=c['identity_draws'];rows=[];tests=100;delta=c['identity_simultaneous_alpha']/tests;pad=math.sqrt(math.log(2/delta)/(2*B))
+    for f,domain,x in list(fixtures())[:4]:
+        seed=int(generator(c['seeds']['identity'],len(x),int(domain=='positive')).bit_generator.random_raw());ds=sample(x,B,seed,domain);base=prior_spec(domain)[1];A=len(x)+1
+        intervals=[(-1,1),(.5,2),(10,100)] if domain=='real' else [(0,1),(.5,3),(10,100)]
+        vals=[]
+        for L,U in intervals:
+            s=content(x,L,U,base=base);p=np.array([d.interval_raw(L,U,0) for d in ds]);err=abs(float(p.mean())-s['mean'])
+            ks=max(abs(float(np.mean(p<=q))-float(beta.cdf(q,s['a'],s['b']))) for q in [.1,.5,.9,.95,.99])
+            rows.append(dict(fixture=f,target=f'p[{L},{U}]',draws=B,estimate=float(p.mean()),analytic=s['mean'],absolute_error=err,simultaneous_bound=pad,ks_grid_error=ks,passed=err<=pad+1e-10 and ks<=pad+1e-10,kind='bounded Hoeffding + grid CDF; residual <=1e-8/moment controls'))
+        H1=(x.sum()+base.moment(1))/A;H2=((x*x).sum()+base.moment(2))/A;H4=((x**4).sum()+base.moment(4))/A
+        for target,v,expected,var in [('mean',np.array([d.mu for d in ds]),H1,(H2-H1*H1)/(A+1)),('raw_second',np.array([d.sigma*d.sigma+d.mu*d.mu for d in ds]),H2,(H4-H2*H2)/(A+1))]:
+            bound=math.sqrt(max(0,var)/(B*delta));err=abs(float(v.mean())-expected)
+            rows.append(dict(fixture=f,target=target,draws=B,estimate=float(v.mean()),analytic=float(expected),absolute_error=err,simultaneous_bound=bound,passed=err<=bound+1e-8,kind='Chebyshev (finite H g²), conservative; analytic not MC tail plausibility'))
+        s2=np.array([d.sigma*d.sigma for d in ds]);expected=(H2-H1*H1)*A/(A+1)
+        # Jensen sigma^4 <= F[(Y-H1)^4], a safe second moment bound.
+        H3=(np.sum(x**3)+base.moment(3))/A;central4=H4-4*H1*H3+6*H1*H1*H2-3*H1**4;bound=math.sqrt(max(0,central4)/(B*delta))
+        rows.append(dict(fixture=f,target='variance',draws=B,estimate=float(s2.mean()),analytic=float(expected),absolute_error=abs(float(s2.mean())-expected),simultaneous_bound=bound,passed=abs(float(s2.mean())-expected)<=bound+1e-8,kind='Chebyshev + Jensen fourth-moment bound'))
+        v=np.array([d.metadata['base_coefficient'] for d in ds]);rows.append(dict(fixture=f,target='base_coefficient',draws=B,estimate=float(v.mean()),analytic=1/A,absolute_error=abs(float(v.mean())-1/A),simultaneous_bound=pad,passed=abs(float(v.mean())-1/A)<=pad,kind='bounded Hoeffding'))
+        print(f,flush=True)
+    write_json(out/'rows.json',rows);write_json(out/'summary.json',dict(passed=all(r['passed'] for r in rows),rows=len(rows),family_alpha=.001,allocated_tests=tests,residual_union_max=4*B*1e-8))
+
+
+def precision(a,scale):
+    rows=[]
+    for k,name in enumerate(FIELDS[:6]):
+        for j,eta in enumerate(config()['etas']+[math.inf]):
+            v=a[:,j,k];s=1. if name=='standardized_displacement' else scale
+            se=float(v.std(ddof=1)/math.sqrt(len(v))/s);brackets=[quantile_bracket(v,p) for p in [.025,.975]];width=max(b[1]-b[0] for b in brackets)/s
+            rows.append(dict(target=name,eta=eta,draws=len(v),mean_mcse_scaled=se,quantile_bracket_width_scaled=width,passed=se<=.01 and width<=.1,empirical_constant=bool(np.ptp(v)==0),brackets=brackets))
+    return rows
+
+
+def refinement():
+    out=output('refinement');c=config();rows=[]
+    for index,(f,domain,x) in enumerate(fixtures()):
+        dest=out/f;dest.mkdir();seed=int(generator(c['seeds']['refinement'],index).bit_generator.random_raw());start=time.perf_counter();cpu=time.process_time()
+        ds=sample(x,1000,seed,domain);fine=sample(x,1000,seed,domain,fine=True);fit_cpu=time.process_time()-cpu
+        save_fit({'draws':ds},dest/'coarse');save_fit({'draws':fine},dest/'fine');np.save(dest/'data.npy',x)
+        p0=time.process_time();a,ta=arrays(ds);b,tb=arrays(fine);pathcpu=time.process_time()-p0
+        np.savez_compressed(dest/'paths.npz',coarse=a,fine=b,coarse_ties=ta,fine_ties=tb,fields=FIELDS)
+        err=np.max(abs(a[:,:,:4]-b[:,:,:4]),axis=(0,1))/np.std(x);p=precision(a,np.std(x));write_json(dest/'precision1000.json',encode(p))
+        stages=[dict(draws=1000,passed=all(r['passed'] for r in p))]
+        # Genuine unresolved refinement stops MC expansion for that fixture.
+        if max(err)<=1e-6:
+            for B in [2000,4000]:
+                if stages[-1]['passed']:break
+                # Same per-draw coordinates preserve prefix; no truth available.
+                ds=sample(x,B,seed,domain);a,ta=arrays(ds);p=precision(a,np.std(x));write_json(dest/f'precision{B}.json',encode(p));stages.append(dict(draws=B,passed=all(r['passed'] for r in p)))
+        row=dict(fixture=f,domain=domain,n=len(x),seed=seed,draws=1000,maximum_scaled=dict(zip(FIELDS[:4],map(float,err))),endpoint_refinement_passed=max(err[:2])<=1e-6,width_price_refinement_passed=max(err[2:])<=1e-6,precision_stages=stages,precision_passed=stages[-1]['passed'],fit_CPU_seconds=fit_cpu,initial_paths_CPU_seconds=pathcpu,total_CPU_seconds=time.process_time()-cpu,wall_seconds=time.perf_counter()-start,coarse_max_residual=max(d.metadata['residual_mass'] for d in ds),fine_max_residual=max(d.metadata['residual_mass'] for d in fine),tied_rows=int(ta.sum()),qualified=False)
+        row['qualified']=row['endpoint_refinement_passed'] and row['width_price_refinement_passed'] and row['precision_passed'];rows.append(row);write_json(dest/'summary.json',row);print(row,flush=True)
+    write_json(out/'summary.json',dict(rows=rows,passed=all(r['qualified'] for r in rows),width_only_passed=all(r['width_price_refinement_passed'] and r['precision_passed'] for r in rows)))
+
+
+def priors():
+    out=output('priors');c=config();rows=[]
+    chosen=[list(fixtures())[i] for i in [1,3,4]]
+    for fi,(f,domain,x) in enumerate(chosen):
+        for variant in c['priors']:
+            alpha,base=prior_spec(domain,variant);A=len(x)+alpha;B=64;seed=int(generator(c['seeds']['prior'],fi).bit_generator.random_raw());ds=sample(x,B,seed,domain,variant);a,ties=arrays(ds);expected=(x.sum()+alpha*base.moment(1))/A
+            tail=[]
+            for threshold in [10.,100.]:
+                restricted=base.restrict(threshold,math.inf);tail.append(dict(threshold=threshold,mass=restricted.mass(),first=restricted.raw(1),second=restricted.raw(2)))
+            row=dict(fixture=f,domain=domain,variant=variant,alpha=alpha,base_sd=base.sd,draws=B,posterior_base_weight=alpha/A,base_moments={str(j):base.moment(j) for j in [1,2,4]},tail=tail,analytic_posterior_mean=float(expected),empirical_mean=float(np.mean([d.mu for d in ds])),empirical_sd=float(np.mean([d.sigma for d in ds])),W_eta01=float(np.median(a[:,4,2])),price_eta01=float(np.median(a[:,4,3])),endpoint_tied_rows=int(ties.sum()),scope='paired engineering sensitivity, not outcome-selected prior or qualified endpoint posterior')
+            rows.append(row)
+        print(f,flush=True)
+    write_json(out/'rows.json',rows)
+
+
+def q():
+    from ..decisions import joint_probability,observed_menu,common_decision
+    from .partition import rb
+    from .precision import adaptive_check
+    out=output('q');c=config();rows=[];decisions=[]
+    for fi,(f,domain,x) in enumerate([list(fixtures())[i] for i in [1,3,4]]):
+        base=prior_spec(domain)[1];s=int(generator(c['seeds']['q'],fi,0).bit_generator.random_raw());t=int(generator(c['seeds']['q'],fi,1).bit_generator.random_raw())
+        # Fixed candidate chosen from observed quantiles only, independent of banks.
+        interval=[float(np.min(x)),float(np.max(x))];actions=[interval,[float(np.quantile(x,.01)),float(np.quantile(x,.99))]]
+        start=time.process_time();full=sample(x,768,s,domain);fitcpu=time.process_time()-start
+        start=time.process_time();prob=joint_probability(full,actions);qcpu=time.process_time()-start
+        for j,I in enumerate(actions):
+            start=time.process_time();r=rb(x,I,768,t+j,base);cost=time.process_time()-start;analytic=content(x,*I,base=base)
+            # Independent Hoeffding bounds on both bounded expectations, not
+            # point-estimate equality; .001 / 12 comparisons per side.
+            margin=math.sqrt(math.log(48/.001)/(2*768));difference=abs(float(prob['joint_lower'][j])-r['lower']);ok=difference<=2*margin+float(prob['joint_upper'][j]-prob['joint_lower'][j])+r['upper']-r['lower']
+            row=dict(fixture=f,action=I,draws=768,full_lower=float(prob['joint_lower'][j]),full_upper=float(prob['joint_upper'][j]),full_MCSE=float(prob['mcse'][j]),RB_lower=r['lower'],RB_upper=r['upper'],RB_MCSE=r['mcse'],analytic_content_upper=analytic['probability'],independent_mean_difference=difference,Hoeffding_difference_bound=2*margin,agreement=ok,fit_CPU_seconds=fitcpu,full_q_CPU_seconds=qcpu,RB_CPU_seconds=cost,RB_approval_qualified=False,residual_union_risk=prob['truncation_risk']+r.get('truncation_risk',0))
+            rows.append(row);write_json(out/f'{f}-RB{j}.json',r)
+        if len(x)==500:
+            start=time.process_time();check=sample(x,768,t+100,domain);dec=common_decision(x,full,check);elapsed=time.process_time()-start
+            decisions.append(dict(fixture=f,full_check_and_menu_CPU_seconds=elapsed,posterior_approved=dec['posterior_approved'],fallback=dec['fallback'],attempts=dec['attempts'],interval=dec['interval'],search_bank_seed=s,check_bank_seed=t+100));write_json(out/f'{f}-decision.json',dec)
+        print(f,flush=True)
+    # Exact binomial finite-look coverage bound at the null, including all looks
+    # and attempts, plus independently simulated power with fixed seed.
+    d=c['decision'];alpha=d['acceptance_alpha']/(2*4);risk=[];g=generator(c['seeds']['risk']);B=6144;N=4096
+    for p in [.95,.97,.99]:
+        cumulative=np.zeros(N,int);previous=0;accepted=np.zeros(N,bool)
+        per=[]
+        for n in d['looks']:
+            cumulative+=g.binomial(n-previous,p,size=N);previous=n
+            k=next((k for k in range(n+1) if binom.sf(k-1,n,.95)<=alpha),n+1)
+            accepted|=cumulative>=k;per.append(dict(B=n,minimum_successes=k,exact_null_tail=float(binom.sf(k-1,n,.95))))
+        risk.append(dict(true_q=p,replicates=N,accepted=int(accepted.sum()),power=float(accepted.mean()),looks=per,simultaneous_null_bound=sum(r['exact_null_tail'] for r in per)*2+d['residual_risk_reserve']))
+    passed=all(r['agreement'] for r in rows) and risk[0]['simultaneous_null_bound']<=.02
+    write_json(out/'summary.json',dict(passed=passed,reference_closed_qualified=passed,RB_approval_qualified=False,RB_reason='floating restricted moments/Beta SF have numerical checks but no outward-rounded analytic numerical certificate; diagnostic only',rows=rows,decisions=decisions,risk=risk,reference_minimum_successes=next(k for k in range(769) if 2*binom.sf(k-1,768,.95)+768e-8<=.02)))
+
+
+def dpm_prior():
+    from ..engines import Prior
+    from ..priors import predictive_moment,prior_predictive
+    out=output('dpm-prior');c=config()['dpm'];p=Prior(**{k:c[k] for k in Prior.__dataclass_fields__});rows=[]
+    for domain in ['real','positive']:
+        pred=prior_predictive(p,domain,64,20,config()['seeds']['dpm']);write_json(out/(domain+'-predictive.json'),pred)
+        rows.append(dict(domain=domain,prior=pred['prior'],moments=pred['analytic_predictive_moments'],mean_range=[min(r['mu'] for r in pred['rows']),max(r['mu'] for r in pred['rows'])],SD_range=[min(r['sd'] for r in pred['rows']),max(r['sd'] for r in pred['rows'])],role='fixed external unit engineering prior; not scientifically elicited',fit_allowed=True))
+    write_json(out/'summary.json',dict(rows=rows,route='ONE fixed-global stick; no replacement after failures'))
+
+
+def dpm_fixture(label):
+    from ..engines import Prior,dpm
+    from ..diagnostics import assess
+    out=output('dpm-'+label);c=config();dc=c['dpm'];p=Prior(**{k:dc[k] for k in Prior.__dataclass_fields__});json.loads((directory()/'dpm-prior/summary.json').read_text())
+    f,domain,x=next(r for r in fixtures() if r[0]==label);seed=int(generator(c['seeds']['dpm'],len(x),int(domain=='positive')).bit_generator.random_raw());start=time.process_time()
+    fit=dpm(x,1000,1000,4,20,seed,domain,p,diagnostic_state=True)
+    np.savez_compressed(out/'parameters.npz',data=x,**{k:fit[k] for k in ['weights','location','variance','trace','sampler_states','allocation_counts']})
+    # g is mathematically fixed at zero, not an unestimable stochastic state.
+    state=np.concatenate([fit['trace'][...,:3],fit['sampler_states'][...,1:]],axis=2);names=['mu','sigma','CDF_data_median','occupied_components','empty_raw_second_share','occupied_max_variance','empty_weight'];gate=assess(state,names,out/'diagnostics')
+    terminal=float(fit['weights'][...,-1].max());maxr=max(r['rhat'] or math.inf for r in gate['variables']);mine=min(min(r['ess_bulk'] or 0,r['ess_tail'] or 0) for r in gate['variables']);near=maxr<=1.03 and mine>=200
+    rec=dict(fixture=f,seed=seed,prior=fit['metadata']['prior'],state_gate=gate,terminal_max=terminal,terminal_passed=terminal<=.001,maximum_Rhat=maxr,minimum_ESS=mine,extension_eligible=near,CPU_seconds=time.process_time()-start,qualified=False,full_targets='NOT RUN: state/terminal gates required',K40='NOT RUN: state/target gates required')
+    # No automatic arbitrary extension. Defined near-gate cohorts need one
+    # deterministic extension and full targets; dispatch explicitly if eligible.
+    if gate['passed'] and terminal<=.001:rec['next_required']='full targets then K40; not qualified by state alone'
+    write_json(out/'summary.json',rec);print({k:v for k,v in rec.items() if k!='state_gate'},flush=True)
+
+
+def regression():
+    import unittest
+    from .. import tests as original,check_oracles
+    from ..comp_validation import tests as cv1
+    results=[]
+    for label,module in [('original21',original),('cv1_21',cv1)]:
+        r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(module));results.append(dict(label=label,run=r.testsRun,passed=r.wasSuccessful()))
+    # check_oracles returns the independent rows, never fit a study.
+    rows=check_oracles.run();write_json(directory()/'regression-oracles.json',rows)
+    write_json(directory()/'regression-results.json',results)
+    if not all(r['passed'] for r in results):raise RuntimeError('historical regression failed')
+
+
+def examples():
+    from .partition import conditional
+    out=output('examples');rows=[]
+    for domain,x in [('real',np.linspace(-2,2,20)),('positive',np.exp(np.linspace(-1,1,20)))]:
+        ds=sample(x,4,config()['seeds']['identity']+9,domain);r=IntegerSweep(ds[0]).path([0,.1,math.inf]);shift=IntegerSweep(ds[0]).fixed_shift(0.);p=content(x,float(x[0]),float(x[-1]),base=prior_spec(domain)[1]);rows.append(dict(domain=domain,path=r,fixed_shift=shift,analytic_content=p))
+    write_json(out/'results.json',encode(rows));seal(out,dict(examples_run=True))
+
+
+def dispatch(stage):
+    if stage.startswith('dpm-') and stage!='dpm-prior':return dpm_fixture(stage[4:])
+    funcs={'exact':exact,'identities':identities,'refinement':refinement,'priors':priors,'q':q,'dpm-prior':dpm_prior,'regression':regression,'examples':examples}
+    if stage not in funcs:raise RuntimeError('stage unavailable; fail closed')
+    return funcs[stage]()
