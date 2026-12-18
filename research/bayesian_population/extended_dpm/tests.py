@@ -24,6 +24,21 @@ def canonical(z):
 
 
 class Tests(unittest.TestCase):
+    def test_exploratory_constant_contrasts_are_not_equivalence(self):
+        import pandas as pd
+        from .comparison_report import export
+        from .worker import OUT
+        with tempfile.TemporaryDirectory(dir=str(OUT)) as tmp:
+            root=Path(tmp);source=root/'source';dest=root/'report';source.mkdir();dest.mkdir();rows=[]
+            for case in range(16):
+                for model in ['DPM','BB','Dense']:
+                    rows.append(dict(case=str(case),law='toy',n=100,model=model,status='software fixture',available=True,latent_count=-1,joint_success=1. if model!='Dense' else .75,content_success=1.,mean_success=1.,normalized_width=2.))
+            (source/'rows.json').write_text(json.dumps(rows));export(source,dest)
+            paired=pd.read_csv(dest/'scientific_paired.csv');q=paired[(paired.contrast=='DPM-BB')&(paired.target=='joint_success')].iloc[0]
+            self.assertEqual(q['mean'],0.);self.assertLess(q.lower,0.);self.assertGreater(q.upper,0.)
+            w=paired[(paired.contrast=='DPM-BB')&(paired.target=='normalized_width')].iloc[0];self.assertTrue(pd.isna(w.lower));self.assertIn('unresolved',w.uncertainty)
+            cell=pd.read_csv(dest/'scientific_cells.csv');self.assertIn('Hoeffding',cell[cell.model=='Dense'].iloc[0].joint_success_uncertainty)
+
     def test_scientific_coupled_replay(self):
         from . import comparison_fit as cf
         from .worker import OUT,unpack
