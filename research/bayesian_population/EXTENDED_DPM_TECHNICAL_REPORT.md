@@ -12,6 +12,8 @@ measure is discrete. Collapsed allocation Gibbs and its split/merge extension
 target the infinite-DPM partition posterior under the declared restricted NIG
 base. The K20/K40 blocked references are finite last-stick-one approximations,
 not interchangeable exact samplers for that posterior. Alpha is fixed at1.
+The K20 field retained in collapsed/split-merge job keys is bookkeeping only;
+it does not impose a20-cluster limit on their infinite-DPM allocation target.
 
 See [mathematical derivations](EXTENDED_DPM_THEORY.md),
 [prospective protocol](EXTENDED_DPM_PROTOCOL.md),
