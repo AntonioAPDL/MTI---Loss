@@ -1,0 +1,44 @@
+{
+  "banks": [
+    {
+      "bank": "coarse",
+      "draws": 1000,
+      "seed": 16927103333064241754,
+      "source_sha256": "7a678ff960ce5d8135c7bc8ba924f13651b591bc0814bf449e047c35cba34337",
+      "support_bitwise_equal": true,
+      "weights_bitwise_equal": true
+    },
+    {
+      "bank": "fine",
+      "draws": 1000,
+      "seed": 16927103333064241754,
+      "source_sha256": "499674abf2f9cd385deaf68703120a2300128ac621825452fba6b67f221ce209",
+      "support_bitwise_equal": true,
+      "weights_bitwise_equal": true
+    }
+  ],
+  "ordered_prefix": [
+    {
+      "coarse_atoms": 42,
+      "draw": 0,
+      "fine_atoms": 49,
+      "ordered_prefix_identical": true,
+      "top_weights_identical": true
+    },
+    {
+      "coarse_atoms": 39,
+      "draw": 419,
+      "fine_atoms": 43,
+      "ordered_prefix_identical": true,
+      "top_weights_identical": true
+    },
+    {
+      "coarse_atoms": 49,
+      "draw": 999,
+      "fine_atoms": 53,
+      "ordered_prefix_identical": true,
+      "top_weights_identical": true
+    }
+  ],
+  "passed": true
+}

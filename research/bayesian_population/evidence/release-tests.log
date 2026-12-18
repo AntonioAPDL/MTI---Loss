@@ -1,0 +1,26 @@
+test_analysis_bounds (__main__.InfrastructureTests.test_analysis_bounds) ... ok
+test_atomic_corrupt_missing_and_stale_lock (__main__.InfrastructureTests.test_atomic_corrupt_missing_and_stale_lock) ... ok
+test_frozen_path_compatibility_and_actions (__main__.InfrastructureTests.test_frozen_path_compatibility_and_actions) ... ok
+test_generator_and_oracles (__main__.InfrastructureTests.test_generator_and_oracles) ... ok
+test_study_gate_and_missing_aggregation_never_fit (__main__.InfrastructureTests.test_study_gate_and_missing_aggregation_never_fit) ... ok
+test_terminal_mass_gate_and_stale_scoring (__main__.InfrastructureTests.test_terminal_mass_gate_and_stale_scoring) ... ok
+test_transformed_prior_fit_and_predictor_boundary (__main__.InfrastructureTests.test_transformed_prior_fit_and_predictor_boundary) ... ok
+test_atoms_closed_ties (__main__.PopulationTests.test_atoms_closed_ties) ... ok
+test_bb_replay_and_rng (__main__.PopulationTests.test_bb_replay_and_rng) ... ok
+test_component_conditional_and_one_component_posterior (__main__.PopulationTests.test_component_conditional_and_one_component_posterior) ... ok
+test_continuous_global_multimode (__main__.PopulationTests.test_continuous_global_multimode) ... ok
+test_dp_exact_beta_and_moment_identities (__main__.PopulationTests.test_dp_exact_beta_and_moment_identities) ... ok
+test_fractional_vs_closed_and_lp (__main__.PopulationTests.test_fractional_vs_closed_and_lp) ... ok
+test_input_validation (__main__.PopulationTests.test_input_validation) ... ok
+test_joint_is_not_product_of_marginals_and_dp_limit (__main__.PopulationTests.test_joint_is_not_product_of_marginals_and_dp_limit) ... ok
+test_loss_gradient_and_sliding_mean (__main__.PopulationTests.test_loss_gradient_and_sliding_mean) ... ok
+test_menu_joint_checks_fallback (__main__.PopulationTests.test_menu_joint_checks_fallback) ... ok
+test_mixture_moments_independent_quadrature (__main__.PopulationTests.test_mixture_moments_independent_quadrature) ... ok
+test_solver_cap_and_affine (__main__.PopulationTests.test_solver_cap_and_affine) ... ok
+test_tail_subtraction (__main__.PopulationTests.test_tail_subtraction) ... ok
+test_truncated_ig_independent_density (__main__.PopulationTests.test_truncated_ig_independent_density) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 37.550s
+
+OK

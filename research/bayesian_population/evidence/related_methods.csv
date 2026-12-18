@@ -1,0 +1,12 @@
+reference,relevant_statement,primary_source,scope_limit
+Ferguson (1973),Direct DP conjugacy and discreteness; conjugacy also checked in Fong et al. Section 2.3,https://doi.org/10.1214/aos/1176342360,No continuous-density or MTI calibration theorem
+Rubin (1981),Bayesian bootstrap; existing manuscript attribution retained,https://doi.org/10.1214/aos/1176345338,"Independent random-weight law, not a protection guarantee"
+"Bissiri, Holmes and Walker (2016)","Ordinary population Bayes versus a loss-based update, equations 2 and 8",https://arxiv.org/abs/1306.6430,No second loss update is added here
+"Lyddon, Holmes and Walker (2019)","Loss-likelihood bootstrap under stated regularity, Theorem 1 / Section 3",https://doi.org/10.1093/biomet/asz006,No transfer of regular sandwich results to contact/ties
+"Fong, Lyddon and Holmes (2019)","Posterior DP conjugacy, Section 2.3 equation 3; finite truncation Section 2.4",https://proceedings.mlr.press/v97/fong19a.html,Truncation is approximate; no optimized-MTI guarantee
+Escobar and West (1995),Gaussian mixture posterior computation; new conditional algebra derived independently,https://doi.org/10.1080/01621459.1995.10476550,New bounded prior differs from historical implementation
+Ishwaran and James (2001),"Blocked stick-breaking sampler, Section 5",https://doi.org/10.1198/016214501750332758,Finite last-stick closure still requires target sensitivity
+"Li, Lin and Dunson (2019)",Tail-index consistency for specified kernel mixtures and priors,https://arxiv.org/abs/1511.02775,Tail index is not MTI coverage or a universal impossibility claim
+Bochkina and Rousseau (2017),Gamma-mixture density contraction under assumptions,https://doi.org/10.1214/17-EJS1247,Gamma option deferred; no MTI contraction consequence asserted
+Fruehwirth-Schnatter and Malsiner-Walli (2019),Sparse finite versus DP mixtures in clustering,https://doi.org/10.1007/s11634-018-0329-y,Finite-mixture alternative deferred; no MTI superiority evidence
+Vehtari et al. (2021),Rank-normalized split Rhat and bulk/tail ESS diagnostics,https://doi.org/10.1214/20-BA1221,"Necessary engineering checks, not proof of exact posterior sampling"

@@ -1,0 +1,150 @@
+{
+  "version": "bp-dev-2",
+  "seeds": {
+    "engineering": 11632828395994565355,
+    "prior": 13741389065984436824,
+    "development": 8466586849787258937,
+    "confirmation_functional": 6702086083246189649,
+    "confirmation_operational": 15435438711879761867,
+    "sbc": 762942396675822439
+  },
+  "content": 0.9,
+  "eta": 0.1,
+  "etas": [
+    0,
+    0.03,
+    0.05,
+    0.08,
+    0.1,
+    0.12,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    1
+  ],
+  "support": {
+    "normal": "real",
+    "left": "real",
+    "mild": "positive",
+    "contact": "positive",
+    "active": "positive",
+    "heavy": "positive",
+    "split": "positive",
+    "box": "positive"
+  },
+  "priors": {
+    "primary": {
+      "center": 0.0,
+      "global_sd": 2.0,
+      "mean_precision": 0.25,
+      "variance_shape": 3.0,
+      "variance_scale": 0.25,
+      "variance_min": 0.0009,
+      "variance_max": 4.0,
+      "alpha": 1.0,
+      "anchor": 1.0,
+      "offset": 0.0
+    },
+    "stronger": {
+      "global_sd": 0.75,
+      "variance_max": 0.64
+    },
+    "weaker": {
+      "global_sd": 2.0,
+      "variance_max": 4.0
+    },
+    "domain_overrides": {
+      "positive": {
+        "global_sd": 1.0,
+        "variance_max": 1.0
+      }
+    }
+  },
+  "dp": {
+    "concentration": 1.0,
+    "base_real_sd": 2.0,
+    "base_log_sd": 1.0,
+    "residual_mass": 1e-12,
+    "absolute_moment_error": 1e-08,
+    "moment_risk_per_draw": 1e-08,
+    "atom_cap": 2048,
+    "refinement_factor": 100
+  },
+  "mcmc": {
+    "chains": 4,
+    "warmup": 1000,
+    "retained": 1000,
+    "extension_multiplier": 2,
+    "maximum_retained": 8000,
+    "rhat": 1.01,
+    "ess": 400,
+    "K": 20,
+    "diagnostic_K": 40,
+    "terminal_mass_max": 0.001
+  },
+  "solver": {
+    "relative_gap": 1e-06,
+    "feasibility": 1e-08,
+    "max_evaluations": 65536,
+    "grid": 65
+  },
+  "decision": {
+    "count": 467,
+    "search_thresholds": [
+      0.99,
+      0.997
+    ],
+    "check_target": 0.95,
+    "iid_draws": 768,
+    "iid_minimum_successes": 744,
+    "fallback": "Range",
+    "candidate_menu": "all closed observed bands with >=467 units",
+    "mcmc_mcse_max": 0.002
+  },
+  "development": {
+    "functional_per_cell": 32,
+    "sample_sizes": [
+      100,
+      500
+    ],
+    "operational_per_law": 32,
+    "operational_laws": [
+      "Exp",
+      "Stretch",
+      "Below",
+      "LN160",
+      "Mixture",
+      "Diffuse"
+    ]
+  },
+  "confirmation": {
+    "tier": "unselected; blocked until engineering, pilot and measured resource gates pass",
+    "functional_R_full": 800,
+    "functional_R_reduced": 400,
+    "operational_R_full": 3000,
+    "operational_R_reduced": 1500,
+    "primary_methods": [
+      "BB-common",
+      "DP-common",
+      "DPM-common",
+      "Strict",
+      "Dense",
+      "Trim1",
+      "Range"
+    ],
+    "joint_family": 42,
+    "functional_mae_margin": 0.1,
+    "coverage_improvement": 0.03,
+    "width_length_ratio_limit": 1.2,
+    "operational_width_margin": 0.05,
+    "paired_reliability_margin": 0.01
+  },
+  "resources": {
+    "processes": 1,
+    "threads_per_process": 1,
+    "engineering_wall_budget_seconds": 1800,
+    "policy": "Shared Jerez; no scheduler command detected. Serial bounded development only until cost is measured; no claim of an assigned production allocation."
+  }
+}

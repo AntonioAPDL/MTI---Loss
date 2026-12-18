@@ -1,0 +1,19 @@
+{
+  "BB_draws": 1000,
+  "BB_max_scaled_difference": 0.4031833611387817,
+  "cpu_seconds": 86.152068521,
+  "exact_refinement_max_scaled": 0.0,
+  "fixed_law_legacy_max_scaled": 0.5602171080317916,
+  "initial_metric": 0.37689490125469005,
+  "interpretation": "exact given normalized finite binary64 inputs; genuine DP truncation tested separately",
+  "original_standard_passed": true,
+  "paired_draws": 1000,
+  "positive_cases": 32,
+  "rows_per_bank": 13000,
+  "seconds": 92.21077812463045,
+  "source_hashes": {
+    "coarse": "7a678ff960ce5d8135c7bc8ba924f13651b591bc0814bf449e047c35cba34337",
+    "fine": "499674abf2f9cd385deaf68703120a2300128ac621825452fba6b67f221ce209"
+  },
+  "worst_draw": 419
+}

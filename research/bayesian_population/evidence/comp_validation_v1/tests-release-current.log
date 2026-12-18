@@ -1,0 +1,26 @@
+test_invalid_mutated_input_and_unrepresentable_units (research.bayesian_population.comp_validation.tests.BridgeTests.test_invalid_mutated_input_and_unrepresentable_units) ... ok
+test_quantiles_moments_and_tail_brackets (research.bayesian_population.comp_validation.tests.BridgeTests.test_quantiles_moments_and_tail_brackets) ... ok
+test_sampler_instrumentation_keeps_exact_seed_prefix (research.bayesian_population.comp_validation.tests.BridgeTests.test_sampler_instrumentation_keeps_exact_seed_prefix) ... ok
+test_serial_emulated_parallel_resume_and_stale_inputs (research.bayesian_population.comp_validation.tests.BridgeTests.test_serial_emulated_parallel_resume_and_stale_inputs) ... ok
+test_global_conditional_independent_integration (research.bayesian_population.comp_validation.tests.CollapsedBlockTests.test_global_conditional_independent_integration) ... ok
+test_random_global_K1_against_marginal_quadrature (research.bayesian_population.comp_validation.tests.CollapsedBlockTests.test_random_global_K1_against_marginal_quadrature) ... ok
+test_absolute_fixed_shift_and_prices (research.bayesian_population.comp_validation.tests.DecisionAndAPITests.test_absolute_fixed_shift_and_prices) ... ok
+test_full_closed_menu_cache_and_same_draw_events (research.bayesian_population.comp_validation.tests.DecisionAndAPITests.test_full_closed_menu_cache_and_same_draw_events) ... ok
+test_uniform_exponential_gamma_geometry (research.bayesian_population.comp_validation.tests.DecisionAndAPITests.test_uniform_exponential_gamma_geometry) ... ok
+test_covariance_bound_and_proof_exceptions (research.bayesian_population.comp_validation.tests.DeterministicTargetTests.test_covariance_bound_and_proof_exceptions) ... ok
+test_analytic_normal_lognormal_all_content (research.bayesian_population.comp_validation.tests.GeometryTests.test_analytic_normal_lognormal_all_content) ... ok
+test_bound_enclosures_and_derivative (research.bayesian_population.comp_validation.tests.GeometryTests.test_bound_enclosures_and_derivative) ... ok
+test_full_grid_pairing_monotonic_affine_reflection (research.bayesian_population.comp_validation.tests.GeometryTests.test_full_grid_pairing_monotonic_affine_reflection) ... ok
+test_multibasin_native_python_and_independent_minima (research.bayesian_population.comp_validation.tests.GeometryTests.test_multibasin_native_python_and_independent_minima) ... ok
+test_near_boundary_shift_bracket (research.bayesian_population.comp_validation.tests.GeometryTests.test_near_boundary_shift_bracket) ... ok
+test_polynomial_counterexample (research.bayesian_population.comp_validation.tests.GeometryTests.test_polynomial_counterexample) ... ok
+test_shape_dispatch (research.bayesian_population.comp_validation.tests.GeometryTests.test_shape_dispatch) ... ok
+test_tightening_and_invalid (research.bayesian_population.comp_validation.tests.GeometryTests.test_tightening_and_invalid) ... ok
+test_unresolved_free_path_cannot_validate_price (research.bayesian_population.comp_validation.tests.GeometryTests.test_unresolved_free_path_cannot_validate_price) ... ok
+test_breakpoint_small_weights_and_closed (research.bayesian_population.comp_validation.tests.WeightedTests.test_breakpoint_small_weights_and_closed) ... ok
+test_exact_pair_oracle_bank (research.bayesian_population.comp_validation.tests.WeightedTests.test_exact_pair_oracle_bank) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 20.581s
+
+OK

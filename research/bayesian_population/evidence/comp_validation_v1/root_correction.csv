@@ -1,0 +1,9 @@
+draw_id,max_scaled_width_error,passed,tightening_error,tightening_passed,tightening_max_scaled
+1412,2.3162379967802446e-09,True,ArithmeticError('native mixture path unresolved: numerical inversion/feasibility unresolved'),False,
+1625,2.814263174483776e-10,True,,True,0.0
+1656,4.9108238512852974e-08,True,,True,4.9108238512852974e-08
+2003,4.623294283526444e-09,True,ArithmeticError('native mixture path unresolved: numerical inversion/feasibility unresolved'),False,
+2075,2.0732760096927093e-08,True,,True,2.0732711189899786e-08
+3140,4.491014821006161e-08,True,ArithmeticError('native mixture path unresolved: numerical inversion/feasibility unresolved'),False,
+3784,2.5198170590632666e-08,True,,True,2.4826408971841013e-08
+3895,7.17242719163093e-08,True,ArithmeticError('native mixture path unresolved: numerical inversion/feasibility unresolved'),False,

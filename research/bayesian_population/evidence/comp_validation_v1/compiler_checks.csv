@@ -1,0 +1,6 @@
+source,compiler_exit,flags,name,passed,run_exit
+sanitizers/results.json,0,"['-O0', '-g', '-D_GLIBCXX_ASSERTIONS']",debug,True,0
+sanitizers/results.json,1,"['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all']",asan-ubsan,False,
+ubsan/results.json,0,"['-O0', '-g', '-D_GLIBCXX_ASSERTIONS']",debug,True,0
+ubsan/results.json,1,"['-O1', '-g', '-fsanitize=undefined', '-fno-sanitize-recover=all']",ubsan,False,
+debug-current/results.json,0,"['-O0', '-g', '-D_GLIBCXX_ASSERTIONS']",current-source-debug,True,0

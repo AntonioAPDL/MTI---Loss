@@ -1,0 +1,3 @@
+model,seed,draws,path_rows,includes_functionals,numerical_passed,passed,scope,truncation_refinement_max_scaled_change
+BB,13909637769856913618,1000,12000,True,True,True,independent exact/controlled-truncation draws,
+DP,16927103333064241754,1000,12000,True,True,False,independent exact/controlled-truncation draws,0.37689490125469005

@@ -1,0 +1,21 @@
+{
+  "schema": "mti-bp-delivery/1",
+  "archive": {
+    "filename": "mti-bp-engineering-20261217.tar.gz",
+    "bytes": 90526072,
+    "sha256": "8214007b3a4465de0a2a2bce3daf80910de557643513a67f4f98dc6b501f7f8f",
+    "members": 201,
+    "all_members_verified": true
+  },
+  "payload_manifest_sha256": "c94a9fe7ce7ba8fd41a52d404bf33e351b80dcf4f811c2c676266ab13af4b2d0",
+  "pdf": {
+    "filename": "report/report.pdf",
+    "bytes": 166498,
+    "sha256": "9ee56b0c563957adf3b7a0686b8f7e684b2adf153c2023f5494830ebf293b669",
+    "pages": 7
+  },
+  "engine_commit": "cad664625b33f3c7309094e0326429d7f21fc037",
+  "large_artifacts_in_git": false,
+  "production_datasets": 0,
+  "confirmation_lock": false
+}

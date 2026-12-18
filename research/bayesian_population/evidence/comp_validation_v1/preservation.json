@@ -1,0 +1,22 @@
+{
+  "initial_head": "51bbc5d80fcbbc90bfaffb35fed9e423deb5cb62",
+  "initial_main": "00abac6d46cbd809d3f3a461167c74785f5d095d",
+  "protected_files": 105,
+  "all_bytes_and_Git_modes_match": true,
+  "frozen_manifest_passed": true,
+  "live_main_protected_diff_empty": true,
+  "references": {
+    "RQR-GIBBS": {
+      "head": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+      "clean": true,
+      "pinned": true
+    },
+    "MTI-EXTENSIONS": {
+      "head": "488d072507f977362ba6c2890e02692e81df9d72",
+      "clean": true,
+      "pinned": true
+    }
+  },
+  "scientific_R": 0,
+  "confirmation_lock": false
+}
