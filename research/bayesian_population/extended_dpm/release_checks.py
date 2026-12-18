@@ -3,7 +3,7 @@ import hashlib,json,resource,stat,subprocess,time
 from pathlib import Path
 import numpy as np
 from .worker import ROOT,OUT
-from .controller import charge
+from .controller import charge,records
 from ..storage import sha,verify,write_json
 
 
@@ -46,6 +46,25 @@ def scientific_links(registrations=None,rows=None):
     return dict(passed=not errors,cases_checked=len(registrations),score_prediction_references_checked=len(rows),IID_model_purpose_seeds_checked=len(seeds),all_actual_IID_model_purpose_seeds_distinct=unique,comparison_lock_sha256=sha(study/'comparison-lock.json'),errors=errors,scope='data/control/source/seed identity and seal crosslinks; not a proof of model adequacy or RNG statistical independence')
 
 
+def recovery_verification():
+    d=OUT/'controller-scan-recovery'
+    if not (d/'plan.json').exists():return dict(passed=True,scope='no operational interruption recovery')
+    if not (d/'resume-receipt.json').exists():return dict(passed=False,error='operational recovery is incomplete')
+    p=json.loads((d/'plan.json').read_text());r=json.loads((d/'resume-receipt.json').read_text());tests=json.loads((d/'operational-tests.json').read_text());errors=[]
+    for name,digest in p['prefix_files'].items():
+        if sha(OUT/name)!=digest:errors.append('preserved prefix changed: '+name)
+    for name,digest in p['completed_cells'].items():
+        if sha(OUT/'scientific'/name)!=digest:errors.append('completed cell changed: '+name)
+    for v in p['original_completed_cases']:
+        if sha(OUT/'scientific/cases'/v['case']/'prediction/manifest.json')!=v['prediction_manifest_sha256']:errors.append('original completed prediction changed: '+v['case'])
+    if not r['passed'] or sha(d/'plan.json')!=r['plan_sha256'] or sha(d/'resume-invocations.json')!=r['resume_invocations_sha256']:errors.append('recovery receipt/plan/invocations differ')
+    if sha(d/'resume.py')!=r['resume_source_sha256'] or sha(d/'prepare.py')!=p['recovery_source_sha256']:errors.append('recovery source differs')
+    if not tests['passed'] or sha(OUT/'controller-operational-recovery-tests.log')!=tests['log_sha256'] or sha(Path(__file__).with_name('controller.py'))!=tests['controller_source_sha256'] or sha(Path(__file__).with_name('controller_tests.py'))!=tests['tests_source_sha256']:errors.append('operational regression receipt is stale/failed')
+    ledger=records();charges={j['key']:sum(v['CPU_seconds'] for v in ledger if v['key']==j['key']) for j in p['jobs']}
+    if any(charges[j['key']]<0 or charges[j['key']]>j['cpu_reserve'] for j in p['jobs']):errors.append('interrupted+resumed whole-case CPU charge exceeds original cap')
+    return dict(passed=not errors,prefix_files_verified_unchanged=len(p['prefix_files']),original_completed_cases_verified_unchanged=len(p['original_completed_cases']),completed_cells_verified_unchanged=len(p['completed_cells']),operational_tests=tests['tests'],resumed_case_CPU_charges=charges,errors=errors,scope='same-seed checkpoint continuation after a sampled filesystem monitor race; all original evidence retained')
+
+
 def run(label='release-checks'):
     start=time.process_time();before=resource.getrusage(resource.RUSAGE_CHILDREN)
     baseline=json.loads((OUT/'baseline_files.json').read_text());bad=[]
@@ -67,9 +86,10 @@ def run(label='release-checks'):
         r=json.loads(p.read_text());j=r['job'];actual=OUT/j.get('state_directory','diagnostics')/j['state_key']/'summary.json';s=json.loads(actual.read_text())
         provenance.append(dict(target=j['key'],directory_used=j.get('state_directory','diagnostics'),actual_gate_sha256=sha(actual),actual_gate_passed=s['passed'],recorded_raw_gate_sha256=r.get('state_gate_sha256'),note='original summary field hashes raw diagnostics; job explicitly selects corrected gate directory; both preserved'))
     crosslinks=scientific_links() if (OUT/'scientific/manifest.json').exists() else dict(passed=bool(list((OUT/'scientific').glob('*NOT_RUN.json'))),scope='scientific study not run or not yet terminal')
+    recovery=recovery_verification()
     after=resource.getrusage(resource.RUSAGE_CHILDREN);used=time.process_time()-start+after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime
     rec=dict(protected_files=len(baseline),protected_failures=bad,frozen_manifest_passed=frozen.returncode==0,frozen_log=frozen.stdout+frozen.stderr,companions=companions,completed_manifests_verified=len(seals),manifest_errors=errors,manifest_directories=seals,target_gate_provenance=provenance,passed=not bad and frozen.returncode==0 and all(r['passed'] for r in companions) and not errors and all(r['actual_gate_passed'] for r in provenance),CPU_seconds=used)
-    rec.update(scientific_crosslinks=crosslinks,passed=bool(rec['passed'] and crosslinks['passed']))
+    rec.update(scientific_crosslinks=crosslinks,operational_recovery=recovery,passed=bool(rec['passed'] and crosslinks['passed'] and recovery['passed']))
     write_json(OUT/(label+'.json'),rec);charge(dict(key=label,exit_code=0 if rec['passed'] else 1,CPU_seconds=used+1));print(json.dumps({k:v for k,v in rec.items() if k not in ['manifest_directories','target_gate_provenance','frozen_log']},indent=2));return rec
 
 

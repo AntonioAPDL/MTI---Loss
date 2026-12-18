@@ -49,6 +49,10 @@ def run():
         selected[name] = p
     for p in sorted((OUT / 'scientific').glob('*STOP.json')):
         selected['scientific/' + p.name] = p
+    if (OUT / 'controller-scan-recovery/plan.json').exists():
+        for name in ['plan.json','prepared.json','operational-tests.json','resume-receipt.json','resume-invocations.json']:
+            selected['controller-scan-recovery/' + name] = OUT / 'controller-scan-recovery' / name
+        selected['controller-operational-recovery-tests.log'] = OUT / 'controller-operational-recovery-tests.log'
     for name in ['original', 'cv1', 'pv2', 'oracles']:
         selected['verification/' + name + '.log'] = OUT / 'verification' / (name + '.log')
     dest.mkdir(parents=True)
@@ -79,6 +83,10 @@ delivery receipts. Full raw evidence, failed attempts and reproducible source
 history are in the external archive identified by delivery/archive-receipt.json.
 Raw parameter arrays, binaries, host process listings and unrelated files are
 excluded from this public compact export.
+The monitoring-race interruption and same-seed checkpoint recovery are recorded
+in controller-scan-recovery/. Final resource accounting retains conservative
+interrupted-prefix charges. The original study summary reports continuation wall
+time; final-resource.json also records total elapsed time including recovery.
 """
     (dest / 'README.md').write_text(readme)
     records['README.md'] = dict(sha256=sha(dest / 'README.md'),
