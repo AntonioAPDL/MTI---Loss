@@ -156,6 +156,9 @@ def main():
         write_json(OUT/(stage+'.json'),dict(rows=rows,bitwise_identical=True,exclusive_allocation=False))
     elif stage=='chains':print(batch(chain_jobs(),16))
     elif stage=='diagnostics':print(batch(diagnostic_jobs(),4))
+    elif stage=='unit-qualification':
+        from .unit_diagnostics import run
+        run()
     elif stage=='chains-K40':print(batch(chain_jobs(K=40,samplers=['blocked']),16))
     elif stage=='diagnostics-K40':print(batch(diagnostic_jobs(K=40,samplers=['blocked']),4))
     elif stage=='extensions':

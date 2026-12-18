@@ -37,11 +37,14 @@ def fine_draws(key,ids):
 
 
 def run(job):
+    if job.get('target_stage')=='units':
+        from .unit_diagnostics import repair
+        return repair(job)
     if job.get('target_stage')=='closed':
         from .closed_decision import audit
         return audit(job)
     # Refuse extraction disguised as qualification of a failed state bank.
-    state=json.loads((OUT/'diagnostics'/job['state_key']/'summary.json').read_text())
+    state=json.loads((OUT/job.get('state_directory','diagnostics')/job['state_key']/'summary.json').read_text())
     if not state['passed']:raise RuntimeError('population/state gate blocks full target extraction')
     key=job['chain_key'];z,identity,metadata=load_chain(key,job['draws']);x,domain,_=fixture(job['fixture']);p=prior(job['prior'],domain)
     dest=OUT/'targets'/job['key'];dest.mkdir(parents=True,exist_ok=False);rows=[];errors=[];refinements=[];subset=[]
@@ -78,7 +81,7 @@ def run(job):
 
 
 def aggregate(group,keys,draws):
-    dest=OUT/'target-diagnostics'/group;dest.mkdir(parents=True,exist_ok=False);summaries=[];arrays=[]
+    dest=OUT/'target-diagnostics'/(group+f'-B{draws}');dest.mkdir(parents=True,exist_ok=False);summaries=[];arrays=[]
     for key in keys:
         d=OUT/'targets'/key;verify(d);summaries.append(json.loads((d/'summary.json').read_text()));arrays.append(np.load(d/'values.npz')['values'])
     job=summaries[0]['job'];x,_,_=fixture(job['fixture']);sd=float(np.std(x,ddof=1));a=np.stack(arrays)
