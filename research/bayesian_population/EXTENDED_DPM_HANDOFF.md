@@ -117,6 +117,9 @@ commit the validated additions, and create the verified archive. Its receipt is
 necessarily outside its own payload. Run `final_resource` after packaging, then
 commit the final receipts and handoff. The publication receipt records the exact
 release commit; verify both remote branch hashes and a clean working tree.
+Copy the final usage ledger with the delivery receipts and verify its SHA256
+against final-resource.json; its sum includes packaging and the preserved
+reservation reconciliation. The earlier report/resources.csv is a snapshot.
 The archive records its earlier packaging source commit, not a fictitious
 self-containing final hash. Keep this distinction when citing the release.
 
