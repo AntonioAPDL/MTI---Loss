@@ -1,0 +1,216 @@
+{
+  "engineering": [
+    {
+      "c": 0.9,
+      "domain": "real",
+      "eta": 0.1,
+      "id": "E-normal",
+      "theta": [
+        0
+      ],
+      "v": [
+        1
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "positive",
+      "eta": 0.1,
+      "id": "E-lognormal",
+      "theta": [
+        0
+      ],
+      "v": [
+        0.25
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "real",
+      "eta": 0.1,
+      "id": "E-two-modes",
+      "theta": [
+        -2,
+        2
+      ],
+      "v": [
+        0.25,
+        0.25
+      ],
+      "w": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "c": 0.9,
+      "domain": "real",
+      "eta": 0.1,
+      "id": "H-normal-shift",
+      "theta": [
+        -3
+      ],
+      "v": [
+        4
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "positive",
+      "eta": 0.1,
+      "id": "H-lognormal-skew",
+      "offset": 3,
+      "scale": 0.002,
+      "theta": [
+        1
+      ],
+      "v": [
+        0.7
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.45,
+      "domain": "real",
+      "eta": 2,
+      "id": "H-near-ties",
+      "theta": [
+        -6,
+        0,
+        6
+      ],
+      "v": [
+        0.16,
+        0.04,
+        0.16
+      ],
+      "w": [
+        0.45,
+        0.1,
+        0.45
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "real",
+      "eta": 0.1,
+      "id": "H-rare-remote",
+      "theta": [
+        0,
+        12
+      ],
+      "v": [
+        1,
+        0.01
+      ],
+      "w": [
+        0.999,
+        0.001
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "positive",
+      "eta": 0.1,
+      "id": "H-positive-remote",
+      "theta": [
+        0,
+        6
+      ],
+      "v": [
+        0.09,
+        0.01
+      ],
+      "w": [
+        0.999,
+        0.001
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "real",
+      "eta": 0.1,
+      "id": "H-tiny-variance",
+      "theta": [
+        0
+      ],
+      "v": [
+        1e-12
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "real",
+      "eta": 0.1,
+      "id": "H-large-units",
+      "offset": 2000000000000.0,
+      "scale": 1000000000000.0,
+      "theta": [
+        0
+      ],
+      "v": [
+        1
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "positive",
+      "eta": 0.1,
+      "id": "H-small-units",
+      "offset": 3e-12,
+      "scale": 1e-12,
+      "theta": [
+        0
+      ],
+      "v": [
+        0.25
+      ],
+      "w": [
+        1
+      ]
+    },
+    {
+      "c": 0.9,
+      "domain": "positive",
+      "eta": 0,
+      "id": "H-eta-zero",
+      "theta": [
+        0
+      ],
+      "v": [
+        0.25
+      ],
+      "w": [
+        1
+      ]
+    }
+  ],
+  "no_tuning_on_holdout": true,
+  "reference": "mpmath 70 decimal digits scalar erf/bisection and independent variance-coordinate quadrature; finite-prefix conditional numerical verification, not L2",
+  "special_holdout": [
+    "Uniform[0,1]: full tied exact-content optimizer set; do not run smooth infinite-support branch",
+    "Two-atom/gap inputs: reject continuous solver or existing discrete API, no continuous certificate",
+    "Seven inherited extreme quantile representability cases: retain failure/UNRESOLVED behavior",
+    "Corrupt/missing bank/checkpoint, duplicate ID, budget exhausted, checkpoint resume",
+    "Normal/lognormal quantile and conditional CDF endpoints including sg=0,W0=0,t=0,overflow"
+  ]
+}

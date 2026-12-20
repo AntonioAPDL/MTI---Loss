@@ -1,0 +1,79 @@
+[
+  {
+    "target": "moment_r",
+    "units": "physical^r",
+    "g_dependence": "global location/scale + shape",
+    "method": "analytic E/M covariance plus paired raw/CM fixed K32",
+    "criterion": "orders 1,2,4; log relative oracle error <=1e-8"
+  },
+  {
+    "target": "mean_sd",
+    "units": "physical",
+    "g_dependence": "mean depends on g; centered SD real invariant, positive scales",
+    "method": "stable within/between components plus full residual bounds",
+    "criterion": "normalized fixed-action moment oracle error <=1e-8"
+  },
+  {
+    "target": "CV_offset",
+    "units": "dimensionless",
+    "g_dependence": "positive scale invariant relative to offset",
+    "method": "SD/E[Y-o], never ordinary CV for nonzero offset",
+    "criterion": ".05 central-quantile interval width"
+  },
+  {
+    "target": "shape_quantiles",
+    "units": "dimensionless",
+    "g_dependence": "affine standardized spread/asymmetry",
+    "method": "quantile brackets, residual CDF sandwich; exact-rank intervals",
+    "criterion": ".05 central width; .2 outer-tail width"
+  },
+  {
+    "target": "fixed_tail_queries",
+    "units": "probability; physical moment orders",
+    "g_dependence": "fixed dimensional thresholds depend on g",
+    "method": "raw/centered tail mass and moment shares; analytical g convolution",
+    "criterion": "probability pointwise 95% half-width <=.05; uncertainty retained"
+  },
+  {
+    "target": "fixed_tail_event",
+    "units": "probability",
+    "g_dependence": "depends on g through quantile cutoff",
+    "method": "Pr_g(p_F(t)>.01|shape), normal CDF from Q0(.99) interval",
+    "criterion": "pointwise Hoeffding; quadrature oracle tolerance 1e-8"
+  },
+  {
+    "target": "fixed_action_joint",
+    "units": "probability",
+    "g_dependence": "depends on g through moving transformed action",
+    "method": "definite/possible content and mean/SD constraints; exact binomial counts",
+    "criterion": "pointwise 95% half-width <=.05; boundary ambiguous"
+  },
+  {
+    "target": "W_sigma_P_sigma",
+    "units": "dimensionless",
+    "g_dependence": "shape-only for exact infinite population",
+    "method": "conditional floating branch and bound, same-population paired values",
+    "criterion": "width gap <=1e-3 SD; price gap <=1e-3 SD separately"
+  },
+  {
+    "target": "W_raw_P_raw",
+    "units": "physical",
+    "g_dependence": "positive multiplicative g, real translation invariant",
+    "method": "conditional normal CDF integration from numerical value intervals",
+    "criterion": "t=1,2,4,8; Hoeffding for fractional estimates"
+  },
+  {
+    "target": "optimizer_set",
+    "units": "physical endpoints; probability-index tilt",
+    "g_dependence": "set affine equivariant, selected tie-breaker may fail",
+    "method": "near-optimal cell set, signed d, no location inference from value alone",
+    "criterion": "set-valued; no unique endpoint claim absent growth/separation"
+  },
+  {
+    "target": "contact_zero",
+    "units": "dimensionless allowance/event",
+    "g_dependence": "shape-only under scale-standardized allowance",
+    "method": "strict feasibility/possible membership; no rounding tiny price to zero",
+    "criterion": "UNRESOLVED unless independently justified"
+  }
+]

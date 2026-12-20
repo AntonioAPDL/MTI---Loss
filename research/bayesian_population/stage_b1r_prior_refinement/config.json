@@ -1,0 +1,5369 @@
+{
+  "CMC_scope": "Use first deterministic K32 saved atoms for all cheap CM estimates, independent of g in exact prior representation. Historical adaptive-prefix centering is descriptive only. Normalized fixed-prefix linear moment estimators are unbiased; finite-prefix variance is not automatically the infinite DP variance.",
+  "allocation": {
+    "CPU_seconds": 14400,
+    "RAM_bytes": 2147483648,
+    "author_reply": "Authorize this bounded serial B.1R allocation",
+    "disk_bytes": 1073741824,
+    "foreground": true,
+    "numerical_threads": 1,
+    "workers": 1
+  },
+  "bank_config_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+  "bank_generator_commit": "df7935d064989ebace773d190043f0f756a9f358",
+  "baseline": "3a6d134fd688c8f267a55d59d728f08083824731",
+  "code_namespace": "research/bayesian_population/stage_b1r_prior_refinement",
+  "common_K": 32,
+  "evidence_namespace": "research/bayesian_population/evidence/stage_b1r_prior_refinement_v1",
+  "extension_checkpoints": [
+    64,
+    128
+  ],
+  "extension_trigger": "Original K=32 conditional residual displacement or relative SD uncertainty >1e-7; extend same frozen streams to K64 then K128 only if still needed; compare all original saved atoms first.",
+  "extensions_allowed_IDs": [
+    [
+      "positive",
+      "original",
+      0,
+      0
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      1
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      1
+    ],
+    [
+      "real",
+      "original",
+      0,
+      1
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      2
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      2
+    ],
+    [
+      "real",
+      "original",
+      0,
+      2
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      3
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      5
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      5
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      5
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      7
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      9
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      10
+    ],
+    [
+      "real",
+      "original",
+      1,
+      11
+    ],
+    [
+      "real",
+      "original",
+      1,
+      12
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      13
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      14
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      15
+    ],
+    [
+      "real",
+      "original",
+      1,
+      15
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      16
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      17
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      19
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      19
+    ],
+    [
+      "real",
+      "original",
+      0,
+      19
+    ],
+    [
+      "real",
+      "original",
+      1,
+      20
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      21
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      22
+    ],
+    [
+      "real",
+      "original",
+      1,
+      22
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      23
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      24
+    ],
+    [
+      "real",
+      "original",
+      1,
+      24
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      25
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      26
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      26
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      27
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      27
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      27
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      28
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      28
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      28
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      29
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      30
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      30
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      32
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      33
+    ],
+    [
+      "real",
+      "original",
+      0,
+      33
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      34
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      35
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      36
+    ],
+    [
+      "real",
+      "original",
+      1,
+      37
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      38
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      38
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      39
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      39
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      39
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      39
+    ],
+    [
+      "real",
+      "original",
+      0,
+      41
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      42
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      43
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      43
+    ],
+    [
+      "real",
+      "original",
+      1,
+      43
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      44
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      44
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      44
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      45
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      45
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      46
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      47
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      48
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      48
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      49
+    ],
+    [
+      "real",
+      "fixed",
+      0,
+      49
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      52
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      52
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      54
+    ],
+    [
+      "real",
+      "original",
+      0,
+      54
+    ],
+    [
+      "real",
+      "fixed",
+      1,
+      55
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      58
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      59
+    ],
+    [
+      "real",
+      "original",
+      0,
+      59
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      60
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      62
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      62
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      63
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      63
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      63
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      64
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      65
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      68
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      69
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      70
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      71
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      73
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      75
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      75
+    ],
+    [
+      "real",
+      "original",
+      0,
+      75
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      77
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      78
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      79
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      80
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      81
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      82
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      83
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      83
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      85
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      87
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      89
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      89
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      92
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      96
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      97
+    ],
+    [
+      "positive",
+      "original",
+      1,
+      97
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      98
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      100
+    ],
+    [
+      "positive",
+      "original",
+      0,
+      107
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      108
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      109
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      111
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      112
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      113
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      123
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      124
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      128
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      134
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      135
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      136
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      136
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      136
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      138
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      140
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      142
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      144
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      144
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      145
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      147
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      148
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      150
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      151
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      152
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      152
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      154
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      156
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      158
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      159
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      161
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      164
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      165
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      165
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      171
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      175
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      176
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      177
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      177
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      182
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      187
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      191
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      193
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      194
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      196
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      197
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      197
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      197
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      202
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      206
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      207
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      210
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      216
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      216
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      218
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      219
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      223
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      224
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      226
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      232
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      232
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      235
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      241
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      246
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      247
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      249
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      250
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      253
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      256
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      258
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      260
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      261
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      261
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      265
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      267
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      270
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      271
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      274
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      276
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      278
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      280
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      282
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      282
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      283
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      284
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      285
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      285
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      287
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      288
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      289
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      289
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      291
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      293
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      293
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      298
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      302
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      303
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      309
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      310
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      310
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      313
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      314
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      315
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      316
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      317
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      317
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      317
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      318
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      322
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      323
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      323
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      327
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      327
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      327
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      328
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      328
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      333
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      341
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      342
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      343
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      344
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      346
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      348
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      349
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      352
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      353
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      353
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      354
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      359
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      360
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      361
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      364
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      365
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      365
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      371
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      373
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      374
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      378
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      378
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      380
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      381
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      384
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      388
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      390
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      395
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      398
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      398
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      399
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      399
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      400
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      402
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      403
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      403
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      404
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      411
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      418
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      421
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      424
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      424
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      425
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      426
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      427
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      428
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      432
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      434
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      435
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      440
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      441
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      442
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      447
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      447
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      449
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      459
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      460
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      461
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      462
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      464
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      467
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      468
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      470
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      471
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      473
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      473
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      474
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      477
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      483
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      484
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      485
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      487
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      488
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      491
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      492
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      492
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      493
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      494
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      495
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      495
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      496
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      499
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      500
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      500
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      506
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      509
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      509
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      510
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      511
+    ]
+  ],
+  "functional_panel": [
+    {
+      "engineering": true,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        5
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": true,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        7
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        9
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        14
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        0
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        2
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": true,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        1
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": true,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        3
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        1
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        5
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        1
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        11
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        39
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        19
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        21
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        16
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        2
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        5
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        28
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        22
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        17
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        10
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        2
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        12
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        46
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        26
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        23
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        24
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        15
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        19
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        33
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        27
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        28
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        13
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        19
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        15
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        47
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        38
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        26
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        27
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        29
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        44
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        44
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        30
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        30
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        25
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        33
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        20
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        52
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        39
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        34
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        28
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        45
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        60
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        48
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        36
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        32
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        27
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        41
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        22
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        54
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        48
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        42
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        35
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        63
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        63
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        59
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        39
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        38
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        43
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        54
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        24
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        62
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        58
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        44
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        43
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        71
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        92
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        75
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        49
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        39
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        45
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        59
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        37
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        65
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        63
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        0,
+        52
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        62
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        0,
+        107
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "original",
+        1,
+        97
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        79
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        68
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        0,
+        49
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "fixed",
+        1,
+        55
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        0,
+        75
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "original",
+        1,
+        43
+      ],
+      "reason": "first eight registered reference IDs"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        69
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        64
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "fixed",
+        1,
+        197
+      ],
+      "reason": "mandatory historical unresolved case"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        81
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        70
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        75
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        73
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        85
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        77
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        83
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        80
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        89
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        78
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        97
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        83
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        96
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        82
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        100
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        87
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        108
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        89
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        111
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        109
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        134
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        98
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        113
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        124
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        135
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        112
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        136
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        136
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        136
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        123
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        142
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        144
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        140
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        128
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        150
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        152
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        145
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        138
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        152
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        158
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        151
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        144
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        156
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        177
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        159
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        147
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        165
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        182
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        161
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        148
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        193
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        187
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        171
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        154
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        197
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        196
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        176
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        164
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        207
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        216
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        197
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        165
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        216
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        223
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        206
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        175
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        218
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        226
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        232
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        177
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        224
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        232
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        249
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        191
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        235
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        241
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        261
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        194
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        256
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        246
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        265
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        202
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        261
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        250
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        267
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        210
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        276
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        253
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        284
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        219
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        287
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        260
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        285
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        247
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        291
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        271
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        289
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        258
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        309
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        280
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        298
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        270
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        310
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        282
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        315
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        274
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        313
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        288
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        317
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        278
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        316
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        289
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        327
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        282
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        323
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        293
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        333
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        283
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        327
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        314
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        341
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        285
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        328
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        317
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        342
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        293
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        359
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        323
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        343
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        302
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        365
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        328
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        346
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        303
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        371
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        344
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        373
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        310
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        374
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        348
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        398
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        317
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        378
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        349
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        399
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        318
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        388
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        352
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        403
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        322
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        395
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        353
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        418
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        327
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        398
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        354
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        424
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        353
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        399
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        360
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        427
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        361
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        402
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        365
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        434
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        364
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        403
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        380
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        442
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        378
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        411
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        381
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        447
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        384
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        421
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        400
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        460
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        390
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        425
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        428
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        471
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        404
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        440
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        432
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        473
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        424
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        449
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        441
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        483
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        426
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        459
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        462
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        485
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        435
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        461
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        464
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        487
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        447
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        470
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        468
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        491
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        467
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        474
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        484
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        495
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        473
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        477
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        492
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        499
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        488
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        492
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        500
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        500
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        493
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        494
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        506
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        509
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        496
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        495
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        511
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        510
+      ],
+      "reason": "original A functional panel"
+    },
+    {
+      "engineering": false,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        509
+      ],
+      "reason": "original A functional panel"
+    }
+  ],
+  "g_integrations": {
+    "absolute_budget": 1e-08,
+    "fixed_action_primary": "content >= .90 and abs(displacement)/SD <= .10",
+    "fixed_actions": {
+      "positive": [
+        0.5,
+        2
+      ],
+      "real": [
+        -2,
+        2
+      ]
+    },
+    "normal_GH_orders": [
+      24,
+      48,
+      96
+    ],
+    "positive_log_thresholds": [
+      2,
+      4
+    ],
+    "real_thresholds": [
+      -4,
+      4
+    ]
+  },
+  "high_precision_bank_IDs": [
+    [
+      "real",
+      "analytical-A",
+      0,
+      28
+    ],
+    [
+      "real",
+      "analytical-A",
+      0,
+      33
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      22
+    ],
+    [
+      "real",
+      "analytical-A",
+      1,
+      27
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      39
+    ],
+    [
+      "positive",
+      "analytical-A",
+      0,
+      46
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      19
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      26
+    ]
+  ],
+  "historical_unresolved_IDs": [
+    [
+      "positive",
+      "analytical-A",
+      0,
+      359
+    ],
+    [
+      "positive",
+      "analytical-A",
+      1,
+      293
+    ],
+    [
+      "positive",
+      "fixed",
+      0,
+      42
+    ],
+    [
+      "positive",
+      "fixed",
+      1,
+      197
+    ]
+  ],
+  "new_independent_prior_populations": 0,
+  "numerical": {
+    "feasible_margin": 1e-08,
+    "high_precision_dps": 70,
+    "inverse_CDF_atol": 2e-13,
+    "level": "L1 conditional floating input checks; L2 unavailable",
+    "max_CPU_per_case": 25,
+    "max_cells": 20000,
+    "near_optimal_gap_sigma": 0.001,
+    "normalized_price_gap": 0.001,
+    "normalized_width_gap": 0.001,
+    "ordinary_oracle_atol": 1e-10,
+    "ordinary_oracle_rtol": 1e-08,
+    "quantile_bracket_relative": 2e-12
+  },
+  "posterior_fits": 0,
+  "primary": {
+    "c": 0.9,
+    "eta": 0.1
+  },
+  "profile": {
+    "IDs": [
+      [
+        "real",
+        "analytical-A",
+        0,
+        1
+      ],
+      [
+        "real",
+        "analytical-A",
+        1,
+        3
+      ],
+      [
+        "positive",
+        "analytical-A",
+        0,
+        5
+      ],
+      [
+        "positive",
+        "analytical-A",
+        1,
+        7
+      ]
+    ],
+    "bank_CPU_limit": 10000,
+    "projection_safety_factor": 2,
+    "stop": "No precision loosening or favorable replacement IDs; retain NOT RUN if budget exhausted"
+  },
+  "residual_risk": {
+    "K32_per_order": 5.425347222222222e-07,
+    "cheap_family": 0.01,
+    "cheap_population_count": 6144,
+    "orders": [
+      1,
+      2,
+      4
+    ],
+    "panel_checkpoints": [
+      32,
+      64,
+      128
+    ],
+    "panel_family": 0.01,
+    "panel_per_order_per_checkpoint": 3.461405330564209e-06,
+    "panel_population_count": 321,
+    "scope": "Separate families; union bounds. Conditional omitted-moment probability, not deterministic or outward certificates."
+  },
+  "scope": "Retrospective same-bank prior-only refinement; no independent confirmation",
+  "stop_rules": "One worker; RLIMIT_AS 2GiB; 4 CPU-hours including failed checks and reporting; reserve 10%; stop incomplete IDs as NOT RUN. No new independent populations, priors, posterior work, installs, shared writes or policy changes.",
+  "summaries": {
+    "confidence_pointwise": 0.95,
+    "dimensionless_central_quantile_width": 0.05,
+    "interpretation": "Pointwise descriptive retrospective intervals; no simultaneous scientific claim; residual risk separately declared",
+    "outer_quantiles": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "probability_half_width": 0.05,
+    "probability_method": "exact binomial definite/possible or Hoeffding for fractional conditional probabilities; no binomial fractional weights"
+  },
+  "summary_events": {
+    "centered_SD_above": 1,
+    "normalized_price_above": 0.1,
+    "normalized_width_above": 3,
+    "population_mean_above": 2,
+    "positive_CV_above": 1,
+    "positive_fixed_tail_threshold": "exp(4)",
+    "raw_width_CDF_thresholds": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "real_fixed_tail_threshold": 4,
+    "tail_probability_above": 0.01
+  },
+  "version": "MTI-B1R-v1"
+}
