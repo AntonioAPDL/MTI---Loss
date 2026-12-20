@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\emergencystretch=2em
+\title{Stage B.1R: analytical refinement and numerical decision}
+\author{}\date{20 December 2026}
+\begin{document}\maketitle
+\noindent\textbf{Decision.} The frozen prior is coherent and better characterized.
+A restricted generic B.2 diagnosis of first/second moments, tail mass and fixed
+actions is worth proposing after separate sampler/resource qualification.
+No application prior is justified, and no posterior experiment is run here.
+The main MTI paper proceeds independently.
+
+\section*{What completed}
+All 6,144 existing bank populations were reused; no new independent population
+was generated. The 32 old timing populations were not pooled. All 321 registered
+primary numerical cases meet separate width and paired-price gap criteria at
+L1 under conditional floating-input/residual assumptions: 256 A, 32 original,
+33 fixed. Eight bank cases have 70-digit window checks; 17 independent
+closed-action checks pass. There are 265 actual same-stream continuations,
+54 uses of longer saved prefixes, and two cases needing only K32.
+No L2 outward certificate, optimizer/contact qualification, posterior fit,
+MCMC, SBC, B.2/B.3 or new scientific simulation is claimed.
+
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Gate & Result & Scope \\\midrule
+R0 & PASS & 787 protected paths and all original input objects \\
+R1 & PASS & Factorization, moment oracles and frozen replay \\
+R2a & PASS & Generic frozen prior only \\
+R2b & NOT ESTABLISHED & Independent application information absent \\
+R3 & Target-specific & Analytic moments pass; MC limits retained \\
+R4a & PASS & Registered fixed-action/moment numerical checks \\
+R4b & L1 primary only & 321 pass; near-tie stress unresolved; no L2 \\
+R4c & UNRESOLVED & Set covers do not prove unique location/contact \\
+R5 & Separate receipt & Final builds, preservation, recovery and Git readback \\\bottomrule
+\end{tabular}\end{center}
+Historical B.1 gates remain unchanged: 14 original width-gap passes, four
+unresolved functional records and 60 conservative mean-precision failures.
+This is retrospective reanalysis, not an independent scientific confirmation.
+
+\clearpage\section{What scale separation resolves}
+The infinite centered law $F_0$ is independent of the shared global center.
+Real $Y=g+X$ shifts location; positive $Y=e^gX$ multiplies every length and
+moment of the corresponding degree. Width/SD, paired price/SD and
+offset-relative CV depend on shape, not this global scale. An observed-data
+posterior would couple shape and global scale again.
+
+Adaptive old stopping can depend on $g$. All cheap conditional estimates
+therefore use the same deterministic first 32 atoms, with visible residual.
+Weights independent of centered atoms make linear normalized-prefix moment
+estimates unbiased for the prior mean, but not identical in variance to
+the infinite DP. Conditional weight variances are calculated explicitly.
+Replaying all centered location streams reproduces the original theta arrays;
+the largest relative roundoff coupling bound is about $2.5\times10^{-15}$.
+
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+Domain & Prior & Raw fourth-moment variance & Conditional variance & Shape CV squared \\\midrule
+Real & A & 3.883e+04 & 1406 & -- \\
+Real & Original & 3.883e+04 & 1406 & -- \\
+Real & Fixed & 0.1639 & 0.1639 & -- \\
+Positive & A & 1.034e+27 & 1.163e+20 & 3.058e+07 \\
+Positive & Original & 5.931e+71 & 6.675e+64 & 4.764e+30 \\
+Positive & Fixed & 8.563e+09 & 8.563e+09 & 4.79e+05 \\
+\bottomrule\end{tabular}\end{center}
+These are variances of random-population fourth moments, not observation
+eighth moments. The DP oracle uses $H(h_4^2)$, not $Hh_8$.
+For positive A, removing global scale reduces this variance by roughly
+$8.9$ million fold. Yet the centered fourth moment still has squared CV about
+$3.06\times10^7$. Scale is not the only cause of poor precision. Even fixed,
+with no global scale uncertainty, has a highly variable fourth moment.
+All relevant moments are finite; finiteness is not useful MC accuracy or
+application plausibility. Raw numbers also depend on units.
+
+\clearpage\section{Raw averages, conditional estimates and exact expectations}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/raw-conditional-moments.pdf}
+\caption{Point diagnostics only. Circles/crosses distinguish the two banks.
+Log axes expose discrepancies; full conservative intervals, including those
+crossing zero, remain in the machine-readable tables rather than being hidden
+by a log-axis clipping rule. Agreement of two point estimates does not verify
+a rare-moment expectation.}
+\end{figure}
+\begin{center}\scriptsize
+\begin{tabular}{llrrrrr}\toprule
+Domain & Prior & Analytic mean & Raw bank 0 & Raw bank 1 & CM bank 0 & CM bank 1 \\\midrule
+Real & A & 65.17 & 90.18 & 70.37 & 64.46 & 64.95 \\
+Real & Original & 65.17 & 69.4 & 56.82 & 66.44 & 66.26 \\
+Real & Fixed & 0.1646 & 0.1539 & 0.1502 & 0.1539 & 0.1502 \\
+Positive & A & 1.95e+06 & 4582 & 3.882e+05 & 4.765e+05 & 4.176e+05 \\
+Positive & Original & 1.184e+17 & 4.12e+06 & 1.696e+06 & 3.249e+08 & 1.034e+08 \\
+Positive & Fixed & 133.7 & 136 & 39.93 & 136 & 39.93 \\
+\bottomrule\end{tabular}\end{center}
+The real A conditional estimates are much closer to the independently checked
+expectation. Positive A's conditional bank means agree fairly well with each
+other while remaining far below its expectation. This illustrates residual
+rare-shape variability; no bootstrap precision or convergence claim follows.
+New exact expectations and covariance formulas pass independent 70-digit
+variance-coordinate/Gamma checks. Historical raw MC failures are preserved.
+
+For fourth powers, $\operatorname{CV}^2(e^{4g})=e^{16}-1$ when $s_g=1$.
+Even fixed shape would need about $8.89\times10^8$ plain draws for 10\% relative
+MCSE. This is an illustration for plain MC, not a necessary sample size for
+conditional or analytical methods. We generated none of those draws.
+
+\clearpage\section{Shape, tails and uncertainty}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/global-shape-separation.pdf}
+\caption{A's existing 1,024 populations per domain, descriptive point
+coordinates. Centering removes location variation in real laws and
+multiplicative scale variation in positive laws. Independence follows from
+the construction and replay; this scatter plot is not its statistical proof.}
+\end{figure}
+The output separates within/between variance, offset-relative CV, standardized
+IQR, quantile asymmetry, tail probability and first/second/centered-variance
+shares. Tiny tail probability can coexist with substantial material contribution.
+Unknown residual moments are controlled separately from residual mass.
+
+All 6,144 cheap records are available. The new cheap residual family has total
+conditional risk .01 across population/order queries; the panel/checkpoint
+family separately has .01. They are probabilistic remainder statements,
+conditional on valid analytical inputs, not deterministic global certificates.
+Numerical errors are another layer.
+
+Each bank is reported separately. Pooling is additional and justified only
+because the common-K32 construction and separate seed namespaces give iid
+populations under the same prior. Quantile intervals use exact ranks with
+enclosure propagation. Several dimensionless quantile precision checks remain
+unresolved even after pooling. No central shape histogram qualifies every tail.
+
+\clearpage\section{Fixed dimensional events and actions}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/bounded-event-uncertainty.pdf}
+\caption{A, two independent banks pooled. Intervals are pointwise descriptive
+95\%, conditional numerical accuracy. Raw-g indicators use exact binomial
+limits; fractional integrated-g probabilities use Hoeffding. These are different
+estimators of the same tail-mass event, not two different tail criteria.}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{llr}\toprule Domain & Generic event & Prior probability interval \\\midrule
+Real & Joint fixed action & [0.3453, 0.4055] \\
+Real & Tail mass exceedance & [0.05313, 0.138] \\
+Real & Mean above 2 & [0.1215, 0.2064] \\
+Positive & Joint fixed action & [0.03055, 0.05726] \\
+Positive & Tail mass exceedance & [0, 0.04862] \\
+Positive & Mean above 2 & [0.2606, 0.3457] \\
+\bottomrule\end{tabular}\end{center}
+Fixed actions are $[-2,2]$ in real generic units and $[.5,2]$ in positive
+generic units; joint content is at least .90 and standardized mean displacement
+at most .10. These illustrate a computable event, not a new reporting rule.
+Tail-mass exceedance is $p_F(4)>.01$ or $p_F(e^4)>.01$, respectively.
+Physical thresholds depend on $g$; integration through shape quantiles and
+Gaussian convolution is checked independently. A low fixed-action success
+probability does not reject A without independent application requirements.
+
+The registered absolute probability criterion is half-width .05. A useful
+upper bound near zero is not precise relative estimation of a rare probability.
+Individual-bank fractional intervals can fail that criterion when the pooled
+interval passes. Means and nonlinear shares are not interchangeable.
+
+\clearpage\section{Values, feasible witnesses and the remaining stress limit}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/values-and-stress-limit.pdf}
+\caption{Left: separate width/price gaps for all 321 primary cases. Right:
+the registered nonprimary near-tie stress retains a wide global interval even
+though the candidate matches multiprecision. It remains unresolved.}
+\end{figure}
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Domain & Prior & Requested & L1 both & Max width gap/SD & Max price gap/SD \\\midrule
+Real & A & 128 & 128 & 0.0003924 & 0.0004683 \\
+Real & Original & 16 & 16 & 0.0003922 & 0.0003371 \\
+Real & Fixed & 16 & 16 & 0.0003893 & 0.0003724 \\
+Positive & A & 128 & 128 & 0.000383 & 0.0003981 \\
+Positive & Original & 16 & 16 & 0.0001542 & 0.0003155 \\
+Positive & Fixed & 17 & 17 & 5.12e-08 & 0.0003931 \\
+\bottomrule\end{tabular}\end{center}
+Global lower bounds and strict feasible witnesses address the full unknown
+population under the residual event. Finite-prefix derivative bounds are used
+only for a valid finite lower envelope; no unknown residual density is bounded
+by them. The upper witness asserts existence of a full quantile window:
+its approximate prefix endpoints are not automatically a feasible full-law
+closed reporting action.
+
+At the c=.45 component-mass corner, the registered CDF budget leaves substantial
+global value uncertainty. Repeated subdivision reaches binary64 cell exhaustion;
+more candidate agreement is insufficient. Eta=0 is retained as an equality
+target and explicitly deferred. Optimizer sets/near-optimal covers can remain
+broad or disconnected. No width gap establishes endpoint, contact or exact-zero
+accuracy. All 321 L1 passes are conditional practical numerical results;
+there are zero formal L2 certificates.
+
+\clearpage\section{What to do next}
+No practical application prior is authorized: independent population, scale,
+tail frequency/separation, measurement error and acceptable exceedance
+probabilities remain missing. Use the separate elicitation questionnaire.
+No prior was tuned or selected from outcomes. Original/fixed remain descriptive.
+
+A limited generic B.2 could answer a useful question: for a fixed coherent
+model, can a qualified algorithm recover observed tail mass and second-moment
+contributions, and distinguish suppression from an absent-data identification
+limit? Restrict initial targets to first/second moments, tail mass and fixed
+actions. Qualify the actual posterior conditionals and independent precision
+before own-model SBC or controlled mechanisms. No optimizer UQ or blanket
+high-order-moment program is justified. A later optimized-value diagnostic
+would inherit the explicit L1 scope and exclude unresolved regimes.
+
+DECISION.md supplies a conditional proposal, scientific benefit/cost stop rules
+and the separate authorization boundary. It does not launch work. External
+predictive validity and reliable MTI decisions need additional evidence;
+neither prior characterization nor SBC alone supplies them.
+
+The new proof note states assumptions and numerical limits. Standard DP,
+equivariance and conditional-MC identities are not novelty claims. LITERATURE.md
+records primary access and bounded alternatives: scale separation, independently
+elicited tail components, splicing, tail-adaptive kernels and moment control.
+Heavier tails alone need not repair inference and may worsen moment precision.
+
+The 120 distinct tests and independent checks, failed attempts, input/output
+hashes, resource ledger, all-page build review and Git/archive recovery accompany
+this report. Scientific counts remain $R=0$ for posterior work, SBC and B.2/B.3.
+The existing manuscript, supplement, Stage 16 and old evidence are unchanged.
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "automatic_jobs": false,
+  "decision": "PROPOSE_RESTRICTED_GENERIC_B2_ONLY",
+  "generic_B2": true,
+  "optimized_posterior_comparison": false,
+  "optimizer_UQ": false,
+  "posterior_fits_this_stage": 0,
+  "practical_prior": false,
+  "qualified_analytical_targets": [
+    "analytic population moment 1",
+    "analytic population moment 2"
+  ],
+  "qualified_fixed_targets": [
+    "fixed-action mean/SD/content/displacement",
+    "fixed-action mean/SD/content/displacement",
+    "fixed-action mean/SD/content/displacement",
+    "fixed-action mean/SD/content/displacement",
+    "fixed-action mean/SD/content/displacement",
+    "fixed-action mean/SD/content/displacement"
+  ],
+  "reason": "Generic prior/analytic moments/fixed-action numerics can motivate a separate targeted inference diagnosis; application evidence and posterior qualification remain separate"
+}

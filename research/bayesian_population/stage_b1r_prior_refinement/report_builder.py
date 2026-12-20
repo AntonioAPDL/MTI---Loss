@@ -23,7 +23,7 @@ def gates():
   path=Path(evidence);h=sha(path) if path.exists() else None
   rows.append(dict(gate=gate,domain=domain,prior=prior,target=target,intended_use='Generic prior/method engineering only; no posterior or application approval',
    assumptions='Frozen hierarchy; declared finite moments; conditional floating numerical inputs and registered residual risk as relevant',
-   method=method,tolerance=criteria,N_requested=N,N_attempted=N,N_qualified=N if status=='PASS' else 0,
+   method=method,tolerance=criteria,N_requested=N,N_attempted=0 if status=='NOT RUN' else N,N_not_run=N if status=='NOT RUN' else 0,N_qualified=N if status=='PASS' else 0,
    N_unresolved=N if status in ['UNRESOLVED','NOT ESTABLISHED'] else 0,N_failed=N if status=='FAIL' else 0,count_unit=unit,
    uncertainty=uncertainty,evidence_path=str(path),evidence_sha256=h,CPU_seconds=CPU,status=status,reason=reason,
    protocol_sha256=sha(SOURCE/'PROTOCOL.md'),configuration_sha256=sha(SOURCE/'config.json')))
@@ -39,6 +39,12 @@ def gates():
      'New analytical target result; historical 60 raw MC precision failures preserved',unit='identities')
    for b in bankrows:
     if b['domain']!=domain or b['prior']!=prior:continue
+    fourth=b['moments'][-1]
+    row('R3',domain,prior,f'fourth-moment arithmetic MC mean/bank-{b["bank"]}','UNRESOLVED',
+     'descriptive raw/CM estimates with analytic conditional-weight variance',
+     'No new MC precision pass claimed for this secondary diagnostic; analytic expectation has a separate gate',folder/'cheap-banks.json',b['N_registered'],
+     'Finite high-order moments can have enormous prior variance; historical failures not relabelled',
+     dict(raw=fourth.get('raw_Chebyshev_95'),CM=fourth.get('CM_Chebyshev_95')),unit='existing outer populations')
     for target,event in b['events'].items():
      if event is None:continue
      row('R3',domain,prior,f'{target}/bank-{b["bank"]}','PASS' if event['precision_met'] else 'UNRESOLVED',
@@ -61,12 +67,12 @@ def gates():
      'L1 conditional global envelopes + independent finite reference','Separate gaps <=1e-3 SD; feasible inner witness; L2 unavailable',file,1,
      'Primary c=.9,eta=.1 case; full input/risk assumptions explicit',
      dict(width=r.get('width_sigma'),price=r.get('price_sigma')),r['CPU_seconds_total'],unit='registered populations')
-   row('R4b',domain,prior,'nonprimary near-tie c=.45 stress','UNRESOLVED','global envelope under fixed CDF error budget','1e-3 SD',Path(solve['path'])/'holdout-fixtures.json',1,
-    'Candidate agrees independently; global lower envelope stalls at probability/component-mass corner. No broad solver qualification for this regime')
    row('R4c',domain,prior,'optimizer/contact/exact-zero','UNRESOLVED','set cover only; no growth/separation theorem','Separate location/contact accuracy required',OUT/'SOLVE_COMPLETE.json',sum(r['id'][:2]==[domain,prior] for r in CONFIG['functional_panel']),
     'No unique endpoint UQ or exact-zero classification inferred from value gaps',unit='registered populations')
    row('R5',domain,prior,'delivery','NOT RUN','build/visual/recovery/Git readback','Fresh reports and final publication receipts',OUT/'FINAL_REMOTE_READBACK.json',1,
     'Final acceptance is recorded after actual builds, archive recovery and push; numerical gates above are complete')
+ row('R4b','real','independent stress fixture','nonprimary near-tie c=.45 stress','UNRESOLVED','global envelope under fixed CDF error budget','1e-3 SD',Path(solve['path'])/'holdout-fixtures.json',1,
+  'Candidate agrees independently; global lower envelope stalls at probability/component-mass corner. This is a real Gaussian-mixture fixture, not evidence against a particular frozen prior.')
  verdict=recommendation(rows)
  return rows,verdict
 
@@ -320,7 +326,7 @@ there are zero formal L2 certificates.
 \clearpage\section{What to do next}
 No practical application prior is authorized: independent population, scale,
 tail frequency/separation, measurement error and acceptable exceedance
-probabilities remain missing. ELICITATION\_ADDENDUM.md is the questionnaire.
+probabilities remain missing. Use the separate elicitation questionnaire.
 No prior was tuned or selected from outcomes. Original/fixed remain descriptive.
 
 A limited generic B.2 could answer a useful question: for a fixed coherent
