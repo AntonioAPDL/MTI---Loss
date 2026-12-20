@@ -1,0 +1,10 @@
+{
+  "CPU_seconds_cap": 14400,
+  "RAM_bytes_cap": 2147483648,
+  "numerical_threads": 1,
+  "private_disk_bytes_cap": 1073741824,
+  "reply": "Authorize this bounded serial B.1R allocation",
+  "scope": "No independent populations/posterior work; registered deterministic replay/continuation only",
+  "user_authorized": true,
+  "workers": 1
+}

@@ -1,0 +1,15 @@
+{
+  "N_analytic_rows": 18,
+  "N_new_independent": 0,
+  "N_prior_reused": 6144,
+  "cheap_banks": 18,
+  "cheap_banks_sha256": "adf27cc5310d3884cbf634148dd3da7504c1dcc51341528e658f974b33f6b6c2",
+  "functional_banks_sha256": "8b8e63069e5080a9ac380b68b869a3920c882dadd2674c521e5b4d788666d26e",
+  "functional_groups": 18,
+  "paired_csv_sha256": "18339f217f7b9ccbd74a7bb07184026e3fcd54c0dbeb2359861c91f03c33f475",
+  "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1r_prior_refinement_v1_20261220/summary/1797793082676223280",
+  "pointwise_confidence": 0.95,
+  "retrospective": true,
+  "source_commit": "c7366c2eabf868303f38addb6ce3b875e5845bb0",
+  "status": "COMPLETE"
+}

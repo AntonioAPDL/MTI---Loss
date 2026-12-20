@@ -1,0 +1,5 @@
+{
+  "corrections": "Separate secondary raw/CM mean precision from analytic expectation; stress row correctly labelled real generic fixture; NOT RUN counts explicit; no numerical outputs or tolerances changed",
+  "historical_gate_files_unchanged": true,
+  "rows": 1255
+}

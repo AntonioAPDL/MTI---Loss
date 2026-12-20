@@ -1,0 +1,15 @@
+{
+  "charged_CPU_seconds": 730.2720583,
+  "limits": {
+    "CPU_seconds": 14400,
+    "RAM_bytes": 2147483648,
+    "author_reply": "Authorize this bounded serial B.1R allocation",
+    "disk_bytes": 1073741824,
+    "foreground": true,
+    "numerical_threads": 1,
+    "workers": 1
+  },
+  "no_prohibited_jobs": true,
+  "note": "Snapshot before seal exits; final accounting includes Git, recovery and rebuilds in private FINAL_RESOURCE.json",
+  "private_file_bytes": 98005108
+}

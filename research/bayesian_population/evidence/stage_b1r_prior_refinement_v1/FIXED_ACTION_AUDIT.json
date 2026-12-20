@@ -1,0 +1,389 @@
+{
+  "N": 17,
+  "reference": "Independent mpmath 70-digit scalar erfc and direct closed-interval integrals; no primary helper",
+  "rows": [
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 1.1102230246251565e-16,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        28
+      ],
+      "normalized_mean_error": 5.3627423699446555e-16,
+      "reference": {
+        "content": 0.9332760635978109,
+        "displacement": -0.1474807773789745,
+        "mean": 1.3969577212162474,
+        "sd": 0.41405047941417866
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 1.27675647831893e-15,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 1.1102230246251565e-16,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        33
+      ],
+      "normalized_mean_error": 8.947440462414396e-16,
+      "reference": {
+        "content": 0.1860492356810876,
+        "displacement": -1.3505602732927433,
+        "mean": 2.4222319436619606,
+        "sd": 0.4963310029449793
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 6.661338147750939e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 0.0,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        22
+      ],
+      "normalized_mean_error": 6.166190157140361e-16,
+      "reference": {
+        "content": 0.9699112476082146,
+        "displacement": -0.07532190032932805,
+        "mean": 1.2944739853524778,
+        "sd": 0.3601001579036722
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 1.1102230246251565e-16,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 1.1657341758564144e-15,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 1.1102230246251565e-16,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        27
+      ],
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.9897365738398934,
+        "displacement": 0.017589799065949513,
+        "mean": -0.5707872401693096,
+        "sd": 0.865771548092472
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 2.1510571102112408e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.5,
+        2
+      ],
+      "content_error": 0.0,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        39
+      ],
+      "normalized_mean_error": 3.066773832616216e-16,
+      "reference": {
+        "content": 0.8147955932462739,
+        "displacement": -0.32282856457593834,
+        "mean": 1.4141780612978183,
+        "sd": 0.7240331926779504
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 4.996003610813204e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.5,
+        2
+      ],
+      "content_error": 2.7755575615628914e-17,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        46
+      ],
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.24248284012932478,
+        "displacement": 1.3969545619323696,
+        "mean": 0.40943632647363476,
+        "sd": 0.14767927616739937
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 6.661338147750939e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.5,
+        2
+      ],
+      "content_error": 5.551115123125783e-17,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        19
+      ],
+      "normalized_mean_error": 3.171549912711946e-16,
+      "reference": {
+        "content": 0.46844811265231784,
+        "displacement": -0.6638673088187128,
+        "mean": 2.0649015427384434,
+        "sd": 1.4002277185362926
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 4.440892098500626e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.5,
+        2
+      ],
+      "content_error": 0.0,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        26
+      ],
+      "normalized_mean_error": 3.9785077039722204e-16,
+      "reference": {
+        "content": 0.1393649662943126,
+        "displacement": -1.2883092846937716,
+        "mean": 4.328651627179368,
+        "sd": 2.2324411206074837
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 2.220446049250313e-16,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 4.440892098500626e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 5.551115123125783e-17,
+      "id": "H-normal-shift",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.3023278734002108,
+        "displacement": 1.1065371595026001,
+        "mean": -3.0,
+        "sd": 2.0
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 4.440892098500626e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        3.001,
+        3.004
+      ],
+      "content_error": 7.105427357601002e-15,
+      "id": "H-lognormal-skew",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.3353986764023047,
+        "displacement": -0.6606732051418444,
+        "mean": 3.007714851061394,
+        "sd": 0.007767719954407259
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 2.220446049250313e-16,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 3.0309088572266774e-14,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 0.0,
+      "id": "H-near-ties",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.1,
+        "displacement": 0.0,
+        "mean": 0.0,
+        "sd": 5.705085450718508
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 0.0,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 0.0,
+      "id": "H-rare-remote",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.953545236367538,
+        "displacement": -0.011224928663807527,
+        "mean": 0.012,
+        "sd": 1.069049110190921
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 0.0,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.5,
+        2
+      ],
+      "content_error": 1.1102230246251565e-16,
+      "id": "H-positive-remote",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.9781598527553003,
+        "displacement": -0.03195629276137126,
+        "mean": 1.4504328207842088,
+        "sd": 12.850483301401297
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 0.0,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        -2,
+        2
+      ],
+      "content_error": 0.0,
+      "id": "H-tiny-variance",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 1.0,
+        "displacement": 0.0,
+        "mean": 0.0,
+        "sd": 1e-06
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 0.0,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.0,
+        4000000000000.0
+      ],
+      "content_error": 0.0,
+      "id": "H-large-units",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.9544997361036416,
+        "displacement": 0.0,
+        "mean": 2000000000000.0,
+        "sd": 1000000000000.0
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 0.0,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        3.5e-12,
+        5.0000000000000005e-12
+      ],
+      "content_error": 1.1102230246251565e-16,
+      "id": "H-small-units",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.8343429619966031,
+        "displacement": -0.11627007742143829,
+        "mean": 4.1331484530668266e-12,
+        "sd": 6.039005332108812e-13
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    {
+      "action": [
+        0.5,
+        2
+      ],
+      "content_error": 0.0,
+      "id": "H-eta-zero",
+      "normalized_mean_error": 0.0,
+      "reference": {
+        "content": 0.8343429619966031,
+        "displacement": -0.11627007742143843,
+        "mean": 1.1331484530668263,
+        "sd": 0.6039005332108812
+      },
+      "reference_dps": 70,
+      "relative_sd_error": 0.0,
+      "scope": "Finite-prefix moment/content/displacement evaluation; full residual uncertainty remains a separate analytical envelope",
+      "standardized_displacement_error": 2.3592239273284576e-16,
+      "status": "PASS"
+    }
+  ],
+  "source_commit": "1b9857146e7cc97741d126cfaa1d8bf89bb51e5d",
+  "source_sha256": "40ff3a3f95e3e3aae9a0e39139749904a3cd2c0129bfa7ac72a4515da8df7784",
+  "status": "PASS"
+}

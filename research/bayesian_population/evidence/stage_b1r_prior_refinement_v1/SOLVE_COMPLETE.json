@@ -1,0 +1,57 @@
+{
+  "CPU_seconds": 122.627188933,
+  "N_L1_both": 321,
+  "N_L1_price": 321,
+  "N_L1_width": 321,
+  "N_L2": 0,
+  "N_attempted": 321,
+  "N_new_independent_populations": 0,
+  "N_not_run": 0,
+  "N_requested": 321,
+  "N_unresolved": 0,
+  "high_precision_cases": 8,
+  "holdout_fixtures": [
+    {
+      "id": "H-normal-shift",
+      "status": "PASS"
+    },
+    {
+      "id": "H-lognormal-skew",
+      "status": "PASS"
+    },
+    {
+      "id": "H-near-ties",
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "H-rare-remote",
+      "status": "PASS"
+    },
+    {
+      "id": "H-positive-remote",
+      "status": "PASS"
+    },
+    {
+      "id": "H-tiny-variance",
+      "status": "PASS"
+    },
+    {
+      "id": "H-large-units",
+      "status": "PASS"
+    },
+    {
+      "id": "H-small-units",
+      "status": "PASS"
+    },
+    {
+      "id": "H-eta-zero",
+      "status": "PASS"
+    }
+  ],
+  "longer_saved_prefixes_reused": 54,
+  "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1r_prior_refinement_v1_20261220/solves/1797792858385440120",
+  "same_stream_checkpoints_created": 265,
+  "same_stream_populations_continued": 265,
+  "source_lock_sha256": "085d2a96c9830191724f0e093014ab5d55d282aa89893e09e8523377314025dc",
+  "status": "COMPLETE"
+}

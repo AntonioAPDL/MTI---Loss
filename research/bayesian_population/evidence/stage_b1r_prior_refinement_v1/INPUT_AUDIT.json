@@ -1,0 +1,63 @@
+{
+  "K_counts": {
+    "128": 57,
+    "32": 4519,
+    "64": 1568
+  },
+  "actual_original_record_checkpoint_array_hashes_verified": 6144,
+  "historical": {
+    "N_functional": 768,
+    "N_prior": 6144,
+    "N_timing": 32,
+    "approximate": 764,
+    "formal_certificates": 0,
+    "original_CPU_seconds": 1496.85258989,
+    "unresolved_IDs": [
+      [
+        "positive",
+        "analytical-A",
+        0,
+        359
+      ],
+      [
+        "positive",
+        "analytical-A",
+        1,
+        293
+      ],
+      [
+        "positive",
+        "fixed",
+        0,
+        42
+      ],
+      [
+        "positive",
+        "fixed",
+        1,
+        197
+      ]
+    ],
+    "unresolved_mean_precision": 60,
+    "width_gap": 14
+  },
+  "old_config_sha256": "fb4902f5a3d8556c8dffb988a1abe0f69a9baf8f6109598b09c6d517ea80ed88",
+  "preservation": {
+    "all_bytes_filesystem_and_Git_modes": true,
+    "companions": {
+      "MTI-EXTENSIONS": "488d072507f977362ba6c2890e02692e81df9d72",
+      "RQR-GIBBS": "150a7b7d8da2ebba61fed66674c8a044e550c33d"
+    },
+    "inherited": "Historical archive/raw/member-mode checks are inherited explicitly; no 16-GiB bulk archive rehash here",
+    "protected_files": 787,
+    "protected_refs": {
+      "research/mti-dpm-target-qualification": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+      "research/mti-stage-a-manuscript": "48edff70b50637a82ff73f46a68a5a8d531d950f",
+      "research/mti-stage-b1-prior-qualification": "3a6d134fd688c8f267a55d59d728f08083824731"
+    },
+    "status": "PASS"
+  },
+  "registration_sha256": "bc9e4c4c8d91f7402cfb24ac37e37851a78689475ae899c5a1dd546831b39c03",
+  "source_commit": "d96ecb1a78956c3f789675a4f48a2f793badd8ad",
+  "status": "PASS"
+}

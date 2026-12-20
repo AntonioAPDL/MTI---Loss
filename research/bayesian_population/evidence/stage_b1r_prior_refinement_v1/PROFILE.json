@@ -1,0 +1,76 @@
+{
+  "can_expand": true,
+  "cheap_projection_CPU_seconds": 164.825410559999,
+  "config_sha256": "bc9e4c4c8d91f7402cfb24ac37e37851a78689475ae899c5a1dd546831b39c03",
+  "engineering_case_statuses": [
+    {
+      "CPU_seconds": 0.23458715799999985,
+      "id": [
+        "real",
+        "analytical-A",
+        0,
+        1
+      ],
+      "status": "L1_VALUE"
+    },
+    {
+      "CPU_seconds": 0.23729170199999983,
+      "id": [
+        "real",
+        "analytical-A",
+        1,
+        3
+      ],
+      "status": "L1_VALUE"
+    },
+    {
+      "CPU_seconds": 0.25617026600000004,
+      "id": [
+        "positive",
+        "analytical-A",
+        0,
+        5
+      ],
+      "status": "L1_VALUE"
+    },
+    {
+      "CPU_seconds": 0.2479501019999999,
+      "id": [
+        "positive",
+        "analytical-A",
+        1,
+        7
+      ],
+      "status": "L1_VALUE"
+    }
+  ],
+  "engineering_fixture_statuses": [
+    {
+      "id": "E-normal",
+      "status": "PASS"
+    },
+    {
+      "id": "E-lognormal",
+      "status": "PASS"
+    },
+    {
+      "id": "E-two-modes",
+      "status": "PASS"
+    }
+  ],
+  "new_independent_populations": 0,
+  "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1r_prior_refinement_v1_20261220/profiles/1797792589176411120",
+  "remaining_allocation_before_profile_charge": 14076.39153647,
+  "solver_projection_CPU_seconds": 156.64787609399994,
+  "source_commit": "16b7237290eef4c46ce9e216d11ac016da02bdf6",
+  "source_files": {
+    "analysis.py": "d9f848bd37f1ffc91e09e8a499802bec079997b58c91f3a7b3100c0c4df25d37",
+    "bank_reader.py": "76fa602a6b223cc6dbfbd1b933e2a1f8fc330251816be26b9ab7dd9e28f11cb5",
+    "conditional_mc.py": "50a2446dfb5c039eb38daed641a8ffa7b0d8e23906fa02d791310cad3fda110e",
+    "functional_solver.py": "2af333d90f8b3cd3ab298f646f3b6cdefde23d2c6d348898c8a4de2e520aa2bf",
+    "numerical_enclosures.py": "b16efbcb220fd242a78635f3450dc14028a2f879b6e5c286810c0bc3a9277853",
+    "reference.py": "534fbe34a63a998159552efd3c090ef8c4497f534a43b8e5271eddb92c2a2e72",
+    "study.py": "d0a036f92275e1bef5aa03fb87eb6ed78680d1187da3575b43e0da131744e7c5"
+  },
+  "status": "PASS"
+}

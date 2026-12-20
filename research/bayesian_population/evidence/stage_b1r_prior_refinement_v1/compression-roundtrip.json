@@ -1,0 +1,156 @@
+[
+  {
+    "gzip_sha256": "cd5ca724c243d3a20fce33d419df59bd2e7f04326b6fffee655c74d65bedf162",
+    "path": "CENTERING_AUDIT.json.gz",
+    "raw_bytes": 1219641,
+    "raw_sha256": "8fea2559603a065f2d485c6eed4474942a84d1b1f41a0192c446a96f09e3d037",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "1de28a9dc330d3b401842e3d9a561ea36ee141ab64743a90014e19df130f0199",
+    "path": "usage-at-evidence-seal.jsonl.gz",
+    "raw_bytes": 4507,
+    "raw_sha256": "a7eb2b8c87d2337dbd81c595a30909234406cc9fcdfc269fc333b1c22c3254ff",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "030ddbdb33ad995990bc11bbdc488a327bfb908cebfb01b60c545677d2dc755c",
+    "path": "cheap-banks.json.gz",
+    "raw_bytes": 904292,
+    "raw_sha256": "adf27cc5310d3884cbf634148dd3da7504c1dcc51341528e658f974b33f6b6c2",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "10e8cd7d0f5445e91af86246c6d45d4995694dde364540edb90985f497a173d4",
+    "path": "functional-banks.json.gz",
+    "raw_bytes": 207543,
+    "raw_sha256": "8b8e63069e5080a9ac380b68b869a3920c882dadd2674c521e5b4d788666d26e",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "08ad7da29d880927d56353a8f723abd0d028c411c35a6f62e2cf9421b3d65a2b",
+    "path": "paired-populations.csv.gz",
+    "raw_bytes": 1293911,
+    "raw_sha256": "18339f217f7b9ccbd74a7bb07184026e3fcd54c0dbeb2359861c91f03c33f475",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "6f62b44de2c4ac2f9f9e0b2d6ad721bf277e2c0e1b0ee1038d32ca65be4d59a1",
+    "path": "all-6144-paired-records.jsonl.gz",
+    "raw_bytes": 22326560,
+    "raw_sha256": "fcb49754fa439d6b7b1549b9e7a9ef1244a39331f8b4000b0967907dbc2cc79c",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "4cc7c77e8748a9c29dd01cdd598ff6c7aa676b74ab01cef346c8bfb722254cb9",
+    "path": "all-321-functional-cases.jsonl.gz",
+    "raw_bytes": 1361380,
+    "raw_sha256": "56740bf881d4571015828ad92ec5e2a179858adc6caa9d80e231a26026efff5b",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "793c75794f7564f9a49b96f64d4384dd10f15ef852f37ec3e77453763ce5783d",
+    "path": "holdout-fixtures.json.gz",
+    "raw_bytes": 41167,
+    "raw_sha256": "a3cf459d0a7340749e341134728cb1683f3ec66b488b215873bb7310c35106b6",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "0907a41d64e9d76eb7368c1ce5f7d7baec93f4565eaaa15d5b28bf5a667c024a",
+    "path": "engineering-fixtures.json.gz",
+    "raw_bytes": 15248,
+    "raw_sha256": "052d0e14e8dc546410ff3951cf46156d1734caeabeddb9f14011d10ce8ce8c79",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "5898482ff59259ac2da518fc19ea29aa8bcab719ff1eaff3b5fd506262eec404",
+    "path": "tests-1797792220203354626.log.gz",
+    "raw_bytes": 35810,
+    "raw_sha256": "63506826f4a9cc3bb0f0508a622fd1f18618f074946b6074debd7ef13573b62f",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "cc1dc897be8a006438d66433636de03c7f980768b420a157e1de9810dc7549c7",
+    "path": "tests-1797792309246737839.log.gz",
+    "raw_bytes": 18296,
+    "raw_sha256": "e683f1266254758cf042484a33ada29a47880e6cab26fafb164789d86e9616d7",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "3c388dc153e2eca2a40eb33c57fef58c6f9ce7142c263bbde94a84babb583e02",
+    "path": "tests-1797793029372229409.log.gz",
+    "raw_bytes": 19342,
+    "raw_sha256": "666fcf7a7d03e34bdd883e4ec5282fc0292ed49f1c19c46a2d011b2582ad0964",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "7b5723d3f34a6ee15fc6e4c114960f8344049a27ee0be9de17b1d0783a20deca",
+    "path": "tests-1797794217694609939.log.gz",
+    "raw_bytes": 16240,
+    "raw_sha256": "7bec0c6a03b1a30fb5a434712be257b185aa0fdb5ae3f79250d39576ca72bc27",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "ce0503b5250f3153e56d6ad251e1ea96bf55a54d31c943e16ed35324c9d68505",
+    "path": "tests-1797794441897486347.log.gz",
+    "raw_bytes": 19342,
+    "raw_sha256": "717b68522f2772ab3460dcfc77bd862a8e9cb8297acd97edf99f1d41cec8aeb2",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "2f9ce12e8ef39b6ed8bbc5ba41c5ee9ad3b9b7290d6509d188f63c8901ff9640",
+    "path": "build-1797793927562664646-THEORY.log.gz",
+    "raw_bytes": 15386,
+    "raw_sha256": "36504daf277cfed4c74b74c77768722c9a7d6f8aedeb4a99721c7f1d979239b1",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "ea6fdff3b72034b628eafc732fbe6402adf932780f83a01d965610b50b5777ca",
+    "path": "build-1797793927562664646-PRIOR_REFINEMENT_REPORT.log.gz",
+    "raw_bytes": 18328,
+    "raw_sha256": "802dbed4580f868a875a42ae8324a59448a077cc399dcb78ddf1291cad4285de",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "2f9ce12e8ef39b6ed8bbc5ba41c5ee9ad3b9b7290d6509d188f63c8901ff9640",
+    "path": "build-1797794081359638243-THEORY.log.gz",
+    "raw_bytes": 15386,
+    "raw_sha256": "36504daf277cfed4c74b74c77768722c9a7d6f8aedeb4a99721c7f1d979239b1",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "c41a98dae4cceea70fa0d09c9eedac59e7e7522ae390cf870c82ebe1cf81994b",
+    "path": "build-1797794081359638243-PRIOR_REFINEMENT_REPORT.log.gz",
+    "raw_bytes": 18122,
+    "raw_sha256": "52fdeb413c78b6953f9743c25db76d0571c28bae6e47f353f3d327049affeb3f",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "5c8d59e3d91ac2441b5a87878c03ef0a6b907b0e67ed4376837a3cd8d35239d4",
+    "path": "build-1797794520490114730-THEORY.log.gz",
+    "raw_bytes": 15386,
+    "raw_sha256": "c4b3f19646715d179936529ad07170eddf24131e8131df0ece673b22cf36dc26",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "c41a98dae4cceea70fa0d09c9eedac59e7e7522ae390cf870c82ebe1cf81994b",
+    "path": "build-1797794520490114730-PRIOR_REFINEMENT_REPORT.log.gz",
+    "raw_bytes": 18122,
+    "raw_sha256": "52fdeb413c78b6953f9743c25db76d0571c28bae6e47f353f3d327049affeb3f",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "5c8d59e3d91ac2441b5a87878c03ef0a6b907b0e67ed4376837a3cd8d35239d4",
+    "path": "build-1797794597643734759-THEORY.log.gz",
+    "raw_bytes": 15386,
+    "raw_sha256": "c4b3f19646715d179936529ad07170eddf24131e8131df0ece673b22cf36dc26",
+    "roundtrip": "PASS"
+  },
+  {
+    "gzip_sha256": "b1c62723bed529e679d0c4b76b16df13d0ca2342e43b45a73a9af26626a88653",
+    "path": "build-1797794597643734759-PRIOR_REFINEMENT_REPORT.log.gz",
+    "raw_bytes": 18266,
+    "raw_sha256": "382c695d6a6b151656b3cd96e72f7cbaee95c639b848e3799d7a346888ede84a",
+    "roundtrip": "PASS"
+  }
+]

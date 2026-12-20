@@ -1,0 +1,582 @@
+{
+  "checks": [
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 1,
+      "prior": "analytical-A",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        5.551115123125783e-17
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 2,
+      "prior": "analytical-A",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        1.1102230246251565e-16,
+        5.307645161585178e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 4,
+      "prior": "analytical-A",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        4.0338103228047354e-16,
+        1.1231875971664515e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 1,
+      "prior": "original",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        5.551115123125783e-17
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 2,
+      "prior": "original",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        1.1102230246251565e-16,
+        5.307645161585178e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 4,
+      "prior": "original",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        4.0338103228047354e-16,
+        1.1231875971664515e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 1,
+      "prior": "fixed",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 2,
+      "prior": "fixed",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        1.3877787807814457e-17
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "formal_outward": false,
+      "order": 4,
+      "prior": "fixed",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        2.7755575615628914e-17,
+        0.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 1,
+      "prior": "analytical-A",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        3.219366851874759e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 2,
+      "prior": "analytical-A",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        2.0095164463679517e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 4,
+      "prior": "analytical-A",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        3.475456685809383e-16,
+        2.984331986410463e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 1,
+      "prior": "original",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        1.572664732626672e-16,
+        2.59507047965587e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 2,
+      "prior": "original",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        2.594392174503947e-16,
+        3.1335159947499635e-15
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 4,
+      "prior": "original",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        1.6144017090633473e-14
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 1,
+      "prior": "fixed",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        1.6986649569282022e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 2,
+      "prior": "fixed",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        2.359105629612866e-16
+      ],
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "formal_outward": false,
+      "order": 4,
+      "prior": "fixed",
+      "reference": "mpmath 70-digit V-coordinate quadrature; real bivariate MGF coefficient",
+      "relative_errors": [
+        0.0,
+        3.34131968288493e-16
+      ],
+      "status": "PASS"
+    }
+  ],
+  "global_scale_example": {
+    "CV_squared": 8886109.520507872,
+    "plain_MC_N_for_relative_MCSE_point1": 888610952.0507871,
+    "r": 4,
+    "sg": 1
+  },
+  "rows": [
+    {
+      "CM_population_variance": 0.2495412844036697,
+      "CM_shape_variance_coefficient": 0.4990825688073394,
+      "CM_to_raw_variance_ratio": 0.058721934369602775,
+      "base_H_h2r": 0.6238532110091742,
+      "base_H_hr_squared": 0.4990825688073394,
+      "centered_mean": 0.0,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 0.0,
+      "order": 1,
+      "prior": "analytical-A",
+      "raw_global_variance_coefficient": 3.9999999999999982,
+      "raw_population_moment_variance": 4.249541284403668,
+      "raw_shape_variance_coefficient": 0.4990825688073403,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 0.6421008332631952,
+      "CM_shape_variance_coefficient": 1.2842016665263905,
+      "CM_to_raw_variance_ratio": 0.01752709200252913,
+      "base_H_h2r": 2.2018348623853203,
+      "base_H_hr_squared": 1.6733944954128432,
+      "centered_mean": 0.6238532110091742,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 4.623853211009173,
+      "order": 2,
+      "prior": "analytical-A",
+      "raw_global_variance_coefficient": 31.999999999999986,
+      "raw_population_moment_variance": 36.6347613837219,
+      "raw_shape_variance_coefficient": 9.269522767443828,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 1405.50397421746,
+      "CM_shape_variance_coefficient": 2811.00794843492,
+      "CM_to_raw_variance_ratio": 0.0361970479058235,
+      "base_H_h2r": 1637.3174899193796,
+      "base_H_hr_squared": 1012.1803161682182,
+      "centered_mean": 2.2018348623853203,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 65.17431192660548,
+      "order": 4,
+      "prior": "analytical-A",
+      "raw_global_variance_coefficient": 30773.781331537735,
+      "raw_population_moment_variance": 38829.24314364702,
+      "raw_shape_variance_coefficient": 16110.923624218573,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 0.2495412844036697,
+      "CM_shape_variance_coefficient": 0.4990825688073394,
+      "CM_to_raw_variance_ratio": 0.058721934369602775,
+      "base_H_h2r": 0.6238532110091742,
+      "base_H_hr_squared": 0.4990825688073394,
+      "centered_mean": 0.0,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 0.0,
+      "order": 1,
+      "prior": "original",
+      "raw_global_variance_coefficient": 3.9999999999999982,
+      "raw_population_moment_variance": 4.249541284403668,
+      "raw_shape_variance_coefficient": 0.4990825688073403,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 0.6421008332631952,
+      "CM_shape_variance_coefficient": 1.2842016665263905,
+      "CM_to_raw_variance_ratio": 0.01752709200252913,
+      "base_H_h2r": 2.2018348623853203,
+      "base_H_hr_squared": 1.6733944954128432,
+      "centered_mean": 0.6238532110091742,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 4.623853211009173,
+      "order": 2,
+      "prior": "original",
+      "raw_global_variance_coefficient": 31.999999999999986,
+      "raw_population_moment_variance": 36.6347613837219,
+      "raw_shape_variance_coefficient": 9.269522767443828,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 1405.50397421746,
+      "CM_shape_variance_coefficient": 2811.00794843492,
+      "CM_to_raw_variance_ratio": 0.0361970479058235,
+      "base_H_h2r": 1637.3174899193796,
+      "base_H_hr_squared": 1012.1803161682182,
+      "centered_mean": 2.2018348623853203,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 65.17431192660548,
+      "order": 4,
+      "prior": "original",
+      "raw_global_variance_coefficient": 30773.781331537735,
+      "raw_population_moment_variance": 38829.24314364702,
+      "raw_shape_variance_coefficient": 16110.923624218573,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 0.03048780487804878,
+      "CM_shape_variance_coefficient": 0.06097560975609756,
+      "CM_to_raw_variance_ratio": 1.0,
+      "base_H_h2r": 0.18292682926829268,
+      "base_H_hr_squared": 0.06097560975609756,
+      "centered_mean": 0.0,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 0.0,
+      "order": 1,
+      "prior": "fixed",
+      "raw_global_variance_coefficient": 0.0,
+      "raw_population_moment_variance": 0.03048780487804878,
+      "raw_shape_variance_coefficient": 0.06097560975609756,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 0.016805472932778103,
+      "CM_shape_variance_coefficient": 0.033610945865556206,
+      "CM_to_raw_variance_ratio": 1.0,
+      "base_H_h2r": 0.1646341463414634,
+      "base_H_hr_squared": 0.06707317073170731,
+      "centered_mean": 0.18292682926829268,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 0.18292682926829268,
+      "order": 2,
+      "prior": "fixed",
+      "raw_global_variance_coefficient": 0.0,
+      "raw_population_moment_variance": 0.016805472932778103,
+      "raw_shape_variance_coefficient": 0.033610945865556206,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 0.1639163341707874,
+      "CM_shape_variance_coefficient": 0.3278326683415748,
+      "CM_to_raw_variance_ratio": 1.0,
+      "base_H_h2r": 2.154703629164348,
+      "base_H_hr_squared": 0.3549370704831572,
+      "centered_mean": 0.1646341463414634,
+      "domain": "real",
+      "finite_mean": true,
+      "finite_variance": true,
+      "mean": 0.1646341463414634,
+      "order": 4,
+      "prior": "fixed",
+      "raw_global_variance_coefficient": 0.0,
+      "raw_population_moment_variance": 0.1639163341707874,
+      "raw_shape_variance_coefficient": 0.3278326683415748,
+      "unit": "E[Y^r], o=0,s=1; real normal polynomial integration"
+    },
+    {
+      "CM_population_variance": 1.472195573554544,
+      "CM_shape_variance_coefficient": 2.944391147109088,
+      "CM_to_raw_variance_ratio": 0.12446106150003435,
+      "base_H_h2r": 3.1376278324635862,
+      "base_H_hr_squared": 2.7588605479456465,
+      "centered_mean": 1.2944804278771516,
+      "centered_population_moment_CV_squared": 0.32320647214068327,
+      "centered_population_variance": 0.5415904848943166,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 1.718281828459045,
+      "mean": 2.134237415946063,
+      "order": 1,
+      "prior": "analytical-A",
+      "raw_global_variance_coefficient": 7.826721059210491,
+      "raw_population_moment_variance": 11.82856353474165,
+      "raw_shape_variance_coefficient": 8.003684951062317,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 7453.368773461014,
+      "CM_shape_variance_coefficient": 14906.737546922028,
+      "CM_to_raw_variance_ratio": 0.01710471749065491,
+      "base_H_h2r": 654.2267563616035,
+      "base_H_hr_squared": 282.8711303336092,
+      "centered_mean": 3.1376278324635862,
+      "centered_population_moment_CV_squared": 13.866658635677247,
+      "centered_population_variance": 136.51321095927952,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 53.598150033144236,
+      "mean": 23.184108071639617,
+      "order": 2,
+      "prior": "analytical-A",
+      "raw_global_variance_coefficient": 28809.15931286317,
+      "raw_population_moment_variance": 435749.3058586399,
+      "raw_shape_variance_coefficient": 813880.2930915534,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 1.1631202162249684e+20,
+      "CM_shape_variance_coefficient": 2.3262404324499368e+20,
+      "CM_to_raw_variance_ratio": 1.1253517103939371e-07,
+      "base_H_h2r": 1274270189406579.5,
+      "base_H_hr_squared": 26178387778488.5,
+      "centered_mean": 654.2267563616035,
+      "centered_population_moment_CV_squared": 30581324.439331364,
+      "centered_population_variance": 13089193675237.926,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 8886109.520507872,
+      "mean": 1950222.4747125248,
+      "order": 4,
+      "prior": "analytical-A",
+      "raw_global_variance_coefficient": 3.3797141936727204e+19,
+      "raw_population_moment_variance": 1.0335615127983501e+27,
+      "raw_shape_variance_coefficient": 2.0671229580024164e+27,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 15.897567864936793,
+      "CM_shape_variance_coefficient": 31.795135729873586,
+      "CM_to_raw_variance_ratio": 0.30266619955025076,
+      "base_H_h2r": 27.387637950147514,
+      "base_H_hr_squared": 13.690239654961596,
+      "centered_mean": 1.4119004535325936,
+      "centered_population_moment_CV_squared": 2.9337834225380486,
+      "centered_population_variance": 5.848388382138026,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 1.718281828459045,
+      "mean": 2.327830309850345,
+      "order": 1,
+      "prior": "original",
+      "raw_global_variance_coefficient": 9.311015178953987,
+      "raw_population_moment_variance": 52.525085022906126,
+      "raw_shape_variance_coefficient": 86.42813968790428,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 22332912624667.203,
+      "CM_shape_variance_coefficient": 44665825249334.41,
+      "CM_to_raw_variance_ratio": 0.01831563885576291,
+      "base_H_h2r": 39706175754821.03,
+      "base_H_hr_squared": 818083126684.197,
+      "centered_mean": 27.387637950147514,
+      "centered_population_moment_CV_squared": 545328609.974336,
+      "centered_population_variance": 409041562967.0571,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 53.598150033144236,
+      "mean": 202.36879323084202,
+      "order": 2,
+      "prior": "original",
+      "raw_global_variance_coefficient": 2195011.924260395,
+      "raw_population_moment_variance": 1219335716353693.0,
+      "raw_shape_variance_coefficient": 2438671428317362.0,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 6.67450015336312e+64,
+      "CM_shape_variance_coefficient": 1.334900030672624e+65,
+      "CM_to_raw_variance_ratio": 1.125351747192591e-07,
+      "base_H_h2r": 1.198164002843675e+65,
+      "base_H_hr_squared": 1.502232081844881e+58,
+      "centered_mean": 39706175754821.03,
+      "centered_population_moment_CV_squared": 4.764210212322404e+30,
+      "centered_population_variance": 7.511160409224405e+57,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 8886109.520507872,
+      "mean": 1.1836244175121638e+17,
+      "order": 4,
+      "prior": "original",
+      "raw_global_variance_coefficient": 1.2449144079333003e+41,
+      "raw_population_moment_variance": 5.931034603193143e+71,
+      "raw_shape_variance_coefficient": 1.1862069206386286e+72,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 0.04973238321574458,
+      "CM_shape_variance_coefficient": 0.09946476643148916,
+      "CM_to_raw_variance_ratio": 1.0,
+      "base_H_h2r": 1.5339435581319636,
+      "base_H_hr_squared": 1.3071712818905026,
+      "centered_mean": 1.098957012561917,
+      "centered_population_moment_CV_squared": 0.04117919592148824,
+      "centered_population_variance": 0.04973238321574458,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 0.0,
+      "mean": 1.098957012561917,
+      "order": 1,
+      "prior": "fixed",
+      "raw_global_variance_coefficient": 0.0,
+      "raw_population_moment_variance": 0.04973238321574458,
+      "raw_shape_variance_coefficient": 0.09946476643148916,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 2.588403244342687,
+      "CM_shape_variance_coefficient": 5.176806488685374,
+      "CM_to_raw_variance_ratio": 1.0,
+      "base_H_h2r": 133.69482790424894,
+      "base_H_hr_squared": 7.529789328219923,
+      "centered_mean": 1.5339435581319636,
+      "centered_population_moment_CV_squared": 1.1000519004442495,
+      "centered_population_variance": 2.588403244342687,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 0.0,
+      "mean": 1.5339435581319636,
+      "order": 2,
+      "prior": "fixed",
+      "raw_global_variance_coefficient": 0.0,
+      "raw_population_moment_variance": 2.588403244342687,
+      "raw_shape_variance_coefficient": 5.176806488685374,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    },
+    {
+      "CM_population_variance": 8562544846.232209,
+      "CM_shape_variance_coefficient": 17125089692.464418,
+      "CM_to_raw_variance_ratio": 1.0,
+      "base_H_h2r": 9.687087773172677e+16,
+      "base_H_hr_squared": 17125107566.771427,
+      "centered_mean": 133.69482790424894,
+      "centered_population_moment_CV_squared": 479042.0597695771,
+      "centered_population_variance": 8562544846.232209,
+      "domain": "positive",
+      "finite_mean": true,
+      "finite_variance": true,
+      "global_multiplier_CV_squared": 0.0,
+      "mean": 133.69482790424894,
+      "order": 4,
+      "prior": "fixed",
+      "raw_global_variance_coefficient": 0.0,
+      "raw_population_moment_variance": 8562544846.232209,
+      "raw_shape_variance_coefficient": 17125089692.464418,
+      "unit": "E[(Y-o)^r], s=1 in generic bank; offsets expanded separately"
+    }
+  ],
+  "scope": "New analytic prior targets; historical 60 raw mean-precision failures unchanged",
+  "source_commit": "1a7ab83c6882ac81654b56227927f9eb80013cb4",
+  "status": "PASS"
+}

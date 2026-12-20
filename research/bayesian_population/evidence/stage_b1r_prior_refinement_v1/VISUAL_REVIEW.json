@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "documents": [
+    {
+      "name": "THEORY",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1r_prior_refinement_v1_20261220/builds/1797794597643734759/THEORY.pdf",
+      "pdf_sha256": "4be4e37eac6fb22b4e51458348846af7a2898bbee97d298e8096440dbd60e1b3",
+      "pdfinfo": "Title:          \nSubject:        \nKeywords:       \nAuthor:         \nCreator:        LaTeX with hyperref package\nProducer:       pdfTeX-1.40.19\nCreationDate:   Sun Dec 20 04:00:00 2026 PST\nModDate:        Sun Dec 20 04:00:00 2026 PST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          4\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      188479 bytes\nOptimized:      no\nPDF version:    1.5\n",
+      "tex_sha256": "27ed27cf29b581e98616e4246a0a1a845cbe3e3c248fc92051b42d4f86873075",
+      "warnings": []
+    },
+    {
+      "name": "PRIOR_REFINEMENT_REPORT",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b1r_prior_refinement_v1_20261220/builds/1797794597643734759/PRIOR_REFINEMENT_REPORT.pdf",
+      "pdf_sha256": "49a22c968538b5db1dd9d996d7048b507c2004d9c7e7973d0ec125fdd8155d08",
+      "pdfinfo": "Title:          \nSubject:        \nKeywords:       \nAuthor:         \nCreator:        LaTeX with hyperref package\nProducer:       pdfTeX-1.40.19\nCreationDate:   Sun Dec 20 04:00:00 2026 PST\nModDate:        Sun Dec 20 04:00:00 2026 PST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          7\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      273446 bytes\nOptimized:      no\nPDF version:    1.5\n",
+      "tex_sha256": "b6e2005a348b3f80e3fda7b7e88a842cd082eafd581acbe8eac7bc17aba098dc",
+      "warnings": []
+    }
+  ],
+  "pages": 11,
+  "proof_pages": 4,
+  "advisor_pages": 7,
+  "review": "All pages inspected: final four theory pages and advisor page 2 visually reviewed; six remaining advisor pages are byte-identical PNGs to individually inspected prior build 1797794081359638243. No clipping, overflow, or unreadable charts observed.",
+  "page_comparison": [
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-1.png",
+      "same_as_previously_inspected": true,
+      "sha256": "5876ad5a1c3fffdbb1c89d8e064d429f35fae54ab5d660e77871b99e8ed2b52b"
+    },
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-2.png",
+      "same_as_previously_inspected": false,
+      "sha256": "8be0959e0cf34433d4bf52b9f86bc4ae01c519597dbfb4b7a82de173ff6bb742"
+    },
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-3.png",
+      "same_as_previously_inspected": true,
+      "sha256": "d7790d0c72edfd1a2ae3cedcc32e32d8b0caced473633f729b5b639fc59ba2b8"
+    },
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-4.png",
+      "same_as_previously_inspected": true,
+      "sha256": "31ef96f38dac7be2f4e22fe7f160f1aa05bb69af965f1354cf31b56f92a680e1"
+    },
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-5.png",
+      "same_as_previously_inspected": true,
+      "sha256": "240eb98dd62ff004cb64b74c6dc960d5b9937ffb0a0e7b1e5d1bdba11d83a473"
+    },
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-6.png",
+      "same_as_previously_inspected": true,
+      "sha256": "57c9c85adfba4450f4308b16a79ab35dfffa8669cc8d8c597f4c81e8caf58519"
+    },
+    {
+      "page": "PRIOR_REFINEMENT_REPORT-7.png",
+      "same_as_previously_inspected": true,
+      "sha256": "dcf2ce7ed11076b73e41aaeebc42e17fa2dbbbf381f9b013a9f0c18b581823dc"
+    },
+    {
+      "page": "THEORY-1.png",
+      "same_as_previously_inspected": false,
+      "sha256": "241d9b92e3962013a8d04905ca7e001a2be70ae8bb4a6563e53d0e65ad1f06c6"
+    },
+    {
+      "page": "THEORY-2.png",
+      "same_as_previously_inspected": false,
+      "sha256": "9d7e1e3c5d989ece0bdede8e11c2debfe5a73b6e51686fb227591ae6e2f6c585"
+    },
+    {
+      "page": "THEORY-3.png",
+      "same_as_previously_inspected": false,
+      "sha256": "673c53a520592c841465789a79b84b6337dbc145bac92417423be1f5b6a05135"
+    },
+    {
+      "page": "THEORY-4.png",
+      "same_as_previously_inspected": false,
+      "sha256": "1e995ee4861780e4d720657a77829537372cb5b79cc302427373ef407eef7a3e"
+    }
+  ]
+}
