@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\emergencystretch=2em
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newtheorem{proposition}{Proposition}
+\title{Stage B.1R: separating prior scale, shape and numerical uncertainty}
+\author{}\date{20 December 2026}
+\begin{document}\maketitle
+This note concerns prior populations only. It applies standard Dirichlet-process
+and conditional Monte Carlo identities to the frozen MTI hierarchy. It is not
+a posterior theorem, new prior, application justification or formal numerical
+certificate. All numerical conclusions remain separate from the propositions.
+
+\section{Factorization and equivariance}
+Let $g\sim N(g_0,s_g^2)$, $v_j$ iid restricted IG$(a,b)$ on
+$v_{\min}<v\le v_{\max}<\infty$, and
+$\theta_j=g+\sqrt{v_j/\kappa}\,\epsilon_j$, with iid standard Gaussian
+$\epsilon_j$. Independently generate Beta$(1,\alpha)$ sticks, $\alpha>0$.
+Thus the centered atoms $\theta_{0j}=\sqrt{v_j/\kappa}\epsilon_j$ and all
+sticks are independent of $g$. Sethuraman's representation gives the complete
+centered random observation law $F_0$, independent of $g$:
+\[
+ Y=o+s(g+X),\ X\sim F_0\quad\hbox{(real)},\qquad
+ Y=o+s e^gX,\ X\sim F_0\quad\hbox{(positive)},\quad s>0.
+\]
+The positive $F_0$ is the lognormal-kernel pushforward of the same centered
+atom construction. A data likelihood couples $g$ and shape; this identity
+does not give a posterior conditional-integration formula.
+
+For $Y=A+BX$, $B>0$, the bijection $[a,b]\mapsto[A+Ba,A+Bb]$ preserves
+content and standardized conditional-mean displacement. It maps the entire
+feasible set and gives
+\[
+ \mu_Y=A+B\mu_X,\quad\sigma_Y=B\sigma_X,\quad
+ W_Y(c,\eta)=BW_X(c,\eta),\quad P_Y(c,\eta)=BP_X(c,\eta).
+\]
+Here $P=W(c,\eta)-W(c,\infty)$ is a paired value. The complete optimizer
+set transforms affinely. A selected tie-breaker needs its own equivariance
+proof; equality of values does not select a unique endpoint. Normalized
+near-optimal sets and contact allowances defined solely through these objects
+are invariant. Dimensional mean tolerances must scale by $B$. Positive CV is
+$\sigma_Y/\E(Y-o)$; ordinary $\sigma_Y/\E Y$ is not invariant when $o\ne0$.
+Means, absolute endpoints and tails at fixed physical thresholds still depend
+on $g$. A broad positive global prior can create enormous absolute scale
+variation without the same variation in normalized shape.
+
+\section{Exact-content reduction and value versus location}
+For the continuous positive-density interval-support laws considered here,
+finite first moment makes
+\[
+ M(u)=c^{-1}\int_u^{u+c}Q(t)\,dt,\quad
+ w(u)=Q(u+c)-Q(u),\quad 0\le u\le1-c
+\]
+continuous in mean, with $M'=w/c>0$ in the interior. If a larger-mass
+interval has content $p>c$, its first and last $c$-subwindows bracket its mean.
+Continuity supplies a $c$-subwindow with that same mean and no greater width.
+Thus the at-least-content MTI target reduces to exact $c$ here, as in the
+Stage A manuscript. Atoms can prevent exact trimming; gaps/ties require their
+own endpoint conventions. The continuous solver refuses a discrete law.
+
+Where endpoint densities are positive,
+$w'=1/f\{Q(u+c)\}-1/f\{Q(u)\}$. Equal densities at a stationary point do not
+establish a global minimum. Without separation or a growth inequality
+$w(u)-W\ge k\operatorname{dist}(u,S^*)^p$, a small value error says nothing
+quantitative about optimizer location. A near-optimal set cover is therefore
+reported separately. Exact $\eta=0$ needs equality/root reasoning, not an
+unlabelled positive allowance. A near-zero paired price is not an exact
+zero-price event certificate.
+
+\section{Moment oracles and conditional Monte Carlo}
+Write $h_r(\theta,v)=\E(Y^r\mid\theta,v)$ in centered generic coordinates.
+Finite-partition Dirichlet covariances, extended in $L^2$, give
+\[
+ \E Gh=Hh,\qquad \Cov(Gh,Gk)=\frac{H(hk)-Hh\,Hk}{\alpha+1}.
+\]
+Consequently $\E(M_rM_s)=\{H(h_rh_s)+\alpha Hh_rHh_s\}/(\alpha+1)$.
+The same component/variance appears in $H(h_rh_s)$; it is generally different
+from $Hh_{r+s}$. Within/between component variance obeys the usual total-variance
+identity. Prior predictive variance averages across unknown populations and
+is not the expected within-population variance.
+
+For positive centered kernels,
+\[
+ A_r=Hh_r=\E_v e^{r^2(1+1/\kappa)v/2},\qquad
+ B_{rs}=H(h_rh_s)=
+ \E_v e^{\{(r+s)^2/\kappa+r^2+s^2\}v/2}.
+\]
+Let $T_0=M_r(F_0)$ and $L=e^{rg}$. Then $T=s^rLT_0$ for the offset-relative
+moment, and
+\begin{align*}
+ \E(T\mid F_0)&=s^r e^{rg_0+r^2s_g^2/2}T_0,\\
+ \Var(T)/s^{2r}
+ &=\E(L^2)\Var(T_0)+\Var(L)(\E T_0)^2,\\
+ \Var\{\E(T\mid F_0)\}/s^{2r}&=(\E L)^2\Var(T_0).
+\end{align*}
+The removed term is $\Var(L)\E(T_0^2)$. This is standard conditioning,
+not evidence that centered shape is easy to estimate. In particular
+$\operatorname{CV}^2(T)=(1+\operatorname{CV}^2 L)
+(1+\operatorname{CV}^2 L)\operatorname{CV}^2(T_0)-1$ when means are positive.
+For $r=4,s_g=1$, $\operatorname{CV}^2 L=e^{16}-1$; even deterministic shape
+would require about $8.89\times10^8$ plain iid draws for relative MCSE $.1$.
+This is not a lower bound for all estimators. Exact prior expectations need
+neither those draws nor an inefficient raw-MC pass.
+
+For real kernels expand
+$M_r(g+X)=\sum_{i=0}^r {r\choose i}g^{r-i}M_i(X)$ and integrate the normal
+powers. Cross-products use the same $g$ in both factors. The implementation
+uses these polynomial identities and independently checks joint Gaussian
+coefficients. Offsets and units follow another binomial expansion.
+Bounded $v$, Gaussian conditional locations/global center imply every fixed
+integer predictive moment and the required squared kernel moments are finite.
+Tonelli gives almost-sure population moment finiteness. This argument is not
+asserted for an unbounded historical inverse-gamma variant.
+
+For IG$(a,b)$ the inverse scale $b/v$ is Gamma$(a,1)$, restricted to
+$[b/v_{\max},b/v_{\min})$. Gamma-coordinate QUADPACK is checked independently
+by 70-digit variance-coordinate integration and incomplete Gamma identities.
+For $c,p\ge0$ the omitted low-variance integral at $v\le\epsilon$ is bounded by
+$e^{c\epsilon}\epsilon^p\Pr(v\le\epsilon)$, with probability from the restricted
+Gamma law. Choosing $\epsilon\le b/256$ makes this part tiny without hiding
+the upper-endpoint exponential layer. Finite interval partitions resolve that
+layer. Agreement and quadrature diagnostics are numerical checks, not formal
+outward error proofs.
+
+\section{Deterministic prefixes and valid uncertainty}
+The old stopping rule may depend on $g$. Its normalized stopped prefix cannot
+simply be declared independent of $g$. B.1R instead uses the saved first
+$K=32$ atoms for every cheap conditional estimate. These centered atoms and
+normalized weights are independent of $g$ in the exact construction.
+Conditional on the weights $\bar w$, iid atoms yield
+\[
+ \E\sum_{j\le K}\bar w_jh_j=Hh,\qquad
+ \Var\!\left(\sum_{j\le K}\bar w_jh_j\mid\bar w\right)
+   =\left(\sum_j\bar w_j^2\right)\{Hh^2-(Hh)^2\}.
+\]
+Thus linear normalized fixed-prefix estimators are unbiased for the infinite
+prior expectation, but their variance is not automatically the infinite DP
+variance. For positive CM multiply the right variance by $(\E L)^2$; for
+real CM replace $h$ by its normal-polynomial integral. Across independent
+populations, sum conditional variances and divide by $N^2$. Chebyshev gives
+finite-sample mean intervals from these analytic variances; secondary empirical
+MCSE is descriptive only. There is no bootstrap certification of rare moments.
+Floating subtraction of the stored global center is itself a numerical
+operation; practical independent checks do not turn it into exact arithmetic.
+
+Let $r$ be remaining stick mass. The full centered observation law is
+$F=(1-r)F_K+rF_{\rm res}$. At a fixed prefix, the residual normalized law
+has the same conditional base. Its omitted absolute $m$th moment $A_m$
+has conditional expectation $rH_0|Y|^m$, so Markov bounds divide by a
+declared probability. For real first moment use the absolute moment, bounded
+by the square root of the base second moment. Mean/SD and partial moments
+are propagated jointly/conservatively. B.1R allocates .01 separately across
+the cheap family and the registered panel/checkpoint/order family.
+Union bounds validate adaptive inspection at predetermined checkpoints;
+no independence of residual exceptions is presumed.
+
+Only registered IDs may continue frozen streams to K64/K128; the entire old
+saved prefix and RNG state are replayed bitwise first. These are not new
+independent populations. Unknown residual density may be arbitrarily sharp.
+
+\section{Conditional events and full-population numerical bounds}
+For $W=s e^gW_0$, $t>0,W_0>0,s_g>0$,
+\[
+ \Pr(W\le t\mid F_0)=
+ \Phi\!\left(\frac{\log\{t/(sW_0)\}-g_0}{s_g}\right).
+\]
+The probability decreases with $W_0$, so value enclosures give CDF enclosures.
+Treat zero width, $t=0$, deterministic $g$ and ambiguous zero separately.
+For fixed $t$, $\Pr_F(Y>t)>p$ iff the location/multiplier moves
+$Q_0(1-p)$ above the threshold; integrating the resulting normal cutoff
+also propagates quantile uncertainty. Linear tail probabilities/moments
+integrate $g$ by Gaussian convolution. A nonlinear tail-variance share is
+not the ratio of these integrated moments.
+
+The residual CDF sandwich is
+$(1-r)F_K\le F\le(1-r)F_K+r$. With conditional numerical CDF budget
+$\epsilon$, lower/upper quantiles are respectively
+$Q_K\{(p-r-\epsilon)/(1-r)\}$ and
+$Q_K\{(p+\epsilon)/(1-r)\}$ where interior; use support limits otherwise.
+Integrating these functions bounds window means. Combined mean/SD intervals
+give an outer feasible start set and strict inner feasible witnesses.
+An upper width at such a witness bounds the optimal value by existence of
+that full exact-content window; the representative prefix endpoints are
+not automatically a feasible full-population reporting action.
+
+An elementary cell lower bound is $Q_{F,L}(a+c)-Q_{F,U}(b)$, truncated at zero.
+For stronger finite-prefix derivative bounds, note the pointwise lower
+envelope on a cell equals a finite-prefix width with
+\[
+ u'=(u+\epsilon)/(1-r),\qquad
+ c'=(c-r-2\epsilon)/(1-r).
+\]
+Component density extrema over quantile brackets occur at endpoints or the
+Gaussian/lognormal mode. They bound the derivative of this \emph{finite
+lower envelope}, not the derivative of the unknown full mixture. Affine
+supports from that derivative give another global cell lower bound.
+Branch-and-bound tracks all unvisited cells and strict feasible upper witnesses.
+Subtracting paired value intervals gives
+$[\max(0,L_c-U_f),U_c-L_f]$ for price. Width and price gaps are tested separately.
+All these numerical implications are conditional on valid inputs. Ordinary
+floating CDF signs, integration and mode bounds are L1, not L2.
+
+For summaries, iid indicator events use definite/possible binomial limits.
+Fractional conditional probabilities use bounded-variable concentration, not
+binomial counts. Quantile intervals use exact rank limits with enclosure
+propagation. Numerical failures stay ambiguous. Confidence is pointwise
+descriptive 95%, with residual exceptions separately allocated; retrospective
+reanalysis does not become an independent confirmation.
+
+\section{Decision boundary}
+Independent prior elicitation remains a separate prerequisite for practical A.
+Analytic moments, fixed actions, values and optimizer/contact inference have
+different gates. Neither prior-only calculations nor future SBC alone prove
+posterior exploration, tail recovery or reliability of MTI decisions.
+The main manuscript is unchanged; any B.2 proposal requires another decision.
+
+\begin{thebibliography}{9}
+\bibitem{ferguson} Ferguson (1973). A Bayesian analysis of some nonparametric
+problems. \emph{Annals of Statistics} 1, 209--230.
+doi:10.1214/aos/1176342360.
+\bibitem{seth} Sethuraman (1994). A constructive definition of Dirichlet priors.
+\emph{Statistica Sinica} 4, 639--650.
+\bibitem{owen} Owen. \emph{Monte Carlo theory, methods and examples},
+Chapter 8, Section 8.7, Theorem 8.1.
+\url{https://artowen.su.domains/mc/Ch-var-basic.pdf}.
+\bibitem{workflow} Gelman et al. \emph{Bayesian workflow}. arXiv:2011.01808.
+\bibitem{sbc} Talts et al. \emph{Validating Bayesian inference algorithms with
+simulation-based calibration}. arXiv:1804.06788v2.
+\end{thebibliography}
+\end{document}
