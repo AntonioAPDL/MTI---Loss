@@ -46,6 +46,15 @@ changing tolerances or historical source. The next 114-test run passed, then
 six summary/decision tests expanded the suite to 120. All logs/CPU charges
 are retained.
 
+A later delivery regression aborted natively at the historical transport
+linear-program oracle before its Python accounting finalizer. The native
+HiGHS pool is independent of BLAS/OMP thread variables. The stage-local wrapper
+now forwards threads=1 to that one frozen test call and records the bridge
+warning; no tolerance, LP objective or historical source is changed. The exact
+native resource failure was not diagnosable from its minimal stderr. The
+interrupted log is retained and 120 CPU-seconds are conservatively charged for
+the unmetered attempt. Future test-process core dumps are disabled locally.
+
 The c=.45 near-tie holdout remains **UNRESOLVED** for global width/price.
 Its candidate and multiprecision evaluations agree, but the global interval
 cannot close under the registered CDF budget and reaches binary64 cell
