@@ -7,7 +7,7 @@ def recommendation(gates):
  application=bool(by.get('R2b')) and all(r['status']=='PASS' for r in by['R2b'])
  generic=bool(by.get('R2a')) and all(r['status']=='PASS' for r in by['R2a'])
  qualified_fixed=[r['target'] for r in by.get('R4a',[]) if r['status']=='PASS']
- analytical=[r['target'] for r in by.get('R3',[]) if r['status']=='PASS' and r.get('method')=='analytic']
+ analytical=sorted({r['target'] for r in by.get('R3',[]) if r['status']=='PASS' and r.get('method')=='analytic' and not r['target'].endswith('moment 4')})
  possible=generic and bool(qualified_fixed) and bool(analytical)
  return dict(decision='PROPOSE_RESTRICTED_GENERIC_B2_ONLY' if possible else 'DEFER_DPM',
   practical_prior=application,generic_B2=possible,qualified_fixed_targets=qualified_fixed,qualified_analytical_targets=analytical,
