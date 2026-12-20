@@ -163,4 +163,33 @@ class Numerical(unittest.TestCase):
   for p in [.2,.5,.95]:
    lo,hi=env.qbounds(p);truth=float(full.quantile(p));self.assertLessEqual(lo,truth);self.assertGreaterEqual(hi,truth)
 
+class SummariesAndDecision(unittest.TestCase):
+ def test_fractional_weights_reject_binomial(self):
+  from .summaries import binary
+  with self.assertRaises(ValueError):binary([.5],[.5])
+ def test_fractional_hoeffding_constant(self):
+  from .summaries import fractional
+  r=fractional([.2]*1024,[.2]*1024)
+  self.assertLess(r['lower'],.2);self.assertGreater(r['upper'],.2);self.assertTrue(r['precision_met'])
+ def test_fractional_order_and_range_validation(self):
+  from .summaries import fractional
+  for a,b in [([.5],[.2]),([-1],[.3]),([.1],[1.1])]:
+   with self.assertRaises(ValueError):fractional(a,b)
+ def test_missing_summary_stays_in_denominator(self):
+  from .summaries import qsummary
+  rows=[dict(v=1),dict(v=2),dict(status='FAILED')]
+  r=qsummary(rows,lambda r:r['v'],lambda r:[r['v'],r['v']],True)
+  self.assertEqual((r['N_registered'],r['N_point_available'],r['N_unresolved']),(3,2,1))
+  self.assertTrue(all(q['point'] is None for q in r['quantiles']))
+ def test_failed_math_stops_readiness(self):
+  from .gate_evaluator import recommendation
+  r=recommendation([dict(gate='R0',status='PASS'),dict(gate='R1',status='FAIL')])
+  self.assertFalse(r['generic_B2']);self.assertEqual(r['decision'],'STOP_AFFECTED_WORK')
+ def test_generic_application_and_optimized_gates_separate(self):
+  from .gate_evaluator import recommendation
+  gates=[dict(gate=g,status='PASS',target=g) for g in ['R0','R1','R2a','R4a']]
+  gates+=[dict(gate='R3',status='PASS',target='moment2',method='analytic'),dict(gate='R2b',status='NOT ESTABLISHED')]
+  r=recommendation(gates)
+  self.assertTrue(r['generic_B2']);self.assertFalse(r['practical_prior']);self.assertFalse(r['optimized_posterior_comparison']);self.assertFalse(r['automatic_jobs'])
+
 if __name__=='__main__':unittest.main()
