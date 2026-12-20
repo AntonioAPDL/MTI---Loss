@@ -19,6 +19,13 @@ Let $g\sim N(g_0,s_g^2)$, $v_j$ iid restricted IG$(a,b)$ on
 $v_{\min}<v\le v_{\max}<\infty$, and
 $\theta_j=g+\sqrt{v_j/\kappa}\,\epsilon_j$, with iid standard Gaussian
 $\epsilon_j$. Independently generate Beta$(1,\alpha)$ sticks, $\alpha>0$.
+Assume $a,b,\kappa>0$. All six frozen specifications use
+$a=3,b=.25,\alpha=1,g_0=0,o=0,s=1$.
+Design A has $\kappa=.25,v_{\min}=0$ and $(s_g,v_{\max})=(2,4)$
+in the real domain, $(1,.25)$ in the positive domain.
+Original has $\kappa=.25,v_{\min}=.0009$, the same global SDs,
+and $v_{\max}=4$ (real) or $1$ (positive).
+Fixed has $\kappa=2,v_{\min}=.0009,s_g=0,v_{\max}=1$ in both domains.
 Thus the centered atoms $\theta_{0j}=\sqrt{v_j/\kappa}\epsilon_j$ and all
 sticks are independent of $g$. Sethuraman's representation gives the complete
 centered random observation law $F_0$, independent of $g$:
@@ -215,7 +222,7 @@ For summaries, iid indicator events use definite/possible binomial limits.
 Fractional conditional probabilities use bounded-variable concentration, not
 binomial counts. Quantile intervals use exact rank limits with enclosure
 propagation. Numerical failures stay ambiguous. Confidence is pointwise
-descriptive 95%, with residual exceptions separately allocated; retrospective
+descriptive 95\%, with residual exceptions separately allocated; retrospective
 reanalysis does not become an independent confirmation.
 
 \section{Decision boundary}
@@ -233,7 +240,7 @@ doi:10.1214/aos/1176342360.
 \emph{Statistica Sinica} 4, 639--650.
 \bibitem{owen} Owen. \emph{Monte Carlo theory, methods and examples},
 Chapter 8, Section 8.7, Theorem 8.1.
-\url{https://artowen.su.domains/mc/Ch-var-basic.pdf}.
+\newline\url{https://artowen.su.domains/mc/Ch-var-basic.pdf}.
 \bibitem{workflow} Gelman et al. \emph{Bayesian workflow}. arXiv:2011.01808.
 \bibitem{sbc} Talts et al. \emph{Validating Bayesian inference algorithms with
 simulation-based calibration}. arXiv:1804.06788v2.

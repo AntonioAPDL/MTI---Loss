@@ -208,7 +208,7 @@ the largest relative roundoff coupling bound is about $2.5\times10^{-15}$.
 
 \begin{center}\small
 \begin{tabular}{llrrr}\toprule
-Domain & Prior & Raw fourth-moment variance & Conditional variance & Shape CV squared \\\midrule
+Domain & Prior & Raw fourth-moment variance & Conditional variance & $\mathrm{CV}^2(M_{4,0})$ \\\midrule
 @@VARIANCE@@
 \bottomrule\end{tabular}\end{center}
 These are variances of random-population fourth moments, not observation

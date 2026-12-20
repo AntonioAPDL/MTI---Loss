@@ -4,6 +4,12 @@ This review supports definitions and limits. It does not justify A's numerical
 hyperparameters, practical tail plausibility, posterior reliability or novelty.
 No copyrighted primary PDF is redistributed.
 
+Native regression resource control was also checked against the
+[official HiGHS options](https://ergo-code.github.io/HiGHS/dev/options/definitions/#threads)
+and the installed SciPy _linprog_highs bridge: threads=0 is automatic, whereas
+threads=1 explicitly bounds its own pool. The bridge forwards native options
+with a recorded warning. This is a deployment check, not statistical evidence.
+
 | Source | Actual verification | Relevant scope and limit |
 |---|---|---|
 | Ferguson (1973), Annals of Statistics 1, 209–230, [DOI](https://doi.org/10.1214/aos/1176342360) | B.1 primary scan access and finite-partition/Beta calculations are preserved; corresponding prior derivation and independent covariance checks reused | DP test-function covariance needs integrability/second moments; not external elicitation |
