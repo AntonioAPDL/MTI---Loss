@@ -71,7 +71,9 @@ class Law:
   dz=target*self.sigma/(1. if self.domain=='real' else math.exp(value))
   dz=max(dz,4*math.ulp(value))
   for _ in range(30):
-   zl,zh=max(lo,value-dz),min(hi,value+dz)
+   # A one-component mathematical bracket has lo=hi, but its float ndtri
+   # need not invert rounded ndtr exactly. Expand around the computed root.
+   zl,zh=value-dz,value+dz
    if error(zl)<=0<=error(zh):break
    dz*=2
   else:raise ArithmeticError('inverse query has no signed bracket')

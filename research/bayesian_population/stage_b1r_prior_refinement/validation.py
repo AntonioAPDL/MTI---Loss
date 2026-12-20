@@ -12,7 +12,12 @@ def main():
  oldroot=attempt/'stage_b1_prior_qualification_v1_regression';oldroot.mkdir()
  # Patch process-local path constants, never old source. Its own path-escape
  # tests still exercise the frozen guard relative to this isolated DATA root.
- with patch.object(old,'DATA',attempt),patch.object(old,'OUT',oldroot):
+ frozen_root=old.safe_root
+ def redirected_root(path=None):
+  # The frozen function's default argument captured old.OUT at definition.
+  # Supply the isolated root explicitly while retaining its actual guard.
+  return frozen_root(oldroot if path is None else path)
+ with patch.object(old,'DATA',attempt),patch.object(old,'OUT',oldroot),patch.object(old,'safe_root',redirected_root):
   loader=unittest.TestLoader()
   names=['research.bayesian_population.stage_b1r_prior_refinement.tests',
    'research.bayesian_population.stage_b1_prior_qualification.tests',
