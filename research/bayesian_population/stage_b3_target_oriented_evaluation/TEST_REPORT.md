@@ -20,3 +20,7 @@ counts and diagnostics must come from actual102-fit execution, not these checks.
 The final integrated candidate must run the full relevant release suite; its
 receipt is separate from this pre-execution evidence. No C++ port/sanitizers
 or broad unrelated validation is claimed. Existing B2R99 outcome unchanged.
+
+A subsequent import smoke caught a stale import while removing the unused new
+copy of the old power runner. The import was removed, all15 focused tests passed
+before launch, and that failure log remains private. No stochastic fit had begun.

@@ -4,7 +4,7 @@ import numpy as np
 from scipy.stats import kstest
 from .common import OUT,SOURCE,configuration,read,write,sha,git,accounting
 from .study import run_jobs,load_fit
-from .calibration import own_model,rank_records,ks_bounds,power
+from .calibration import own_model
 from .emissions import FULL,LINEAR
 from ..engines import generator
 from ..stage_b2_posterior_tail_diagnosis.fixtures import truth_linear
