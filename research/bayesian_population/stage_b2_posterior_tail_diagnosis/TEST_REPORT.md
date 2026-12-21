@@ -63,3 +63,10 @@ resolution limits. All numerical claims are conditional L1. No L2, new C++,
 sanitizer or full unrelated historical130-test result is asserted. Those optional
 checks are NOT RUN. PDF/page inspection, bitwise rebuild, archive/Git restoration,
 877-file byte/mode preservation and remote readback have separate delivery receipts.
+
+An actual standalone Git recovery exposed a build-metadata defect: pdfTeX's
+trailer ID depended on the absolute output path despite the fixed epoch.
+The two PDFs had equal lengths and differed only in the two trailer ID values;
+all other bytes agreed. The TeX source and generator now suppress that ID.
+New independent-path builds verify bitwise equality. The failed recovery
+attempt, PDFs and charged CPU remain preserved; no posterior value changed.

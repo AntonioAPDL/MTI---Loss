@@ -183,6 +183,8 @@ No such change is launched here; main-paper coauthor review need not wait.
  def esc(x):return str(x).replace('_',r'\_').replace('%',r'\%')
  texrows='\n'.join(f"{esc(c['id'].replace('R1-',''))} & {c['n']} & {c['retained_per_chain']} & {esc(c['status'])} & {c['CPU_seconds']:.1f} \\\\" for c in summary)
  tex=r'''\documentclass[10pt]{article}
+% PDF trailer IDs otherwise depend on the absolute output path.
+\pdftrailerid{}
 \usepackage[margin=.8in]{geometry}\usepackage{amsmath,booktabs,graphicx,hyperref}
 \emergencystretch=2em
 \title{Stage B.2: posterior qualification and authorized stop}
