@@ -10,6 +10,7 @@ from ..engines import generator
 from ..stage_b2_posterior_tail_diagnosis.fixtures import truth_linear
 
 def require(gates,phase):
+ if phase not in ['SBC','mechanism']:raise ValueError('Unknown scientific phase')
  needed=['R0','R1','R2']+(['R3'] if phase=='mechanism' else [])
  if any(gates.get(n)!='PASS' for n in needed):raise RuntimeError('Unmet scientific prerequisite: '+phase)
 def sbc_specs(cfg):

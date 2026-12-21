@@ -19,6 +19,9 @@ from ..stage_b2_posterior_tail_diagnosis.fixtures import truth_linear
 
 def toy_sampler(domain='real'):
  z=np.array([-.3,0.,.2,1.4]);s=Sampler(z if domain=='real' else np.exp(z),domain,47091,0);s.labels=np.array([0,0,0,1]);s.g=.2;s.iteration=15;return s
+def parallel_emission(index):
+ s=toy_sampler('positive');r=emit(s,870019+index,math.exp(1),[[math.exp(-1.6),math.exp(1.6)]],4,NUMERICAL,True)
+ return r['raw'],r['RB'],r['errors']
 class Tests(unittest.TestCase):
  def test_conditional_theta_RB_independent_density(self):
   for domain in ['real','positive']:
@@ -74,6 +77,7 @@ class Tests(unittest.TestCase):
   for gates in [{},{'R0':'PASS','R1':'PASS'},{'R0':'PASS','R1':'PASS','R2':'UNRESOLVED'}]:
    with self.assertRaises(RuntimeError):require(gates,'SBC')
   with self.assertRaises(RuntimeError):require(dict(R0='PASS',R1='PASS',R2='PASS'),'mechanism')
+  with self.assertRaises(ValueError):require(dict(R0='PASS',R1='PASS',R2='PASS',R3='PASS'),'unknown')
  def test_randomized_discrete_rank_reference(self):
   rng=generator(59);u=jittered_rank(rng.integers(0,33,20000),32,rng);self.assertLess(abs(u.mean()-.5),.01);self.assertLess(abs(u.var()-1/12),.003);self.assertGreater(kstest(u,'uniform').pvalue,.001)
  def test_rank_interval_ties(self):
@@ -136,3 +140,15 @@ class Tests(unittest.TestCase):
   from .study import AttachedWorker
   worker=AttachedWorker(os.getpid(),OUT/'jobs'/'software'/'never-launch')
   with self.assertRaises(RuntimeError):worker.poll()
+ def test_completed_execute_never_launches_or_rewrites_marker(self):
+  from . import pipeline
+  import contextlib
+  dest=OUT/'tests'/('completed-readback-'+str(time.time_ns()));dest.mkdir(parents=True);p=dest/'EXECUTION_COMPLETE.json';write(p,dict(status='COMPLETE',source_commit='software-fixture',gates=dict(R2='UNRESOLVED')));before=sha(p)
+  with patch.object(pipeline,'OUT',dest),patch.object(pipeline,'execute',side_effect=AssertionError('Must not execute completed stage')),patch.object(pipeline,'gate_status',return_value=dict(R2='UNRESOLVED')),patch('sys.argv',['pipeline','execute']),contextlib.redirect_stdout(io.StringIO()):pipeline.main()
+  self.assertEqual(sha(p),before);self.assertFalse((dest/'supervisor.lock').exists())
+ def test_new_emissions_serial_process_parallel_exact(self):
+  import multiprocessing
+  serial=[parallel_emission(i) for i in [0,1]]
+  with multiprocessing.get_context('fork').Pool(2) as pool:parallel=pool.map(parallel_emission,[0,1])
+  for a,b in zip(serial,parallel):
+   for x,y in zip(a,b):np.testing.assert_array_equal(x,y)

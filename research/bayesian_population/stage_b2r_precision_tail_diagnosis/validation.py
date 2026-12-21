@@ -8,11 +8,13 @@ def run():
  dest=OUT/'tests'/str(time.time_ns());dest.mkdir(parents=True);legacy_root=dest/'legacy-B2';legacy_root.mkdir();os.environ['MTI_MINIMAX_WORK']=str(dest/'legacy-minimax');os.environ['MTI_TARGET_WORK']=str(dest/'legacy-target')
  from ..stage_b2_posterior_tail_diagnosis import common as old
  from ..stage_b2_posterior_tail_diagnosis import study,tests,delivery_tests,later
- original=old.OUT
+ original=ROOT/'research/bayesian_population/evidence/stage_b2_posterior_tail_diagnosis_v1'
+ assert (original/'AUTHOR_AUTHORIZATION.json').exists()
  for module in [old,study,delivery_tests,later]:module.OUT=legacy_root
  old.safe=safe
  # The one frozen16-hour unit test exercises its unchanged old guard with
- # mocked exhausted usage and a read-only original authorization. All output
+ # mocked exhausted usage and the sealed read-only original authorization in
+ # Git evidence (no historical private bank dependency). All output
  # and all actual CPU charges belong to B2R, never inherited B2 allowance.
  original_exhausted=tests.Tests.test_exhausted_CPU_guard
  def exhausted(self):

@@ -74,6 +74,10 @@ def main():
  if a.command=='status':print(json.dumps(gate_status(),indent=2));return
  if a.command=='audit':
   with accounting('B2R-audit'):print(json.dumps(audit()));return
+ completed=OUT/'EXECUTION_COMPLETE.json'
+ if completed.exists():
+  record=read(completed);assert record['status']=='COMPLETE'
+  print(json.dumps(dict(status='ALREADY COMPLETE',recorded_run_source=record['source_commit'],recorded_gates=record['gates'],current_readback=gate_status())));return
  lock=OUT/'supervisor.lock'
  import fcntl
  with lock.open('a') as f:
