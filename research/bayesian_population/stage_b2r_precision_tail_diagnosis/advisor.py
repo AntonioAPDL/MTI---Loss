@@ -48,7 +48,7 @@ def make():
    for c in range(4):axes[0].plot(g[c],lw=.45,label='chain'+str(c));axes[1].hist(ranks[c],bins=24,alpha=.4,label='chain'+str(c))
    axes[0].legend(ncol=4,fontsize=8);axes[0].set_ylabel('shared g (all values)');axes[1].set_xlabel('pooled g rank');fig.suptitle(spec['id']+' shared-state diagnostic');fig.tight_layout();path=dest/(spec['id']+'-global-state.png');fig.savefig(path,dpi=120);plt.close(fig);panels.append(dict(path=str(path),sha256=sha(path)))
  sbc=read(OUT/'SBC_RESULTS.json') if (OUT/'SBC_RESULTS.json').exists() else None;mech=read(OUT/'MECHANISM_RESULTS.json') if (OUT/'MECHANISM_RESULTS.json').exists() else None
- gate_table='\n'.join(escape(k)+' & '+escape(v)+r' \\' for k,v in G.items());fit_table='\n'.join(escape(r['id'].replace('B2R-Q-',''))+' & '+escape(r['status'])+' & '+str(r.get('retained_per_chain','partial'))+' & '+f(r.get('CPU_seconds'))+r' \\' for r in Q['results']);npass=Q['N_qualified']
+ gate_table='\n'.join(escape(k)+' & '+escape('Final receipt' if k=='R6' else v)+r' \\' for k,v in G.items());fit_table='\n'.join(escape(r['id'].replace('B2R-Q-',''))+' & '+escape(r['status'])+' & '+str(r.get('retained_per_chain','partial'))+' & '+f(r.get('CPU_seconds'))+r' \\' for r in Q['results']);npass=Q['N_qualified']
  tex=r'''\documentclass[10pt]{article}
 \pdftrailerid{}
 \usepackage[margin=.75in]{geometry}\usepackage{amsmath,booktabs,graphicx,hyperref}
@@ -63,7 +63,7 @@ The main manuscript and supplement are unchanged. DPM is an optional research tr
 \begin{center}\begin{tabular}{ll}\toprule Gate & Outcome\\\midrule
 @@GATES@@
 \bottomrule\end{tabular}\end{center}
-@@PASS@@ of8 fresh four-chain fixtures pass their required scope. @@TESTS@@
+@@PASS@@ of 8 fresh four-chain fixtures pass their required scope. @@TESTS@@
 distinct release tests pass; independent physical-density, tiny partition/global
 and predictive references check the target and estimators. This is not a proof
 of global MCMC exploration, practical prior suitability or MTI reliability.

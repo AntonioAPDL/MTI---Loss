@@ -12,7 +12,7 @@ The analytical-A prior and B2 transition are unchanged. Historical B2 remains UN
 | R3 | NOT RUN |
 | R4 | NOT RUN |
 | R5 | NOT ESTABLISHED |
-| R6 | NOT RUN |
+| R6 | Final external acceptance receipt (HANDOFF.md) |
 
 ## What caused the prior stop and what changed
 
