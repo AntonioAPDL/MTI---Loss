@@ -100,6 +100,7 @@ def make_report(comparison):
 if __name__=='__main__':
  import numpy as np
  assert (OUT/'EXECUTION_COMPLETE.json').exists(),'No report completion while supervisor/phase still active'
+ assert not (WT/'research/bayesian_population/evidence/stage_b2r_precision_tail_diagnosis_v1/manifest.json').exists(),'Sealed report is immutable; read final status/receipts instead'
  with accounting('B2R-estimator-readback-and-report'):
   preservation();comparison=estimator_analysis();gates=make_report(comparison);rows=gate_rows();(SOURCE/'GATES.json').write_text(json.dumps(rows,indent=2,sort_keys=True)+'\n');(SOURCE/'GATES.md').write_text('# Stage B.2R gates\n\n| Gate | Actual outcome |\n|---|---|\n'+ '\n'.join('| '+k+' | '+v+' |' for k,v in gates.items())+'\n\nGATES.json/CSV contain every target/fixture and required/optional scope. R6 final external acceptance is recorded after actual restoration/publication; no self-referential commit hash.\n')
   fields=sorted(set().union(*(r.keys() for r in rows)))

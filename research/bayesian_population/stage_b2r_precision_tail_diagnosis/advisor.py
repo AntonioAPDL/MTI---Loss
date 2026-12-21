@@ -19,6 +19,7 @@ def escape(s):
 def f(x):return 'NA' if x is None else f'{x:.5g}'
 def make():
  assert (OUT/'EXECUTION_COMPLETE.json').exists()
+ assert not (WT/'research/bayesian_population/evidence/stage_b2r_precision_tail_diagnosis_v1/manifest.json').exists(),'Sealed advisor source is immutable; rebuild committed TeX into a new output directory'
  cfg=configuration();G=gate_status();Q=read(OUT/'qualification.json');comparison=read(OUT/'ESTIMATOR_COMPARISON.json');tests=tests_receipt();docs=SOURCE/'docs';figures=docs/'figures';figures.mkdir(parents=True,exist_ok=True)
  labels=[];maxratios=[]
  for r in Q['results']:
