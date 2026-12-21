@@ -184,12 +184,12 @@ for law,label in zip(order,labels):
     # function.csv "median" is a different endpoint-summary action. The
     # posterior median of width is recorded by coverage.csv key=W, column=mae.
     vals=[f'{emp.iloc[0].maeW:.4f}',f'{posterior.iloc[0].mae:.4f}']
-    rows.append([label,*vals])
+    rows.append([label, *(r'\textbf{' + v + '}' if float(v) == min(map(float, vals)) else v for v in vals)])
     baseline_line=next(line for line in (PAPER/'revision/functional_table.tex').read_text().splitlines()
                        if line.startswith(dict(zip(order,['Normal','Mild','Contact','Active','Reflected','Heavy','Gap','Uniform']))[law]+' &'))
     assert baseline_line.split(' & ')[1:3]==vals
 assert len(rows)==len(order)==8
-table('estimation_table','Mean absolute width errors in population SD units at $n=500$, $c=.90$, $\\eta=.10$. Each entry uses 2,000 samples. The empirical and posterior-median estimates target the same constrained population width.','tab:estimation','Law & Empirical & Posterior median',rows,'lrr')
+table('estimation_table','Mean absolute width errors in population SD units at $n=500$, $c=.90$, $\\eta=.10$. Each entry uses 2,000 samples. Bold marks the smaller observed error for each law. Both estimators target the same constrained width.','tab:estimation','Law & Empirical & Posterior median',rows,'lrr')
 full=(PAPER/'revision/coverage_detail.tex').read_text()
 full=full.replace('Price cov.',r'$P_F$ cov.').replace('Price length',r'$P_F$ length')
 full=full.replace('All lengths are in population SD units;',
@@ -205,11 +205,15 @@ sources=['run16/geometry.py','run16/out/coverage.csv','run16/out/function.csv','
 # Descriptive reduction in mean width on the same samples, relative to H1.
 paired = P.set_index(['law', 'method'])
 rank_rows = []
+savings = 100 * (1 - paired.xs('Strict', level='method').W / paired.xs('Trim1', level='method').W)
 for law in D.law:
     s, h = (paired.loc[(law, method)] for method in ('Strict', 'Trim1'))
     assert s.N == h.N == 12000 and s.available == h.available == 1
     reduction = 100 * (h.W - s.W) / h.W
-    rank_rows.append(f'{law} & {s.J:.4f} & {h.J:.4f} & {s.W:.3f} & {h.W:.3f} & {reduction:.2f}' + r' \\')
+    display = f'{reduction:.2f}'
+    if law in (savings.idxmin(), savings.idxmax()):
+        display = r'\textbf{' + display + '}'
+    rank_rows.append(f'{law} & {s.J:.4f} & {h.J:.4f} & {s.W:.3f} & {h.W:.3f} & {display}' + r' \\')
 assert len(rank_rows) == 15
 (OUT/'rank_rows.tex').write_text('\n'.join(rank_rows)+'\n')
 
