@@ -1,10 +1,9 @@
 \documentclass[11pt]{article}
+\pdftrailerid{}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,natbib}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,graphicx,natbib}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{fancyhdr}
-\usepackage{xr-hyper}
-\externaldocument[S-]{MTI_Supplement}
 \usepackage[breaklinks,hidelinks]{hyperref}
 \hypersetup{pdftitle={Short Tolerance Intervals under a Retained-Mean Constraint},pdfauthor={Antonio De Leon, Raquel Prado, Bruno Sans\'o},unicode=true}
 \setlength{\headheight}{14pt}
@@ -22,6 +21,16 @@
 
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newtheorem{prop}{Proposition}
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\startappendices}{%
+  \clearpage\appendix
+  \setlength{\tabcolsep}{4pt}
+  \numberwithin{equation}{section}
+  \numberwithin{table}{section}
+  \numberwithin{figure}{section}
+  \renewcommand{\theHequation}{\thesection.\arabic{equation}}
+  \renewcommand{\theHtable}{\thesection.\arabic{table}}
+  \renewcommand{\theHfigure}{\thesection.\arabic{figure}}}
 \title{\bfseries Short Tolerance Intervals \mbox{under a Retained-Mean Constraint}}
 \author{Antonio De Leon \and Raquel Prado \and Bruno Sans\'o}
 \date{\small Department of Statistics, University of California, Santa Cruz\\[3pt]
@@ -155,8 +164,7 @@ $w'(u)=1/f\{Q(u+c)\}-1/f\{Q(u)\}$.
 
 For fixed mass and fixed retained mean, interval selection minimizes
 convex-order dispersion, including variance when finite
-\citep[Examples~2.5 and~4.7]{shadow}; Supplement
-Section~\ref{S-supp:geometry} states the precise result. It does not minimize
+\citep[Examples~2.5 and~4.7]{shadow}; Appendix~\ref{app:geometry} states the precise result. It does not minimize
 variance across the relaxed mean constraint in \eqref{eq:target}.
 The same distinction applies to fractional allocations at atoms: a closed
 interval containing every boundary observation can have a different content
@@ -199,8 +207,7 @@ own mean and population-divisor standard deviation. Cumulative masses and
 first moments determine the attainable mean on each candidate support.
 Merging their breakpoints identifies feasible windows and the minimum width;
 ties are resolved by the lower left endpoint. Sorting costs $O(N\log N)$,
-and $K_\eta$ fixed allowances require $O(K_\eta N)$ operations per draw. Supplement
-Section~\ref{S-supp:weighted} gives the calculation, including zero endpoint
+and $K_\eta$ fixed allowances require $O(K_\eta N)$ operations per draw. Appendix~\ref{app:weighted} gives the calculation, including zero endpoint
 masses, overlapping endpoints and the zero-width case.
 
 Fractional inclusion at a boundary is part of this weighted optimization.
@@ -225,12 +232,12 @@ give a different object from the distribution of the optimizer.
 One support may admit several fractional retained means. We retain that
 range rather than selecting the shift closest to zero, which can exclude
 a true boundary shift from every equal-tail interval. Regular fixed-shift
-influence calculations are given in Supplement Section~\ref{S-supp:weighted};
+influence calculations are given in Appendix~\ref{app:weighted};
 they do not settle inference after minimizing width.
 \input{contact-inference}
 
 Value and location consistency also require different assumptions away from
-the smooth boundary case. Supplement Section~\ref{S-supp:stability} gives sufficient
+the smooth boundary case. Appendix~\ref{app:stability} gives sufficient
 conditions for convergence of width and additional width, requiring moment
 control, quantile convergence, localization and feasible recovery. Endpoint
 consistency additionally requires an isolated optimum. Its counterexamples
@@ -268,7 +275,7 @@ For iid observations from a continuous law, every interval containing
 at least $k$ observations contains one of these spans on the probability
 scale. Thus even after selection the tolerance interval has content at
 least $c$ with confidence at least $1-\alpha$. If the sample range fails
-the criterion, no such $k$ exists. Supplement Section~\ref{S-supp:rank}
+the criterion, no such $k$ exists. Appendix~\ref{app:rank}
 gives the feasibility condition and evaluates the scan for $c\ge1/2$.
 
 For $n=500$, $c=.90$ and confidence .95, the Bayesian bootstrap (BB) rule requires at least 467
@@ -304,23 +311,11 @@ For $n\ge1$, $0<c<1$ and $\eta\ge0$, over the preceding finite reporting rules,
 For $\eta>0$ a fixed-anchor interval attains this value. For $\eta=0$ it is zero.
 \end{prop}
 
-\begin{proof}
-Content at least $\rho$ suffices by \eqref{eq:cs}. Fix an external finite
-anchor $z$ and report $[z-R_n,z+R_n]$, where $R_n=\max_i|X_i-z|$.
-The probability integral transform for the continuous law of $|X-z|$ gives
-probability $1-\rho^n$ of this sufficient event. For an upper bound, fix
-any finite reporting rule and consider a mixture of a uniform body and a
-remote uniform component of mass $e$. Conditional on observing only the
-body, the report eventually excludes the remote component as separation
-increases. Content then fails when $e>1-c$, or standardized displacement
-fails when $e>\eta^2/(1+\eta^2)$. Dominated convergence on the fixed
-body-sample space, followed by $e\downarrow1-\rho$, bounds reliability
-by $1-\rho^n$. Supplement Section~\ref{S-supp:minimax} gives the full
-argument and boundary cases.
-\end{proof}
-
-Content and mean impose different restrictions: a small omitted mass may
-still contribute enough to the mean to prevent joint success.
+A fixed anchor $z$ gives the interval $[z-R_n,z+R_n]$ with
+$R_n=\max_i|X_i-z|$. Content at least $\rho$ suffices by \eqref{eq:cs}.
+Conversely, a remote component can shift the population mean even when
+the sample misses it. Appendix~\ref{app:minimax} proves the matching
+upper bound and treats the boundary cases.
 The construction combines classical tolerance and remote-contamination
 arguments \citep{wilks,robbins,bahadur,romano}. It imposes no width bound;
 the anchor interval need not be translation equivariant and can be arbitrarily
@@ -342,12 +337,12 @@ $H_m=[X_{(m+1)},X_{(n-m)}]$, with $2m+2\le n$.
 At $n=500,c=.90,\eta=.10$, every rule containing $H_1$ almost surely
 has joint reliability at least $.9585$, whereas any rule
 contained in $H_2$ almost surely has worst-case reliability at most
-$.8724$. Supplement Section~\ref{S-supp:rank} gives the
+$.8724$. Appendix~\ref{app:rank} gives the
 assumptions and bounds. The containment directions differ; neither
 statement makes the range or $H_1$ width-optimal, nor applies to
 weighted dependent inventories.
 
-\section{Simulation study}
+\section{Simulation study}\label{sec:study}
 \subsection{Simulation design}
 The functional-estimation study assesses errors and credible-interval coverage;
 the reporting study assesses joint reliability and width. The design contains
@@ -369,14 +364,13 @@ from zero to one. We report pointwise equal-tail intervals and omit endpoint
 errors where the population minimizing pair is nonunique.
 
 For reporting, we used 12,000 samples of size 500 from each of 15 positive
-laws at $c=.90,\eta=.10$. We compared BB, the sample range $H_0$, the once-trimmed range $H_1$, fixed
+laws at $c=.90,\eta=.10$. The five primary procedures were BB, the sample range $H_0$, the once-trimmed range $H_1$, fixed
 ranks $[17,484]$, and a simulation-trained empirical selector (Randomized).
 Randomized selects a probability vector from the sample SD of log observations
 and the largest absolute standardized observation. It randomizes among
 the range and 33 empirical choices with mass $467/500$ and allowances
 from zero to .10. We integrate its probabilities within each sample.
-All methods use the same data. Supplement Sections~\ref{S-app:laws}
-and~\ref{S-supp:simulation} give the laws and fixed comparator.
+All methods use the same data. Appendix~\ref{app:sim} gives the laws and comparator specifications.
 
 Joint success estimates have one-sided Chernoff lower limits, adjusted over
 75 law--procedure combinations at error probability $.025/75$.
@@ -446,8 +440,15 @@ provide future-lot sampling protection. Measurement error and dependence
 require separate treatment. A previous sampling-based whole-grain pilot
 retained all material in 300 of 300 runs per specimen at the 10\um{}
 allowance, conditional on volume-point sampling and stipulated support.
-That uninformative selection is separate from BB; Supplement
-Section~\ref{S-supp:simulation} records its interpretation.
+These overlapping samples provide no additional validation of BB
+or evidence about independent future lots.
 \input{discussion}
+\startappendices
+\input{appendix-geometry}
+\input{appendix-asymptotics}
+\input{appendix-stability}
+\input{appendix-reliability}
+\input{appendix-simulations}
+\clearpage
 \input{references}
 \end{document}

@@ -1,17 +1,46 @@
-\section{Simulation methods and complete results}\label{supp:simulation}
-The randomized empirical selector uses the following fixed rule. Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
+\section{Simulation specifications and additional results}\label{app:sim}
+\subsection{Population calculations}\label{app:laws}
+For $X=\exp(hZ-h^2/2)$, $Z$ standard normal, completing the square gives $\int_0^u Q(t)\,dt=\Phi(\Phi^{-1}(u)-h)$. Equating the two endpoint densities yields normal scores $-h\pm z$ with $\Phi(z-h)-\Phi(-z-h)=c$. Solving $[\{\Phi(z-2h)-\Phi(-z-2h)\}/c-1]/\sqrt{\exp(h^2)-1}=-.10$ at $c=.90$ gives $h=0.184240745485511\ldots$ for the mean-one lognormal
+with critical allowance $\eta_0=.10$. Its unconstrained width is $.595032$,
+$D=3.558083$, $K=65.441724$, and $K/(2D^2)=2.584595$ in measurement
+units. At allowances $.09$ and $.099$ the additional width divided by
+$(.10-\eta)^2$ is $2.523040$ and $2.577953$, approaching this coefficient.
 
-The rule uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. Training and evaluation samples are separate. The same outer datasets are used for all methods; Randomized integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
+For the two uniforms a window ending at probability .94 has mean $.49/.94$. The allowance where it first becomes feasible is $(.68-.49/.94)/\sqrt{1/12+9(.94)(.06)}$. At this allowance the upper endpoint can move from 3 to 1.
 
-The functional-table labels Mild, Critical, Active and Heavy denote log
+The reporting laws include mean-one lognormals with $h=.90,1.25,1.60$
+(LN090, LN125, LN160), a unit exponential (Exp) and a gamma with
+shape 2 and scale 1 (Gamma2). For Stretch we added twice the positive excess above the 99th percentile to a lognormal with $h=1.25$, then divided by its new mean. For Shift100, Shift20, Shift12 and Shift50p013 we added independent Bernoulli shifts to a unit exponential, with (probability, shift) equal to $(.015,100),\allowbreak (.015,20),\allowbreak (.012,100),\allowbreak (.013,50)$, respectively. For Below, Above, Overlap and Diffuse, with probability $p$ we replace a unit exponential conditioned to be below 10 by $a+bE$, where $E$ is an independent unit exponential, with $(p,a,b)$ equal to $(.010,100,1),\allowbreak (.014,100,1),\allowbreak (.020,6,1),\allowbreak (.015,40,10)$. Mixture combines lognormals with arithmetic means 1 and 4 and log standard deviations .5 and .7 in proportions .85 and .15, then divides by 1.45.
+
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.65\linewidth]{editorial/gap.pdf}
+\caption{Deterministic minimum width for the mixture $.94\operatorname{Unif}[0,1]+.06\operatorname{Unif}[3,4]$
+at content .90. At the marked allowance the body alone becomes feasible;
+the open circle is the left limit and the filled circle is the value at
+the transition. This discontinuity falls outside the smooth boundary case.}\label{fig:gap}
+\end{figure}
+
+In Table~\ref{tab:fullcoverage}, Mild, Critical, Active and Heavy denote log
 standard deviations .15, .184241, .50 and 1.25. Reflected reverses the
-.50 lognormal about zero; Gap is the two-uniform mixture. In the reporting
-table, LN090, LN125 and LN160 denote log standard deviations .90, 1.25
-and 1.60; the other laws are defined in Section~\ref{app:laws}.
+.50 lognormal about zero. Gap denotes the two-uniform mixture.
 
-\clearpage
+\subsection{Randomized empirical selector}\label{app:simulation}
+For allowance $.10j/32$, Randomized uses the shortest support admitting
+a fractional window of mass $467/500$. Let $s$ be the sample SD of the
+log observations and $z$ the largest absolute standardized observation.
+For $s\le.95$ use $j=0$. For $.95<s\le1.55$ use $j=14$ if $z\le10$,
+otherwise choose 12 or 13 with probabilities $19/21$ and $2/21$.
+For $s>1.55$ use 12 if $z\le10$, otherwise choose 18 or 19 with
+probabilities $5/8$ and $3/8$. Training used separate samples.
+Only observations and a random seed enter the decision. We integrate
+over these fixed probabilities for each sample and weight individual
+actions for width quantiles.
+
+\subsection{Coverage of credible intervals}
 \input{editorial/coverage_detail}
 \clearpage
+\subsection{Paired comparison with the randomized selector}
 \input{editorial/paired}
 
 \begin{figure}[htbp]
@@ -29,7 +58,7 @@ uses error probability .025. Shift labels give (probability, shift); other
 population definitions are in Section~\ref{app:laws}.}\label{fig:comparison}
 \end{figure}
 
-\subsection{Confidence bounds for simulation comparisons}
+\paragraph{Confidence bounds.}
 For the five reporting procedures under each of 15 laws, a Chernoff
 lower limit $p<\bar J$ solves
 \[
@@ -41,24 +70,20 @@ mean joint-success indicator or integrated action probability.
 Convexity bounds the moment generating function of any variable in $[0,1]$
 by that of a Bernoulli variable with the same mean, so the bound also
 applies to Randomized's integrated outcomes. The 75 lower bounds and 15 paired
-width upper limits use the separate error allocations described in the
-main article. Width limits use a large-sample paired $t$ approximation.
+width upper limits use the separate error allocations described in
+Section~\ref{sec:study}.
 
-\subsection{Remote observations in the Below example}
+\clearpage
+\subsection{Remote observations in the Below example}\label{app:below}
+Among the 1,504 samples containing at most two upper-component observations, success fell to .731 for BB and .894 for Randomized. At three or more such observations both procedures succeeded in more than .99 of the samples. These strata use the generating component indicators. They explain an unconditional result and provide no conditional guarantee.
+
+An exploratory breakdown of the first stratum locates most of the difference in 399 samples with exactly one upper observation. BB reached the upper component twice and Randomized never reached it, yet joint success was .198 and .822. Under Below the mean of the lower component is .999546, just below the smallest acceptable retained mean, .999569. A small change in which lower observations are excluded can determine success even when neither band reaches the remote component.
+
 The posterior weight helps explain the change between one and two remote observations. With $k$ such observations, $0<k<n$, their combined bootstrap weight $V$ has a $\mathrm{Beta}(k,n-k)$ distribution. Move the upper component arbitrarily far away with the sample within each component held fixed. For the interval containing the entire observed lower component alone, posterior content is $1-V$ and the absolute standardized shift converges almost surely to $\sqrt{V/(1-V)}$. By bounded convergence its posterior success probability tends to $\Pr(V\le1/101)$, or .9930 at $k=1$ and .9582 at $k=2$. Only the first clears .99. This limiting calculation concerns a specified interval. At finite separation the within-component means and the choice of endpoints also enter the decision.
 
 On Below, ranks 17 and 484 met the content requirement in .9947 of samples
-but both requirements in only .0083. For $H_1$ see Table~\ref{M-tab:rank}.
+but both requirements in only .0083. For $H_1$ see Table~\ref{tab:rank}.
 
-
-\subsection{Sampling from the measured inventories}
-The separate whole-grain pilot used volume-point sampling from each measured
-frame and a stipulated support bound. At the 10\um{} allowance it retained
-all material in 300 of 300 runs for each specimen. These overlapping-frame
-experiments are not additional validation of BB or evidence about
-independent future lots. The census selections in the main text use the
-measured inventory directly and need no posterior uncertainty about its
-known values.
 
 \subsection{Retrospective comparisons on the original samples}
 Each comparison uses the same 12,000 samples per population as the
@@ -98,7 +123,7 @@ confidence .95. The fixed-rank formula does not apply to interpolation.
 \centering\footnotesize\setlength{\tabcolsep}{2pt}
 \caption{Reference intervals on the same samples. Symbols follow
 Table~\ref{tab:adaptive}. The first three rules target content alone.
-The sample range $H_0$ also has a joint bound under Section~\ref{supp:rank}.}\label{tab:fixed}
+The sample range $H_0$ also has a joint bound under Section~\ref{app:rank}.}\label{tab:fixed}
 \begin{tabular}{l*{12}{r}}\toprule
 &\multicolumn{3}{c}{Wilks}&\multicolumn{3}{c}{YM}&\multicolumn{3}{c}{Central}&\multicolumn{3}{c}{Range}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}

@@ -1,4 +1,98 @@
-\section{Reliability bounds for intervals defined by sample ranks}\label{supp:rank}
+\section{Proofs of the reliability results}\label{app:reliability}
+\subsection{Maximin joint reliability}\label{app:minimax}
+Here $\mathcal F$ is the class of atomless laws with finite
+positive variance, and reports use observations and independent auxiliary
+randomness without population-specific oracle information. Invalid reports,
+abstention and zero content fail. Proposition~\ref{th:sharp-joint}'s two bounds have different
+roles: content at least $\rho=\max\{c,(1+\eta^2)^{-1}\}$ is a sufficient joint
+success event, while the separated-component argument bounds every fixed rule.
+It does not assert that every population's joint success equals $1-\rho^n$.
+
+
+
+\begin{proof}
+By \eqref{eq:cs}, content at least $\rho$ suffices for joint success.
+Fix $z\in\R$ independently of the data, set $R_n=\max_i|X_i-z|$,
+and report $[z-R_n,z+R_n]$. Under an atomless $F$, the CDF $H$ of
+$|X-z|$ is continuous, even with support gaps. Hence $H(R_n)$ is the
+maximum of $n$ independent uniforms and exceeds or equals $\rho$ with
+probability $1-\rho^n$. This is a sufficient event, not the exact joint
+success probability for each $F$. For $\eta=0$ nonnegativity suffices.
+
+For the upper bound fix a rule, including its independent randomization,
+and $0<e<1$. Take
+$F_{M,e}=(1-e)\operatorname{Unif}(0,1)+e\operatorname{Unif}(M,M+1)$.
+Conditional on all observations coming from the body, sample and auxiliary
+randomization have a law independent of $M$. Their reported endpoints are
+finite almost surely because the uniform body itself belongs to $\mathcal F$.
+For almost every such outcome they eventually exclude the remote support.
+Positive retained mass is at most $1-e$ and its mean is in $[0,1]$, whereas
+\[
+ \mu_{M,e}=\tfrac12+eM,\qquad
+ \sigma_{M,e}^2=\tfrac1{12}+e(1-e)M^2.
+\]
+Thus standardized signed displacement tends to $-\sqrt{e/(1-e)}$.
+Content eventually fails if $e>1-c$; the mean constraint eventually fails
+if $e>\eta^2/(1+\eta^2)$. At least one strict obstruction applies for
+every $e>1-\rho$. Zero mass and abstention already fail. Dominated convergence
+on this fixed conditional outcome space gives conditional failure tending to
+one. Its conditioning event has probability $(1-e)^n$, so
+$\inf_F J_F(D)\le1-(1-e)^n$. Let $e\downarrow1-\rho$ after the
+separation limit, then take the supremum over rules. No uniform bound on
+random endpoints or interchange of that supremum and limit is used.
+\end{proof}
+The threshold follows by solving $\rho^n\le\alpha$ for the integer $n$.
+For $\eta>0$, $-\log\rho=\min\{-\log c,\log(1+\eta^2)\}>0$.
+At an integer boundary, power inequalities at $n$ and $n-1$ decide the ceiling;
+rounded logarithms need not. At $c=.9,\eta=.1$, the unrestricted values at
+$n=100,301,302,500$ are respectively $.630288787671$, $.949965854008$,
+$.950461241592$ and $.993092623819$. These are worst-case existence bounds,
+not estimates of the evaluated procedures' reliability. At $\eta=0$ the value is
+zero for each finite $n$, including $n=1$.
+
+\paragraph{Strictly positive smooth densities.}
+The equality still holds if $\mathcal F$ is restricted to strictly positive
+smooth densities with every polynomial moment finite. The lower construction
+works for every such law. For the upper bound fix a rule and replace the
+uniform components by $N(0,1)$ and $N(M,1)$, with weights $1-e,e$.
+Conditional on all body indicators, the observations and randomization again
+have a fixed law. Almost every resulting report has fixed finite endpoints;
+the remote component's mass in it tends to zero. When the retained mass is
+positive, its retained mean stays between those endpoints, while $\mu=eM$ and
+$\sigma^2=1+e(1-e)M^2$. Thus its displacement tends to
+$-\sqrt{e/(1-e)}$ and its limiting content is at most $1-e$.
+The same strict obstructions for $e>1-\rho$, followed by dominated convergence
+and then $e\downarrow1-\rho$, prove the upper bound. Pointwise existence of
+all moments is not a uniform quantitative tail restriction.
+
+\paragraph{Absolute tolerances and additional information.}
+For any fixed finite $\tau\ge0$, replace the standardized restriction by
+$|m-\mu|\le\tau$. In the uniform-body construction, for every fixed $e>0$
+the retained mean stays in $[0,1]$ on the body-only event while
+$\mu=1/2+eM$. Conditional failure therefore tends to one. It follows that
+$\inf_F J_F(D)\le1-(1-e)^n$ for every $e>0$; letting $e\downarrow0$
+gives minimax reliability zero. This is not a known-support theorem: reporting
+a known finite support $[a,b]$ has content one and retained mean $\mu$ surely.
+A known uniform variance bound also restricts the class and invalidates the
+arbitrarily separated fixed-mass sequence used in the standardized upper bound.
+No result for dependent samples is asserted.
+
+\paragraph{Anchor and width caveats.}
+Given an independently trained finite anchor, condition on it and apply the
+same radius construction to $k$ fresh calibration observations. The sufficient
+event has probability $1-\rho^k$, rather than the expression using the combined
+training and calibration size. A same-sample arbitrary anchor does not have
+that proof: at $n=1$, setting $z=X_1$ reports a singleton of zero continuous
+content. For a fixed external anchor and a translated population $X+t$ of
+fixed SD, the radius $\max_i|X_i+t-z|$ tends to infinity as $t\to\infty$.
+Thus width relative to SD can be arbitrarily large. The construction is not
+translation equivariant and has no minimum-width claim. Robbins's exact
+distribution-free scalar tolerance characterization \citep{robbins} is not a
+restriction forcing both endpoints of every finite response-scale report to be
+sample observations. Classical mean-inference contamination arguments
+\citep{bahadur,romano} provide context, not the joint formula itself.
+
+\subsection{Reliability bounds for intervals defined by sample ranks}\label{app:rank}
 Let $F$ be any continuous law with mean zero and variance one; this
 standardization is for proof only. The procedure need not know the mean
 or variance. A gap in the support is allowed. Its integrated quantile
@@ -10,7 +104,7 @@ Define
  B_j(t)=\Pr\{\operatorname{Bin}(n,t)\le j\}.
 \]
 
-For the atomless finite-positive-variance class in Proposition~\ref{M-th:sharp-joint},
+For the atomless finite-positive-variance class in Proposition~\ref{th:sharp-joint},
 let the rule use $n$ iid observations and optional independent randomization,
 with no unknown-population information. Put
 $H_m=[X_{(m+1)},X_{(n-m)}]$, where $2m+2\le n$.
@@ -23,7 +117,7 @@ Suppose $\eta>0$, $a<s\le b$, $s+b\le1$ and $g(s)+g(b)>1$. Every rule whose inte
 For any rule with almost surely finite endpoints the infimum is at most $1-B_0(a)$. For a rule contained in $H_m$ almost surely the upper bound is $1-B_m(a)$.
 \end{proposition}
 
-\subsection{Sufficiency and tail thresholds}
+\subsubsection{Sufficiency and tail thresholds}
 First, for an event of probability $p>0$ and retained mean $m$,
 the omitted mean is $-pm/(1-p)$. The between-group contribution to
 variance is $pm^2/(1-p)$, so
@@ -81,7 +175,7 @@ content below $c$ is $B_{2m+1}(1-c)$. Containment preserves content,
 and combining the two failure probabilities proves the main lower
 bound for every rule containing $H_m$, including randomized rules.
 
-\subsection{Necessity with an unknown remote component}
+\subsubsection{Necessity with an unknown remote component}
 Take $F_{M,r}=(1-r)\operatorname{Unif}[0,1]+r\operatorname{Unif}[M,M+1]$
 with fixed $r>a$ and let $M\to\infty$. For any nonempty interval
 selecting only body observations, its retained mean lies in $[0,1]$.
@@ -110,7 +204,7 @@ $m$ remote observations force its upper endpoint to be in $[0,1]$.
 The same reasoning now gives upper bound $1-B_m(a)$. This stronger
 bound cannot be applied to arbitrary finite procedures.
 
-\subsection{Integer thresholds and the content scan}
+\subsubsection{Integer thresholds and the content scan}
 Exact rational evaluation at $c=9/10$, $\eta=1/10$, $s=13/1000$
 and $b=37/1000$ gives the following bounds. A separate beta/binomial
 implementation agrees before rounding.

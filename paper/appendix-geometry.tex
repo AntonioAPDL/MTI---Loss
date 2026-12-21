@@ -1,0 +1,93 @@
+\section{Population geometry and weighted optimization}\label{app:population}
+\subsection{Selection at a fixed retained mean}\label{app:geometry}
+The fixed-mean selection property below is the shadow-of-an-atom
+property of \citet[Examples~2.5 and~4.7]{shadow}. Its zero-shift
+contraction consequence was also given in \citet{legacy}.
+\begin{proposition}[Convex order at a specified retained mean]\label{prop:convex}
+Let $0<c<1$ and let $F$ have finite first moment. Let $L<U$ be finite, and let
+$A:\R\to[0,1]$ equal one on $(L,U)$ and zero outside $[L,U]$,
+with arbitrary boundary allocations. Suppose $\int A\,dF=c$ and
+$\int xA(x)\,dF(x)=cm$, where $m=\mu+\delta$.
+For every measurable $g:\R\to[0,1]$ with the same mass and first moment,
+\[
+ \frac{A\,dF}{c}\preceq_{\rm cx}\frac{g\,dF}{c}.
+\]
+Here convex order means that the expectation of every real-valued convex
+function is no larger under the first law, allowing $+\infty$ on the right.
+\end{proposition}
+\begin{proof}
+For convex $\varphi$, let $h$ be its affine secant through
+$(L,\varphi(L))$ and $(U,\varphi(U))$. On $(L,U)$ both
+$g-A$ and $\varphi-h$ are nonpositive; outside $[L,U]$ both
+are nonnegative. At the endpoints $\varphi-h=0$.
+Thus $\int(g-A)(\varphi-h)\,dF\ge0$, while equal mass and
+first moment give $\int(g-A)h\,dF=0$. Division by $c$ proves the claim.
+The selected law is supported on a compact interval, and an affine
+minorant of $\varphi$ is integrable under $F$, so the integrals are well defined.
+\end{proof}
+
+With finite second moment this minimizes retained variance among all
+selections of the same mass and mean, including noncontiguous selections.
+At $\delta=0$, taking $g\equiv c$ gives $F_A\preceq_{\rm cx}F$,
+where $F_A=A\,dF/c$. The rejected law
+$F_R=(1-A)\,dF/(1-c)$ also has mean $\mu$; the mixture
+$F=cF_A+(1-c)F_R$ gives $F\preceq_{\rm cx}F_R$ by first using
+the integrable functions $(x-t)_+$ and rearranging their expectations.
+For nonzero shift there is no such comparison with $F$, whose mean differs.
+The result fixes exact content and displacement, rather than minimizing
+variance over the relaxed width problem in \eqref{eq:target}.
+
+\subsubsection{Admissible mean displacements}
+Writing $M_c$ for $M$ when varying the content, for a continuous strictly increasing quantile function, $M_c(0)<\mu<M_c(1-c)$ and
+$M_c'(u)=\{Q(u+c)-Q(u)\}/c>0$. Therefore every shift strictly between
+$M_c(0)-\mu$ and $M_c(1-c)-\mu$ has exactly one interior start
+$u_\delta$. The distinct-root fixed-shift equations identify it as a
+global minimizer of the convex coefficient risk. Since every other
+distinct-root minimizer must satisfy the same equations, it is unique
+among such roots. The endpoint values of the shift range correspond
+to one-sided limiting windows; infinite support endpoints can give
+infinite limiting widths. Inactive roots outside a finite support
+need not have a unique endpoint representation.
+
+The zero-shift interval is the mean-preserving interval (MPI).
+The equal-tailed interval has recovery shift
+$M_c\{(1-c)/2\}-\mu$. Every shortest start $u$ has recovery shift
+$M_c(u)-\mu$; if the shortest set has several elements, its recovery
+shifts form a set too. These statements reparameterize interval
+placement and do not identify a universal tilt across populations.
+
+Positive affine transformations preserve the geometry
+with the shift rescaled; arbitrary monotone transformations need
+not preserve retained means.
+
+\subsection{Weighted optimization and inference at a fixed shift}\label{app:weighted}
+Let $x_1<\cdots<x_N$ be the distinct observations, $w_i>0$ their masses summing to one, $C_i=\sum_{j\le i}w_j$ and $H_i=\sum_{j\le i}w_jx_j$, with $C_0=H_0=0$. Linear interpolation through $(C_i,H_i)$ gives the integrated quantile $H$. The mass-$c$ window has mean $\{H(u+c)-H(u)\}/c$. Its support is the smallest closed interval containing the observations assigned positive mass.
+
+For each candidate endpoint pair $(x_i,x_j)$ intersect $[C_{i-1},C_i]$ with $[C_{j-1}-c,C_j-c]$. The window mean is affine on that intersection, so two evaluations determine the attainable shifts. Retain the pair if the range of shifts meets the prescribed band. At a breakpoint a vanishing endpoint mass may allow a smaller support. Evaluate tight breakpoint windows explicitly, including the case $C_j-C_{i-1}=c$. Merge the two ordered lists of breakpoints to scan the whole family in linear time after sorting. Sorting costs $O(N\log N)$ initially; a fixed grid of $K_\eta$ allowances then takes $O(K_\eta N)$ operations per weighted draw. Among tied widths we choose the lower left endpoint.
+
+The fractional end masses give the two subgradient equations for \eqref{eq:loss}, using the same allocation in both scores. A feasible single-support-point selection can have zero width; it belongs to the discrete problem, not the distinct-root proposition. For the fitted discrete distribution an interval with both ends included may have greater content and a different retained mean. We use the closed interval for every reporting decision and re-evaluate its mass and mean. When whole units must be retained, as in Section~\ref{sec:sand}, we optimize the whole-unit criterion directly.
+
+\subsubsection{Score equations with fractional boundary masses}
+For arbitrary probability masses $w_i$, an interior coefficient-risk
+minimizer admits joint subgradient allocations $z_i\in[0,1]$, equal
+to one strictly inside and zero strictly outside its roots, satisfying
+\[
+ \sum_iw_i z_i=c,\qquad
+ \sum_i w_i z_i x_i=c\left(\sum_iw_i x_i+\delta\right).
+\]
+These equations follow by writing the subgradient of the same convex
+coefficient objective in $(s,v)$. They use a common allocation in both coordinates and allow fractional allocation
+only at roots. A feasible single-point fractional selection may instead have
+zero width and lies outside the distinct-root calculation. They do not assert that the closed interval containing
+all root observations has exact mass $c$ or that same mean. Gaussian
+root penalties add score terms and likewise do not preserve the
+unpenalized identities automatically.
+
+
+\subsubsection{Influence functions at a fixed shift}
+Write $p=p_F([L,U])$ and $m=m_F([L,U])$. For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\mu-t\sigma)=0$. At a regular differentiable solution, for $F$-almost every contamination point away from the endpoints (or along paths preserving differentiability), put $A=\ind\{L\le x\le U\}$. The score derivative and endpoint Jacobian are
+\begin{align*}
+ \psi(x)&=\begin{pmatrix}A-c\\ A(x-m)/c-(x-\mu)-t\{(x-\mu)^2-\sigma^2\}/(2\sigma)\end{pmatrix},\\
+ J&=\begin{pmatrix}-f(L)&f(U)\\ (m-L)f(L)/c&(U-m)f(U)/c\end{pmatrix}.
+\end{align*}
+These follow by the quotient rule for the retained mean and differentiation of the second central moment. Since $\det J=-(U-L)f(L)f(U)/c$, the influence function is $-J^{-1}\psi$ at positive endpoint densities. The standardized version generally needs a fourth moment for a finite influence variance. For a fixed absolute shift, or $t=0$, the last term drops out. Point contamination at an endpoint can introduce an atom and need not have this differentiable exact-content expansion.

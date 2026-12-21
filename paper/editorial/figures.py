@@ -190,15 +190,11 @@ for law,label in zip(order,labels):
     assert baseline_line.split(' & ')[1:3]==vals
 assert len(rows)==len(order)==8
 table('estimation_table','Mean absolute width errors in population SD units at $n=500$, $c=.90$, $\\eta=.10$. Each entry uses 2,000 samples. The empirical and posterior-median estimates target the same constrained population width.','tab:estimation','Law & Empirical & Posterior median',rows,'lrr')
-rows=[]
-for n in [100,500,1500]:
-    z=C[(C.law=='contact')&(C.n==n)&np.isclose(C.eta,.1)].set_index('key')
-    rows.append([str(n),*[f'{z.loc[k].coverage:.4f}' for k in ['L','U','W','Price']]])
-table('contact_table','Coverage of nominal 95\\% equal-tail intervals at the numerical critical allowance, $c=.90$, $\\eta=.10$. Each row uses 2,000 samples and 1,000 posterior draws per sample.','tab:contact','$n$ & Lower endpoint & Upper endpoint & Width & Additional width',rows,'rrrrr')
 full=(PAPER/'revision/coverage_detail.tex').read_text()
 full=full.replace('Price cov.',r'$P_F$ cov.').replace('Price length',r'$P_F$ length')
 full=full.replace('All lengths are in population SD units;',
                   r'$P_F$ denotes additional width. All lengths are in population SD units;')
+full=full.replace('Primary-allowance coverage',r'Coverage of nominal 95\% equal-tail intervals').replace('2,000 outer samples.}',r'2,000 samples and 1,000 posterior draws per sample.}\label{tab:fullcoverage}')
 (OUT/'coverage_detail.tex').write_text(full.replace('Contact','Critical'))
 sources=['run16/geometry.py','run16/out/coverage.csv','run16/out/function.csv','run16/out/protection.csv','run16/out/contrasts.csv','paper/inventory/results.csv','paper/revision/inventory_audit.csv']
 (OUT/'figure-inputs.json').write_text(json.dumps(dict(status='PASS',sources={s:sha(ROOT/s) for s in sources},population=records,
@@ -218,7 +214,7 @@ assert len(rank_rows) == 15
 (OUT/'rank_rows.tex').write_text('\n'.join(rank_rows)+'\n')
 
 detail=(PAPER/'revision/protection_detail.tex').read_text()
-(OUT/'paired.tex').write_text(detail.replace('Strict','BB').replace('Dense','Randomized'))
+(OUT/'paired.tex').write_text(detail.replace('All 15 paired protection comparisons.', 'Paired comparisons of reporting rules.').replace(r'.95.}',r'.95.}\label{tab:paired}').replace('Strict','BB').replace('Dense','Randomized'))
 extra=pd.read_csv(PAPER/'editorial/comparison.csv').set_index(['law','method'])
 for name,methods,metrics in [('adaptive',['Shortest','Empirical','Strict'],['content','balance','J','W']),
                              ('fixed',['Ref463','YM','Central','Range'],['content','J','W'])]:

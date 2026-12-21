@@ -3,7 +3,7 @@ import argparse, csv, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parents[2]
-BASE='d4578d5d07d5c7bafe24fd8cad15a504372dcba5'
+BASE='8dd574e8eda229eb9a6903b0b78fe226d3727ad4'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def before(name):
     return subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT,text=True)
@@ -74,7 +74,7 @@ def main():
     legacy=before('paper/supp-legacy.tex')
     archived=(ROOT/'research/manuscript_stage_a/editorial_archive/fixed_shift_computation.tex').read_text()
     assert archived==legacy[legacy.index('\\subsection{Why a width penalty'):]
-    assert 'paper/supp-legacy.tex' not in inputs('paper/supplement.tex')
+    assert 'paper/supp-legacy.tex' not in newmain
     current='\n'.join(newmain.values())
     assert not re.search(r'\\begin\{(?:theorem|corollary)\}',current)
     # This is a presentation revision. All tracked historical research,
@@ -85,11 +85,11 @@ def main():
              'paper/supplement.tex','paper/build.sh','paper/references.tex',
              'paper/supp-contact.tex','paper/supp-laws.tex','paper/supp-minimax.tex',
              'paper/supp-policy.tex','paper/supp-rank.tex','paper/supp-stability.tex'}
-    assert all(n in allowed or n.startswith('paper/editorial/') or
+    assert all(n in allowed or n.startswith('paper/editorial/') or n.startswith('paper/appendix-') or
                n.startswith('paper/supp-') and n.endswith('.tex') or
                n=='paper/references-supp.tex' or
                n.startswith('research/manuscript_stage_a/editorial_archive/') for n in changed),changed
-    for name in ['manuscript.tex','supplement.tex']:
+    for name in ['manuscript.tex']:
         files=inputs('paper/'+name)
         body='\n'.join(v for k,v in files.items() if 'references' not in k)
         keys={k for group in re.findall(r'\\cite\w*\*?(?:\[[^]]*\])*\{([^}]+)\}',body) for k in group.split(',')}
