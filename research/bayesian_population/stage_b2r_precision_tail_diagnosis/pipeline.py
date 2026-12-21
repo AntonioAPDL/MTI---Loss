@@ -7,7 +7,13 @@ def tests_receipt():
  records=sorted(OUT.glob('TESTS-*.json'),key=lambda p:int(p.stem.split('-')[-1]))
  return read(records[-1]) if records else None
 def gate_status():
- tests=tests_receipt();R0='PASS' if (OUT/'AUDIT.json').exists() and read(OUT/'AUDIT.json')['status']=='PASS' else 'NOT RUN';R1='PASS' if tests and tests['status']=='PASS' else 'NOT RUN';R2='NOT RUN';R3='NOT RUN';R4='NOT RUN'
+ tests=tests_receipt();R0='PASS' if (OUT/'AUDIT.json').exists() and read(OUT/'AUDIT.json')['status']=='PASS' else 'NOT RUN';R1='NOT RUN';R2='NOT RUN';R3='NOT RUN';R4='NOT RUN'
+ if R0=='PASS':
+  try:preservation()
+  except (AssertionError,FileNotFoundError):R0='UNRESOLVED'
+ if tests and tests['status']=='PASS':
+  core=['common.py','emissions.py','diagnostics.py','study.py','calibration.py','science.py','decomposition.py','pipeline.py'];valid=tests.get('config_SHA256')==sha(SOURCE/'config.json') and all(tests['source_files'].get(n)==sha(SOURCE/n) for n in core)
+  R1='PASS' if valid else 'UNRESOLVED'
  if (OUT/'qualification.json').exists():
   q=read(OUT/'qualification.json');expected=configuration()['qualification'];byid={r['id']:r for r in q['results']}
   valid=len(expected)==q['N_requested']==q['N_attempted']==q['N_qualified'] and set(byid)=={r['id'] for r in expected}
@@ -17,7 +23,11 @@ def gate_status():
    result=read(p);ident=read(identity)
    if result.get('status')!='PASS' or result.get('chains')!=4 or result.get('identity_SHA256')!=sha(identity) or ident['spec']!=spec or ident['config_SHA256']!=sha(SOURCE/'config.json'):valid=False
   R2='PASS' if valid and R0==R1=='PASS' else 'UNRESOLVED'
- if (OUT/'SBC_RESULTS.json').exists():R3=read(OUT/'SBC_RESULTS.json')['status'] if R2=='PASS' else 'UNRESOLVED'
+ if (OUT/'SBC_RESULTS.json').exists():
+  r=read(OUT/'SBC_RESULTS.json');valid=r.get('config_SHA256')==sha(SOURCE/'config.json') and r.get('outer_datasets')==64 and len(r.get('rows',[]))==16 and len(r.get('per_ID',[]))==64
+  for row in r.get('per_ID',[]):
+   if row.get('qualified') and (not __import__('pathlib').Path(row['rank_path']).exists() or sha(row['rank_path'])!=row['rank_SHA256']):valid=False
+  R3=r['status'] if R2=='PASS' and valid else 'UNRESOLVED'
  if (OUT/'MECHANISM_RESULTS.json').exists():R4=read(OUT/'MECHANISM_RESULTS.json')['status'] if R3=='PASS' else 'UNRESOLVED'
  return dict(R0=R0,R1=R1,R2=R2,R3=R3,R4=R4,R5='NOT ESTABLISHED',R6='NOT RUN')
 def audit():

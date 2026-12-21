@@ -125,3 +125,14 @@ class Tests(unittest.TestCase):
    seen.update({n:values[:,:,i] for i,n in enumerate(names)});return dict(method='software fixture',variables=[dict(variable=n,mean=float(values[:,:,i].mean()),sd=1.,rhat=1.,ess_bulk=1000.,ess_tail=1000.,mcse_mean=.001) for i,n in enumerate(names)])
   with patch.object(d,'assess',fake):r=d.diagnostics(dict(raw=raw,RB=rb,state=state),dict(phase='SBC',with_score=True),configuration(),OUT/'tests'/'draw-not-written')
   np.testing.assert_array_equal(seen['draw0_mu'],raw[:,:,0,0,0]);location=np.quantile(raw[:,:,:,0,0],.5);np.testing.assert_array_equal(seen['CDF0_mu_0.5'],(raw[:,:,:,0,0]<=location).mean(axis=2));self.assertTrue(all(not x['required'] for x in r['rows'] if x['kind']=='expectation'))
+ def test_stale_test_evidence_cannot_open_R1(self):
+  from . import pipeline
+  with patch.object(pipeline,'tests_receipt',return_value=dict(status='PASS',config_SHA256='stale',source_files={})):self.assertNotEqual(pipeline.gate_status()['R1'],'PASS')
+ def test_missing_qualification_cannot_open_science(self):
+  from . import pipeline
+  with patch.object(pipeline,'OUT',OUT/'tests'/'nonexistent-gate-fixture'):self.assertNotEqual(pipeline.gate_status()['R2'],'PASS')
+ def test_reused_worker_PID_not_signalled_or_duplicated(self):
+  import os
+  from .study import AttachedWorker
+  worker=AttachedWorker(os.getpid(),OUT/'jobs'/'software'/'never-launch')
+  with self.assertRaises(RuntimeError):worker.poll()

@@ -46,7 +46,7 @@ def calibration_result(specs,phase,cfg):
    a=np.asarray(intervals);coverage90=[float(np.mean((a[:,0]>=.05)&(a[:,1]<=.95))),float(np.mean((a[:,1]>=.05)&(a[:,0]<=.95)))];row=dict(domain=domain,target=target,status=status,N_requested=len(subset),N_attempted=len(subset),N_qualified=len(subset)-missing,N_missing=missing,N_ambiguous=ambiguous,KS=bounds,sensitivity16_KS=ks_bounds(sensitive),rank_histogram=rankhist.tolist(),randomized_rank_central90_fraction_enclosure=coverage90,rank_U_mean_enclosure=a.mean(axis=0).tolist(),max_absolute_mean_chain_lag64=max(lags) if lags else None,per_family_alpha=alpha,scope='Approximate MCMC ranks with conservative full-denominator unknown-rank sensitivity; PASS only at tested gross-defect resolution, not proof of calibration or practical suitability')
    rows.append(row)
  status='FAIL' if any(r['status']=='FAIL' for r in rows) else 'PASS' if all(r['status']=='PASS' for r in rows) else 'UNRESOLVED'
- return dict(status=status,outer_datasets=len(specs),rows=rows,per_ID=perid,scope='Own-model calibration only. Missing/ambiguous datasets remain in every denominator. Mechanisms need all registered families, no domain selection.')
+ return dict(status=status,outer_datasets=len(specs),config_SHA256=sha(SOURCE/'config.json'),source_commit=git('rev-parse','HEAD'),rows=rows,per_ID=perid,scope='Own-model calibration only. Missing/ambiguous datasets remain in every denominator. Mechanisms need all registered families, no domain selection.')
 def mechanism_specs(cfg):
  specs=[];c=cfg['mechanisms']
  for domain in c['domains']:
@@ -66,7 +66,7 @@ def bb_reference(spec,cfg):
  if path.exists():return read(path)
  rng=generator(cfg['master_seed'],950,spec['domain']=='positive',cfg['mechanisms']['cells'].index(spec['cell']),spec['replicate']);values=[];prev=0
  for count in cfg['mechanisms']['BB_checkpoints']:
-  w=rng.dirichlet(np.ones(len(data)),size=count-prev);mu=w@data;M2=w@(data*data);sd=np.sqrt(np.maximum(0,M2-mu*mu));tail=data>spec['threshold'];tm=w@tail;tm2=w@(data*data*tail);actions=[]
+  w=rng.dirichlet(np.ones(len(data)),size=count-prev);mu=w@data;M2=w@(data*data);sd=np.sqrt(np.sum(w*(data[None,:]-mu[:,None])**2,axis=1));tail=data>spec['threshold'];tm=w@tail;tm2=w@(data*data*tail);actions=[]
   for L,U in spec['actions']:
    inc=(data>=L)&(data<=U);C=w@inc;A=w@(data*inc);D=np.divide(A,C,out=np.full_like(A,np.nan),where=C>0)-mu;D/=sd;q=(C>=.9)&(np.abs(D)<=.1);actions.append(np.column_stack([mu,M2,sd,tm,tm2,C,D,q]))
   values.extend(np.stack(actions,axis=1));a=np.asarray(values);previous=prev;prev=count;rows=[];done=True

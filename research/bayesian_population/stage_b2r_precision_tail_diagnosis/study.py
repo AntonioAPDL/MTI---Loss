@@ -103,6 +103,24 @@ def worker():
   try:r=fit(spec);print(json.dumps(dict(id=spec['id'],status=r['status'],CPU_seconds=r['CPU_seconds'])),flush=True)
   except BaseException as e:write('fits/'+spec['id']+'/interruption-'+str(time.time_ns())+'.json',dict(status='UNRESOLVED',exception=type(e).__name__,message=str(e),traceback=traceback.format_exc(),source_commit=git('rev-parse','HEAD')));raise
 
+class AttachedWorker:
+ """Read-only reattachment to an already registered orphan worker; never launch."""
+ def __init__(self,pid,job):self.pid=pid;self.job=job
+ def poll(self):
+  p=Path('/proc')/str(self.pid)
+  if not p.exists():return 0 if (OUT/'fits'/self.job.name/'result.json').exists() else -1
+  cmd=(p/'cmdline').read_bytes().replace(b'\0',b' ')
+  state=(p/'stat').read_text().split(') ',1)[1].split()[0]
+  if state=='Z':return 0 if (OUT/'fits'/self.job.name/'result.json').exists() else -1
+  if str(self.job/'input.json').encode() not in cmd or (__package__+'.study').encode() not in cmd:raise RuntimeError('Registered PID was reused; do not touch it')
+  return None
+ def wait(self,timeout=45):
+  start=time.monotonic()
+  while self.poll() is None:
+   if time.monotonic()-start>timeout:raise subprocess.TimeoutExpired(str(self.pid),timeout)
+   time.sleep(.25)
+  return self.poll()
+
 def run_jobs(specs,phase):
  cfg=configuration();phasefile=OUT/(phase+'.json')
  if phasefile.exists():return read(phasefile)
@@ -114,7 +132,10 @@ def run_jobs(specs,phase):
     if (job/'completion.json').exists():results.append(read(job/'completion.json')['result']);queue.pop(0);continue
     # A pre-existing launch without completion needs explicit reconciliation,
     # never duplicate work or silently lose the old reserved CPU.
-    if (job/'launch.json').exists():raise RuntimeError('Interrupted supervisor needs reconciliation before resume: '+str(job))
+    if (job/'launch.json').exists():
+     old=read(job/'launch.json');assert read(job/'input.json')==spec
+     if old['source_commit']!=git('rev-parse','HEAD'):raise RuntimeError('Resume requires exact recorded run-source checkout')
+     proxy=AttachedWorker(old['pid'],job);proxy.poll();log=(job/'worker.log').open('ab');queue.pop(0);running.append((spec,proxy,log,job,old['CPU_cap']));print('REATTACH '+spec['id']+' pid='+str(old['pid']),flush=True);continue
     spent=sum(r['CPU_seconds'] for r in ledger());reserved=sum(r[4]+96 for r in running)
     if spent+reserved+cap+96+60>ceiling:
      if running:break

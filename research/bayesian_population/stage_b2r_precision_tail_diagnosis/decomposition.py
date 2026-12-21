@@ -25,7 +25,7 @@ def decompose(spec,arrays=None,cfg=None):
  for j,Ttrue in enumerate(truth['values']):
   raw=arrays['raw'][:,:,:,j,:];events={}
   for name,index,tolerance in [('M2',1,.1*max(1,abs(Ttrue['M2']))),('tail_mass',3,.005)]:
-   grouped=(np.abs(raw[:,:,:,index]-Ttrue[name])<=tolerance).mean(axis=2);chainmeans=grouped.mean(axis=1);events[name]=dict(posterior_neighborhood_probability=float(grouped.mean()),four_chain_mean_SE=float(chainmeans.std(ddof=1)/2),tolerance=tolerance,scope='Post-fit truth-neighborhood descriptive MC summary; not extra independent datasets or qualified calibration')
+   grouped=(np.abs(raw[:,:,:,index]-Ttrue[name])<=tolerance).mean(axis=2);chainmeans=grouped.mean(axis=1);constant=np.unique(grouped).size<2;events[name]=dict(posterior_neighborhood_probability=float(grouped.mean()),four_chain_mean_SE=None if constant else float(chainmeans.std(ddof=1)/2),MC_precision='UNRESOLVED constant' if constant else 'Descriptive four-chain variation only',tolerance=tolerance,scope='Post-fit truth-neighborhood descriptive MC summary; not extra independent datasets or qualified calibration')
   margins.append(dict(action=j,neighborhoods=events))
  summaries={}
  for key in rows[0]:
