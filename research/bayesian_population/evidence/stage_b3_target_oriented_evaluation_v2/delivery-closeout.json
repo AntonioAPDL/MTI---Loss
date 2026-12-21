@@ -1,0 +1,127 @@
+{
+  "SBC_families": {
+    "inconclusive": 2,
+    "no_detected_departure_at_resolution": 14
+  },
+  "actual_sampling_source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "core_fits": {
+    "SBC": 64,
+    "completed": 102,
+    "failed": 0,
+    "not_run": 0,
+    "ordinary": 32,
+    "paired_allocation_oracles": 6
+  },
+  "extracted_posterior_replays": {
+    "bitwise": true,
+    "checkpoint_successors": 7,
+    "first_outputs": 28
+  },
+  "full_payload_Git_bundle": {
+    "SHA256": "7d4c94183e8a36010b697fd6501d76f4a9caca6ca8a1b40e1f23faad8f16c977",
+    "offline_commit": "de555398318f4072eccca369c4520589154ac65f",
+    "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/B3-repository.bundle"
+  },
+  "historical_engineering_continuations": 2,
+  "offline_PDF": {
+    "SHA256": "4c3a0ac4b4fb256a011a359b962c5a424e9592977b918ad5aafd9de5c54db675",
+    "bitwise_rebuilt": true,
+    "pages_visually_reviewed": 6
+  },
+  "ordinary_q": {
+    "infeasible": 36,
+    "planned_actions": 64,
+    "qualified": 42,
+    "qualified_false_confidence": 0,
+    "qualified_infeasible": 23,
+    "unresolved": 22,
+    "unresolved_infeasible": 13
+  },
+  "payload_manifest_SHA256": "bc7143fc8943483ecd5fe0cea6ad7b930e1aaa30b34c82126a27baa95d6d7322",
+  "payload_remote_readback": {
+    "refs/heads/main": "de555398318f4072eccca369c4520589154ac65f",
+    "refs/heads/research/mti-stage-b3-target-oriented-evaluation": "de555398318f4072eccca369c4520589154ac65f"
+  },
+  "practical_A": "NOT_ESTABLISHED",
+  "preservation": {
+    "old_B2R_ledger_unchanged": true,
+    "original_and_companions": {
+      "MTI-EXTENSIONS": {
+        "HEAD": "488d072507f977362ba6c2890e02692e81df9d72",
+        "working_tree_status": ""
+      },
+      "MTI-STAGE16": {
+        "HEAD": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+        "working_tree_status": ""
+      },
+      "RQR-GIBBS": {
+        "HEAD": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+        "working_tree_status": ""
+      }
+    },
+    "protected_new_worktree": {
+      "all_bytes_and_modes": true,
+      "protected_paths": 1057,
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "private_archive": {
+    "SHA256": "ef3c228332bc5ab9a2c1cc48f5486818c4f26e021b2ce1b77b53c638d33dcf6e",
+    "all_hashes_modes": true,
+    "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/B3-private-payload.tar.gz",
+    "payload_files_verified": 23329
+  },
+  "registered_sensitivity_completed": 9,
+  "release_tests": {
+    "distinct": 120,
+    "errors": 0,
+    "failures": 0,
+    "status": "PASS"
+  },
+  "resources_at_closeout": {
+    "UTC": 1797858162.589569,
+    "charged_CPU_hours": 45.494018023831956,
+    "charged_total_CPU_seconds": 163778.46488579505,
+    "conservative_unmetered_allowance_seconds": 900,
+    "contingency_used_CPU_hours": 0,
+    "delivery_charged_including_conservative_allowance_seconds": 752.9170414029504,
+    "delivery_initial_reserve_seconds": 25200,
+    "elapsed_wall_hours_since_authorization": 8.047977960440848,
+    "failed_charged_attempts": 3,
+    "hard_CPU_hours": 80,
+    "ledger_rows": 162,
+    "max_observed_aggregate_stage_RSS_KiB": 1420856,
+    "measured_CPU_seconds": 162878.46488579505,
+    "memory_scope": "Sampled summed process RSS includes shared pages; no continuous aggregate peak claim. Fit-worker high-water mark and launch concurrency in zero_jobs. Administrative report/JSON loading may use more memory than capped scientific workers.",
+    "planned_CPU_hours": 64,
+    "private_ceiling_bytes": 12884901888,
+    "private_regular_file_bytes": 3120752309,
+    "scope": "Actual self+waited-child CPU charged once; monitor self only; explicit conservative allowances cover otherwise unmetered tool/Git/file administration. Final receipt follows remaining bounded delivery charges.",
+    "status": "PASS"
+  },
+  "schema": "B3 separate G6 delivery closeout v1",
+  "scientific_verdict": "MIXED_REGIMES",
+  "scope": "This receipt attests the already verified payload commit, not its own later carrier SHA. The carrier must add only this receipt; final external readback/resource/carrier recovery are referenced by HANDOFF.md. No B4 or manuscript integration.",
+  "source_files_SHA256": "2b056c131da75e79aa652e43b1a6eb9449d94ac8d620067d1ffa5482fe99a64a",
+  "status": "PASS",
+  "tested_Python_commit": "a60cf57a38e2374500c3d7b8be3bd814e1611ca0",
+  "verified_payload_commit": "de555398318f4072eccca369c4520589154ac65f",
+  "zero_jobs": {
+    "PID_start_identity_checks": 122,
+    "active_bounded_supervisors": 0,
+    "active_scientific_workers": 0,
+    "all_exit0_completed": true,
+    "job_launch_completion_counts": {
+      "T": 2,
+      "scientific": 102,
+      "sensitivity": 9
+    },
+    "max_fit_worker_RSS_KiB": 321200,
+    "max_job_concurrency_from_launch_completion_times": 8,
+    "queued_scientific_workers": 0,
+    "scope": "Only this B3 allocation, not unrelated host processes; launch/exit timestamps and RSS snapshots do not give a continuous aggregate-memory peak.",
+    "status": "PASS",
+    "unexpected_stage_numerical_processes": []
+  }
+}
