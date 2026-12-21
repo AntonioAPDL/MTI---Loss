@@ -30,17 +30,22 @@ def population(n,t,v,g,p,domain,rng,numerical):
   if max(b1,b2)<=numerical['moment_absolute']:break
  if not np.isfinite([b1,b2]).all() or max(b1,b2)>numerical['moment_absolute']:raise ArithmeticError('new-stage residual bound unresolved at registered cap')
  return np.asarray(w),np.asarray(T),np.asarray(V),dict(residual=r,abs_first_bound=b1,second_bound=b2,risk_per_order_checkpoint=risk,K=K)
-def score(w,t,v,z,halfwidth=.1):
+def score(w,t,v,z,halfwidth=.1,residual=0.):
  p=interval_probability((z[:,None]-halfwidth-t[None,:])/np.sqrt(v),(z[:,None]+halfwidth-t[None,:])/np.sqrt(v))@w
  if np.any(p<=0) or not np.isfinite(p).all():raise ArithmeticError('unresolved bin probability')
- return float(np.log(p).mean())
+ # Declared ordinary probability margin, separate from residual risk.
+ margin=residual+2e-12
+ if np.any(p<=2e-12):raise ArithmeticError('bin log score floating margin unresolved')
+ bound=max(float(np.log1p(margin/p).mean()),float((-np.log1p(-2e-12/p)).mean()))
+ return float(np.log(p).mean()),bound
 def full_targets(w,t,v,domain,threshold,actions,error,z=None):
  rows=[]
- logscore=score(w,t,v,z) if z is not None else 0.
+ logscore,score_error=score(w,t,v,z,residual=error['residual']) if z is not None else (0.,0.)
+ error['score_bound']=score_error
  for action in actions:
   x=w@linear_values(t,v,domain,threshold,action);mu,M2,tail,tail1,tail2,C,A=x;var=M2-mu*mu
   if var<=0 or C<=0 or not np.isfinite(x).all():raise ArithmeticError('invalid full-population variance/content')
-  sd=math.sqrt(var);D=(A/C-mu)/sd;ev=event_enclosure(x,error);share=(tail2-2*mu*tail1+mu*mu*tail)/var
+  sd=math.sqrt(var);D=(A/C-mu)/sd;inflated=dict(error,abs_first_bound=error['abs_first_bound']+1e-8*max(1,abs(mu),abs(A),abs(tail1)),second_bound=error['second_bound']+1e-8*max(1,abs(M2),abs(tail2)));ev=event_enclosure(x,inflated);share=(tail2-2*mu*tail1+mu*mu*tail)/var
   rows.append([mu,M2,sd,tail,tail1,tail2,C,A,D,share,int(ev['lower']),int(ev['upper']),logscore])
  return np.asarray(rows)
 def emit(sampler,seed,threshold,actions,m,numerical,with_score=False):
@@ -49,14 +54,14 @@ def emit(sampler,seed,threshold,actions,m,numerical,with_score=False):
  rows=[];errors=[]
  for j in range(m):
   r=generator(seed,sampler.iteration,802,j);w,T,V,e=population(n,t,v,sampler.g,sampler.p,sampler.domain,r,numerical)
-  rows.append(full_targets(w,T,V,sampler.domain,threshold,actions,e,sampler.z if with_score else None));errors.append([e['residual'],e['abs_first_bound'],e['second_bound'],e['K']])
+  rows.append(full_targets(w,T,V,sampler.domain,threshold,actions,e,sampler.z if with_score else None));errors.append([e['residual'],e['abs_first_bound'],e['second_bound'],e['K'],e['score_bound']])
  return dict(raw=np.asarray(rows),RB=rb,RB_atoms=rbatom,errors=np.asarray(errors),g=sampler.g,clusters=len(n))
 
 def enclosures(values,error):
  """Moment/ratio bounds for an arbitrary retained finite population."""
  row=np.asarray(values);mu,M2,sd,tail,t1,t2,C,A,D,share,ql,qu,score0=row
- r,b1,b2,K=error;e=2e-12;linear=np.array([mu,M2,tail,t1,t2,C,A]);ev=event_enclosure(linear,dict(residual=r,abs_first_bound=b1,second_bound=b2))
+ r,b1,b2,K=error[:4];b1+=1e-8*max(1,abs(mu),abs(A),abs(t1));b2+=1e-8*max(1,abs(M2),abs(t2));e=2e-12;linear=np.array([mu,M2,tail,t1,t2,C,A]);ev=event_enclosure(linear,dict(residual=r,abs_first_bound=b1,second_bound=b2))
  vlo,vhi=ev['variance'];slo,shi=math.sqrt(vlo),math.sqrt(vhi)
  if ev['displacement'][0] is None or slo<=0:di=[-math.inf,math.inf]
  else:di=[min(x/y for x in ev['displacement'] for y in [slo,shi]),max(x/y for x in ev['displacement'] for y in [slo,shi])]
- return dict(mu=[mu-b1-e,mu+b1+e],M2=[max(0,M2-e),M2+b2+e],SD=[slo,shi],tail_mass=[max(0,tail-e),min(1,tail+r+e)],tail_M1=[t1-b1-e,t1+b1+e],tail_M2=[max(0,t2-e),t2+b2+e],content=[max(0,C-e),min(1,C+r+e)],A=[A-b1-e,A+b1+e],displacement=di)
+ return dict(mu=[mu-b1-e,mu+b1+e],M2=[max(0,M2-1e-8*max(1,M2)-e),M2+b2+e],SD=[slo,shi],tail_mass=[max(0,tail-e),min(1,tail+r+e)],tail_M1=[t1-b1-e,t1+b1+e],tail_M2=[max(0,t2-1e-8*max(1,t2)-e),t2+b2+e],content=[max(0,C-e),min(1,C+r+e)],A=[A-b1-e,A+b1+e],displacement=di,score=[score0-error[4],score0+error[4]] if len(error)>4 else [score0,score0])
