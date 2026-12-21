@@ -3,13 +3,15 @@
 The release suite contains 120 distinct checks: the 99 inherited relevant
 checks, 15 B.3 checks and six correction regressions. Focused reruns and
 successive three/five/six-check correction receipts are not added together.
-The final full-suite commit, log paths, source digest map and result are in
+The final full-suite result is PASS: 120 checks, zero failures, zero errors, no skips.
+Tested commit: a60cf57a38e2374500c3d7b8be3bd814e1611ca0.
+The log paths, source digest map and result are in
 FINAL_RELEASE_TESTS.json in compact evidence.
 
 The six canonical correction checks already pass, including actual canonical
 API wiring for severe-state precedence, direct-mean event ESS and robust rank
 sets. The immutable-run preflight passed 114 checks; the final integrated
-120-check suite is a separate delivery gate.
+120-check suite also passes on the committed release candidate.
 
 Preserved failures and corrections:
 

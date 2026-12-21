@@ -247,7 +247,7 @@ modes are absent. Historical B2R outcomes and all old banks remain closed.
 
 ## Software, integrity, resources and reproducibility
 
-The final 120-check release suite is a separate delivery gate; consult its receipt. Exact recorded-source replay verified 9,184 NPZ chunks across
+All 120 distinct release checks pass (99 inherited, 15 B.3, 6 correction checks). Exact recorded-source replay verified 9,184 NPZ chunks across
 113 fit directories and 4,702,208 stored full-population outputs, including
 T and continuations. These grouped outputs are not independent outer states.
 Independent reductions cover seven representative cases, plus 684 all-case
@@ -271,7 +271,7 @@ evidence govern interpretation. Frozen numeric config bytes remain unchanged.
 Practical A is not established. There is no new optimizer, contact/L2/W2,
 population reliability guarantee, default promotion or manuscript integration.
 
-Charged snapshot: 45.28658 CPU-hours against 64 planned/80 hard, with
+Charged snapshot: 45.29205 CPU-hours against 64 planned/80 hard, with
 seven delivery hours initially reserved. Final costs, conservative unwrapped
 allowance, zero-job check, all payload hashes/modes, actual extraction,
 offline Git/first-output replay, deterministic PDF rebuild and remote refs
