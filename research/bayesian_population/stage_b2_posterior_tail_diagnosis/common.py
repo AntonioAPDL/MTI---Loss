@@ -11,9 +11,23 @@ def safe(path):
  p=Path(path);p=p if p.is_absolute() else OUT/p
  if OUT not in p.resolve().parents:raise ValueError('output outside B2 root')
  return p
-def write(path,obj):
+def install(path,data):
  p=safe(path);p.parent.mkdir(parents=True,exist_ok=True)
- with p.open('x') as f:json.dump(obj,f,indent=2,sort_keys=True,allow_nan=False);f.write('\n')
+ if p.exists():raise FileExistsError(p)
+ tmp=p.with_name(p.name+'.part-'+str(os.getpid())+'-'+str(time.time_ns()))
+ with tmp.open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+ os.link(tmp,p);tmp.unlink()
+ descriptor=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY)
+ try:os.fsync(descriptor)
+ finally:os.close(descriptor)
+def write(path,obj):
+ def scalar(value):
+  if type(value).__module__.startswith('numpy') and hasattr(value,'item'):return value.item()
+  raise TypeError('Unsupported JSON value: '+type(value).__name__)
+ # Serialize completely before creating an output; invalid values cannot leave
+ # a misleading truncated JSON receipt. Exclusive link prevents overwriting.
+ encoded=(json.dumps(obj,indent=2,sort_keys=True,allow_nan=False,default=scalar)+'\n').encode()
+ install(path,encoded)
 def git(*args,cwd=ROOT):return subprocess.check_output(['git',*args],cwd=cwd,text=True).strip()
 def ledger():
  p=OUT/'usage.jsonl';return [json.loads(s) for s in p.read_text().splitlines()] if p.exists() else []
@@ -27,6 +41,8 @@ def guards():
  for key in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:
   if os.environ.get(key)!='1':raise RuntimeError('explicit single-thread environment required')
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ authority=json.loads((OUT/'AUTHOR_AUTHORIZATION.json').read_text())
+ if authority['total_CPU_hours']!=16 or authority['engineering_CPU_hours']!=1 or authority['fresh_allocation'] is not True:raise RuntimeError('fresh B2 authorization absent')
  soft,hard=resource.getrlimit(resource.RLIMIT_AS);cap=CONFIG['budget']['RAM_per_worker_bytes'];resource.setrlimit(resource.RLIMIT_AS,(min(soft,cap) if soft>0 else cap,hard))
  if git('show',REGISTRATION+':research/bayesian_population/stage_b2_posterior_tail_diagnosis/config.json')!=(SOURCE/'config.json').read_text().strip():raise RuntimeError('changed registration')
  amendment=SOURCE/'AMENDMENT_01.json'

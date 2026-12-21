@@ -43,9 +43,9 @@ def synthetic_power():
  rng=generator(CONFIG['seeds']['master'],770,9001);n=CONFIG['SBC']['replicates_per_domain'];B=CONFIG['SBC']['power_replicates'];alpha=.05/(2*len(CONFIG['SBC']['targets']))
  rows=[]
  for name,a,b in [('Beta(.15,.15)',.15,.15),('Beta(15,15)',15,15),('Beta(1,12)',1,12),('Beta(12,1)',12,1)]:
-  samples=rng.beta(a,b,size=(B,n));rejected=sum(kstest(s,'uniform').pvalue<alpha for s in samples)
-  rows.append(dict(alternative=name,N_outer=n,experiments=B,rejected=rejected,power=rejected/B,MCSE=math.sqrt((rejected/B)*(1-rejected/B)/B),passed=rejected/B>=CONFIG['SBC']['power_min']))
- uniform=rng.random((B,n));false=sum(kstest(s,'uniform').pvalue<alpha for s in uniform)
+  samples=rng.beta(a,b,size=(B,n));rejected=int(sum(kstest(s,'uniform').pvalue<alpha for s in samples))
+  rows.append(dict(alternative=name,N_outer=n,experiments=B,rejected=rejected,power=rejected/B,MCSE=math.sqrt((rejected/B)*(1-rejected/B)/B),passed=bool(rejected/B>=CONFIG['SBC']['power_min'])))
+ uniform=rng.random((B,n));false=int(sum(kstest(s,'uniform').pvalue<alpha for s in uniform))
  return dict(rows=rows,all_detected=all(r['passed'] for r in rows),null_false_rejection=false/B,per_target_alpha=alpha,scope='Sensitivity to prespecified gross rank defects only; no own-model SBC yet')
 
 def require_phase(gates,phase):

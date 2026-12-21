@@ -11,7 +11,10 @@ def tests():
  (dest/'tests.log').write_text(stream.getvalue());verdict=dict(status='PASS' if result.wasSuccessful() else 'FAIL',tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),source_commit=git('rev-parse','HEAD'),sources={p.name:sha(p) for p in SOURCE.glob('*.py')},log_sha256=sha(dest/'tests.log'))
  write(dest/'verdict.json',verdict);print(json.dumps(dict(path=str(dest),**verdict)),flush=True)
  if not result.wasSuccessful():raise RuntimeError('deterministic/engineering software checks failed; see retained log')
- write('G1_AMENDMENT_01.json' if (SOURCE/'AMENDMENT_01.json').exists() else 'G1.json',dict(status='PASS',verdict=str(dest/'verdict.json'),verdict_SHA256=sha(dest/'verdict.json'),source_commit=git('rev-parse','HEAD'),scope='Independent deterministic checks and bounded fixed-seed software fixtures; no MCMC convergence claim'))
+ gate=dict(status='PASS',verdict=str(dest/'verdict.json'),verdict_SHA256=sha(dest/'verdict.json'),source_commit=git('rev-parse','HEAD'),scope='Independent deterministic checks and bounded fixed-seed software fixtures; no MCMC convergence claim')
+ name='G1_AMENDMENT_01.json' if (SOURCE/'AMENDMENT_01.json').exists() else 'G1.json'
+ write(dest/'G1.json',gate)
+ if not (OUT/name).exists():write(name,gate)
 
 def profile():
  from .posterior import Sampler
@@ -35,9 +38,10 @@ def audit():
 def main():
  p=argparse.ArgumentParser();p.add_argument('command',choices=['audit','test','profile','engineering','qualification','SBC','mechanisms','status']);a=p.parse_args()
  if a.command=='status':
-  for name in ['G0','G1','PROFILE','engineering','qualification','SBC','mechanisms']:
+  for name in ['G0','G1_AMENDMENT_01','PROFILE','engineering-r1','qualification-r1','G2','SBC_NOT_RUN','MECHANISMS_NOT_RUN','FINAL_TESTS']:
    q=OUT/(name+'.json');print(name,json.loads(q.read_text()).get('status','COMPLETE') if q.exists() else 'NOT RUN')
-  print('Charged CPU hours',sum(r['CPU_seconds'] for r in ledger())/3600);return
+  from .later import qualification
+  print('Full G2',qualification());print('Charged CPU hours',sum(r['CPU_seconds'] for r in ledger())/3600);return
  with accounting('B2-'+a.command):
   if a.command=='audit':audit()
   elif a.command=='test':tests()

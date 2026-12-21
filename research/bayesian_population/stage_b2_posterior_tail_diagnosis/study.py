@@ -2,7 +2,7 @@
 import argparse,hashlib,json,math,os,resource,signal,subprocess,sys,time,traceback
 from pathlib import Path
 import numpy as np
-from .common import CONFIG,OUT,SOURCE,ROOT,sha,git,write,guards,ledger
+from .common import CONFIG,OUT,SOURCE,ROOT,sha,git,write,install,guards,ledger
 from .posterior import Sampler
 from .functionals import evaluate,NAMES
 from .fixtures import fixture,coordinates
@@ -59,9 +59,21 @@ def classify(values,diagnostics):
   q_chain_means=values[:,:,8:10].mean(axis=1).tolist(),q_switches=[int(np.count_nonzero(np.diff(a))) for a in values[:,:,8]],q_occurrences=[int(a.sum()) for a in values[:,:,8]])
 
 def save_chunk(folder,values,labels,state):
+ import io
  name='chunk-'+str(state['iteration']);npz=folder/(name+'.npz')
- with npz.open('xb') as f:np.savez_compressed(f,values=np.asarray(values),labels=np.asarray(labels,dtype=np.uint16))
+ a=np.asarray(values);b=np.asarray(labels,dtype=np.uint16)
+ if npz.exists():
+  # A crash after NPZ installation but before its JSON receipt can be resumed
+  # only if deterministic replay reproduces the exact saved arrays.
+  with np.load(npz) as old:
+   if not np.array_equal(old['values'],a) or not np.array_equal(old['labels'],b):raise ValueError('orphan checkpoint differs from deterministic replay')
+ else:
+  buffer=io.BytesIO();np.savez_compressed(buffer,values=a,labels=b);install(npz,buffer.getvalue())
  write(folder/(name+'.json'),dict(state=state,npz_sha256=sha(npz),rows=len(values)))
+
+def validate_spec(spec):
+ if any(key in spec for key in ['truth','true_parameters','true_weights','true_labels','true_population']):raise ValueError('ordinary fitter refuses truth metadata')
+ if 'oracle_labels' in spec and not (spec.get('phase')=='mechanism' and spec.get('oracle') is True):raise ValueError('known partition only allowed in explicit oracle role')
 
 def chain(spec,index,keep):
  folder=OUT/'fits'/spec['id']/('chain-'+str(index));folder.mkdir(parents=True,exist_ok=True)
@@ -92,6 +104,7 @@ def chain(spec,index,keep):
  return np.asarray(V),np.asarray(L)
 
 def fit(spec):
+ validate_spec(spec)
  dest=OUT/'fits'/spec['id'];dest.mkdir(parents=True,exist_ok=True)
  if (dest/'result.json').exists():return json.loads((dest/'result.json').read_text())
  identity=dict(spec=spec,config_sha256=sha(SOURCE/'config.json'),amendment_sha256=sha(SOURCE/'AMENDMENT_01.json') if (SOURCE/'AMENDMENT_01.json').exists() else None,source_commit=git('rev-parse','HEAD'),sources=current_sources())
@@ -141,6 +154,9 @@ def run_jobs(specs,label,cap=600):
  # Separate child processes avoid sharing model state or output. The enclosing
  # CLI accounting records all waited children exactly once; no per-worker
  # duplicate ledger charges. Each child has a hard CPU cap and unique log.
+ if (OUT/(label+'.json')).exists():
+  old=json.loads((OUT/(label+'.json')).read_text());assert old['N_requested']==len(specs)
+  print('ALREADY COMPLETE '+label+'; no new fitting',flush=True);return old['results']
  queue=list(specs);running=[];results=[];start=time.monotonic();initial=sum(r['CPU_seconds'] for r in ledger());spent=0.;not_run=[]
  ceiling=3600 if label.startswith('engineering') else CONFIG['budget']['total_CPU_seconds']-CONFIG['budget']['delivery_reserve_seconds']
  while queue or running:
