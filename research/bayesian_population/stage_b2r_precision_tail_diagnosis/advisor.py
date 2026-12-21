@@ -24,13 +24,13 @@ def make():
  for r in Q['results']:
   labels.append(r['id'].replace('B2R-Q-',''));ratios=[x['mcse_mean']/x['limit'] for x in r.get('qualification',{}).get('rows',[]) if x['required'] and x['limit'] is not None and x['mcse_mean'] is not None];maxratios.append(max(ratios) if ratios else np.nan)
  fig,ax=plt.subplots(figsize=(8,3));ax.bar(labels,maxratios,color=['#287a59' if x<=1 else '#b24a42' for x in maxratios]);ax.axhline(1,color='black',ls='--',lw=1);ax.set_ylabel('Largest required MCSE / limit');ax.tick_params(axis='x',rotation=25);ax.set_title('Fresh qualification: precision is estimand-specific');fig.tight_layout();fig.savefig(figures/'qualification.pdf',metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
- fig,ax=plt.subplots(figsize=(8,3));x=np.arange(len(comparison['rows']));modes=['raw1','nested2','nested4','RB_atoms','RB_theta']
+ fig,ax=plt.subplots(figsize=(8,3));x=np.arange(len(comparison['rows']));estimator_labels=[r['id'].replace('B2R-Q-','') for r in comparison['rows']];modes=['raw1','nested2','nested4','RB_atoms','RB_theta']
  for j,mode in enumerate(modes):
   values=[]
   for r in comparison['rows']:
    target=next((t for t in r.get('targets',[]) if t['target']=='tail_M2'),None);values.append(target['estimators'][mode]['mcse_mean'] if target else np.nan)
   ax.plot(x,values,marker='o',label=mode)
- ax.set_xticks(x,labels,rotation=25);ax.set_yscale('log');ax.set_ylabel('Tail M2 posterior-mean MCSE');ax.set_title('Same saved banks: raw, nested and conditional means');ax.legend(ncol=5,fontsize=7);fig.tight_layout();fig.savefig(figures/'estimators.pdf',metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
+ ax.set_xticks(x,estimator_labels,rotation=25);ax.set_yscale('log');ax.set_ylabel('Tail M2 posterior-mean MCSE');ax.set_title('Same saved banks: raw, nested and conditional means');ax.legend(ncol=5,fontsize=7);fig.tight_layout();fig.savefig(figures/'estimators.pdf',metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
  # Full extremes retained in selected private trace/rank panels; no clipping.
  panels=[]
  for spec in cfg['qualification']:
