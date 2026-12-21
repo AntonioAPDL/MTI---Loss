@@ -43,21 +43,6 @@ actions for width quantiles.
 \subsection{Paired comparison with the randomized selector}
 \input{editorial/paired}
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{editorial/reporting.pdf}
-\caption{Joint reliability and paired width differences at $n=500$,
-$c=.90$, $\eta=.10$, from 12,000 samples per law. Left: circles (BB)
-and squares (Randomized) are point estimates; each segment joins an estimate to
-its capped one-sided Chernoff lower confidence bound, adjusted over 75
-law--procedure combinations. Right: circles are estimated mean width
-differences, BB minus Randomized in population SD units; each segment joins
-an estimate to its capped one-sided paired $t$ upper confidence bound,
-adjusted over 15 laws. Filled circles mark comparisons meeting the common
-joint reliability criterion; open circles mark the others. Each family
-uses error probability .025. Shift labels give (probability, shift); other
-population definitions are in Section~\ref{app:laws}.}\label{fig:comparison}
-\end{figure}
-
 \paragraph{Confidence bounds.}
 For the five reporting procedures under each of 15 laws, a Chernoff
 lower limit $p<\bar J$ solves
@@ -73,7 +58,6 @@ applies to Randomized's integrated outcomes. The 75 lower bounds and 15 paired
 width upper limits use the separate error allocations described in
 Section~\ref{sec:study}.
 
-\clearpage
 \subsection{Remote observations in the Below example}\label{app:below}
 Among the 1,504 samples containing at most two upper-component observations, success fell to .731 for BB and .894 for Randomized. At three or more such observations both procedures succeeded in more than .99 of the samples. These strata use the generating component indicators. They explain an unconditional result and provide no conditional guarantee.
 

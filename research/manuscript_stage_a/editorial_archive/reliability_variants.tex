@@ -1,0 +1,19 @@
+\paragraph{Absolute tolerances and additional information.}
+For any fixed finite $\tau\ge0$, replace the standardized restriction by
+$|m-\mu|\le\tau$. In the uniform-body construction, for every fixed $e>0$
+the retained mean stays in $[0,1]$ on the body-only event while
+$\mu=1/2+eM$. Conditional failure therefore tends to one. It follows that
+$\inf_F J_F(D)\le1-(1-e)^n$ for every $e>0$; letting $e\downarrow0$
+gives minimax reliability zero. This is not a known-support theorem: reporting
+a known finite support $[a,b]$ has content one and retained mean $\mu$ surely.
+A known uniform variance bound also restricts the class and invalidates the
+arbitrarily separated fixed-mass sequence used in the standardized upper bound.
+No result for dependent samples is asserted.
+
+\paragraph{Anchor and width caveats.}
+Given an independently trained finite anchor, condition on it and apply the
+same radius construction to $k$ fresh calibration observations. The sufficient
+event has probability $1-\rho^k$, rather than the expression using the combined
+training and calibration size. A same-sample arbitrary anchor does not have
+that proof: at $n=1$, setting $z=X_1$ reports a singleton of zero continuous
+content.

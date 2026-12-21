@@ -48,6 +48,7 @@ def main():
     for name in ['contact_table','coverage_detail','functional_table','inventory_table','protection_detail']:
         assert (out/'displays'/(name+'.tex')).read_bytes()==(ROOT/'paper/revision'/(name+'.tex')).read_bytes(),name
     assert (out/'displays/claims.csv').read_bytes()==(ROOT/'paper/revision/claims.csv').read_bytes()
+    assert (ROOT/'main.tex').read_text()==subprocess.check_output(['git','show','b28fbf1:main.tex'],cwd=ROOT,text=True)
     oldmain=inputs('paper/manuscript.tex',True)
     newmain=inputs('paper/manuscript.tex')
     promoted=[('prop:loss','paper/manuscript.tex'),('prop:profile','paper/manuscript.tex'),
@@ -80,7 +81,7 @@ def main():
     # This is a presentation revision. All tracked historical research,
     # run16 inputs/results, old figures, old numerical ledgers and tests stay intact.
     changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
-    allowed={'README.md','paper/manuscript.tex','paper/abstract.tex','paper/contact.tex',
+    allowed={'main.tex','README.md','paper/manuscript.tex','paper/abstract.tex','paper/contact.tex',
              'paper/contact-inference.tex','paper/discussion.tex','paper/findings.tex',
              'paper/supplement.tex','paper/build.sh','paper/references.tex',
              'paper/supp-contact.tex','paper/supp-laws.tex','paper/supp-minimax.tex',

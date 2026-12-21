@@ -78,7 +78,8 @@
   "archived_computation_exact": true,
   "bibliography_no_missing_or_unused": true,
   "scientific_datasets_generated": 0,
-  "pages": 36,
+  "pages": 35,
+  "pdf_sha256": "9bd37e0cc2d7dd202918a5b0cf19739ea8dc87fa704c7c8d72dc296b73fc88e4",
   "independent_builds_identical": true,
-  "pdf_sha256": "c9fe44a3a7cb0e839b9add1d5a22fc4d2916ef759fe477d427736ef3c35547a0"
+  "overleaf_layout_text_identical": true
 }
