@@ -4,18 +4,20 @@ mean displacement, then minimize width over whole units. In the sand
 inventories, the same displacement allowance had different width costs.
 Inference for future lots requires additional sampling assumptions.
 
-For a sample, use Strict when content protection suffices and posterior
+The reporting study covers 15 positive laws at $n=500$, $c=.90$ and
+$\eta=.10$. The broader estimation study does not establish reporting
+performance at other settings. Use BB when content protection suffices and posterior
 assessment of the mean constraint is acceptable. If both requirements
 need distribution-free protection, use a rank interval whose joint bound
 meets the required confidence, such as $H_1$ at the study settings.
-The unrestricted maximin bound places no limit on width. Strict saved
+The unrestricted maximin bound places no limit on width. BB saved
 little width relative to $H_1$ on Below, where its joint success also fell
-below that of Dense. On Stretch a few extreme differences accounted for
-much of the mean width gain over Dense. The Bayesian bootstrap cannot
+below that of Randomized. On Stretch a few extreme differences accounted for
+much of the mean width gain over Randomized. The Bayesian bootstrap cannot
 represent unobserved tails that may shift the population mean.
 
 To estimate the population optimum, optimize separately in each Bayesian
-bootstrap draw. Stable widths need not imply stable endpoints or contact.
-At smooth positive contact, directional endpoint errors lead to vanishing
+bootstrap draw. Stable widths need not imply stable endpoints or constraint activity.
+Under the assumptions of Proposition~\ref{th:contact}, directional endpoint errors lead to vanishing
 equal-tail coverage in the limit. The finite samples studied did not show
 this collapse, and width intervals undercovered even for the normal law.

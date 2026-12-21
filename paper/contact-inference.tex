@@ -1,13 +1,13 @@
-\subsection{Asymptotic behavior at first contact}\label{sec:contact-inference}
+\subsection{Asymptotic behavior at the critical allowance}\label{sec:contact-inference}
 The classical shorth separates cube-root location from root-$n$ length
 \citep{grubel,kim}; related concentration-length profiles are studied by
-\citet{einmahl}. At positive contact the constraint makes the location
+\citet{einmahl}. At a positive critical allowance the constraint makes the location
 limit directional. Endpoints fluctuate on the $n^{-1/3}$ scale, width on
 the $n^{-1/2}$ scale, and additional width on the $n^{-2/3}$ scale.
 The following joint result fixes the allowance at the true positive
-contact value and concerns exact fractional optimization.
+critical value and concerns exact fractional optimization.
 
-\begin{prop}[Asymptotic behavior at first contact]\label{th:contact}
+\begin{prop}[Endpoint and width asymptotics at the critical allowance]\label{th:contact}
 Assume Proposition~\ref{prop:contact}, $\E X^4<\infty$, and a positive
 continuously differentiable density on an open neighborhood of
 $[L_0,U_0]$. For iid observations give each value mass
@@ -51,7 +51,7 @@ For Bayesian-bootstrap draws, the posterior probability of lying on the
 opposite side of either true endpoint tends to zero in sampling probability.
 Hence ideal equal-tail endpoint intervals with fixed positive tail
 probabilities have repeated-sampling coverage tending to zero at this
-exact-contact law. The same holds for percentile intervals from a fixed
+boundary law. The same holds for percentile intervals from a fixed
 number of independent draws. This is a pointwise result for the specified
 optimizer, not for every Bayesian model or nearby population.
 
@@ -66,8 +66,8 @@ quantity.
 
 Bootstrap difficulties for cube-root estimators are well established
 \citep{cjn}. Proposition~\ref{th:contact} does not cover strictly active
-boundaries, ties, gaps or zero contact. Estimating the contact allowance
+boundaries, ties, gaps or a zero critical allowance. Estimating the critical allowance
 from the same data changes the moving-boundary problem; no local-uniform
-claim near contact is made. Numerical contact approximation and fixed
+claim near the boundary is made. Numerical approximation of the critical allowance and fixed
 solver tolerances also differ from the exact experiment. The finite-sample
 results below do not exhibit the limiting endpoint collapse.

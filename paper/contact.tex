@@ -1,11 +1,13 @@
 \subsection{When the mean constraint becomes active}\label{sec:contact}
 Let $u_0$ be an unconstrained minimizing starting probability and put
-$d(u)=\{M(u)-\mu\}/\sigma$. The first allowance at which this
-window is feasible is $\eta_0=|d(u_0)|$. If the unconstrained minimizer is
+$d(u)=\{M(u)-\mu\}/\sigma$. The \emph{critical mean allowance} is
+$\eta_0=|d(u_0)|$. For $\eta<\eta_0$ this window is infeasible, at
+equality it lies on the boundary, and above $\eta_0$ the constraint is
+inactive there. If the unconstrained minimizer is
 not unique, the corresponding threshold is the minimum of $|d|$ over
 the unconstrained minimizing set. The next result assumes a unique minimizer.
 
-\begin{prop}[Width and endpoints at first contact]\label{prop:contact}
+\begin{prop}[Local behavior of the constrained interval]\label{prop:contact}
 Suppose $Q$ is continuous and strictly increasing, the variance is finite
 and positive, and the extended width has a unique global minimum at
 $u_0\in(0,1-c)$. Suppose $w$ is twice continuously differentiable near
@@ -29,7 +31,7 @@ Positive curvature makes $w$ strictly decreasing just to the left of
 $u_0$ and increasing just to its right. Global uniqueness and lower
 semicontinuity separate $w(u_0)$ from widths outside any sufficiently
 small neighborhood. Since $w(u_\eta)\to w(u_0)$, the constrained
-minimum is this boundary for allowances just below contact. Taylor
+minimum is this boundary for allowances just below the critical allowance. Taylor
 expansion at $w'(u_0)=0$ proves \eqref{eq:contact-price}. The derivative
 of either quantile is the reciprocal endpoint density; $w'(u_0)=0$
 makes those densities equal. If $\eta\ge\eta_0$, $u_0$ is feasible.
@@ -40,6 +42,6 @@ The additional width begins quadratically, although both endpoints move
 linearly as the constraint tightens. A small width increase can therefore
 accompany appreciable movement of the selected observations.
 Figure~\ref{fig:curve} illustrates the constraint becoming inactive.
-Supplement Section~\ref{S-app:laws} gives the numerical contact calibration.
-Zero contact, flat or multiple minima, and support gaps fall outside this
+Supplement Section~\ref{S-app:laws} gives the numerical calibration of the critical allowance.
+A zero critical allowance, flat or multiple minima, and support gaps fall outside this
 local result; Figure~\ref{S-fig:gap} illustrates the last case.

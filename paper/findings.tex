@@ -20,13 +20,13 @@ The posterior median of width and the empirical width usually gave similar error
 \caption{Coverage of nominal 95\% equal-tail Bayesian-bootstrap intervals at
 $c=.90$, $\eta=.10$. Each point uses 2,000 samples and 1,000 posterior draws
 per sample; bars extend 1.96 Monte Carlo standard errors. The dashed lines
-mark .95. Lognormal labels give log standard deviation; Contact uses
+mark .95. Lognormal labels give log standard deviation; Critical uses
 $h\simeq .184241$, and Reflected .50 is the reflection about zero.}\label{fig:coverage}
 \end{figure}
 
 Across $n=100,500,1500$, width coverage was near .95 for the .50 lognormal,
 .88 for the normal law and .72 for the uniform law
-(Figure~\ref{fig:coverage}). At numerical contact, lower-endpoint
+(Figure~\ref{fig:coverage}). At the numerical critical allowance, lower-endpoint
 coverage was .7595 at $n=500$, despite uniqueness of the population width.
 The average posterior probability of positive additional width was .471.
 High coverage of zero additional width can be uninformative when the
@@ -39,50 +39,62 @@ among them.
 Table~\ref{tab:contact} shows that the finite experiment does not exhibit
 the eventual zero endpoint coverage in Proposition~\ref{th:contact}.
 The generating law is specified to numerical precision, and the solver
-uses fixed tolerances. The asymptotic result requires exact contact and
+uses fixed tolerances. The asymptotic result requires the exact critical allowance and
 exact optimization; it does not remove the observed width undercoverage.
 Complete results are in Supplement Section~\ref{S-supp:simulation}.
 
 The two-uniform mixture illustrates a separate difficulty. At $n=1500$, coverage of width was .9445 at allowance .20 and .8730 at .25. The population optimum drops from 2.981 to .957 between those allowances. None of the grid points coincides with the discontinuity. These results concern points on each side.
 
 \subsection{Reliability and width of reported intervals}
-All five procedures returned an interval on every sample. The joint bound of .9585
+All five primary procedures always returned an interval. The joint bound of .9585
 applies to $H_1=[X_{(2)},X_{(499)}]$. No such bound has been established
-for Strict. Relative to $H_1$, Strict had lower mean width and lower
+for BB. Relative to $H_1$, BB had lower mean width and lower
 estimated joint reliability in all 15 populations (Table~\ref{tab:rank}). Mean width
 reductions ranged from 0.54\% on Below to 38.99\% on LN090. This
 retrospective comparison describes a trade-off at different reliabilities.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Strict and $H_1$ on the same 12,000 samples per population
+\caption{BB and $H_1$ on the same 12,000 samples per population
 ($n=500$, $c=.90$, $\eta=.10$). Joint success is the fraction satisfying
 both population constraints. Mean widths are in population SDs.
-Reduction is $100(1-\overline W_{\rm Strict}/\overline W_{H_1})$,
+Reduction is $100(1-\overline W_{\rm BB}/\overline W_{H_1})$,
 computed before rounding. A rate of 1 denotes no observed failures.
 See Supplement Sections~\ref{S-app:laws} and~\ref{S-supp:simulation} for labels.}\label{tab:rank}
 \begin{tabular}{lrrrrr}
 \toprule
 &\multicolumn{2}{c}{Joint success}&\multicolumn{2}{c}{Mean width}&Reduction\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Population&Strict&$H_1$&Strict&$H_1$&(\%)\\\midrule
+Population&BB&$H_1$&BB&$H_1$&(\%)\\\midrule
 \input{editorial/rank_rows}
 \bottomrule
 \end{tabular}
 \end{table}
 
-The prespecified paired width comparison used Dense (Supplement
-Figure~\ref{S-fig:comparison}). Strict and Dense cleared the adjusted
-.95 joint reliability floor for all 15 laws. Stretch and Below were the
+We also compared three rules with the same rank restriction on the
+original samples (Supplement Table~\ref{S-tab:adaptive}). The shortest
+467-observation span met the content requirement in at least 98.55\% of
+samples per law but met both requirements in at most 0.10\%. It was
+designed for content alone. Minimizing width subject also to the sample
+mean constraint raised joint success to between 44.6\% and 83.1\%.
+BB achieved 96.2\% to 99.5\% and was wider on average than the empirical
+rule in every population. These retrospective results describe the whole
+reporting rules, including the BB thresholds and fallback.
+
+For comparison, the symmetric Wilks interval met both requirements in only 7.6\% of samples on LN125 (Supplement Table~\ref{S-tab:fixed}).
+
+The prespecified paired width comparison used Randomized (Supplement
+Figure~\ref{S-fig:comparison}). BB and Randomized cleared the adjusted
+.95 joint reliability threshold for all 15 laws. Stretch and Below were the
 prespecified favorable and adverse cases.
 
-On Stretch the two joint success rates were .9929 and .9915 for Strict and Dense. Their mean widths were 5.716 and 6.206 in population standard deviations. The paired difference was $-.491$ (Monte Carlo standard error .064) with upper limit $-.303$. Median widths were much closer, 4.338 and 4.373. The 120 largest absolute differences, 1\% of samples, contributed $-.439$ to the signed mean difference and 47.76\% of the sum of absolute paired differences. Thus the advantage in expectation depended heavily on a small fraction of samples.
+On Stretch the two joint success rates were .9929 and .9915 for BB and Randomized. Their mean widths were 5.716 and 6.206 in population standard deviations. The paired difference was $-.491$ (Monte Carlo standard error .064) with upper limit $-.303$. Median widths were much closer, 4.338 and 4.373. The 120 largest absolute differences, 1\% of samples, contributed $-.439$ to the signed mean difference and 47.76\% of the sum of absolute paired differences. Thus the advantage in expectation depended heavily on a small fraction of samples.
 
-The three other differences meeting the criterion occurred for the lognormal with log standard deviation .90, the shape-two gamma and the two-lognormal mixture. This is a common reliability-floor comparison, not a matched-reliability efficiency result. In all three cases Strict gave up roughly one percentage point of joint success. For the lognormal with log standard deviation 1.60 its mean width exceeded that of Dense by 1.362 standard deviations. Increasing lognormal dispersion alone did not predict a gain from Strict.
+The three other differences meeting the criterion occurred for the lognormal with log standard deviation .90, the shape-two gamma and the two-lognormal mixture. This is a comparison at a common minimum reliability, not a matched-reliability efficiency result. In all three cases BB gave up roughly one percentage point of joint success. For the lognormal with log standard deviation 1.60 its mean width exceeded that of Randomized by 1.362 standard deviations. Increasing lognormal dispersion alone did not predict a gain from BB.
 
-On Below, Strict and Dense had mean widths 9.695 and 9.690. Joint success was .9620 and .9823, respectively, giving a paired difference of $-.0203$ (standard error .00135). Among the 1,504 samples containing at most two upper-component observations, success fell to .731 for Strict and .894 for Dense. At three or more such observations both procedures succeeded in more than .99 of the samples. These strata use the generating component indicators. They explain an unconditional result and provide no conditional guarantee.
+On Below, BB and Randomized had mean widths 9.695 and 9.690. Joint success was .9620 and .9823, respectively, giving a paired difference of $-.0203$ (standard error .00135). Among the 1,504 samples containing at most two upper-component observations, success fell to .731 for BB and .894 for Randomized. At three or more such observations both procedures succeeded in more than .99 of the samples. These strata use the generating component indicators. They explain an unconditional result and provide no conditional guarantee.
 
-An exploratory breakdown of the first stratum locates most of the difference in 399 samples with exactly one upper observation. Strict reached the upper component twice and Dense never reached it, yet joint success was .198 and .822. Under Below the mean of the lower component is .999546, just below the smallest acceptable retained mean, .999569. A small change in which lower observations are excluded can determine success even when neither band reaches the remote component.
+An exploratory breakdown of the first stratum locates most of the difference in 399 samples with exactly one upper observation. BB reached the upper component twice and Randomized never reached it, yet joint success was .198 and .822. Under Below the mean of the lower component is .999546, just below the smallest acceptable retained mean, .999569. A small change in which lower observations are excluded can determine success even when neither band reaches the remote component.
 
 
 The combined bootstrap weight of observed remote points helps explain this change, but gives no information about an unobserved component; Supplement Section~\ref{S-supp:simulation} gives the beta-weight calculation and its scope.

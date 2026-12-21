@@ -1,4 +1,4 @@
-\section{Asymptotic behavior at first contact: proof}\label{supp:contact}
+\section{Asymptotic behavior at the critical allowance: proof}\label{supp:contact}
 This section proves Proposition~\ref{M-th:contact}; the argument does not
 use the simulation outputs. We retain its notation $u_0,L_0,U_0,K,D,r$
 and $\eta_0>0$. Write $I_0=[L_0,U_0]$. All probability orders initially
@@ -86,7 +86,7 @@ almost everywhere
  (d_n^A)'(u)=\frac{Q_n^A(u+c)-Q_n^A(u)}{c\sigma_n^A}.
 \]
 This derivative is bounded away from zero near $u_0$ with probability
-tending to one. The contact boundary $b_n$ solving
+tending to one. The estimated boundary $b_n$ solving
 $d_n^A(b_n)=\operatorname{sign}\{d(u_0)\}\eta_0$ therefore exists
 locally and $b_n-u_0=O_p(n^{-1/2})$. The other signed boundary stays
 away from $u_0$. Local feasible starts satisfy $r(u-b_n)\ge0$.
@@ -294,12 +294,12 @@ coverage for exact posterior equal-tail width quantiles at this law.
 Fixed-$B$ sample quantiles add simulation error, so this last nominal
 coverage statement does not apply unchanged to them.
 
-These arguments concern exact optimization and fixed positive contact.
+These arguments concern exact optimization and a fixed positive critical allowance.
 An approximate solver would need $o_p(n^{-2/3})$ objective error and
 constraint/end-mass errors negligible on the location and width
 scales used above. Fixed floating-point tolerances do not literally
 satisfy such conditions as $n\to\infty$. A smoothed posterior,
-parametric distribution model, uniform law, zero-contact law or
+parametric distribution model, uniform law, law with zero critical allowance or
 disconnected support is a different experiment. The result neither
 validates a remedy from cube-root resampling theory \citep{cjn} nor
 replaces its moving-constraint analysis with a directional delta

@@ -1,8 +1,7 @@
 \section{Population calculations}\label{app:laws}
-For $X=\exp(hZ-h^2/2)$, $Z$ standard normal, completing the square gives $\int_0^u Q(t)\,dt=\Phi(\Phi^{-1}(u)-h)$. Equating the two endpoint densities yields normal scores $-h\pm z$ with $\Phi(z-h)-\Phi(-z-h)=c$. Solving $[\{\Phi(z-2h)-\Phi(-z-2h)\}/c-1]/\sqrt{\exp(h^2)-1}=-.10$ gives the contact value $h=0.184241$ to six decimals. For the two uniforms a window ending at probability .94 has mean $.49/.94$. The allowance where it first becomes feasible is $(.68-.49/.94)/\sqrt{1/12+9(.94)(.06)}$. At this allowance the upper endpoint can move from 3 to 1.
+For $X=\exp(hZ-h^2/2)$, $Z$ standard normal, completing the square gives $\int_0^u Q(t)\,dt=\Phi(\Phi^{-1}(u)-h)$. Equating the two endpoint densities yields normal scores $-h\pm z$ with $\Phi(z-h)-\Phi(-z-h)=c$. Solving $[\{\Phi(z-2h)-\Phi(-z-2h)\}/c-1]/\sqrt{\exp(h^2)-1}=-.10$ gives the critical value $h=0.184241$ to six decimals. For the two uniforms a window ending at probability .94 has mean $.49/.94$. The allowance where it first becomes feasible is $(.68-.49/.94)/\sqrt{1/12+9(.94)(.06)}$. At this allowance the upper endpoint can move from 3 to 1.
 
-For the mean-one lognormal with exact contact at $c=.90$ and
-$\eta_0=.10$, solving the mass and mean equations gives log standard
+For the mean-one lognormal with critical allowance $\eta_0=.10$ at $c=.90$, solving the mass and mean equations gives log standard
 deviation $h=0.184240745485511\ldots$. Its unconstrained width is $.595032$,
 $D=3.558083$, $K=65.441724$, and $K/(2D^2)=2.584595$ in measurement
 units. At allowances $.09$ and $.099$ the additional width divided by
@@ -17,5 +16,5 @@ The reporting experiment used mean-one lognormals with $h=.90,1.25,1.60$, a unit
 \caption{Deterministic minimum width for the mixture $.94\operatorname{Unif}[0,1]+.06\operatorname{Unif}[3,4]$
 at content .90. At the marked allowance the body alone becomes feasible;
 the open circle is the left limit and the filled circle is the value at
-the transition. This discontinuity falls outside smooth contact.}\label{fig:gap}
+the transition. This discontinuity falls outside the smooth boundary case.}\label{fig:gap}
 \end{figure}

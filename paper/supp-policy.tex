@@ -1,9 +1,9 @@
 \section{Simulation methods and complete results}\label{supp:simulation}
-The randomized comparator Dense uses the following fixed rule. Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
+The randomized empirical selector uses the following fixed rule. Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
 
-The rule uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. Training and evaluation samples are separate. The same outer datasets are used for all methods; Dense integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
+The rule uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. Training and evaluation samples are separate. The same outer datasets are used for all methods; Randomized integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
 
-The functional-table labels Mild, Contact, Active and Heavy denote log
+The functional-table labels Mild, Critical, Active and Heavy denote log
 standard deviations .15, .184241, .50 and 1.25. Reflected reverses the
 .50 lognormal about zero; Gap is the two-uniform mixture. In the reporting
 table, LN090, LN125 and LN160 denote log standard deviations .90, 1.25
@@ -12,19 +12,19 @@ and 1.60; the other laws are defined in Section~\ref{app:laws}.
 \clearpage
 \input{editorial/coverage_detail}
 \clearpage
-\input{revision/protection_detail}
+\input{editorial/paired}
 
 \begin{figure}[htbp]
 \centering\includegraphics[width=\linewidth]{editorial/reporting.pdf}
 \caption{Joint reliability and paired width differences at $n=500$,
-$c=.90$, $\eta=.10$, from 12,000 samples per law. Left: circles (Strict)
-and squares (Dense) are point estimates; each segment joins an estimate to
+$c=.90$, $\eta=.10$, from 12,000 samples per law. Left: circles (BB)
+and squares (Randomized) are point estimates; each segment joins an estimate to
 its capped one-sided Chernoff lower confidence bound, adjusted over 75
 law--procedure combinations. Right: circles are estimated mean width
-differences, Strict minus Dense in population SD units; each segment joins
+differences, BB minus Randomized in population SD units; each segment joins
 an estimate to its capped one-sided paired $t$ upper confidence bound,
 adjusted over 15 laws. Filled circles mark comparisons meeting the common
-reliability-floor criterion; open circles mark the others. Each family
+joint reliability criterion; open circles mark the others. Each family
 uses error probability .025. Shift labels give (probability, shift); other
 population definitions are in Section~\ref{app:laws}.}\label{fig:comparison}
 \end{figure}
@@ -40,7 +40,7 @@ where $R=12000$ is the number of replications and $\bar J$ the observed
 mean joint-success indicator or integrated action probability.
 Convexity bounds the moment generating function of any variable in $[0,1]$
 by that of a Bernoulli variable with the same mean, so the bound also
-applies to Dense's integrated outcomes. The 75 lower bounds and 15 paired
+applies to Randomized's integrated outcomes. The 75 lower bounds and 15 paired
 width upper limits use the separate error allocations described in the
 main article. Width limits use a large-sample paired $t$ approximation.
 
@@ -55,7 +55,54 @@ but both requirements in only .0083. For $H_1$ see Table~\ref{M-tab:rank}.
 The separate whole-grain pilot used volume-point sampling from each measured
 frame and a stipulated support bound. At the 10\um{} allowance it retained
 all material in 300 of 300 runs for each specimen. These overlapping-frame
-experiments are not additional validation of Strict or evidence about
+experiments are not additional validation of BB or evidence about
 independent future lots. The census selections in the main text use the
 measured inventory directly and need no posterior uncertainty about its
 known values.
+
+\subsection{Retrospective comparisons on the original samples}
+Each comparison uses the same 12,000 samples per population as the
+primary study ($n=500$, $c=.90$, $\eta=.10$). These descriptive comparisons leave the original tests unchanged.
+
+Shortest minimizes width over the 34 spans of 467 consecutive observations
+\citep{smallest,frey}. Empirical considers all 595 closed spans with at
+least 467 observations. It minimizes width subject to
+$|\bar X_I-\bar X|\le .10s_n$, where $\bar X_I$ averages all observations
+in the span and $s_n^2=n^{-1}\sum_i(X_i-\bar X)^2$. The range is feasible.
+Ties favor the smaller lower endpoint. Neither rule uses fractional
+observations. Both share the simultaneous content bound with BB.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Rank-restricted reporting. Entries give the fractions meeting
+the content ($C$), retained-mean ($M$) and joint ($J$) requirements
+under the generating law, and mean width $W$ in population SDs.
+Zero and one describe sample proportions.}\label{tab:adaptive}
+\begin{tabular}{l*{12}{r}}\toprule
+&\multicolumn{4}{c}{Shortest}&\multicolumn{4}{c}{Empirical}&\multicolumn{4}{c}{BB}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Law&$C$&$M$&$J$&$W$&$C$&$M$&$J$&$W$&$C$&$M$&$J$&$W$\\\midrule
+\input{editorial/adaptive}
+\bottomrule\end{tabular}
+\end{table}
+
+For fixed ranks $i<j$ in a continuous population, content has a $\mathrm{Beta}(j-i,501-j+i)$
+distribution \citep{wilks}. The narrowest symmetric rank spacing with
+at least .95 confidence uses ranks 19 and 482 (Wilks, .97257).
+The next inner pair gives .94498. The original central pair, 17 and 484,
+gives .99505. We also evaluated the two-sided interpolation of
+\citet{ym} (YM) as implemented in \texttt{tolerance} 3.0.0 at nominal
+confidence .95. The fixed-rank formula does not apply to interpolation.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Reference intervals on the same samples. Symbols follow
+Table~\ref{tab:adaptive}. The first three rules target content alone.
+The sample range $H_0$ also has a joint bound under Section~\ref{supp:rank}.}\label{tab:fixed}
+\begin{tabular}{l*{12}{r}}\toprule
+&\multicolumn{3}{c}{Wilks}&\multicolumn{3}{c}{YM}&\multicolumn{3}{c}{Central}&\multicolumn{3}{c}{Range}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Law&$C$&$J$&$W$&$C$&$J$&$W$&$C$&$J$&$W$&$C$&$J$&$W$\\\midrule
+\input{editorial/fixed}
+\bottomrule\end{tabular}
+\end{table}

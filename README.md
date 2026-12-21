@@ -8,9 +8,9 @@ The current working revision is the main paper and consolidates worthwhile
 interval-target material from the earlier tolerance draft, which the author
 has retired from submission. Both public preliminary manuscripts are cited;
 regression and dynamic modeling remain in the separate companion. The working
-revision adds first-contact theory and a supplementary proof document without
+revision adds theory at the critical mean allowance and a supplementary proof document without
 changing the frozen numerical study. Its mathematical checks are internal;
-independent coauthor review of the contact and reliability proofs and their
+independent coauthor review of the endpoint and reliability proofs and their
 novelty remains necessary before submission.
 
 The current [manuscript PDF](paper/editorial/artifacts/MTI_Manuscript.pdf),

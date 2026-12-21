@@ -86,7 +86,7 @@ barycenters and convex-order selection \citep{koshevoy,shadow}.
 
 We characterize the loss and constrained width functional, then study
 inference by Bayesian-bootstrap weighted optimization \citep{rubin}.
-At smooth positive contact with the unconstrained optimum, tightening the
+At a positive critical allowance under smoothness conditions, tightening the
 mean constraint moves endpoints to first order but increases width only to
 second order. The corresponding endpoint and width estimators have different
 rates and posterior coverage properties. For reporting a single interval,
@@ -180,7 +180,7 @@ marks the population mean $\mu=1$. Retained means need not equal geometric
 midpoints. The horizontal coordinate is in original measurement units;
 labels give standardized width $W/\sigma$ and displacement $d$.
 Right: minimum width in population SD units against the standardized
-allowance; the dotted line marks first contact $\eta_0$.
+allowance; the dotted line marks the critical allowance $\eta_0$.
 All quantities are deterministic population calculations.}\label{fig:curve}
 \end{figure}
 \input{contact}
@@ -230,11 +230,11 @@ they do not settle inference after minimizing width.
 \input{contact-inference}
 
 Value and location consistency also require different assumptions away from
-smooth contact. Supplement Section~\ref{S-supp:stability} gives sufficient
+the smooth boundary case. Supplement Section~\ref{S-supp:stability} gives sufficient
 conditions for convergence of width and additional width, requiring moment
 control, quantile convergence, localization and feasible recovery. Endpoint
 consistency additionally requires an isolated optimum. Its counterexamples
-show that stable widths need not imply stable locations or contact events.
+show that even when widths converge, endpoints and the indicator of zero additional width can fail to converge.
 Posterior concentration transfers only when those hypotheses are separately
 established \citep{chae}.
 
@@ -271,7 +271,7 @@ least $c$ with confidence at least $1-\alpha$. If the sample range fails
 the criterion, no such $k$ exists. Supplement Section~\ref{S-supp:rank}
 gives the feasibility condition and evaluates the scan for $c\ge1/2$.
 
-For $n=500$, $c=.90$ and confidence .95, Strict requires at least 467
+For $n=500$, $c=.90$ and confidence .95, the Bayesian bootstrap (BB) rule requires at least 467
 observations (simultaneous probability .95525). The following posterior
 thresholds are specific to the study. The implementation requires 500
 distinct positive finite readings.
@@ -363,15 +363,15 @@ For functional estimation, we used 2,000 samples at each of $n=100,500,1500$
 from eight laws: standard normal, uniform on $[0,1]$, a two-uniform mixture
 with a support gap, four mean-one lognormals, and the reflection about zero
 of the lognormal with log standard deviation .50. The four log standard
-deviations were .15, the numerical value giving contact at $\eta=.10$,
+deviations were .15, the numerical value giving a critical allowance of $\eta=.10$,
 .50 and 1.25. Each sample used 1,000 posterior draws and twelve allowances
 from zero to one. We report pointwise equal-tail intervals and omit endpoint
 errors where the population minimizing pair is nonunique.
 
 For reporting, we used 12,000 samples of size 500 from each of 15 positive
-laws at $c=.90,\eta=.10$. We compared Strict, the range, $H_1$, fixed
-ranks $[17,484]$, and a previously fitted randomized comparator, Dense.
-Dense selects a probability vector from the sample SD of log observations
+laws at $c=.90,\eta=.10$. We compared BB, the sample range $H_0$, the once-trimmed range $H_1$, fixed
+ranks $[17,484]$, and a simulation-trained empirical selector (Randomized).
+Randomized selects a probability vector from the sample SD of log observations
 and the largest absolute standardized observation. It randomizes among
 the range and 33 empirical choices with mass $467/500$ and allowances
 from zero to .10. We integrate its probabilities within each sample.
@@ -381,11 +381,11 @@ and~\ref{S-supp:simulation} give the laws and fixed comparator.
 Joint success estimates have one-sided Chernoff lower limits, adjusted over
 75 law--procedure combinations at error probability $.025/75$.
 For each law, a paired $t$ upper limit for mean width difference
-(Strict minus Dense, in population SDs) uses level $1-.025/15$.
+(BB minus Randomized, in population SDs) uses level $1-.025/15$.
 The width comparison is a large-sample approximation. A difference meets
 the specified criterion only if both reliability lower limits reach .95
 and the width upper limit is negative. This compares methods at a common
-reliability floor, not at identical reliability.
+minimum joint reliability, not at identical reliability.
 \input{findings}
 
 \section{Grain-size selection in sand inventories}\label{sec:sand}
@@ -400,16 +400,29 @@ The specimens have solid volumes 643.94 and 231.15 mm$^3$.
 We select closed bands retaining at least 80\% under the specified weights,
 with an absolute mean allowance of 10\um{}. Both choices are illustrative.
 We group tied diameters and compare contiguous groups, retaining every
-boundary grain. Table~\ref{tab:sand} reports both retained fractions,
-the signed displacement under the target law, and additional width relative
-to its own unconstrained minimum.
-\input{editorial/sand_table}
+boundary grain. The central band includes the weighted 10th and 90th
+percentiles and all intervening grains. The shortest band requires only
+retention, and the constrained band also limits mean displacement
+(Table~\ref{tab:sand}).
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Whole-grain bands retaining at least 80\% under the stated weights.
+Limits, signed displacement $\delta$ under those weights and width are in
+$\mu\mathrm m$. The constrained band allows $|\delta|\le10\,\mu\mathrm m$.
+Both fractions refer to the full inventory.}\label{tab:sand}
+\begin{tabular}{llrrrrrr}\toprule
+Inventory / weights & Band & $L$ & $U$ & Count (\%) & Volume (\%) & $\delta$ & Width\\\midrule
+\input{editorial/inventory_rows}
+\bottomrule\end{tabular}
+\end{table}
 
 Hamburg's number-weighted band retains only 62.071\% of solid volume,
 with volume-mean displacement $-102.959$\um{} despite meeting its own
 mean constraint. Under volume weighting, reducing displacement from
 $+24.29$ to $+9.62$\um{} increases width from 452.16 to 457.67\um{}:
-an additional 5.51\um{}. The selected volume-weighted SD increases
+an additional 5.51\um{}. Thus a 1.2\% increase in width reduces absolute
+mean displacement by 60.4\%. The central band also meets the allowance
+but is wider. The selected volume-weighted SD increases
 slightly, from 115.41 to 116.54\um{}; the full inventory's volume-weighted
 SD is 177.70\um{}. This describes spread, not a third constraint or a quality
 criterion. In Ottawa the unconstrained volume band already changes the mean
@@ -433,9 +446,8 @@ provide future-lot sampling protection. Measurement error and dependence
 require separate treatment. A previous sampling-based whole-grain pilot
 retained all material in 300 of 300 runs per specimen at the 10\um{}
 allowance, conditional on volume-point sampling and stipulated support.
-That uninformative selection is separate from Strict; Supplement
+That uninformative selection is separate from BB; Supplement
 Section~\ref{S-supp:simulation} records its interpretation.
 \input{discussion}
-\clearpage
 \input{references}
 \end{document}

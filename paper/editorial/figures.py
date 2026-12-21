@@ -106,7 +106,7 @@ save(fig,'gap')
 
 C=pd.read_csv(ROOT/'run16/out/coverage.csv')
 order=['normal','mild','contact','active','left','heavy','split','box']
-labels=['Normal','Lognormal .15','Contact','Lognormal .50','Reflected .50','Lognormal 1.25','Gap mixture','Uniform']
+labels=['Normal','Lognormal .15','Critical','Lognormal .50','Reflected .50','Lognormal 1.25','Gap mixture','Uniform']
 fig,axs=plt.subplots(1,2,figsize=(6.6,3.25),layout='constrained',sharey=True)
 for ax,key in zip(axs,['W','Price']):
     for n,offset,col,mark in [(100,.20,BLUE,'o'),(500,0,RED,'s'),(1500,-.20,GREEN,'^')]:
@@ -131,7 +131,7 @@ for method,col,offset,marker in [('Strict',BLUE,-.14,'o'),('Dense',RED,.14,'s')]
     assert (z.lower<=z.J).all()
     axs[0].hlines(y+offset,z.lower,z.J,color=col,lw=1.2)
     axs[0].plot(z.lower,y+offset,'|',color=col,ms=6)
-    axs[0].plot(z.J,y+offset,marker,color=col,ms=3.5,label=method+' estimate')
+    axs[0].plot(z.J,y+offset,marker,color=col,ms=3.5,label=('BB' if method=='Strict' else 'Randomized')+' estimate')
 axs[0].axvline(.95,color='.4',ls='--',lw=.8)
 axs[0].set(yticks=y,yticklabels=[names.get(l,l) for l in D.law],ylim=(14.65,-.65),xlabel='Joint reliability')
 handles,legend_labels=axs[0].get_legend_handles_labels()
@@ -145,7 +145,7 @@ for i,r in D.iterrows():
     axs[1].plot([r.dW,r.upper],[i,i],color=col,lw=1.1)
     axs[1].plot(r.upper,i,'|',color=col,ms=6)
     axs[1].plot(r.dW,i,'o',mfc=col if r.passBoth else 'white',mec=col,ms=4)
-axs[1].set_xlabel('Mean width difference / population SD\nStrict minus Dense')
+axs[1].set_xlabel('Mean width difference / population SD\nBB minus randomized')
 axs[1].legend(handles=[
     Line2D([],[],color=GREEN,marker='o',ls='',ms=4,label='Estimate: criterion met'),
     Line2D([],[],color='.3',marker='o',mfc='white',ls='',ms=4,label='Estimate: criterion not met'),
@@ -194,24 +194,17 @@ rows=[]
 for n in [100,500,1500]:
     z=C[(C.law=='contact')&(C.n==n)&np.isclose(C.eta,.1)].set_index('key')
     rows.append([str(n),*[f'{z.loc[k].coverage:.4f}' for k in ['L','U','W','Price']]])
-table('contact_table','Coverage of nominal 95\\% equal-tail intervals at the numerical contact law, $c=.90$, $\\eta=.10$. Each row uses 2,000 samples and 1,000 posterior draws per sample.','tab:contact','$n$ & Lower endpoint & Upper endpoint & Width & Additional width',rows,'rrrrr')
-I=pd.read_csv(PAPER/'revision/inventory_audit.csv');rows=[]
-for _,r in I.iterrows():
-    rows.append([r.lot.split('-')[0].capitalize(),r.measure.capitalize(),
-      f'{r.constrained_lower:.2f}',f'{r.constrained_upper:.2f}',
-      f'{100*r.constrained_count:.3f}',f'{100*r.constrained_volume:.3f}',
-      f'{r["constrained_D"+("count" if r.measure=="number" else "volume")]:+.2f}',f'{r.extra:.2f}'])
-table('sand_table','Whole-grain selections at 80\\% retention and a 10$\\,\\mu\\mathrm m$ allowance. Limits, signed mean displacement $\\delta$ under the target weights, and additional width are in $\\mu\\mathrm m$. Both retained fractions refer to the full measured inventory; additional width uses the same-weight unconstrained optimum.','tab:sand','Inventory & Weights & $L$ & $U$ & Count (\\%) & Volume (\\%) & $\\delta$ & Extra',rows,'llrrrrrr')
+table('contact_table','Coverage of nominal 95\\% equal-tail intervals at the numerical critical allowance, $c=.90$, $\\eta=.10$. Each row uses 2,000 samples and 1,000 posterior draws per sample.','tab:contact','$n$ & Lower endpoint & Upper endpoint & Width & Additional width',rows,'rrrrr')
 full=(PAPER/'revision/coverage_detail.tex').read_text()
 full=full.replace('Price cov.',r'$P_F$ cov.').replace('Price length',r'$P_F$ length')
 full=full.replace('All lengths are in population SD units;',
                   r'$P_F$ denotes additional width. All lengths are in population SD units;')
-(OUT/'coverage_detail.tex').write_text(full)
+(OUT/'coverage_detail.tex').write_text(full.replace('Contact','Critical'))
 sources=['run16/geometry.py','run16/out/coverage.csv','run16/out/function.csv','run16/out/protection.csv','run16/out/contrasts.csv','paper/inventory/results.csv','paper/revision/inventory_audit.csv']
 (OUT/'figure-inputs.json').write_text(json.dumps(dict(status='PASS',sources={s:sha(ROOT/s) for s in sources},population=records,
   gap_threshold=q,figures=['population','gap','coverage','reporting','allowance'],
   scope='Saved results and deterministic population calculations only; all original figure assets and generation source preserved.'),indent=2)+'\n')
-print('Five figures and four tables generated from verified inputs.')
+
 
 # Descriptive reduction in mean width on the same samples, relative to H1.
 paired = P.set_index(['law', 'method'])
@@ -223,3 +216,17 @@ for law in D.law:
     rank_rows.append(f'{law} & {s.J:.4f} & {h.J:.4f} & {s.W:.3f} & {h.W:.3f} & {reduction:.2f}' + r' \\')
 assert len(rank_rows) == 15
 (OUT/'rank_rows.tex').write_text('\n'.join(rank_rows)+'\n')
+
+detail=(PAPER/'revision/protection_detail.tex').read_text()
+(OUT/'paired.tex').write_text(detail.replace('Strict','BB').replace('Dense','Randomized'))
+extra=pd.read_csv(PAPER/'editorial/comparison.csv').set_index(['law','method'])
+for name,methods,metrics in [('adaptive',['Shortest','Empirical','Strict'],['content','balance','J','W']),
+                             ('fixed',['Ref463','YM','Central','Range'],['content','J','W'])]:
+    rows=[]
+    for law in D.law:
+        row=[law]
+        for method in methods:
+            a=(paired if method=='Strict' else extra).loc[(law,method)]
+            row.extend(format(a[key],'.3f' if key=='W' else '.4f') for key in metrics)
+        rows.append(' & '.join(row)+r'\\')
+    (OUT/(name+'.tex')).write_text('\n'.join(rows)+'\n')
