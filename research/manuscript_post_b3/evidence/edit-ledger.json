@@ -1,0 +1,106 @@
+{
+  "baseline": "cbc621723bf2e37b71b05ed61608d591912993b5",
+  "claims": [
+    {
+      "assumptions": "Population prior assumptions must be separately specified",
+      "evidence": "paper/manuscript.tex; Bissiri et al.; PROOF_REVIEW.md",
+      "human_review": "Role of Bayesian inference and economy of presentation",
+      "original_statement": "BB optimizer pushforward described; no adjacent explicit population/generalized-update comparison",
+      "revised_statement": "Add distinct proper population, predictive average and generalized-loss formulations",
+      "risk_or_objection": "Predictive averaging or Gibbs updates could be mistaken for optimizer population inference",
+      "section": "main, posterior paths",
+      "status": "CLARIFIED"
+    },
+    {
+      "assumptions": "iid, fourth moment, local positive C1 density, unique interior separated optimum, K>0, eta0>0",
+      "evidence": "paper/contact-inference.tex; paper/supp-contact.tex S1.2-S1.5",
+      "human_review": "Moving comparator, joint minima, conditional BB endpoint and width arguments",
+      "original_statement": "Exact contact and numerical approximation distinguished",
+      "revised_statement": "Explicitly fix true allowance; same-data estimated contact changes the moving-boundary experiment",
+      "risk_or_objection": "Estimated contact allowance could be read as covered",
+      "section": "Theorem 1 scope paragraph",
+      "status": "PROVED UNDER STATED ASSUMPTIONS; CLARIFIED"
+    },
+    {
+      "assumptions": "Atomless finite positive variance, iid, n>=1, finite measurable rule, independent randomization, c in (0,1)",
+      "evidence": "paper/manuscript.tex Theorem2; paper/supp-minimax.tex; Stage A exact arithmetic",
+      "human_review": "Quantifiers, contamination limit order and priority",
+      "original_statement": "Exact unrestricted joint reliability and n=302",
+      "revised_statement": "No source change: existing width/anchor caveats and exact rational threshold retained",
+      "risk_or_objection": "Could be mistaken for width optimality or universal guarantee for a short rule",
+      "section": "Theorem 2 / Corollary 1",
+      "status": "PROVED UNDER STATED ASSUMPTIONS; RETAINED"
+    },
+    {
+      "assumptions": "Positive limiting SD, uniform endpoint quantiles, compact localization and feasible recovery",
+      "evidence": "paper/supp-stability.tex; Chae et al. Theorems2.1-2.2; PROOF_REVIEW.md",
+      "human_review": "Recovery at critical boundaries and exact scope of posterior implication",
+      "original_statement": "Conditional W2-to-value mapping",
+      "revised_statement": "Explicit predictive average versus random population and insufficiency of per-draw moments",
+      "risk_or_objection": "Finite per-draw moments or predictive fit could be mistaken for a concentration/recovery proof",
+      "section": "Proposition S4.2 / conditional posterior implication",
+      "status": "PROVED UNDER STATED ASSUMPTIONS; CLARIFIED"
+    },
+    {
+      "assumptions": "Separate bounded exploratory fixed-action/moment study; no optimized width qualification",
+      "evidence": "paper/discussion.tex; B3_INTERPRETATION.md; frozen B3 CSV/receipts",
+      "human_review": "Supporting placement and no main-paper methodological diversion",
+      "original_statement": "Unseen-tail obstruction and population-model limitations",
+      "revised_statement": "One qualified paragraph: heterogeneous tail learning, target-specific qualification, no established advantage or observed-error excuse",
+      "risk_or_objection": "A flexible mixture or SBC nonrejection might be promoted as sufficient or superior",
+      "section": "main discussion, B3",
+      "status": "SUPPORTED; ADDED"
+    },
+    {
+      "assumptions": "Separate datasets/targets; Stage16 closed",
+      "evidence": "paper/supplement.tex; B3 delivery cbc6217",
+      "human_review": "Clarity of reproducibility description",
+      "original_statement": "Stage16 reproduction/provenance",
+      "revised_statement": "Identify separate fixed-action study and new research evidence note",
+      "risk_or_objection": "B3 could be confused or pooled with frozen evaluation",
+      "section": "supplement S8",
+      "status": "SUPPORTED; ADDED"
+    },
+    {
+      "assumptions": "Known inventory, same volume law; not a future-lot claim",
+      "evidence": "paper/manuscript.tex; evidence/inventory-reproduction.json",
+      "human_review": "Process relevance of a volume mean",
+      "original_statement": "Full inventory SD 177.70 um",
+      "revised_statement": "Full inventory volume-weighted SD 177.70 um",
+      "risk_or_objection": "Weighting could be ambiguous",
+      "section": "main sand SD sentence",
+      "status": "REPRODUCED; CLARIFIED"
+    },
+    {
+      "assumptions": "Equivalent diameter; tied whole grains; thresholds illustrative",
+      "evidence": "paper/inventory/recheck.py; paper/revision/verify_and_build.py; raw SHA receipts",
+      "human_review": "Scientific yield basis, external specifications and diameter/recovery calibration",
+      "original_statement": "Whole grains, c=.80, absolute allowance10 um, number and volume weights",
+      "revised_statement": "Existing source retained; fresh originals reproduce four rows and24 recorded c=.80 settings",
+      "risk_or_objection": "Fractional or iid future-population/physical sorter interpretation",
+      "section": "sand illustration and sensitivity",
+      "status": "REPRODUCED; RETAINED"
+    },
+    {
+      "assumptions": "All original theorem and study scopes retained",
+      "evidence": "Stage A priority and proof ledger; 1304-row reproduction; checks.py",
+      "human_review": "Originality and intellectual emphasis",
+      "original_statement": "Loss/geometry, nonregular inference and reliability with adverse results",
+      "revised_statement": "Retain unchanged; no abstract/theorem/numerical/figure edit",
+      "risk_or_objection": "Broad rewrite could obscure novelty or hide undercoverage/Below",
+      "section": "core claims, abstract and numerical study",
+      "status": "VERIFIED; RETAINED"
+    },
+    {
+      "assumptions": "No external elicitation or practical prior established",
+      "evidence": "APPLICATION_FEASIBILITY.md; primary Wang methods and S1; earlier Berkeley audit",
+      "human_review": "Application decision and whether independent information is worth obtaining",
+      "original_statement": "Microspheres motivation and Berkeley benchmark",
+      "revised_statement": "Keep outside main additions; classify feasibility, missing lots/recovery and no justified population study",
+      "risk_or_objection": "Aggregate PSD could be fabricated into raw data or a default DPM application",
+      "section": "application extension",
+      "status": "DEFER DPM"
+    }
+  ],
+  "scope": "Five current source paths; no mathematical or numerical result changed"
+}

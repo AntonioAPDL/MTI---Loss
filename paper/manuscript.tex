@@ -21,7 +21,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
 \title{\bfseries Short intervals with a constraint on the retained mean}
-\author{}\date{Working paper \quad 18 December 2026}
+\author{}\date{Working paper \quad 21 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -183,6 +183,15 @@ To study the optimizer itself we sample $w_i=E_i/\sum_j E_j$ with independent un
 
 The same tight support can admit a range of shifts under different allocations of the end masses. We retain this range and the indicator that the constraint increases width. A rule choosing the attainable shift closest to zero can exclude a true boundary value from every equal-tail interval. We do not use that convention for inference on a unique tilt.
 
+A proper population prior, such as a Dirichlet process or a mixture model,
+can assign mass beyond the observations, subject to its additional assumptions.
+Its posterior predictive distribution averages over population draws; optimizing
+that one distribution does not give the posterior distribution of an optimizer.
+An exponentiated-loss update on the roots \citep{bissiri} is another construction:
+it introduces an endpoint prior and a learning rate without by itself specifying
+a data-generating population. The bootstrap pushforward used here requires
+neither that update nor a fitted population mixture.
+
 \subsection{Local behavior}
 For a fixed signed standardized shift $t$, let $L,U$ solve $(p-c,m-\mu-t\sigma)=0$. At a regular differentiable solution, for $F$-almost every contamination point away from the endpoints (or along paths preserving differentiability), put $A=\ind\{L\le x\le U\}$. The score derivative and endpoint Jacobian are
 \begin{align*}
@@ -335,7 +344,7 @@ We optimize closed bands containing at least 80\% under the specified weights an
 
 \input{revision/inventory_table}
 
-Hamburg's count band meets its own mean constraint but retains only 62.071\% of solid volume. Its volume-mean displacement is $-102.959$\um{}, rather than its count-mean displacement of $-9.996$\um{}. These are different quantities. For volume selection, reducing the displacement from $+24.29$ to $+9.62$\um{} increases width from 452.16434 to 457.66946\um{}. The retained volume-weighted SD increases slightly, from 115.41 to 116.54\um{}, even though both are far below the full inventory SD of 177.70\um{}. These whole-grain bands can differ in actual retention and retained mean, so the exact-mass, fixed-mean variance comparison in Proposition~\ref{prop:convex} does not order their spreads. Minimizing width subject to a mean allowance does not minimize variance. Ottawa's free volume band already has displacement $+8.38$\um{}, so its support and width remain unchanged; its retained volume-weighted SD is 23.48\um{}.
+Hamburg's count band meets its own mean constraint but retains only 62.071\% of solid volume. Its volume-mean displacement is $-102.959$\um{}, rather than its count-mean displacement of $-9.996$\um{}. These are different quantities. For volume selection, reducing the displacement from $+24.29$ to $+9.62$\um{} increases width from 452.16434 to 457.66946\um{}. The retained volume-weighted SD increases slightly, from 115.41 to 116.54\um{}, even though both are far below the full inventory volume-weighted SD of 177.70\um{}. These whole-grain bands can differ in actual retention and retained mean, so the exact-mass, fixed-mean variance comparison in Proposition~\ref{prop:convex} does not order their spreads. Minimizing width subject to a mean allowance does not minimize variance. Ottawa's free volume band already has displacement $+8.38$\um{}, so its support and width remain unchanged; its retained volume-weighted SD is 23.48\um{}.
 
 \begin{figure}[ht]
 \centering\includegraphics[width=.98\linewidth]{revision/inventory_allowance.pdf}

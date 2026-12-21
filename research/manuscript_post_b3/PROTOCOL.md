@@ -1,7 +1,7 @@
 # Post-B.3 manuscript strengthening and application feasibility
 
 Authority: author's 21 December 2026 execution brief, SHA256
-`detailed in evidence/source-inputs.json`; full input stays in the new private
+`29b51b27a644f67251227763469f63850edfb1bcc0ba69f4c737470ec28fe124`; full input stays in the new private
 root. Starting main and completed B.3 carrier:
 `cbc621723bf2e37b71b05ed61608d591912993b5`. Dedicated branch:
 `research/mti-post-b3-manuscript-application`. Actual B.3 sampling source
