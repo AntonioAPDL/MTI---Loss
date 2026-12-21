@@ -128,6 +128,7 @@ environment and TeX Live, use one numerical thread:
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export SOURCE_DATE_EPOCH=1797595200 FORCE_SOURCE_DATE=1
 python paper/editorial/verify.py --output /fresh/exclusive/checks
 python paper/editorial/figures.py
 bash paper/build.sh
@@ -136,6 +137,8 @@ bash paper/build.sh
 The output directory must not already exist. The figure generator can instead
 write to a fresh directory using `MTI_EDITORIAL_FIGURES`. Compilation uses
 main, supplement, then main passes to resolve external equation references.
+The fixed epoch reproduces PDF metadata; the article's printed revision date
+is 21 December. The verified TeX engine was pdfTeX 1.40.19.
 Detailed hashes, command outcomes, page-review receipts and preservation
 checks are in `verification.json`; private build logs remain at its recorded
 Jerez evidence root.
