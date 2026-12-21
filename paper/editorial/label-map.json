@@ -1,0 +1,650 @@
+{
+  "baseline": "44cf402834ac021c012b39df50335ea7294739f1",
+  "old_labels": [
+    {
+      "label": "eq:target",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "1"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "1"
+      }
+    },
+    {
+      "label": "eq:loss",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "2",
+        "page": "3"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "2",
+        "page": "2"
+      }
+    },
+    {
+      "label": "prop:loss",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "3"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "2"
+      }
+    },
+    {
+      "label": "prop:convex",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "2",
+        "page": "3"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-geometry.tex",
+        "number": "S1.1",
+        "page": "2"
+      }
+    },
+    {
+      "label": "eq:slide",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "3",
+        "page": "4"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "3",
+        "page": "3"
+      }
+    },
+    {
+      "label": "prop:profile",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "3",
+        "page": "4"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "2",
+        "page": "3"
+      }
+    },
+    {
+      "label": "eq:cs",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "4",
+        "page": "5"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "4",
+        "page": "4"
+      }
+    },
+    {
+      "label": "fig:curve",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "5"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "4"
+      }
+    },
+    {
+      "label": "sec:choice",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "4",
+        "page": "9"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "4",
+        "page": "7"
+      }
+    },
+    {
+      "label": "th:sharp-joint",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "2",
+        "page": "10"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "5",
+        "page": "8"
+      }
+    },
+    {
+      "label": "eq:sharp-joint",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "7",
+        "page": "10"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "7",
+        "page": "8"
+      }
+    },
+    {
+      "label": "eq:sample-threshold",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "8",
+        "page": "11"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "8",
+        "page": "8"
+      }
+    },
+    {
+      "label": "th:rank",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "3",
+        "page": "11"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-rank.tex",
+        "number": "S6.1",
+        "page": "13"
+      }
+    },
+    {
+      "label": "eq:lower",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "9",
+        "page": "11"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-rank.tex",
+        "number": "S4",
+        "page": "13"
+      }
+    },
+    {
+      "label": "cor:302",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "1",
+        "page": "11"
+      },
+      "retired": {
+        "replacement": [
+          "eq:sample-threshold",
+          "supp:rank"
+        ],
+        "reason": "Numbering retired; exact 301/302 example is an unnumbered main paragraph after the threshold equation and is retained in S6."
+      }
+    },
+    {
+      "label": "sec:sand",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "6",
+        "page": "16"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "6",
+        "page": "12"
+      }
+    },
+    {
+      "label": "fig:inventory",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "4",
+        "page": "17"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/manuscript.tex",
+        "number": "4",
+        "page": "13"
+      }
+    },
+    {
+      "label": "sec:contact",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/contact.tex",
+        "number": "2.3",
+        "page": "5"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/contact.tex",
+        "number": "2.3",
+        "page": "4"
+      }
+    },
+    {
+      "label": "prop:contact",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/contact.tex",
+        "number": "4",
+        "page": "5"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/contact.tex",
+        "number": "3",
+        "page": "4"
+      }
+    },
+    {
+      "label": "eq:contact-price",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/contact.tex",
+        "number": "5",
+        "page": "5"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/contact.tex",
+        "number": "5",
+        "page": "4"
+      }
+    },
+    {
+      "label": "sec:contact-inference",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/contact-inference.tex",
+        "number": "3.4",
+        "page": "8"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/contact-inference.tex",
+        "number": "3.3",
+        "page": "6"
+      }
+    },
+    {
+      "label": "th:contact",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/contact-inference.tex",
+        "number": "1",
+        "page": "8"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/contact-inference.tex",
+        "number": "4",
+        "page": "6"
+      }
+    },
+    {
+      "label": "eq:regular-width",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/contact-inference.tex",
+        "number": "6",
+        "page": "8"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/contact-inference.tex",
+        "number": "6",
+        "page": "6"
+      }
+    },
+    {
+      "label": "fig:coverage",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/findings.tex",
+        "number": "2",
+        "page": "14"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/findings.tex",
+        "number": "2",
+        "page": "10"
+      }
+    },
+    {
+      "label": "fig:comparison",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/findings.tex",
+        "number": "3",
+        "page": "15"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/findings.tex",
+        "number": "3",
+        "page": "12"
+      }
+    },
+    {
+      "label": "tab:func",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/revision/functional_table.tex",
+        "number": "1",
+        "page": "13"
+      },
+      "retired": {
+        "replacement": [
+          "tab:estimation",
+          "supp:simulation"
+        ],
+        "reason": "Main width-error table simplified; full coverage table remains in S8; original functional table preserved uncompiled."
+      }
+    },
+    {
+      "label": "tab:contact",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/revision/contact_table.tex",
+        "number": "2",
+        "page": "13"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/editorial/contact_table.tex",
+        "number": "2",
+        "page": "11"
+      }
+    },
+    {
+      "label": "tab:sand",
+      "old": {
+        "document": "manuscript",
+        "path": "paper/revision/inventory_table.tex",
+        "number": "3",
+        "page": "16"
+      },
+      "current": {
+        "document": "manuscript",
+        "path": "paper/editorial/sand_table.tex",
+        "number": "3",
+        "page": "13"
+      }
+    },
+    {
+      "label": "supp:contact",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S1",
+        "page": "2"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S3",
+        "page": "4"
+      }
+    },
+    {
+      "label": "eq:modulus",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S1",
+        "page": "2"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S1",
+        "page": "4"
+      }
+    },
+    {
+      "label": "eq:bahadur",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S2",
+        "page": "3"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S2",
+        "page": "5"
+      }
+    },
+    {
+      "label": "eq:local-objective",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S3",
+        "page": "3"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-contact.tex",
+        "number": "S3",
+        "page": "6"
+      }
+    },
+    {
+      "label": "supp:minimax",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-minimax.tex",
+        "number": "S2",
+        "page": "6"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-minimax.tex",
+        "number": "S5",
+        "page": "12"
+      }
+    },
+    {
+      "label": "supp:rank",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-rank.tex",
+        "number": "S3",
+        "page": "7"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-rank.tex",
+        "number": "S6",
+        "page": "13"
+      }
+    },
+    {
+      "label": "supp:stability",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-stability.tex",
+        "number": "S4",
+        "page": "10"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-stability.tex",
+        "number": "S4",
+        "page": "9"
+      }
+    },
+    {
+      "label": "prop:transport",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-stability.tex",
+        "number": "S4.1",
+        "page": "10"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-stability.tex",
+        "number": "S4.1",
+        "page": "9"
+      }
+    },
+    {
+      "label": "prop:stable-values",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-stability.tex",
+        "number": "S4.2",
+        "page": "10"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-stability.tex",
+        "number": "S4.2",
+        "page": "9"
+      }
+    },
+    {
+      "label": "supp:legacy",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-legacy.tex",
+        "number": "S5",
+        "page": "12"
+      },
+      "retired": {
+        "replacement": [
+          "supp:geometry",
+          "supp:weighted"
+        ],
+        "reason": "Split into relevant geometry and weighted methods; unused computation is archived."
+      }
+    },
+    {
+      "label": "supp:fixed-computation",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-legacy.tex",
+        "number": "S5.4",
+        "page": "14"
+      },
+      "retired": {
+        "archive": "research/manuscript_stage_a/editorial_archive/fixed_shift_computation.tex",
+        "reason": "Unused Gibbs/ECM, width penalty and covariance matching removed from compiled supplement; exact source retained."
+      }
+    },
+    {
+      "label": "app:laws",
+      "old": {
+        "document": "supplement",
+        "path": "paper/supp-laws.tex",
+        "number": "S6",
+        "page": "15"
+      },
+      "current": {
+        "document": "supplement",
+        "path": "paper/supp-laws.tex",
+        "number": "S7",
+        "page": "16"
+      }
+    }
+  ],
+  "added_labels": [
+    {
+      "label": "tab:estimation",
+      "document": "manuscript",
+      "path": "paper/editorial/estimation_table.tex",
+      "number": "1",
+      "page": "10"
+    },
+    {
+      "label": "supp:reproduction",
+      "document": "supplement",
+      "path": "paper/supplement.tex",
+      "number": "S9",
+      "page": "19"
+    },
+    {
+      "label": "supp:geometry",
+      "document": "supplement",
+      "path": "paper/supp-geometry.tex",
+      "number": "S1",
+      "page": "2"
+    },
+    {
+      "label": "supp:weighted",
+      "document": "supplement",
+      "path": "paper/supp-weighted.tex",
+      "number": "S2",
+      "page": "3"
+    },
+    {
+      "label": "fig:gap",
+      "document": "supplement",
+      "path": "paper/supp-laws.tex",
+      "number": "S1",
+      "page": "16"
+    },
+    {
+      "label": "supp:simulation",
+      "document": "supplement",
+      "path": "paper/supp-policy.tex",
+      "number": "S8",
+      "page": "16"
+    }
+  ]
+}

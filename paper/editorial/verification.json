@@ -1,0 +1,541 @@
+{
+  "status": "PASS",
+  "baseline": "44cf402834ac021c012b39df50335ea7294739f1",
+  "revised_source_commits": [
+    "51c135ca68b93c737d4c79069f36070a56321b35",
+    "51cd0f378f7335b739b28ba894a728e0b4e6165c"
+  ],
+  "checks": {
+    "status": "PASS",
+    "baseline": "44cf402834ac021c012b39df50335ea7294739f1",
+    "commands": [
+      {
+        "name": "contact_check.py",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/paper/revision/contact_check.py"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "ebe625160cb341edf267f4eef27cbaeeddc5bddca1427f09014f3c375f9e6bda"
+      },
+      {
+        "name": "rank_check.py",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/paper/revision/rank_check.py"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "4bfd05ba0eff466da1be609e45f3aa1c00c3f19d182529b9318f6c7cc0cd1dd1"
+      },
+      {
+        "name": "calculation_checks.py",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/paper/revision/calculation_checks.py"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "4f28c51c304dc60429e12c9bbcac35fc31e03643c149264b744d45bf254b5b7d"
+      },
+      {
+        "name": "prose_check.py",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/paper/revision/prose_check.py"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "761363956c7f8831e101a697747806379d0dea3b7e85cc69af04fa464daa349e"
+      },
+      {
+        "name": "convex_order_check.py",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/paper/revision/convex_order_check.py"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "b72669cf1049742983c8eef0e22b0b3d9f062e392cad95e8b8f7493ce288bea1"
+      },
+      {
+        "name": "claims",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/paper/revision/verify_and_build.py",
+          "--output",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/checks-final/displays"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "9aa50aadd3cc784b1413000b4b058bd1a3b9d9b867e05871218fefc01bc363aa"
+      },
+      {
+        "name": "exact-arithmetic",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221/worktree/research/manuscript_stage_a/evidence/review-input/MTI_StageA_checks.py"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "f7d51722a76e6584a62f426c34d4956cbbb028e9920802309d258135d1624377"
+      },
+      {
+        "name": "stage-a-unit",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "-m",
+          "unittest",
+          "-v",
+          "research.manuscript_stage_a.checks"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "524ada58c20fe4d54f0c26f724452c812c9e8969e9eed7e9fad99b04a1addb3a"
+      },
+      {
+        "name": "transport-unit",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "-m",
+          "unittest",
+          "-v",
+          "research.bayesian_population.dpm_target_qualification.tests.Transport"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "c4f5cd406506433d17ba640f4207aae7cda5b066126fdf0902509a148b96a010"
+      },
+      {
+        "name": "interval-counterexamples",
+        "command": [
+          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+          "-m",
+          "unittest",
+          "-v",
+          "research.manuscript_post_b3.checks.PostB3.test_half_line_minimum_is_not_projection",
+          "research.manuscript_post_b3.checks.PostB3.test_closed_whole_unit_report_must_be_rechecked"
+        ],
+        "exit_code": 0,
+        "log_SHA256": "8e05d67cff9f10e27d6b19fda3a85c83ebad0567e298e94a4958fd8eea2afeff"
+      }
+    ],
+    "relevant_existing_unit_tests": 17,
+    "new_scientific_tests": 0,
+    "structural_proposition_checks": [
+      {
+        "label": "prop:loss",
+        "status": "Original mathematical expressions retained; notation aliases only",
+        "explicit_scope_additions": []
+      },
+      {
+        "label": "prop:profile",
+        "status": "Original mathematical expressions retained; notation aliases only",
+        "explicit_scope_additions": []
+      },
+      {
+        "label": "prop:contact",
+        "status": "Original mathematical expressions retained; notation aliases only",
+        "explicit_scope_additions": []
+      },
+      {
+        "label": "th:contact",
+        "status": "Original mathematical expressions retained; notation aliases only",
+        "explicit_scope_additions": [
+          "$F_n^A$",
+          "$\\eta=\\eta_0$"
+        ]
+      },
+      {
+        "label": "th:sharp-joint",
+        "status": "Original mathematical expressions retained; notation aliases only",
+        "explicit_scope_additions": []
+      }
+    ],
+    "original_numerical_ledger_rows": 1304,
+    "original_five_TeX_tables_byte_identical": true,
+    "principal_propositions": 5,
+    "archived_computation_exact": true,
+    "bibliography_no_missing_or_unused": true,
+    "scientific_datasets_generated": 0
+  },
+  "figure_and_table_replay": {
+    "status": "PASS",
+    "files": [
+      {
+        "name": "allowance.pdf",
+        "SHA256": "1bfb497d09ff189208142a55988255e22cbc536756cdd5b2b2f5c81de29ccd58",
+        "bitwise_identical": true
+      },
+      {
+        "name": "contact_table.tex",
+        "SHA256": "0e982f1e40ddac4ce8687085fc45e99bab603cb81b45e35e776c4ae88861d972",
+        "bitwise_identical": true
+      },
+      {
+        "name": "coverage.pdf",
+        "SHA256": "ccac7b34f2a36ed7463578a5bf789d69a3ddbe3279623f4a2bbce0e7f35327f4",
+        "bitwise_identical": true
+      },
+      {
+        "name": "coverage_detail.tex",
+        "SHA256": "fd3cc5b642f47240f5295fd736d0470f9d8130c71fda31a146f9baf4c6caa796",
+        "bitwise_identical": true
+      },
+      {
+        "name": "estimation_table.tex",
+        "SHA256": "21437c9bc495a29213eec5403d84974f3d6e3d9754db9512bda22863362152a8",
+        "bitwise_identical": true
+      },
+      {
+        "name": "figure-inputs.json",
+        "SHA256": "e0e0de78870aa2225d2d0ba5dde0057a61c84c630b92c7a5c7d2acbeb88b3cd5",
+        "bitwise_identical": true
+      },
+      {
+        "name": "gap.pdf",
+        "SHA256": "c426a56676490e7f20fabf9a5f637987d3566aa16c51e2d75442909c00c25a77",
+        "bitwise_identical": true
+      },
+      {
+        "name": "population.pdf",
+        "SHA256": "c4039718e08334ebeee407cfb50541bbe99d38d95fd6a5bfe454a2a42e23ca09",
+        "bitwise_identical": true
+      },
+      {
+        "name": "reporting.pdf",
+        "SHA256": "ff54248c78e4a229b220112dabc956d6a80da9db8bd4d802eb092e7492be8877",
+        "bitwise_identical": true
+      },
+      {
+        "name": "sand_table.tex",
+        "SHA256": "a103bcd701f0eddf4fb0687800faba02210fc17cb72f72bf2b3cfdeff668e2bb",
+        "bitwise_identical": true
+      }
+    ]
+  },
+  "PDFs": [
+    {
+      "path": "paper/editorial/artifacts/MTI_Manuscript.pdf",
+      "pages": 16,
+      "SHA256": "b65ffeef81887579beaa40e28e5514b3c5f876dde155913e9fba33bed7c556fa",
+      "independent_build_byte_identical": true,
+      "text_SHA256": "af73f68a599655f191be3312afbb003768852adaa9603fa49ed136a3eab62882"
+    },
+    {
+      "path": "paper/editorial/artifacts/MTI_Supplement.pdf",
+      "pages": 20,
+      "SHA256": "301165e6bcb91de73c122ea3db882b1e9b0cbc578568012bf2e0b3f8a8b1a466",
+      "independent_build_byte_identical": true,
+      "text_SHA256": "e92b9d4b6834232b887067f3ff40eb4dbcdaf122abf59f6fc9d4653dba1381fe"
+    }
+  ],
+  "build_sources_SHA256": {
+    "paper/manuscript.tex": "a561d6b56ff7e8598c64d4953b0e535f466bec90dbdc6f703f04f0374202d195",
+    "paper/abstract.tex": "0101343742b642d2151bb756ab8345a185a56a1dc3979996ba000286eb19538b",
+    "paper/contact.tex": "b185234919d0f8d8b4658c28f1c3c88699e08c29b3e0a96aed1a492f80c6cdb7",
+    "paper/contact-inference.tex": "93db3a15393617a3145d21d7a7c3b043107346cf33dfcb9a1d4ee35c89aed09f",
+    "paper/findings.tex": "f487c67b1c85fe8d4a46d03982e777973fa03f75f05ee36d0a969a7033b8a643",
+    "paper/editorial/estimation_table.tex": "21437c9bc495a29213eec5403d84974f3d6e3d9754db9512bda22863362152a8",
+    "paper/editorial/contact_table.tex": "0e982f1e40ddac4ce8687085fc45e99bab603cb81b45e35e776c4ae88861d972",
+    "paper/editorial/sand_table.tex": "a103bcd701f0eddf4fb0687800faba02210fc17cb72f72bf2b3cfdeff668e2bb",
+    "paper/discussion.tex": "64bddee6dba84c17410f3bb1d240bfafa327e668420d05361894097c957a6f8b",
+    "paper/references.tex": "a83560fe243c3f4bfcd432445d16119de1e632e1ba18dc28b62e142bf75eb495",
+    "paper/editorial/population.pdf": "c4039718e08334ebeee407cfb50541bbe99d38d95fd6a5bfe454a2a42e23ca09",
+    "paper/editorial/allowance.pdf": "1bfb497d09ff189208142a55988255e22cbc536756cdd5b2b2f5c81de29ccd58",
+    "paper/editorial/coverage.pdf": "ccac7b34f2a36ed7463578a5bf789d69a3ddbe3279623f4a2bbce0e7f35327f4",
+    "paper/editorial/reporting.pdf": "ff54248c78e4a229b220112dabc956d6a80da9db8bd4d802eb092e7492be8877",
+    "paper/supplement.tex": "eae491b28c4e5bc4476e61e81ed60dc3d1f7050ef0c484b23aaa146c2fbcd673",
+    "paper/supp-geometry.tex": "78dd53b6590d912ba8edeaa09a62525e4533040c782dae47787d71719a36591b",
+    "paper/supp-weighted.tex": "968429e63a179a819efc2bee2b6db4f45cf1a03b5c0b5c7192fa908af4b5997d",
+    "paper/supp-contact.tex": "96203e716eeac42ae8e30b9d8644d3c5495217b091dc77d84a12d5fe738633b1",
+    "paper/supp-stability.tex": "af4a61ff38cd5c8adb986cb85a7ca960187cb60220bebc5232d1737868a1aed0",
+    "paper/supp-minimax.tex": "fb5275b2894fc0a3b1920a69d75a02b8f13bf94705ff0d59da544efeb3fdb741",
+    "paper/supp-rank.tex": "998f4d811708547d24f1a331398cae6eb837d51d603a75c8e612bd404594e9b9",
+    "paper/supp-laws.tex": "657a121c65e5441135c5636a107008f13607fb2b05e07384ff9fe5ac7174e30f",
+    "paper/supp-policy.tex": "b824148545d0c814e63574ed38df969b8ce3baa8cf027a5bd0cd383ade41f0c2",
+    "paper/editorial/coverage_detail.tex": "fd3cc5b642f47240f5295fd736d0470f9d8130c71fda31a146f9baf4c6caa796",
+    "paper/revision/protection_detail.tex": "653c11e26344a9aa2eec1aed5e85d0cfaa55b78b0651effca56db694ad62539d",
+    "paper/references-supp.tex": "a860d4b693e680b3b5e4672f5e9c5e8339eb0c627972cd99d6a3e97970bd4a9d",
+    "paper/editorial/gap.pdf": "c426a56676490e7f20fabf9a5f637987d3566aa16c51e2d75442909c00c25a77",
+    "paper/build.sh": "143db21418aa63b43ae397d5a033f342d242a61cb743d56cfac90e5398d5778e",
+    "paper/editorial/figures.py": "57d10d8c5785acd1bddf7fdddbc23c4a0d0f575fb47be4e9789d3b2910bb9d9d",
+    "paper/editorial/verify.py": "000918bd056325fdab09227fb139cacaff63bac22240a4e2083e8e68915591a6",
+    "paper/editorial/figure-inputs.json": "e0e0de78870aa2225d2d0ba5dde0057a61c84c630b92c7a5c7d2acbeb88b3cd5"
+  },
+  "final_build_logs": {
+    "MTI_Manuscript": {
+      "SHA256": "86037e548e1941b9a7d9841ede97d8dc6188b1ae0434e280038951833481de72",
+      "warnings": []
+    },
+    "MTI_Supplement": {
+      "SHA256": "3575fe372965338b7e4ef5fd024acf0fa48cffd6703c2fbdf34a1529ac89ea58",
+      "warnings": [
+        "Underfull \\hbox (badness 1019) in paragraph at lines 262--275"
+      ]
+    }
+  },
+  "visual_review": {
+    "total_pages": 36,
+    "resolution_dpi": 110,
+    "pages": [
+      {
+        "document": "main",
+        "page": 1,
+        "render_SHA256": "43969e5e5c1aaed27ceb2c1a4bb27ac0e56d2ef7df58c395d201850be1c3090e",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 2,
+        "render_SHA256": "54fe3cdf2f47844b50dd86c366a95619fa3f1dc03a549f63c6d0d40a1863384d",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 3,
+        "render_SHA256": "b9f9b09bad68919f940089b776e6385a8189f1b1f05faff70a22b4f62ece9c27",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 4,
+        "render_SHA256": "c441014adffc4aa7f715e4e78419967c61b1b0a80bf01627d615c6871da5a0d8",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 5,
+        "render_SHA256": "5673e7770b1158695706da9b38e9683381291c9fe7376e63d5b7b839087e309d",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 6,
+        "render_SHA256": "5463b4c6532fba713d5eadf5fe884787092300310862abc8d2ca241ccf67986a",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 7,
+        "render_SHA256": "6b57dc7371ffd166566b3cc04c0ecfad5b205bbf106cc47e9607ca2c6f19b142",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 8,
+        "render_SHA256": "c9be25874cc47d9e32528765adbac411f6918f6fe1dbaee24f773cc7bb7d1a7e",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 9,
+        "render_SHA256": "9de66fce718799c3abb0a21e4c33b0987ca5d1dc34ff6bf71b83158b2bf561e3",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 10,
+        "render_SHA256": "723c6c759ea2fead9be339b067430b44c5c77034b994d774de82b99540be3df8",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 11,
+        "render_SHA256": "f4c997a52146bc2d6cf5cadd9727d67ee7f92754be9e91eb177b239b4907c2ec",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 12,
+        "render_SHA256": "87ed58dce7ea66c7114d329a506c0aea62b53a998ac8fd8887b42dfa90add5ed",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 13,
+        "render_SHA256": "985bda4470bf7a95b4fdf7b76f0b7697b234036d95e7aeab3d7e86e605ce375c",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 14,
+        "render_SHA256": "4ad70cd5dd908adfb51b7bdd1f171bd77f5abdbef73c43769cdc956381d128f9",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 15,
+        "render_SHA256": "51c15364c09a92fba752bf602b8dae2cc2f06f655145f5df8bafb9eb080f957d",
+        "visually_reviewed": true
+      },
+      {
+        "document": "main",
+        "page": 16,
+        "render_SHA256": "d207695a33b30a4cf84c0751acc27c403bcf364f14751c59f7ead83bc0e1a804",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 1,
+        "render_SHA256": "ab14b717f31a23d5d45e94202638bedfb123a599d8105cf666c2f301212d5643",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 2,
+        "render_SHA256": "67565118d6e85fec54551cb7eecec92d231270b11b2d8035014959d0370b3716",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 3,
+        "render_SHA256": "8e7a806b856a42d8155878bbcb75e3a13a00ac67089d252c5f4fe7be24eca11a",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 4,
+        "render_SHA256": "ebc8deb2c1cb2771670d8f114a7c3118755961d6050310fbaad1b08e4f1e8f57",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 5,
+        "render_SHA256": "3665293d7796ceabb2d24ea23699fca677f79b46fd9282cd228cea443ed31d6d",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 6,
+        "render_SHA256": "435f452e83fad9ad0f07c89ca5cce2c7ea375f8e505a8cb5ae0699df4f24e1c8",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 7,
+        "render_SHA256": "71b0f0d13d15efb0bba5826ba5cbb845810d0fd3db2b0bdc5d9c7b7af27f7bcf",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 8,
+        "render_SHA256": "a0009219d758145689a900de29fb76f914a6a024f079cf7b1e35861b9527c332",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 9,
+        "render_SHA256": "0c45fcf5beb9e2eb5bc7d1903fef7582a9f16ad2afdd5354370167fec1b34724",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 10,
+        "render_SHA256": "4079a8702c38b5a485de9a16212f7d3b5890cc44ad661179dbd8252c79dd2822",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 11,
+        "render_SHA256": "9afdae83ec9ace62fe7832327c80b4b7cb43b6e4f9959b479ee652233dc482bd",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 12,
+        "render_SHA256": "5be3cd59cad8046a69e62e87456f25788dbf5ac089f5aa89f9f2c0b83da50a0c",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 13,
+        "render_SHA256": "b460c2d53886c9dbb4ac4be331f4e3026d89ac1ce189b178dab36c0caf6adfb7",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 14,
+        "render_SHA256": "a74c90c8a76cf8692739ae8e43791c8ad597b9cfbc2360c3fb45af5372ea559a",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 15,
+        "render_SHA256": "d3e1c3fb7f204a513a436c946443f97da83484e8a921ac38c415e9cb1ad0acf7",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 16,
+        "render_SHA256": "599bc0ac59c09e16dadac62a29cff71cbb19c1b054562400fcd9715a5c8d9677",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 17,
+        "render_SHA256": "3ba98c3840778e71340d98f32855959fb8f436114bb331b10b2ad13e75c4f96d",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 18,
+        "render_SHA256": "7ce7de8ed40b1e7d0b402fca72e9e14e6916a0fbc9f6aba7d6496c68b3b896e9",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 19,
+        "render_SHA256": "ecb2f24ef26494c54f2775334a0e46f1dad82be22c4e5b7d6e81416b597b0d91",
+        "visually_reviewed": true
+      },
+      {
+        "document": "supp",
+        "page": 20,
+        "render_SHA256": "3a42a7f5269903dc547653db4ce85e45bf12d5ee0129a2cd27b09a445d78aa6f",
+        "visually_reviewed": true
+      }
+    ]
+  },
+  "preservation": {
+    "baseline_tracked_files": 1524,
+    "byte_and_mode_unchanged": 1509,
+    "modified_original_files": [
+      "paper/abstract.tex",
+      "paper/build.sh",
+      "paper/contact-inference.tex",
+      "paper/contact.tex",
+      "paper/discussion.tex",
+      "paper/findings.tex",
+      "paper/manuscript.tex",
+      "paper/references.tex",
+      "paper/supp-contact.tex",
+      "paper/supp-laws.tex",
+      "paper/supp-minimax.tex",
+      "paper/supp-policy.tex",
+      "paper/supp-rank.tex",
+      "paper/supp-stability.tex",
+      "paper/supplement.tex"
+    ],
+    "all_original_research_run16_and_reproducibility_assets_unchanged": true,
+    "companion_checkouts": {
+      "MTI-STAGE16": {
+        "path": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16",
+        "HEAD": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+        "status": ""
+      },
+      "RQR-GIBBS": {
+        "path": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/RQR-GIBBS",
+        "HEAD": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
+        "status": ""
+      },
+      "MTI-EXTENSIONS": {
+        "path": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-EXTENSIONS",
+        "HEAD": "488d072507f977362ba6c2890e02692e81df9d72",
+        "status": ""
+      }
+    },
+    "previous_manuscript_worktree_HEAD": "44cf402834ac021c012b39df50335ea7294739f1",
+    "frozen_B3_external_receipt_hashes_unchanged": 6
+  },
+  "scope": {
+    "new_simulations": 0,
+    "posterior_fits": 0,
+    "methodological_changes": 0,
+    "raw_inventory_downloads": "Not repeated: prior raw audit reused; current input hashes and derived displays verified."
+  },
+  "completed_UTC": "2026-12-21T17:46:59.403260+00:00",
+  "private_evidence_root": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_editorial_20261221"
+}
