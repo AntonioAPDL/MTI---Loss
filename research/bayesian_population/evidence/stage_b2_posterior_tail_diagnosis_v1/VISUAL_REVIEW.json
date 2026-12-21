@@ -1,6 +1,6 @@
 {
-  "PDF_sha256": "aa6b52aa347234d41c220a3da7c976fe002b2c4f69228ca5d5b7fb674b8764c9",
-  "build_receipt": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/builds/1797817268196105514/receipt.json",
+  "PDF_sha256": "e0b82acc2398cb26c7c3dde95e6cd01a6f76868fcca0c1d0a3a5517b6e17aa68",
+  "build_receipt": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/builds/1797817915068638849/receipt.json",
   "page_SHA256": {
     "advisor-1.png": "e60f50d3c686b2f289e1d252668d0db1fbb8c57703f04d73125ff356dd969094",
     "advisor-2.png": "517af62e27df7e7a29fba27ff97c7f19266cb8f953711bcdf7baebb8afd360dd",
@@ -8,6 +8,8 @@
     "advisor-4.png": "d7dea7b7ad13a0fde968df88fbdda1fc364677e6b9092429f600e4bbfdd7054a"
   },
   "pages": 4,
-  "review": "All four final advisor pages visually inspected: readable tables/figures, no clipping/overflow. Two embedded figure PDFs thereby inspected. Private R1-E-positive-0 and R1-L-positive-1 trace/rank panels also spot-reviewed; no claim that all private panels were visually reviewed.",
+  "prior_review_SHA256": "92b428629ff3dfbe007a514fc7d6fdf3891d71769f033ee1c2ca97519c36ad4b",
+  "prior_visual_review": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/VISUAL_REVIEW.json",
+  "review": "All four pages pixel-identical to the individually visually inspected previous release; extracted text also byte-identical. Deterministic trailer ID correction only.",
   "status": "PASS"
 }
