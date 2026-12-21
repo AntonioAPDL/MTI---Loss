@@ -3,7 +3,7 @@ import argparse, csv, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parents[2]
-BASE='44cf402834ac021c012b39df50335ea7294739f1'
+BASE='d4578d5d07d5c7bafe24fd8cad15a504372dcba5'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def before(name):
     return subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT,text=True)
@@ -56,6 +56,10 @@ def main():
     mapping=[]
     for label,path in promoted:
         previous=next(t for t in oldmain.values() if '\\label{'+label+'}' in t)
+        # Titles may change; the complete statement, including assumptions,
+        # must match the author's reviewed baseline.
+        statement=lambda s:re.sub(r'\s+','',re.sub(r'\\begin\{prop\}(?:\[[^]]*\])?','',s))
+        assert statement(result(previous,label))==statement(result((ROOT/path).read_text(),label)),label
         a=maths(result(previous,label));b=maths(result((ROOT/path).read_text(),label))
         a=[x.replace('p([L,U])','p_F([L,U])').replace('m([L,U])','m_F([L,U])') for x in a]
         remaining=b.copy()
@@ -63,7 +67,7 @@ def main():
             assert expr in remaining,(label,expr)
             remaining.remove(expr)
         assert not remaining or label=='th:contact' and remaining==['$F_n^A$','$\\eta=\\eta_0$'],(label,remaining)
-        mapping.append(dict(label=label,status='Original mathematical expressions retained; notation aliases only',
+        mapping.append(dict(label=label,status='Complete statement and assumptions unchanged apart from descriptive title',
                             explicit_scope_additions=remaining))
     count=sum(len(re.findall(r'\\begin\{prop\}',t)) for t in newmain.values())
     assert count==5,count
@@ -76,7 +80,7 @@ def main():
     # This is a presentation revision. All tracked historical research,
     # run16 inputs/results, old figures, old numerical ledgers and tests stay intact.
     changed=subprocess.check_output(['git','diff','--name-only',BASE],cwd=ROOT,text=True).splitlines()
-    allowed={'paper/manuscript.tex','paper/abstract.tex','paper/contact.tex',
+    allowed={'README.md','paper/manuscript.tex','paper/abstract.tex','paper/contact.tex',
              'paper/contact-inference.tex','paper/discussion.tex','paper/findings.tex',
              'paper/supplement.tex','paper/build.sh','paper/references.tex',
              'paper/supp-contact.tex','paper/supp-laws.tex','paper/supp-minimax.tex',

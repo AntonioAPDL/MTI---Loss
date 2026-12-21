@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 from scipy.optimize import brentq
@@ -46,23 +47,36 @@ for eta in [0,.1,1]:
     assert abs((moment/mass-1)/v['sd']-v['d'])<1e-11
     assert abs(v['d'])<=eta+1e-11
     if eta==1:assert abs(law.pdf(v['L'])-law.pdf(v['U']))<1e-12
-fig=plt.figure(figsize=(6.6,3.0),layout='constrained')
+fig=plt.figure(figsize=(6.6,3.15),layout='constrained')
 gs=fig.add_gridspec(2,2,width_ratios=[1.38,1],height_ratios=[1,1.05])
 density=fig.add_subplot(gs[0,0]);bars=fig.add_subplot(gs[1,0],sharex=density)
 profile=fig.add_subplot(gs[:,1])
-xx=np.linspace(.025,3.7,1200);h=.5
+xx=np.linspace(.025,4.1,1200);h=.5
 yy=np.exp(-.5*((np.log(xx)+h*h/2)/h)**2)/(xx*h*np.sqrt(2*np.pi))
 density.plot(xx,yy,color='0.25');density.axvline(1,color='0.45',ls=':',lw=1)
-density.set(xlim=(0,3.7),ylabel='Density');density.tick_params(labelbottom=False)
+density.set(xlim=(0,4.1),ylabel='Density');density.tick_params(labelbottom=False)
+density.legend(handles=[
+    Line2D([],[],color='.45',ls=':',lw=1,label=r'Population mean $\mu$'),
+    Line2D([],[],color='.25',marker='D',ls='',ms=4,label=r'Retained mean $m_F(I)$'),
+    Line2D([],[],color='.25',marker='|',ls='-',ms=7,lw=1,label=r'Endpoints $L,U$')],
+    frameon=False,loc='upper right',fontsize=7.5,handlelength=1.8,labelspacing=.45)
 records=[]
-for i,(eta,label,col,marker) in enumerate([(1,'Shortest',BLUE,'o'),(.1,r'$\eta=.10$',RED,'s'),(0,'MPI',GREEN,'^')]):
-    v=lognormal_window(eta);records.append(dict(label=label,**v))
+for i,(eta,label,col) in enumerate([(1,'Shortest',BLUE),(.1,r'$\eta=.10$',RED),(0,'MPI',GREEN)]):
+    v=lognormal_window(eta)
+    retained=1+v['d']*v['sd']
+    # Independent integration checks the exact plotted horizontal coordinate,
+    # not just its standardized displacement or the geometric midpoint.
+    integrated=law.expect(lambda x:x,lb=v['L'],ub=v['U'])/(law.cdf(v['U'])-law.cdf(v['L']))
+    assert abs(retained-integrated)<1e-11 and v['L']<retained<v['U']
+    records.append(dict(label=label,**v,retained_mean=retained,
+        independent_retained_mean=float(integrated),population_mean=1.,
+        geometric_midpoint=(v['L']+v['U'])/2,standardized_width=v['W']/v['sd']))
     bars.plot([v['L'],v['U']],[i,i],color=col,marker='|',ms=9,lw=2)
-    bars.plot(1+v['d']*v['sd'],i,marker,color=col,ms=4)
-    bars.text(v['U']+.08,i,r'$W=%.2f,\ d=%+.2f$'%(v['W'],v['d']),va='center',fontsize=8)
+    bars.plot(retained,i,'D',color=col,ms=4)
+    displacement='0.00' if abs(v['d'])<1e-12 else f"{v['d']:+.2f}"
+    bars.text(v['U']+.08,i,r'$W/\sigma=%.2f,\ d=%s$'%(v['W']/v['sd'],displacement),va='center',fontsize=8)
 bars.axvline(1,color='.45',ls=':',lw=1)
-bars.set(yticks=[0,1,2],yticklabels=['Shortest',r'$\eta=.10$','MPI'],ylim=(2.65,-.65),xlabel='Diameter / reference measurement')
-bars.set_xlabel('Measurement')
+bars.set(yticks=[0,1,2],yticklabels=['Shortest',r'$\eta=.10$','MPI'],ylim=(2.65,-.65),xlabel='Measurement (original units)')
 for spine in ['left','top','right']:bars.spines[spine].set_visible(False)
 bars.tick_params(axis='y',length=0)
 etas=np.linspace(0,.35,240);v=[lognormal_window(e) for e in etas];eta0=v[0]['eta0']
@@ -110,22 +124,33 @@ names={'LN125':'Lognormal 1.25','LN090':'Lognormal .90','LN160':'Lognormal 1.60'
        'Exp':'Exponential','Gamma2':'Gamma (shape 2)','Mixture':'Two lognormals',
        'Shift100':'Shift (.015, 100)','Shift20':'Shift (.015, 20)',
        'Shift12':'Shift (.012, 100)','Shift50p013':'Shift (.013, 50)'}
-fig,axs=plt.subplots(1,2,figsize=(6.6,4.35),layout='constrained',sharey=True)
+fig,axs=plt.subplots(1,2,figsize=(6.6,4.55),layout='constrained',sharey=True)
 y=np.arange(len(D))
 for method,col,offset,marker in [('Strict',BLUE,-.14,'o'),('Dense',RED,.14,'s')]:
     z=P[P.method==method].set_index('law').loc[D.law]
+    assert (z.lower<=z.J).all()
     axs[0].hlines(y+offset,z.lower,z.J,color=col,lw=1.2)
-    axs[0].plot(z.J,y+offset,marker,color=col,ms=3.5,label=method)
+    axs[0].plot(z.lower,y+offset,'|',color=col,ms=6)
+    axs[0].plot(z.J,y+offset,marker,color=col,ms=3.5,label=method+' estimate')
 axs[0].axvline(.95,color='.4',ls='--',lw=.8)
 axs[0].set(yticks=y,yticklabels=[names.get(l,l) for l in D.law],ylim=(14.65,-.65),xlabel='Joint reliability')
-axs[0].legend(loc='upper center',ncol=2,bbox_to_anchor=(.5,-.12),frameon=False)
+handles,legend_labels=axs[0].get_legend_handles_labels()
+handles.append(Line2D([],[],color='.25',marker='|',ls='',ms=6))
+legend_labels.append('Lower confidence bound')
+axs[0].legend(handles,legend_labels,loc='upper center',bbox_to_anchor=(.5,-.19),frameon=False,fontsize=8)
 axs[1].axvline(0,color='.4',ls='--',lw=.8)
 for i,r in D.iterrows():
     col=GREEN if r.passBoth else '.3'
+    assert r.upper>=r.dW
     axs[1].plot([r.dW,r.upper],[i,i],color=col,lw=1.1)
     axs[1].plot(r.upper,i,'|',color=col,ms=6)
-    axs[1].plot(r.dW,i,'o' if r.passBoth else 's',mfc=col if r.passBoth else 'white',mec=col,ms=4)
-axs[1].set_xlabel('Mean width difference / SD\nStrict minus Dense')
+    axs[1].plot(r.dW,i,'o',mfc=col if r.passBoth else 'white',mec=col,ms=4)
+axs[1].set_xlabel('Mean width difference / population SD\nStrict minus Dense')
+axs[1].legend(handles=[
+    Line2D([],[],color=GREEN,marker='o',ls='',ms=4,label='Estimate: criterion met'),
+    Line2D([],[],color='.3',marker='o',mfc='white',ls='',ms=4,label='Estimate: criterion not met'),
+    Line2D([],[],color='.25',marker='|',ls='',ms=6,label='Upper confidence bound')],
+    loc='upper center',bbox_to_anchor=(.5,-.19),frameon=False,fontsize=8)
 for ax in axs:ax.grid(axis='y',color='.9',lw=.4);ax.set_axisbelow(True)
 save(fig,'reporting')
 
@@ -163,6 +188,7 @@ for law,label in zip(order,labels):
     baseline_line=next(line for line in (PAPER/'revision/functional_table.tex').read_text().splitlines()
                        if line.startswith(dict(zip(order,['Normal','Mild','Contact','Active','Reflected','Heavy','Gap','Uniform']))[law]+' &'))
     assert baseline_line.split(' & ')[1:3]==vals
+assert len(rows)==len(order)==8
 table('estimation_table','Mean absolute width errors in population SD units at $n=500$, $c=.90$, $\\eta=.10$. Each entry uses 2,000 samples. The empirical and posterior-median estimates target the same constrained population width.','tab:estimation','Law & Empirical & Posterior median',rows,'lrr')
 rows=[]
 for n in [100,500,1500]:
@@ -185,4 +211,4 @@ sources=['run16/geometry.py','run16/out/coverage.csv','run16/out/function.csv','
 (OUT/'figure-inputs.json').write_text(json.dumps(dict(status='PASS',sources={s:sha(ROOT/s) for s in sources},population=records,
   gap_threshold=q,figures=['population','gap','coverage','reporting','allowance'],
   scope='Saved results and deterministic population calculations only; all original figure assets and generation source preserved.'),indent=2)+'\n')
-print('Five figures and three compact tables generated from verified inputs.')
+print('Five figures and four tables generated from verified inputs.')
