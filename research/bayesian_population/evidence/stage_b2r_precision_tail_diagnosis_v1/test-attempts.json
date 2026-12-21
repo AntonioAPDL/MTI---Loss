@@ -1,0 +1,173 @@
+[
+  {
+    "counts": {
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy": 8,
+      "research.bayesian_population.dpm_target_qualification.tests.Moments": 5,
+      "research.bayesian_population.dpm_target_qualification.tests.Residual": 3,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.delivery_tests": 9,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.oracle_tests": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.tests": 36,
+      "research.bayesian_population.stage_b2r_precision_tail_diagnosis.tests": 29
+    },
+    "distinct_tests": 94,
+    "errors": 0,
+    "failures": 0,
+    "log_SHA256": "a182c4a9f0090e96ddcc0d7148e3d9d8caf372c3916c7b9f8ce748a48f58fbdd",
+    "preservation": {
+      "all_bytes_and_modes": true,
+      "protected_paths": 971,
+      "status": "PASS"
+    },
+    "routing": "Legacy test writes only to new B2R software directories; original B2 authorization read only for its mocked exhausted-budget unit test. Actual execution charged solely to fresh B2R64h. No old allocation inherited.",
+    "skipped": [],
+    "source_commit": "008bd13914ba16775f5f51fc329729fcf6f8fc6e",
+    "source_files": {
+      "__init__.py": "5a69d88599acbfff791a0112cf98db50469951c7e0e6cf676f9474457c221341",
+      "calibration.py": "4a197114c634ee0b1515f7ef2f0e10e0e79128bdcca2e9bb7026515b1bf7b4e2",
+      "common.py": "ec35a476cd9883300bf124751d463c9530e7432c502db5ffba95274cf70d1e60",
+      "decomposition.py": "aea8ba517627de9fc6d1f18585a7df670638910c3a2624dead00d5809574a20d",
+      "design.py": "389ca3e6c67c330088bfcd9f8cbf960fd5945f07f8106afcd462414ce6e70952",
+      "diagnostics.py": "1ebc076c69242537786a243ceaf401e8c53a33b64f0910739119fb26cb70bd55",
+      "emissions.py": "5123d5458690659824feb9ed3847adf163c4146d8bd416a8e4de4516a8cf93e2",
+      "engineering.py": "f0924fca5c6aa728e34c13eb91b1227a62ecb78be3a40cb2542b80dc87937a59",
+      "pipeline.py": "a09bd329dc7ead4fa50bcfadb90d32daf25dda6bd43ba2115482ff63075c8aa8",
+      "science.py": "b63c69e14c567481ec53732f286af42aa60f4c8f420f01f49bef87e78f86c24f",
+      "study.py": "7a8db422f836a8703cebc8ccd9ad3df393d3d628b07ac21f38e21b804e97f110",
+      "tests.py": "dade0075e0f511caab0fa8806f0c1366d6a758c44e273f3b497e31e372923405",
+      "validation.py": "8e8eb130dd68464c75802466dba1394edd43e9e9d9d3e1758c9ebf87c170e2f9"
+    },
+    "status": "PASS"
+  },
+  {
+    "config_SHA256": "16d7d1a31fc5141414ff680f02fbf5c198ee8f0c6eed468d319e4d178c7783c8",
+    "counts": {
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy": 8,
+      "research.bayesian_population.dpm_target_qualification.tests.Moments": 5,
+      "research.bayesian_population.dpm_target_qualification.tests.Residual": 3,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.delivery_tests": 9,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.oracle_tests": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.tests": 36,
+      "research.bayesian_population.stage_b2r_precision_tail_diagnosis.tests": 32
+    },
+    "distinct_tests": 97,
+    "errors": 1,
+    "failures": 0,
+    "log_SHA256": "851e842c8062b84e17592535095c96c7b2b55ae7afefbe24c6554a88ea29d9de",
+    "preservation": {
+      "all_bytes_and_modes": true,
+      "protected_paths": 971,
+      "status": "PASS"
+    },
+    "routing": "Legacy test writes only to new B2R software directories; original B2 authorization read only for its mocked exhausted-budget unit test. Actual execution charged solely to fresh B2R64h. No old allocation inherited.",
+    "skipped": [],
+    "source_commit": "bfa5c57793ecddd2abbb4d8112fc0ff693934608",
+    "source_files": {
+      "__init__.py": "5a69d88599acbfff791a0112cf98db50469951c7e0e6cf676f9474457c221341",
+      "calibration.py": "4a197114c634ee0b1515f7ef2f0e10e0e79128bdcca2e9bb7026515b1bf7b4e2",
+      "common.py": "ec35a476cd9883300bf124751d463c9530e7432c502db5ffba95274cf70d1e60",
+      "decomposition.py": "af784cfe98da8dcee532fc4c8a412ed0a120e88244dd10941aa9b3c7fa5ee999",
+      "design.py": "389ca3e6c67c330088bfcd9f8cbf960fd5945f07f8106afcd462414ce6e70952",
+      "diagnostics.py": "1ebc076c69242537786a243ceaf401e8c53a33b64f0910739119fb26cb70bd55",
+      "emissions.py": "5123d5458690659824feb9ed3847adf163c4146d8bd416a8e4de4516a8cf93e2",
+      "engineering.py": "f0924fca5c6aa728e34c13eb91b1227a62ecb78be3a40cb2542b80dc87937a59",
+      "pipeline.py": "89f3a61c947ab04dd0ee22a5455076a8bbec5a96cb289c9b2288aa419614fb94",
+      "science.py": "3e21a8c3442b8d0f5040589a456b0821ce66a3eefd181b51d5edb8fec840018a",
+      "study.py": "8a6a8b169f3c2d5ba4a00ef9910aa7f30b66c6fb1692dd2e63db2884e8a1fc96",
+      "tests.py": "6d55687c368f13ee16f5a23e49a4691b9f993d53a6af2da35c4a4cfa02e16e54",
+      "validation.py": "bb45107754f26a2f732a51cc1dce59d9bc39f26576da1b16fede2e2a3ba93265"
+    },
+    "status": "FAIL"
+  },
+  {
+    "config_SHA256": "16d7d1a31fc5141414ff680f02fbf5c198ee8f0c6eed468d319e4d178c7783c8",
+    "counts": {
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy": 8,
+      "research.bayesian_population.dpm_target_qualification.tests.Moments": 5,
+      "research.bayesian_population.dpm_target_qualification.tests.Residual": 3,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.delivery_tests": 9,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.oracle_tests": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.tests": 36,
+      "research.bayesian_population.stage_b2r_precision_tail_diagnosis.tests": 32
+    },
+    "distinct_tests": 97,
+    "errors": 0,
+    "failures": 0,
+    "log_SHA256": "db3a3c16eef41b048b5258dc9c4442f266dcc513f9a722a7d06f00b00ead76d6",
+    "preservation": {
+      "all_bytes_and_modes": true,
+      "protected_paths": 971,
+      "status": "PASS"
+    },
+    "routing": "Legacy test writes only to new B2R software directories; original B2 authorization read only for its mocked exhausted-budget unit test. Actual execution charged solely to fresh B2R64h. No old allocation inherited.",
+    "skipped": [],
+    "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+    "source_files": {
+      "__init__.py": "5a69d88599acbfff791a0112cf98db50469951c7e0e6cf676f9474457c221341",
+      "calibration.py": "4a197114c634ee0b1515f7ef2f0e10e0e79128bdcca2e9bb7026515b1bf7b4e2",
+      "common.py": "ec35a476cd9883300bf124751d463c9530e7432c502db5ffba95274cf70d1e60",
+      "decomposition.py": "af784cfe98da8dcee532fc4c8a412ed0a120e88244dd10941aa9b3c7fa5ee999",
+      "design.py": "389ca3e6c67c330088bfcd9f8cbf960fd5945f07f8106afcd462414ce6e70952",
+      "diagnostics.py": "c27816d6e4acb13e5fd0db697311e29ae12d44842dc22e34fbd87285692314fa",
+      "emissions.py": "5123d5458690659824feb9ed3847adf163c4146d8bd416a8e4de4516a8cf93e2",
+      "engineering.py": "f0924fca5c6aa728e34c13eb91b1227a62ecb78be3a40cb2542b80dc87937a59",
+      "pipeline.py": "89f3a61c947ab04dd0ee22a5455076a8bbec5a96cb289c9b2288aa419614fb94",
+      "science.py": "3e21a8c3442b8d0f5040589a456b0821ce66a3eefd181b51d5edb8fec840018a",
+      "study.py": "8a6a8b169f3c2d5ba4a00ef9910aa7f30b66c6fb1692dd2e63db2884e8a1fc96",
+      "tests.py": "e970676ddf1386ec2e5d121afc65d7fd4fedbd597735824e471d77a03ab7a521",
+      "validation.py": "bb45107754f26a2f732a51cc1dce59d9bc39f26576da1b16fede2e2a3ba93265"
+    },
+    "status": "PASS"
+  },
+  {
+    "config_SHA256": "16d7d1a31fc5141414ff680f02fbf5c198ee8f0c6eed468d319e4d178c7783c8",
+    "counts": {
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy": 8,
+      "research.bayesian_population.dpm_target_qualification.tests.Moments": 5,
+      "research.bayesian_population.dpm_target_qualification.tests.Residual": 3,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.delivery_tests": 9,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.oracle_tests": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.tests": 36,
+      "research.bayesian_population.stage_b2r_precision_tail_diagnosis.tests": 34
+    },
+    "distinct_tests": 99,
+    "errors": 0,
+    "failures": 0,
+    "log_SHA256": "7915f4ff001acf54a92de315868c6c5244432461188d5d0aa5c6024973e2dbad",
+    "preservation": {
+      "all_bytes_and_modes": true,
+      "protected_paths": 971,
+      "status": "PASS"
+    },
+    "routing": "Legacy test writes only to new B2R software directories; original B2 authorization read only for its mocked exhausted-budget unit test. Actual execution charged solely to fresh B2R64h. No old allocation inherited.",
+    "skipped": [],
+    "source_commit": "a3bea18257cad4aa814e237340624c25b5d39779",
+    "source_files": {
+      "__init__.py": "5a69d88599acbfff791a0112cf98db50469951c7e0e6cf676f9474457c221341",
+      "calibration.py": "4a197114c634ee0b1515f7ef2f0e10e0e79128bdcca2e9bb7026515b1bf7b4e2",
+      "common.py": "ec35a476cd9883300bf124751d463c9530e7432c502db5ffba95274cf70d1e60",
+      "decomposition.py": "af784cfe98da8dcee532fc4c8a412ed0a120e88244dd10941aa9b3c7fa5ee999",
+      "design.py": "389ca3e6c67c330088bfcd9f8cbf960fd5945f07f8106afcd462414ce6e70952",
+      "diagnostics.py": "c27816d6e4acb13e5fd0db697311e29ae12d44842dc22e34fbd87285692314fa",
+      "emissions.py": "5123d5458690659824feb9ed3847adf163c4146d8bd416a8e4de4516a8cf93e2",
+      "engineering.py": "f0924fca5c6aa728e34c13eb91b1227a62ecb78be3a40cb2542b80dc87937a59",
+      "pipeline.py": "95e56d42e638a9f5bb3bb10c703ed6fb23060a27aed6dad1048ec676dd8687c6",
+      "science.py": "3c92a44e56023f37f3f2dc46e1d8089dc4e738ec327d0b51ccdbfd1fa839de92",
+      "study.py": "8a6a8b169f3c2d5ba4a00ef9910aa7f30b66c6fb1692dd2e63db2884e8a1fc96",
+      "tests.py": "f4f5d780db0897c870c34b406d2ccae7f64033523f054bcf2b5e38a4fd55c921",
+      "validation.py": "dbf8dc3313a025e73b01e33c851e127cf04411267801e33610d361b2dc387f07"
+    },
+    "status": "PASS"
+  }
+]

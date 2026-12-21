@@ -1,0 +1,163 @@
+{
+  "BB": "master,950,domain,cell,replicate",
+  "CRP": "master,930,domain,replicate",
+  "mechanism": "master,940,domain,cell,replicate",
+  "power": "master,971,1",
+  "rank": "master,970,domain,replicate",
+  "raw_data_and_labels_private": true,
+  "rows": [
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "2e5272897f1e5da0f9beaf37c889aa8ff35a2cf55befffcbaa3c76a4c061273f",
+      "emission_seeds": [
+        206371344190,
+        206371344191,
+        206371344192,
+        206371344193
+      ],
+      "id": "B2R-Q-0-real",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 204107001805,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "67f2dfa0fee4e9e1ab5813a200cc76a04f3714815713834094f49f73c0ff0e7a",
+      "emission_seeds": [
+        206538732007,
+        206538732008,
+        206538732009,
+        206538732010
+      ],
+      "id": "B2R-Q-1-positive",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 205861415429,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "f481b9cd941a54ef1c50a7a5935d5b990c3d3f1a1e031160886e729aaa0b428f",
+      "emission_seeds": [
+        206866994391,
+        206866994392,
+        206866994393,
+        206866994394
+      ],
+      "id": "B2R-Q-2-positive",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 204508127149,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "cfc8e8cc4ccdc91fa0f668e31271e8ef56053a9ff1263d2ddd92ec4c1cab3a27",
+      "emission_seeds": [
+        203303885821,
+        203303885822,
+        203303885823,
+        203303885824
+      ],
+      "id": "B2R-Q-3-real",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 206321099661,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "8a2625d9b1bd75577c98035a60a3a37c98b82be9ca6687f3794378fcd65d6715",
+      "emission_seeds": [
+        204262244981,
+        204262244982,
+        204262244983,
+        204262244984
+      ],
+      "id": "B2R-Q-4-real",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 203174549261,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "217423f9a7092452f8344602bcc4e262de16b21465ccaa5b19c9fa05e9d01670",
+      "emission_seeds": [
+        206367090099,
+        206367090100,
+        206367090101,
+        206367090102
+      ],
+      "id": "B2R-Q-5-positive",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 204271798037,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "6bb414f1d8b543afa714997aec73e86c22f3cd8dfc973783c60ccc44ce3198bb",
+      "emission_seeds": [
+        205925341742,
+        205925341743,
+        205925341744,
+        205925341745
+      ],
+      "id": "B2R-Q-6-real",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 206055242994,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    },
+    {
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "data_SHA256": "7ae3c45c86b7c9426211b0dec996b4e2d1c5a475c757e920427ae04c3c5048c8",
+      "emission_seeds": [
+        204945699426,
+        204945699427,
+        204945699428,
+        204945699429
+      ],
+      "id": "B2R-Q-7-positive",
+      "per_state_coordinates": "iteration,801 occupied; iteration,802,inner for full populations",
+      "sampler_seed": 204238390063,
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547"
+    }
+  ],
+  "software": "Fixed disjoint n5 DPM CRP ID800001 and256 conjugate-normal power cases are software only"
+}

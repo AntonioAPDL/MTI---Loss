@@ -1,0 +1,15 @@
+{
+  "PDF": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2r_precision_tail_diagnosis_v1_20261220/builds/1797826267548272725/B2R_ADVISOR_REPORT.pdf",
+  "PDF_SHA256": "859b8e3e5b4c001a2433969b54de71bb9e790e598a92c0fdd15f6405b640debf",
+  "SOURCE_DATE_EPOCH": 1797811200,
+  "figures": {
+    "estimators.pdf": "9296de5d9042610241aae2ea3a0ed6f5b9a55fa4058d780e5aab5569d52283c8",
+    "qualification.pdf": "c98dcb2806e001b8bfd6732216dfed08bd956219e721eb05a4d497face790064"
+  },
+  "pages": 4,
+  "path_independent_trailer_ID": true,
+  "source_TeX_SHA256": "5a63d9fb1f7eef223f79c9238357f2aec4bf58466c3f50d15815ed5f69a3228d",
+  "source_commit": "ae86e709b90a136997e81b34fd88728905d5deae",
+  "status": "BUILT_PENDING_VISUAL_REVIEW",
+  "warnings": []
+}

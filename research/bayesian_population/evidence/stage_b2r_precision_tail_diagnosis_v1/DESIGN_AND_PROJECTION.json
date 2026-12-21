@@ -1,0 +1,176 @@
+{
+  "actions": {
+    "positive": {
+      "body_informative": {
+        "M2": 7.3890560989306495,
+        "SD": 2.1611974158950877,
+        "content": 0.9727488739023449,
+        "displacement": -0.08534081104839004,
+        "mu": 1.6487212707001282,
+        "q": true,
+        "tail_M1": 0.6616214166439734,
+        "tail_M2": 5.714493878665846,
+        "tail_centered_share": 0.8178560794966918,
+        "tail_mass": 0.10564977366685535
+      },
+      "body_main": {
+        "M2": 7.3890560989306495,
+        "SD": 2.1611974158950877,
+        "content": 0.9544997361036416,
+        "displacement": -0.09151683986682205,
+        "mu": 1.6487212707001282,
+        "q": true,
+        "tail_M1": 0.6616214166439734,
+        "tail_M2": 5.714493878665846,
+        "tail_centered_share": 0.8178560794966918,
+        "tail_mass": 0.10564977366685535
+      },
+      "informative_action": [
+        0.09536916221554961,
+        8.166169912567652
+      ],
+      "main_action": [
+        0.1353352832366127,
+        7.38905609893065
+      ],
+      "margin": 0.014659188951609961,
+      "mixture_informative": {
+        "M2": 9.762084860583547,
+        "SD": 2.574527974369893,
+        "content": 0.9651399391491554,
+        "displacement": -0.11472608995624133,
+        "mu": 1.7702797998537978,
+        "q": false,
+        "tail_M1": 0.792864596662992,
+        "tail_M2": 8.103699037932891,
+        "tail_centered_share": 0.8532403567995421,
+        "tail_mass": 0.11453117927692905
+      },
+      "mixture_main": {
+        "M2": 9.762084860583547,
+        "SD": 2.574527974369893,
+        "content": 0.9465412912819198,
+        "displacement": -0.12120014694193491,
+        "mu": 1.7702797998537978,
+        "q": false,
+        "tail_M1": 0.792864596662992,
+        "tail_M2": 8.103699037932891,
+        "tail_centered_share": 0.8532403567995421,
+        "tail_mass": 0.11453117927692905
+      },
+      "selection": "Analytic known-law grid low[-2.6,-1.7], high[1.7,2.6], 19x19; maximize minimum distance to c=.9 / eta=.1, body feasible and mixture mean-infeasible. No data/posterior outcomes.",
+      "threshold": 3.4903429574618414
+    },
+    "real": {
+      "body_informative": {
+        "M2": 1.0,
+        "SD": 1.0,
+        "content": 0.9492248719156808,
+        "displacement": -0.08061396108267557,
+        "mu": 0.0,
+        "q": true,
+        "tail_M1": 0.0044318484119380075,
+        "tail_M2": 0.014645443267444117,
+        "tail_centered_share": 0.014645443267444117,
+        "tail_mass": 0.0013498980316300933
+      },
+      "body_main": {
+        "M2": 1.0,
+        "SD": 1.0,
+        "content": 0.9544997361036416,
+        "displacement": 0.0,
+        "mu": 0.0,
+        "q": true,
+        "tail_M1": 0.0044318484119380075,
+        "tail_M2": 0.014645443267444117,
+        "tail_centered_share": 0.014645443267444117,
+        "tail_mass": 0.0013498980316300933
+      },
+      "informative_action": [
+        -2.5,
+        1.7
+      ],
+      "main_action": [
+        -2.0,
+        2.0
+      ],
+      "margin": 0.019386038917324433,
+      "mixture_informative": {
+        "M2": 1.3525,
+        "SD": 1.1614215427655885,
+        "content": 0.9397326231965241,
+        "displacement": -0.12107056387799059,
+        "mu": 0.06,
+        "q": false,
+        "tail_M1": 0.06438752989900277,
+        "tail_M2": 0.3769989887505464,
+        "tail_centered_share": 0.27378849151102036,
+        "tail_mass": 0.011336399041447915
+      },
+      "mixture_main": {
+        "M2": 1.3525,
+        "SD": 1.1614215427655885,
+        "content": 0.9449547387426052,
+        "displacement": -0.051660829243039,
+        "mu": 0.06,
+        "q": true,
+        "tail_M1": 0.06438752989900277,
+        "tail_M2": 0.3769989887505464,
+        "tail_centered_share": 0.27378849151102036,
+        "tail_mass": 0.011336399041447915
+      },
+      "selection": "Analytic known-law grid low[-2.6,-1.7], high[1.7,2.6], 19x19; maximize minimum distance to c=.9 / eta=.1, body feasible and mixture mean-infeasible. No data/posterior outcomes.",
+      "threshold": 3.0
+    }
+  },
+  "config_SHA256": "6cdb6f5ebba8b9da7c4c37c89dbb7e77dea71e44c732d7f0f4f63362d98c334c",
+  "menu_profile": [
+    {
+      "actions": 1,
+      "combined_sweep_plus_output_CPU": 0.057780362699999976,
+      "domain": "real",
+      "n": 50
+    },
+    {
+      "actions": 2,
+      "combined_sweep_plus_output_CPU": 0.10805768795000001,
+      "domain": "real",
+      "n": 100
+    },
+    {
+      "actions": 3,
+      "combined_sweep_plus_output_CPU": 0.11851088474999996,
+      "domain": "real",
+      "n": 100
+    },
+    {
+      "actions": 1,
+      "combined_sweep_plus_output_CPU": 0.05774695444999996,
+      "domain": "positive",
+      "n": 50
+    },
+    {
+      "actions": 2,
+      "combined_sweep_plus_output_CPU": 0.10978152935,
+      "domain": "positive",
+      "n": 100
+    },
+    {
+      "actions": 3,
+      "combined_sweep_plus_output_CPU": 0.12105457574999993,
+      "domain": "positive",
+      "n": 100
+    }
+  ],
+  "projection": {
+    "Q_CPU_seconds": 13426.15271652351,
+    "SBC_CPU_seconds": 89522.94022905851,
+    "delivery_reserved_seconds": 23040,
+    "mechanism_CPU_seconds": 100313.3648199271,
+    "method": "Max matched sweep and menu costs, all scheduled extensions in every fit; 10% CPU inflation +20 seconds/fit diagnostics/startup/I-O; no early-stop savings assumed. Tiny n/25 conservatively costed at n8/n50. Four chains per fit. Six nonredundant oracle fits.",
+    "total_conservative_CPU_hours": 63.03508051646448,
+    "total_conservative_CPU_seconds": 226926.28985927213
+  },
+  "source_commit": "1d09faf7576b0e124d4e6cc8721067f1448520db",
+  "status": "PASS"
+}

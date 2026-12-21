@@ -1,0 +1,15 @@
+{
+  "gate_rows": 702,
+  "gates": {
+    "R0": "PASS",
+    "R1": "PASS",
+    "R2": "UNRESOLVED",
+    "R3": "NOT RUN",
+    "R4": "NOT RUN",
+    "R5": "NOT ESTABLISHED",
+    "R6": "NOT RUN"
+  },
+  "no_new_stochastic_outputs": true,
+  "source_run": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+  "status": "PASS"
+}

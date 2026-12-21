@@ -1,0 +1,22 @@
+{
+  "B2_compact_evidence": {
+    "evidence_files": 56,
+    "source_and_artifact_files": 37,
+    "status": "PASS"
+  },
+  "actual_allocation_hours": 64,
+  "authorization_SHA256": "984b20170d8b32590cc9911877d82fee9be80eef4408429779d7bfe523942d36",
+  "base": "d1ff7e2c12de9a91dee8a9364b062eb9fce98a13",
+  "brief_SHA256": "67b7d75ef94b498f4af1fca6b93b25e41f52e188ce523eecea2bd96d8e2e9e09",
+  "historical_readback_SHA256": "59020dec806001cd1018b6e71fa633bd75623d040c11effc959fd46c64a419a7",
+  "preservation": {
+    "all_bytes_and_modes": true,
+    "protected_paths": 971,
+    "status": "PASS"
+  },
+  "prior_unchanged": true,
+  "profile_SHA256": "9b65fb77463b0c2b34a5fa84517a5b3e0f8fd1461d3ccd25b77a578baa4fd494",
+  "projection_SHA256": "38469da7bb84f422b3ec05460532d4dad141eec06fea3c18e0ae8f6154477d63",
+  "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+  "status": "PASS"
+}

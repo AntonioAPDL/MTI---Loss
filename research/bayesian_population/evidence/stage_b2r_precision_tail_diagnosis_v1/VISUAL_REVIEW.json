@@ -1,0 +1,15 @@
+{
+  "PDF_SHA256": "859b8e3e5b4c001a2433969b54de71bb9e790e598a92c0fdd15f6405b640debf",
+  "all_numerical_values_unchanged_by_editorial_corrections": true,
+  "build_receipt": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2r_precision_tail_diagnosis_v1_20261220/builds/1797826267548272725/receipt.json",
+  "drafts_preserved": true,
+  "page_SHA256": {
+    "advisor-1.png": "9a060f828dfd27b3812afd5c2806f16300c0434b10dfd5fc8d3a11ffc18f5fdc",
+    "advisor-2.png": "18b6fc1f0621f7537ca5d5f59f0447b0b76f314d118090eb57a561cc17aed058",
+    "advisor-3.png": "fafd47460352b934c8eacb40f49edaceddab2ae780496d70341d1842fe5ca374",
+    "advisor-4.png": "ad41de56d04598380c3ae5d2fde55dd477580a1badf11ce876e4ebd0e8813062"
+  },
+  "pages": 4,
+  "review": "All four release pages individually visually inspected. Tables/figures readable, no clipping or overflow. Corrected case labels explicitly verified. Private global-g trace/rank panels for real n50/n100 and positive n8 tail trace/rank panel inspected; no claim that all private panels were reviewed.",
+  "status": "PASS"
+}

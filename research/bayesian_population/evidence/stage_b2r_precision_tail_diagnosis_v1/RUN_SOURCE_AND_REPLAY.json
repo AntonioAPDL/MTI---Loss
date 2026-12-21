@@ -1,0 +1,316 @@
+{
+  "NPZ_chunks_verified": 544,
+  "actual_fit_attempts": 8,
+  "matched_successor_replays_not_new_chains": true,
+  "no_new_independent_stochastic_outputs": true,
+  "rows": [
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "2e5272897f1e5da0f9beaf37c889aa8ff35a2cf55befffcbaa3c76a4c061273f",
+      "domain": "real",
+      "id": "B2R-Q-0-real",
+      "identity_SHA256": "27e43c5c3e3a28e6353befafebd2e8a8b8fd7cb9e494f6298f90103f8e4c069d",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "67f2dfa0fee4e9e1ab5813a200cc76a04f3714815713834094f49f73c0ff0e7a",
+      "domain": "positive",
+      "id": "B2R-Q-1-positive",
+      "identity_SHA256": "fd95932be22c58f40c235b15166fddab8366c7f392dd200ae4cc9b8e95719c04",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f481b9cd941a54ef1c50a7a5935d5b990c3d3f1a1e031160886e729aaa0b428f",
+      "domain": "positive",
+      "id": "B2R-Q-2-positive",
+      "identity_SHA256": "9da8130198afc9fbb8fdada7f36084cc553a531aafce9051bac5ecab29d0040e",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "cfc8e8cc4ccdc91fa0f668e31271e8ef56053a9ff1263d2ddd92ec4c1cab3a27",
+      "domain": "real",
+      "id": "B2R-Q-3-real",
+      "identity_SHA256": "81ff3b5f60d1f465143d7b1b180777078ae8f1c00381f59a45586de9d084c231",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "8a2625d9b1bd75577c98035a60a3a37c98b82be9ca6687f3794378fcd65d6715",
+      "domain": "real",
+      "id": "B2R-Q-4-real",
+      "identity_SHA256": "bf58f5e251da70b81c70bc2b8b60468fbffa8e1fad74469d298f3cdfaedee697",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "217423f9a7092452f8344602bcc4e262de16b21465ccaa5b19c9fa05e9d01670",
+      "domain": "positive",
+      "id": "B2R-Q-5-positive",
+      "identity_SHA256": "14959408d349a0893c52d90d9deebfd295c618b29fccc6083cb1c3a322224dbd",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "6bb414f1d8b543afa714997aec73e86c22f3cd8dfc973783c60ccc44ce3198bb",
+      "domain": "real",
+      "id": "B2R-Q-6-real",
+      "identity_SHA256": "8dbe9dd68009d01565454c07fec522d247882ac7a8cc7ee7f471e53b58c02ca0",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "7ae3c45c86b7c9426211b0dec996b4e2d1c5a475c757e920427ae04c3c5048c8",
+      "domain": "positive",
+      "id": "B2R-Q-7-positive",
+      "identity_SHA256": "6ce37ff985bb0ab534809c99098045c50247477d81912e3db354b53c1466179b",
+      "orphans": [],
+      "phase": "qualification",
+      "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+      "source_files_verified": true
+    }
+  ],
+  "source_blob_entries_verified": 19,
+  "source_code_at_actual_run_versions": true,
+  "status": "PASS",
+  "stored_full_population_outputs": 278528
+}

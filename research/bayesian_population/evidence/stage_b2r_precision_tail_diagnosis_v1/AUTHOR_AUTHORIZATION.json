@@ -1,0 +1,10 @@
+{
+  "UTC": "2026-12-21T02:40:30.463974+00:00",
+  "source": "/home/jaguir26/.codex/attachments/69dd158d-5d02-4f90-ba7a-768002509862/Pasted text.txt",
+  "SHA256": "67b7d75ef94b498f4af1fca6b93b25e41f52e188ce523eecea2bd96d8e2e9e09",
+  "fresh_allocation": true,
+  "total_CPU_hours": 64,
+  "engineering_CPU_hours": 6,
+  "delivery_reserve_hours": 6.4,
+  "no_phase_reconfirmation": true
+}

@@ -1,0 +1,9 @@
+{
+  "actual_R_wrapper": true,
+  "compact_input_receipt_SHA256": "ab41c07632e59744ff1484b96b19ce9ff499d220898fc429f2f3a3922b213a17",
+  "diagnostics_SHA256": "c2334fc4f3e72873889858207e625c03a649d5bfcfccd04268aa25d11077c8f8",
+  "scope": "Independent synthetic diagnostic-vector software fixture, not posterior qualification or scientific datasets.",
+  "source_commit": "1707e9dcc3ba8028cf7eceaf04508cfc42a2a547",
+  "status": "PASS",
+  "variables": 45
+}

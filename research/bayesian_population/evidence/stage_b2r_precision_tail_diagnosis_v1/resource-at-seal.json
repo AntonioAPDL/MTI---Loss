@@ -1,0 +1,14 @@
+{
+  "charged_CPU_hours": 2.755439795424722,
+  "limits": {
+    "AS_per_worker_bytes": 1073741824,
+    "delivery_reserve_seconds": 23040,
+    "disk_bytes": 12884901888,
+    "initial_CPU_seconds": 21600,
+    "threads": 1,
+    "total_CPU_seconds": 230400,
+    "workers": 8
+  },
+  "private_bytes": 139053038,
+  "scope": "Snapshot before final Git/restores. Worker/R costs, failed software attempts and conservative allowances remain; final external receipt closes actual total."
+}

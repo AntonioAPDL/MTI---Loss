@@ -1,0 +1,146 @@
+[
+  {
+    "gzip_SHA256": "a2258728490634a7b195209f87bd5aa0b43d90e453a4224810f04361f47afc93",
+    "path": "B2R-Q-0-real-diagnostics-1024.csv.gz",
+    "raw_SHA256": "20a803f420b05c83cb69f08ca81e6e82a5d87124007cf33bebd6f58184e94361",
+    "raw_bytes": 9644
+  },
+  {
+    "gzip_SHA256": "2205b3158f6ceee46b903aded05aa2afe1f861f0220461b7d8446b6d386aa6f8",
+    "path": "B2R-Q-0-real-diagnostics-2048.csv.gz",
+    "raw_SHA256": "b849cafdcd44956e31c4ff2bd9209430fdadfe19715d536476b7c881e4d06503",
+    "raw_bytes": 9770
+  },
+  {
+    "gzip_SHA256": "c67293814912909de6674f968610e09f8562f4f87d0e0877746db3a0088b2015",
+    "path": "B2R-Q-1-positive-diagnostics-1024.csv.gz",
+    "raw_SHA256": "f0a521bc6136a93f075ed2007a2dffb1bf895fe9893d3aecdedbe011d762f454",
+    "raw_bytes": 9639
+  },
+  {
+    "gzip_SHA256": "cb2468dbc4cefdab07934e6112d8cc46549a5750d872ab074c8ec7b677bd2eda",
+    "path": "B2R-Q-2-positive-diagnostics-1024.csv.gz",
+    "raw_SHA256": "c34a1b2416d39975d42bcbbea87d217e1b776b8ca97d2cf800b6614cb8b01449",
+    "raw_bytes": 9665
+  },
+  {
+    "gzip_SHA256": "8c4477792f0bcad32537fc44d98808f2f4090345388f7abe6a81607c2e938085",
+    "path": "B2R-Q-3-real-diagnostics-3072.csv.gz",
+    "raw_SHA256": "1df507bef680e9594fc421f97723e8d310a70704eb83fac3cfe6c046af2034c9",
+    "raw_bytes": 9797
+  },
+  {
+    "gzip_SHA256": "7224d44f1e7590076310ac6c19cb6453e1576110da55ac427cbd1d7a00d9060f",
+    "path": "B2R-Q-3-real-diagnostics-1024.csv.gz",
+    "raw_SHA256": "54ce9b002e2e12b8184bcd8e620714c2cca69153049cdd5877fcb5c45e8af482",
+    "raw_bytes": 9676
+  },
+  {
+    "gzip_SHA256": "22b537f3ac0faf5f48c1a8be8fb37107a4e8a0389e166796de4c2302c8f2f24f",
+    "path": "B2R-Q-3-real-diagnostics-2048.csv.gz",
+    "raw_SHA256": "00b26eddd601942928bdd9c6b9df17552a52ef8d69e28011461268ed220a8599",
+    "raw_bytes": 9789
+  },
+  {
+    "gzip_SHA256": "c8e5dc360ed856c5fbf4cc0fb5fda280c4d482cdb9ab696a12204648e00f4b1c",
+    "path": "B2R-Q-4-real-diagnostics-3072.csv.gz",
+    "raw_SHA256": "6b03653e4562c0fe5282fd2143bd96aaca640fc2a56fcdde78fe41719c689ed1",
+    "raw_bytes": 9812
+  },
+  {
+    "gzip_SHA256": "b5aae7539831dfa00fd51dba3c93f84f220416d6edfb55f4e08960a18e22f698",
+    "path": "B2R-Q-4-real-diagnostics-1024.csv.gz",
+    "raw_SHA256": "e33d5427b27ee112abd5dfb2844feaab75b3b66d233670a320f394a53b67812f",
+    "raw_bytes": 9700
+  },
+  {
+    "gzip_SHA256": "42a071bf0d8ea2dc2383a237864aa7e8070d4ec3a8b066530097e0661ee0f998",
+    "path": "B2R-Q-4-real-diagnostics-2048.csv.gz",
+    "raw_SHA256": "7ce9db0a9720561f181df42a31cee78178cc207270b6e1f65598b79a3497c489",
+    "raw_bytes": 9810
+  },
+  {
+    "gzip_SHA256": "e3bcc0b0d7ec4d03b43e39486c39aa09747bb2e1c3ace479e49f483fbecf64bc",
+    "path": "B2R-Q-5-positive-diagnostics-1024.csv.gz",
+    "raw_SHA256": "f625b816d81b0ba9e74871aa3da9d2afe8a327f63900c569748a7bf518fd0b3b",
+    "raw_bytes": 9639
+  },
+  {
+    "gzip_SHA256": "2c0e1c8ec9f6acd33731f0fe22ad00a982dc7267abe9800930a48b3980adef60",
+    "path": "B2R-Q-5-positive-diagnostics-2048.csv.gz",
+    "raw_SHA256": "20f4ce9393e647765421604f4a6b4fffd416e94d2f80e8c92ae4d1dedb976fc1",
+    "raw_bytes": 9717
+  },
+  {
+    "gzip_SHA256": "4274dfcf9a4f3852ab4bb7e48ec4cac91af1fa63a0f1bfae5b548be00fe63733",
+    "path": "B2R-Q-6-real-diagnostics-3072.csv.gz",
+    "raw_SHA256": "93369ef11c0d3de482cf010f91779d36cb2781784ea27d34b6141bdfe51a82e6",
+    "raw_bytes": 9779
+  },
+  {
+    "gzip_SHA256": "7a3dc9714e85fe8d8482a14ace4325844b1cbfdd4d2a0418f72abc9799bfc80d",
+    "path": "B2R-Q-6-real-diagnostics-1024.csv.gz",
+    "raw_SHA256": "a269b3277b616d209c332bde9d7a20afe9f7408f8197786163626c7383ec1ea5",
+    "raw_bytes": 9675
+  },
+  {
+    "gzip_SHA256": "5929fcea0490589e00cd020d2b412df4321fe231d405f3d42b6ef3d5343c137e",
+    "path": "B2R-Q-6-real-diagnostics-2048.csv.gz",
+    "raw_SHA256": "138774ac54e3dfa11958d7677b062f2328e6845ceb259f5a4d6209bed1619ed2",
+    "raw_bytes": 9767
+  },
+  {
+    "gzip_SHA256": "de66c11bb726c50d42b335313cf8af3b832cab46d7f6ab6844b936ca0a16c276",
+    "path": "B2R-Q-7-positive-diagnostics-1024.csv.gz",
+    "raw_SHA256": "3deb796241b4f64175544c9a3f6c0fda97e6b75c88f1011568abe9f773f9efa6",
+    "raw_bytes": 9642
+  },
+  {
+    "gzip_SHA256": "c6a4b3496635408ccdb1323a4b6fd58270dab619f4cb3ffff8ab0822636c7557",
+    "path": "B2R-Q-7-positive-diagnostics-2048.csv.gz",
+    "raw_SHA256": "1b7074f0577e3e1105bf596bb09fb6ff100122b3c0cd93969cb69db93fb6163b",
+    "raw_bytes": 9737
+  },
+  {
+    "gzip_SHA256": "d22081a9a445796f7217d66a889719df8cf1e25549b21dd43b89c7000208c6d4",
+    "path": "all-fits-attempts-and-final-rows.jsonl.gz",
+    "raw_SHA256": "61d3f8eb33a42091c307dbc24933d0a1d53d90f5d6ac1178644fc74ad3050e55",
+    "raw_bytes": 1254983
+  },
+  {
+    "gzip_SHA256": "b17e6f1aac885544f2e3d5f6bdf9a64d49e2761a6cd5a9c77648e826dd4218c8",
+    "path": "private-chain-file-manifest.json.gz",
+    "raw_SHA256": "a6734d6b2f826933077ecddfa94d9aef77f41c4731fe8e365bff8d200c65c3ba",
+    "raw_bytes": 185191
+  },
+  {
+    "gzip_SHA256": "eb7910a049f038072bb7e6b45822b448e35665760ee3a9d3e23ea573091b7d75",
+    "path": "tests-1797821950791948474.log.gz",
+    "raw_SHA256": "a182c4a9f0090e96ddcc0d7148e3d9d8caf372c3916c7b9f8ce748a48f58fbdd",
+    "raw_bytes": 15151
+  },
+  {
+    "gzip_SHA256": "4be918f6b8683e2fbcc7e3378d365dcff4909f76980d7468e965f97d5d827da1",
+    "path": "tests-1797822239832827093.log.gz",
+    "raw_SHA256": "851e842c8062b84e17592535095c96c7b2b55ae7afefbe24c6554a88ea29d9de",
+    "raw_bytes": 17065
+  },
+  {
+    "gzip_SHA256": "95d6e151a8b3e1292ca31f27f6d6a4e58041d33dd2674b7ae55af99c079d6996",
+    "path": "tests-1797822361924864480.log.gz",
+    "raw_SHA256": "db3a3c16eef41b048b5258dc9c4442f266dcc513f9a722a7d06f00b00ead76d6",
+    "raw_bytes": 15682
+  },
+  {
+    "gzip_SHA256": "ef586bbc53e23f731849f2ba1354eb52cb93e82f59c933b5bc9618ca7bdc70d3",
+    "path": "tests-1797825515599388975.log.gz",
+    "raw_SHA256": "7915f4ff001acf54a92de315868c6c5244432461188d5d0aa5c6024973e2dbad",
+    "raw_bytes": 16064
+  },
+  {
+    "gzip_SHA256": "8a7a843c43a1c07bf3841506de2e1cebcff219de8c56e503c182bc44ab9288c9",
+    "path": "usage-at-seal.jsonl.gz",
+    "raw_SHA256": "2eafcbd51cd2e677108d6770dc9c6d3231aed4e2e4248f43725fa017c40e1c69",
+    "raw_bytes": 6589
+  }
+]

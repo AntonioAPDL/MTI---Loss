@@ -1,0 +1,316 @@
+{
+  "numerical": {
+    "checkpoints": [
+      64,
+      128
+    ],
+    "family_risk": 0.001,
+    "moment_absolute": 1e-07,
+    "output_ceiling": 40000000
+  },
+  "rows": [
+    {
+      "domain": "real",
+      "n": 8,
+      "remote": false,
+      "schedules": [
+        {
+          "CPU_per_output": 0.005447794849999998,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.007816263400000013,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.009825080600000003,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.014754568550000013,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.006510069299999999
+    },
+    {
+      "domain": "real",
+      "n": 8,
+      "remote": true,
+      "schedules": [
+        {
+          "CPU_per_output": 0.004916415100000004,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.007410127300000013,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.009824611500000002,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.014722445849999998,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.006246522749999994
+    },
+    {
+      "domain": "real",
+      "n": 50,
+      "remote": false,
+      "schedules": [
+        {
+          "CPU_per_output": 0.0050263081499999805,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.008364660599999985,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.011687196950000001,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.018314750349999985,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.03612696604999999
+    },
+    {
+      "domain": "real",
+      "n": 50,
+      "remote": true,
+      "schedules": [
+        {
+          "CPU_per_output": 0.005037026799999999,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.00848410930000001,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.011740755950000015,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.01846236505000003,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.03592329620000001
+    },
+    {
+      "domain": "real",
+      "n": 100,
+      "remote": false,
+      "schedules": [
+        {
+          "CPU_per_output": 0.004918207550000009,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.009353714700000015,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.01389718965000002,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.02241039580000006,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.07036123174999998
+    },
+    {
+      "domain": "real",
+      "n": 100,
+      "remote": true,
+      "schedules": [
+        {
+          "CPU_per_output": 0.005051048549999937,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.00947016999999999,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.013919518400000008,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.02277845469999997,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.07055648789999998
+    },
+    {
+      "domain": "positive",
+      "n": 8,
+      "remote": false,
+      "schedules": [
+        {
+          "CPU_per_output": 0.0047538822499999965,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.007282017449999944,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.009702779849999921,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.014658540150000033,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.006082974350000025
+    },
+    {
+      "domain": "positive",
+      "n": 8,
+      "remote": true,
+      "schedules": [
+        {
+          "CPU_per_output": 0.004801213099999924,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.007295749299999965,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.009822664900000078,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.014719798150000064,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.006124877999999967
+    },
+    {
+      "domain": "positive",
+      "n": 50,
+      "remote": false,
+      "schedules": [
+        {
+          "CPU_per_output": 0.0051469935500000116,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.00859166215000009,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.01198940559999997,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.018796598399999986,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.03597478220000001
+    },
+    {
+      "domain": "positive",
+      "n": 50,
+      "remote": true,
+      "schedules": [
+        {
+          "CPU_per_output": 0.00508560720000002,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.008526640250000028,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.01193655084999996,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.018914659700000058,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.03597275174999996
+    },
+    {
+      "domain": "positive",
+      "n": 100,
+      "remote": false,
+      "schedules": [
+        {
+          "CPU_per_output": 0.0051589379000001045,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.009713613099999917,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.01419611519999986,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.023730998649999967,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.07194093700000011
+    },
+    {
+      "domain": "positive",
+      "n": 100,
+      "remote": true,
+      "schedules": [
+        {
+          "CPU_per_output": 0.005213744849999991,
+          "inner": 0
+        },
+        {
+          "CPU_per_output": 0.009840430749999917,
+          "inner": 1
+        },
+        {
+          "CPU_per_output": 0.014312770649999963,
+          "inner": 2
+        },
+        {
+          "CPU_per_output": 0.023297062400000002,
+          "inner": 4
+        }
+      ],
+      "states": 20,
+      "sweep_CPU": 0.07203292500000007
+    }
+  ],
+  "scope": "Matched states and distinct emission streams; these four timing fixture families are not independent qualification. Includes all partial moments/score; no new prior bank.",
+  "source_commit": "45aed3a8f4ba8570df252990aa7fac91e45cc123",
+  "status": "PASS"
+}
