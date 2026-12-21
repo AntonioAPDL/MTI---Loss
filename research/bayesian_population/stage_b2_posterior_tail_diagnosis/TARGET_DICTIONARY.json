@@ -1,0 +1,41 @@
+{
+  "primary": [
+    "population mu",
+    "raw M2 relative to fixed origin",
+    "SD",
+    "tail probability",
+    "tail raw first and second contributions",
+    "fixed action content",
+    "fixed action retained first moment",
+    "standardized displacement",
+    "joint feasibility probability"
+  ],
+  "secondary": [
+    "g",
+    "occupied clusters",
+    "remote isolation",
+    "co-clustering",
+    "conditional linear covariance",
+    "RB/full-draw agreement",
+    "tail centered variance share",
+    "joint observed-data log likelihood"
+  ],
+  "units": "frozen generic o=0,s=1; positive modeled in log coordinate with Jacobian",
+  "tolerances": {
+    "rhat": 1.01,
+    "ESS_bulk": 400,
+    "ESS_tail": 400,
+    "MCSE_mu": 0.01,
+    "MCSE_M2_relative": 0.02,
+    "MCSE_M2_floor": 1.0,
+    "MCSE_tail_mass": 0.001,
+    "MCSE_tail_M2_relative": 0.02,
+    "MCSE_tail_M2_floor": 1.0,
+    "MCSE_content": 0.001,
+    "MCSE_displacement": 0.002,
+    "MCSE_q": 0.005,
+    "residual_ambiguity": 0.001,
+    "constant_indicators": "UNRESOLVED; no iid-binomial interval for correlated draws"
+  },
+  "no_optimizer_targets": true
+}

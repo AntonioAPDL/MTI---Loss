@@ -1,0 +1,254 @@
+{
+  "SBC": {
+    "domains": [
+      "real",
+      "positive"
+    ],
+    "family_alpha": 0.05,
+    "gate": "G0,G1,G2 plus gross-defect sensitivity and per-fit convergence; otherwise NOT RUN/UNRESOLVED",
+    "n": 50,
+    "posterior_rank_draws": 32,
+    "power_alternatives": [
+      "Beta(.15,.15)",
+      "Beta(15,15)",
+      "Beta(1,12)",
+      "Beta(12,1)"
+    ],
+    "power_min": 0.8,
+    "power_replicates": 2048,
+    "rank_bins": 4,
+    "rank_policy": "one designated full-population draw per thinned state, independent randomized ties; interval ranks retained; approximate MCMC SBC only",
+    "rank_spacing": 64,
+    "replicates_per_domain": 32,
+    "score_bin_halfwidth_model_scale": 0.1,
+    "targets": [
+      "mu",
+      "M2",
+      "SD",
+      "tail_mass",
+      "tail_M2",
+      "content",
+      "displacement",
+      "binned_predictive_score"
+    ]
+  },
+  "base": "0a6ed272b46d6c22762754f635251b73987dcf3f",
+  "budget": {
+    "RAM_per_worker_bytes": 1073741824,
+    "delivery_reserve_seconds": 5760,
+    "disk_bytes": 4294967296,
+    "execution": "foreground/nice5; standalone host, no scheduler detected; no unrelated jobs changed",
+    "initial_engineering_CPU_seconds": 3600,
+    "threads_per_worker": 1,
+    "total_CPU_seconds": 57600,
+    "workers": 4
+  },
+  "decision": {
+    "B3": "NOT RUN",
+    "all_failed_and_unrun_IDs_retained": true,
+    "optimizer_UQ": "NOT RUN",
+    "practical_prior": "NOT ESTABLISHED",
+    "prior_tuning": false
+  },
+  "engineering": [
+    {
+      "domain": "real",
+      "id": "E-real-0",
+      "kind": "central",
+      "n": 8
+    },
+    {
+      "domain": "real",
+      "id": "E-real-1",
+      "kind": "remote",
+      "n": 12
+    },
+    {
+      "domain": "positive",
+      "id": "E-positive-0",
+      "kind": "central",
+      "n": 8
+    },
+    {
+      "domain": "positive",
+      "id": "E-positive-1",
+      "kind": "remote",
+      "n": 12
+    }
+  ],
+  "fixtures": {
+    "actions_positive": [
+      [
+        "exp(-1.6)",
+        "exp(1.6)"
+      ],
+      [
+        "exp(-2.5)",
+        "exp(2.5)"
+      ]
+    ],
+    "actions_real": [
+      [
+        -1.6,
+        1.6
+      ],
+      [
+        -2.5,
+        4.5
+      ]
+    ],
+    "c": 0.9,
+    "definition": "Deterministic normal quantile body points, last observation remote; no prior outcomes used",
+    "eta": 0.1,
+    "fixed_threshold_positive": "exp(1)",
+    "fixed_threshold_real": 2.0,
+    "location_body_sd": 0.65,
+    "qualified_action_index": 0,
+    "remote_location_positive": 2.0,
+    "remote_location_real": 4.0,
+    "remote_variance": 0.04
+  },
+  "gates": {
+    "ESS_bulk": 400,
+    "ESS_tail": 400,
+    "MCSE_M2_floor": 1.0,
+    "MCSE_M2_relative": 0.02,
+    "MCSE_content": 0.001,
+    "MCSE_displacement": 0.002,
+    "MCSE_mu": 0.01,
+    "MCSE_q": 0.005,
+    "MCSE_tail_M2_floor": 1.0,
+    "MCSE_tail_M2_relative": 0.02,
+    "MCSE_tail_mass": 0.001,
+    "constant_indicators": "UNRESOLVED; no iid-binomial interval for correlated draws",
+    "residual_ambiguity": 0.001,
+    "rhat": 1.01
+  },
+  "locked": [
+    {
+      "domain": "real",
+      "id": "L-real-0",
+      "kind": "tiny-exact",
+      "n": 4
+    },
+    {
+      "domain": "real",
+      "id": "L-real-1",
+      "kind": "remote",
+      "n": 25
+    },
+    {
+      "domain": "positive",
+      "id": "L-positive-0",
+      "kind": "tiny-exact",
+      "n": 4
+    },
+    {
+      "domain": "positive",
+      "id": "L-positive-1",
+      "kind": "remote",
+      "n": 25
+    }
+  ],
+  "mechanisms": {
+    "body_variance": 1.0,
+    "cells": [
+      "body-only",
+      "tail0",
+      "tail1",
+      "tail3"
+    ],
+    "comparators": [
+      "empirical",
+      "BB"
+    ],
+    "counts": [
+      0,
+      1,
+      3
+    ],
+    "domains": [
+      "real",
+      "positive"
+    ],
+    "epsilon": 0.01,
+    "gate": "G0,G1,G2,G3 required in both registered domains; no success-only narrowing",
+    "n": 100,
+    "optional_n500": false,
+    "oracle_partition_replicate": 0,
+    "paired": false,
+    "remote_variance": 0.25,
+    "replicates_per_cell": 4,
+    "separation_positive": 2.5,
+    "separation_real": 6.0,
+    "tail_threshold": "midpoint in model coordinates"
+  },
+  "model": "target-analytical-A-v1",
+  "numerical": {
+    "CDF_error": 2e-12,
+    "checkpoints": [
+      64,
+      128
+    ],
+    "orders": [
+      1,
+      2
+    ],
+    "population_count_ceiling": 3000000,
+    "probability_absolute": 1e-10,
+    "relative": 1e-08,
+    "residual_family_risk": 0.001,
+    "residual_moment_absolute": 1e-07
+  },
+  "profile": [
+    {
+      "domain": "real",
+      "id": "P-real-50",
+      "kind": "central",
+      "n": 50,
+      "sweeps": 32
+    },
+    {
+      "domain": "positive",
+      "id": "P-positive-50",
+      "kind": "central",
+      "n": 50,
+      "sweeps": 32
+    }
+  ],
+  "sampler": {
+    "chains": 4,
+    "checkpoint_sweeps": 256,
+    "extension": 4096,
+    "kernel": "collapsed allocation, occupied v augmentation, theta-integrated Gaussian g update; regenerate output v/theta from current partition/g",
+    "max_extensions": 1,
+    "retained": 2048,
+    "split_merge": false,
+    "starts": [
+      "one cluster",
+      "four quantile groups",
+      "remote singleton",
+      "eight interlaced groups"
+    ],
+    "thin": 1,
+    "warmup": 512
+  },
+  "seeds": {
+    "SBC": 330,
+    "engineering": 110,
+    "locked": 220,
+    "master": 2026122097,
+    "mechanism": 440,
+    "population": 550,
+    "rank": 770,
+    "software": 660
+  },
+  "stage": "B.2-v1",
+  "tiny_oracles": {
+    "g_quadrature_nodes": 96,
+    "locked_n": 4,
+    "max_partition_n": 7,
+    "mean_oracle_tolerance": "max(1e-8,4 MCSE)",
+    "partition_probability_MC_tolerance": "max(.025,4 MCSE); all states included"
+  }
+}
