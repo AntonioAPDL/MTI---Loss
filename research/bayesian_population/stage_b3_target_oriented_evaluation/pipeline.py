@@ -5,7 +5,7 @@ import numpy as np
 from .common import OUT,ROOT,SOURCE,read,write,sha,git,configuration,guards,ledger,accounting,charge,preservation
 from .study import run_jobs,load_chain,load_fit,identity_seed
 from .science import require,sbc_specs,mechanism_specs
-from .analysis import calibration_result,mechanism_result
+from .validated_analysis_v3 import calibration_result,mechanism_result
 from .diagnostics import diagnostics
 
 def T_specs(cfg):

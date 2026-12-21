@@ -1,0 +1,54 @@
+"""Finite post-core continuation, exact existing jobs only; no Git mutation/report verdict."""
+import fcntl,json,os,resource,signal,subprocess,sys,time
+from pathlib import Path
+OUT=Path(__file__).resolve().parent;sys.path.insert(0,str(OUT/'worktree'))
+from research.bayesian_population.stage_b3_target_oriented_evaluation.common import read,write,sha,charge,ledger
+PYTHON=sys.executable
+
+def original_live():
+ r=read(OUT/'SUPERVISOR_LAUNCH.json');p=Path('/proc')/str(r['pid'])
+ try:
+  fields=(p/'stat').read_text().split(') ',1)[1].split()
+  return fields[0]!='Z' and str(fields[19])==str(r['start_ticks'])
+ except FileNotFoundError:return False
+
+def event(kind,**kwargs):
+ with (OUT/'postcore-events.jsonl').open('a') as f:f.write(json.dumps(dict(event=kind,UTC=time.time(),**kwargs))+'\n');f.flush();os.fsync(f.fileno())
+def step(script,*args):
+ reg=read(OUT/'POSTCORE_REGISTRATION.json');assert time.time()<reg['deadline_UTC_epoch'];assert sha(OUT/script)==reg['script_SHA256'][script]
+ assert sum(r['CPU_seconds'] for r in ledger())<288000-23040,'Final delivery reserve unavailable; stop before derived work'
+ log=OUT/('postcore-'+script.removesuffix('.py')+'-'+str(time.time_ns())+'.log');event('STEP_START',script=script,args=args,log=str(log))
+ # Each script retains its own numerical/fitter budget and once-only accounting.
+ # No outer child-CPU charge: that would double count those receipts.
+ with log.open('x') as f:
+  p=subprocess.Popen([PYTHON,str(OUT/script),*args],cwd=OUT,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,env=os.environ.copy())
+  write('POSTCORE_CHILD-'+str(time.time_ns())+'.json',dict(pid=p.pid,script=script,args=args,log=str(log),start_ticks=Path('/proc',str(p.pid),'stat').read_text().split(') ',1)[1].split()[19]))
+  result=p.wait(timeout=max(1,min(20*3600,reg['deadline_UTC_epoch']-time.time())))
+ event('STEP_END',script=script,returncode=result)
+ if result:raise RuntimeError('Post-core step failed; preserve receipt/log: '+str(log))
+
+def main():
+ for k in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:assert os.environ.get(k)=='1'
+ reg=read(OUT/'POSTCORE_REGISTRATION.json');assert sha(OUT/Path(__file__).name)==reg['script_SHA256'][Path(__file__).name];started=time.process_time();deadline=reg['deadline_UTC_epoch'];outcome='STOPPED_NO_SUCCESS_CLAIM'
+ try:
+  event('WATCH_START',deadline=deadline,original_supervisor=read(OUT/'SUPERVISOR_LAUNCH.json'))
+  while original_live():
+   if time.time()>=deadline:raise TimeoutError('Bounded24h post-core watcher expired; original jobs left intact')
+   time.sleep(45)
+  if (OUT/'EXECUTION_COMPLETE.json').exists():step('validate_analysis_v3.py')
+  elif (OUT/'SCIENTIFIC_FINAL.json').exists():step('validate_analysis_v3.py','--resume-after-analysis-failure')
+  else:raise RuntimeError('Original supervisor exited before final core receipt; no automatic systemic retry')
+  assert read(OUT/'DERIVED_ANALYSIS_VALIDATED.json')['status']=='PASS'
+  for script,receipt in [('verify_recorded_runs.py','RUN_SOURCE_AND_REPLAY.json'),('independent_summary_checks.py','INDEPENDENT_SUMMARY_VERIFICATION.json'),('observed_tail_decomposition.py','OBSERVED_TAIL_DECOMPOSITION.json'),('analyze_sensitivity.py','SENSITIVITY_ANALYSIS.json'),('target_ledger.py','TARGET_LEDGER_RECEIPT.json'),('export_endpoint_tables.py','PRIMARY_ENDPOINTS.csv'),('summarize_science.py','SCIENTIFIC_INTERPRETATION_TABLES.json')]:
+   if (OUT/receipt).exists():event('STEP_ALREADY_RECORDED',script=script,receipt=receipt)
+   else:step(script)
+  outcome='ACTUAL_FITS_AND_DERIVED_VERIFICATION_FINISHED_REVIEW_DELIVERY_PENDING'
+  write('POSTCORE_COMPLETE.json',dict(status=outcome,UTC=time.time(),validated_analysis_SHA256=sha(OUT/'DERIVED_ANALYSIS_VALIDATED.json'),core=read(OUT/'EXECUTION_COMPLETE.json'),next='Review actual science and sensitivity; final public integration120tests, reports/PDF visual review, archives/offline recovery, branch/main push and final zero-job/resources readback remain. No Git mutation performed by this bounded runner.'))
+ except BaseException as e:
+  write('POSTCORE_STOP-'+str(time.time_ns())+'.json',dict(status='STOPPED_REQUIRES_REVIEW',exception=type(e).__name__,message=str(e),UTC=time.time(),preserve_all_attempts=True,no_new_prior_or_core_datasets=True));raise
+ finally:
+  charge('B3-bounded-postcore-supervisor-self-only-'+str(time.time_ns()),time.process_time()-started,scope='Monitor/controller self only; all children accounted by own numerical/fitter receipts, no double charge',status=outcome);event('WATCH_END',status=outcome)
+if __name__=='__main__':
+ os.nice(5);resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,2*1024**3))
+ with (OUT/'postcore.lock').open('a') as f:
+  fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);main()

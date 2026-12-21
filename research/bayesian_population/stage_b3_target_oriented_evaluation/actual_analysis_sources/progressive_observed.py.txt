@@ -1,0 +1,29 @@
+"""Deterministic completed-case replay in the available eighth worker slot."""
+import os,resource,sys,time
+from pathlib import Path
+os.nice(5);resource.setrlimit(resource.RLIMIT_AS,(1073741824,1073741824));resource.setrlimit(resource.RLIMIT_CPU,(1800,1800))
+OUT=Path(__file__).resolve().parent;sys.path.insert(0,str(OUT/'worktree'))
+import numpy as np
+from research.bayesian_population.stage_b3_target_oriented_evaluation.common import read,write,sha,configuration,accounting
+from research.bayesian_population.stage_b3_target_oriented_evaluation.study import load_fit
+from observed_tail_decomposition import decompose
+
+def main():
+ assert (OUT/'PROGRESSIVE_M_COMPLETE.json').exists();assert read(OUT/'MECHANISM_VALIDATED.json')['ordinary_completed']==32
+ lock=read(OUT/'POSTCORE_REGISTRATION.json');assert sha(OUT/'observed_tail_decomposition.py')==lock['script_SHA256']['observed_tail_decomposition.py']
+ write('PROGRESSIVE_OBS_REGISTRATION.json',dict(UTC=time.time(),scope='One deterministic analysis slot alongside at most7 active core SBC workers, no queued core IDs. Same every16-state designated firstG replay, all38completedmechanism cases; no new stochastic populations/data or selection change.',CPU_cap_seconds=1800,AS_cap_bytes=1073741824,observed_source_SHA256=sha(OUT/'observed_tail_decomposition.py'),wrapper_SHA256=sha(Path(__file__))))
+ records=[];sums=0;extra=0
+ for p in sorted((OUT/'fits').glob('B3-M-*/identity.json')):
+  if '-sensitivity' in p.parent.name or not p.with_name('result.json').exists():continue
+  spec=read(p)['spec'];arrays=load_fit(spec);original=read(p.with_name('decomposition.json'));augmented=decompose(spec,arrays);assert augmented['first_population_bitwise_replay']
+  for result in [original,augmented]:
+   for row in result['rows']:
+    expected=arrays['raw'][row['chain'],row['index'],0,0,5];np.testing.assert_allclose(row['occupied_tail_M2']+row['unoccupied_tail_M2'],expected,rtol=2e-12,atol=2e-12)
+    if result is original:sums+=1
+    else:extra+=1
+  records.append(dict(id=spec['id'],observed_beyond_threshold=int(np.sum(np.asarray(spec['data'])>spec['threshold'])),observed_remote_labels=int(np.sum(np.asarray(read(OUT/'datasets'/spec.get('paired_id',spec['id'])/'truth.json')['labels'])==1)),summary=augmented['summary'],path=str(p.with_name('beyond-threshold-decomposition.json')),SHA256=sha(p.with_name('beyond-threshold-decomposition.json')),scope='Observed threshold and component membership are different classifications; no causal claim or extra independent population.'))
+ assert len(records)==38
+ write('OBSERVED_TAIL_DECOMPOSITION.json',dict(status='PASS',cases=records,exact_partition_sum_checks=sums,additional_observed_partition_sum_checks=extra,all_first_population_replays=True,progressive_completed_mechanisms_only=True,scope='All38completedcase banks, while final SBC fits finish. No claim that whole-stage execution/delivery has completed.'))
+ print('All38 observed-threshold replays and both decomposition identities PASS.',flush=True)
+if __name__=='__main__':
+ with accounting('B3-progressive-observed-threshold-remote-replay-and-both-sum-identities'):main()

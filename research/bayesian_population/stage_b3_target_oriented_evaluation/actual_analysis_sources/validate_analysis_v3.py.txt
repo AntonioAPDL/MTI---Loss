@@ -1,0 +1,76 @@
+"""Recover local derived analysis, preserving frozen samplers and all attempts."""
+import argparse,hashlib,json,os,sys,time
+from pathlib import Path
+OUT=Path(__file__).resolve().parent;sys.path.insert(0,str(OUT/'worktree'))
+from research.bayesian_population.stage_b3_target_oriented_evaluation.common import read,write,sha,configuration,accounting,git
+from research.bayesian_population.stage_b3_target_oriented_evaluation import pipeline
+from research.bayesian_population.stage_b3_target_oriented_evaluation.science import sbc_specs,mechanism_specs
+import validated_analysis_v3 as validated
+
+def scientific_specs():
+ assert len(list((OUT/'datasets').glob('B3-SBC-*/truth.json')))==64
+ assert len(list((OUT/'datasets').glob('B3-M-*/truth.json')))==32
+ cfg=configuration();return sbc_specs(cfg),mechanism_specs(cfg),cfg
+
+def SBC(specs,phase,cfg):
+ path=OUT/'SBC_VALIDATED.json'
+ if path.exists():return read(path)
+ r=validated.calibration_result(specs,phase,cfg);r['derived_analysis_correction']='01/02/03';r['analysis_source_SHA256']=sha(OUT/'validated_analysis_v3.py');r['rank_source_SHA256']=sha(OUT/'derived_analysis_correction_v3.py');write(path,r);return r
+
+def mechanisms(specs,phase,cfg):
+ path=OUT/'MECHANISM_VALIDATED.json'
+ if path.exists():return read(path)
+ r=validated.mechanism_result(specs,phase,cfg);r['derived_analysis_correction']='01/02/03';r['analysis_source_SHA256']=sha(OUT/'validated_analysis_v3.py');write(path,r);return r
+
+def corrected_sensitivity_specs(specs,phase,cfg):
+ """Same registered diagnostic triggers/order/caps, corrected median convention."""
+ import numpy as np
+ from research.bayesian_population.stage_b3_target_oriented_evaluation.common import ledger
+ from research.bayesian_population.stage_b3_target_oriented_evaluation.study import load_fit,identity_seed
+ from derived_analysis_correction_v3 import qualification,distribution_qualification,rank_qualification
+ results={r['id']:r for r in phase['results']};selected=[];reserved=0;spent=sum(r['CPU_seconds'] for r in ledger());ceiling=min(57600,max(0,288000-25200-3600-spent))
+ for spec in pipeline.balanced(specs):
+  result=results[spec['id']]
+  if not result.get('completed'):continue
+  q=qualification(result['qualification']);arrays=load_fit(spec)
+  if spec['phase']=='SBC':
+   needed=any(not rank_qualification(q,target,arrays)[0] for target in cfg['SBC']['targets']);x=arrays['raw'][:,:,0,0,:];needed=needed or any(abs(np.corrcoef(x[c,:-64,k],x[c,64:,k])[0,1])>.2 for c in range(4) for k in [0,1,2,3,5,6,8,12])
+  else:
+   table={r['variable']:r for r in q['rows']};needed=False
+   for name in q['primary_stop_targets']:
+    row=table[name]
+    if row['kind']=='distribution':
+     action=int(name[4]);target=name.split('_',1)[1];good,_,_=distribution_qualification(q,target,arrays,action)
+    else:good=row['status'].startswith('QUALIFIED')
+    needed|=not good
+  if not needed:continue
+  cap=800 if spec['n']==50 else 1300
+  if reserved+cap+96>ceiling:continue
+  selected.append(dict(spec,id=spec['id']+'-sensitivity',continuation_root=str(OUT/'fits'/spec['id']),continuation_seed=cfg['master_seed']+identity_seed(spec['id']),continuation_emission_seed=cfg['master_seed']+identity_seed(spec['id']+'emission'),continuation_CPU_cap=cap,primary_id=spec['id'],sensitivity=True));reserved+=cap+96
+ return selected,dict(maximum_reserved_seconds=reserved,available_sensitivity_seconds=ceiling,selection='Original balanced IDs/caps/one1024-state continuation policy; corrected registered median-based distribution robustness. Computational diagnostics only, no true ranks, errors, q direction or posterior-mean MCSE for SBC.',derived_correctness_correction='02')
+
+def supervisor_live():
+ launch=read(OUT/'SUPERVISOR_LAUNCH.json');p=Path('/proc')/str(launch['pid'])
+ if not p.exists():return False
+ fields=(p/'stat').read_text().split(') ',1)[1].split();return fields[0]!='Z' and str(fields[19])==str(launch['start_ticks'])
+
+def main():
+ parser=argparse.ArgumentParser();parser.add_argument('--resume-after-analysis-failure',action='store_true');args=parser.parse_args();lock=read(OUT/'DERIVED_ANALYSIS_SOURCE_LOCK_V3.json')
+ for name,h in lock['files'].items():assert sha(OUT/name)==h
+ assert read(OUT/'DERIVED_CORRECTION_TESTS_V3.json')['status']=='PASS'
+ if args.resume_after_analysis_failure:
+  assert not supervisor_live(),'Do not duplicate or disturb live supervisor'
+  assert (OUT/'SCIENTIFIC_FINAL.json').exists(),'All core scheduling must have finished'
+  assert not (OUT/'EXECUTION_COMPLETE.json').exists()
+  # Exact old sampling source and policy retained. Only offline derived callbacks
+  # differ; all cached data and job/fit/checkpoint receipts are reused read-only.
+  pipeline.calibration_result=SBC;pipeline.mechanism_result=mechanisms;pipeline.sensitivity_specs=corrected_sensitivity_specs
+  with (OUT/'supervisor.lock').open('a') as f:
+   import fcntl
+   fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);pipeline.execute()
+ assert (OUT/'EXECUTION_COMPLETE.json').exists(),'Wait for core plus registered optional work'
+ with accounting('B3-independent-validated-derived-analysis-all-IDs'):
+  sbc,mech,cfg=scientific_specs();phase=read(OUT/'SCIENTIFIC_FINAL.json');S=SBC(sbc,phase,cfg);M=mechanisms(mech,phase,cfg)
+  write('DERIVED_ANALYSIS_VALIDATED.json',dict(status='PASS',actual_sampling_source=read(OUT/'LOCKED_REGISTRATION.json')['source_commit'],analysis_source_files={name:sha(OUT/name) for name in ['validate_analysis_v3.py','validated_analysis_v3.py','derived_analysis_correction_v3.py']},correctness_registration_SHA256={name:sha(OUT/name) for name in ['DERIVED_ANALYSIS_CORRECTION_01.json','DERIVED_ANALYSIS_CORRECTION_02.json','DERIVED_ANALYSIS_CORRECTION_03.json']},SBC_SHA256=sha(OUT/'SBC_VALIDATED.json'),mechanism_SHA256=sha(OUT/'MECHANISM_VALIDATED.json'),original_sampling_outputs_unchanged=True,original_analysis_attempts_retained=True,scope='Corrected derived classifications and honest rank ambiguity; original frozen schedule/priors/targets/arrays retained. No new stochastic fits except originally registered sensitivity.'))
+ print('Validated derived analysis delivered; actual science remains in fixed original banks',flush=True)
+if __name__=='__main__':main()

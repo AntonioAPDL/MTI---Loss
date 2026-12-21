@@ -1,0 +1,24 @@
+"""Use the free eighth slot for already completed mechanism analysis only."""
+import os,resource,sys,json,time
+from pathlib import Path
+os.nice(5);resource.setrlimit(resource.RLIMIT_AS,(1073741824,1073741824))
+OUT=Path(__file__).resolve().parent;sys.path.insert(0,str(OUT/'worktree'))
+from research.bayesian_population.stage_b3_target_oriented_evaluation.common import read,write,sha,configuration,accounting
+import validate_analysis_v3 as controller
+from research.bayesian_population.stage_b3_target_oriented_evaluation.science import mechanism_specs
+
+def main():
+ lock=read(OUT/'DERIVED_ANALYSIS_SOURCE_LOCK_V3.json')
+ for name,h in lock['files'].items():assert sha(OUT/name)==h
+ assert read(OUT/'DERIVED_CORRECTION_TESTS_V3.json')['status']=='PASS'
+ # Only completed immutable mechanism banks. There are no queued core IDs;
+ # at most7 remaining core workers plus this one numerical analysis process.
+ specs=mechanism_specs(configuration());assert len(specs)==38
+ results=[read(OUT/'fits'/s['id']/'result.json') for s in specs];assert all(r['completed'] for r in results)
+ write('PROGRESSIVE_M_REGISTRATION.json',dict(UTC=time.time(),scope='Completed32ordinary+6oracle analysis/matchedreferences with tested registered V3 derivation. No fitter/sampling/optional policy change, no new data. One analysis slot + at most7 remaining SBC workers. Final verdict/SBC/delivery pending.',results_SHA256={s['id']:sha(OUT/'fits'/s['id']/'result.json') for s in specs},analysis_sources=lock['files']))
+ phase=dict(results=results,N_completed=38)
+ M=controller.mechanisms(specs,phase,configuration());assert M['ordinary_completed']==32 and M['oracle_completed']==6
+ write('PROGRESSIVE_M_COMPLETE.json',dict(status='MECHANISM_ANALYSIS_DELIVERED_SBC_PENDING',UTC=time.time(),MECHANISM_VALIDATED_SHA256=sha(OUT/'MECHANISM_VALIDATED.json'),ordinary=32,oracles=6,scope='Cache of identical final mechanism inputs/registered derived code, reused by final controller. No all-stage success claim.'))
+ print('Completed mechanism analysis and matched references; all38 retained.',flush=True)
+if __name__=='__main__':
+ with accounting('B3-progressive-completed-mechanisms-and-matched-references'):main()

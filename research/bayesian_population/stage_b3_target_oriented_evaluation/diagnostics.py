@@ -133,4 +133,20 @@ def localize(arrays,spec,cfg,result):
    if r['kind']=='distribution' or (r['kind']=='CDF' and r['details']['target'] in ['M2','SD','tail_mass','tail_M2','content','displacement']):primary.append(r)
  else:primary=[r for r in rows if r['kind']=='distribution']
  result.update(status='QUALIFIED' if all(r['status'].startswith('QUALIFIED') for r in primary) else 'UNRESOLVED',primary_stop_targets=[r['variable'] for r in primary],unresolved_required=[r['variable'] for r in primary if not r['status'].startswith('QUALIFIED')],state_warning=warning,severe_state_warning=severe,g_target_coupling=couplings,scope='Per target/estimator/claim. Local warnings never veto unrelated scientific IDs; mean/CDF/q misses do not disqualify SBC rank by themselves.')
- return result
+ return registered_qualification(arrays,result)
+
+
+def registered_qualification(arrays,result):
+ """One canonical registered classification; no mean gate for genuine ranks."""
+ from .derived_analysis_correction_v3 import qualification,distribution_qualification
+ q=qualification(result)
+ for row in q['rows']:
+  if row['kind']=='distribution':
+   action=int(row['variable'][4]);target=row['variable'].split('_',1)[1]
+   _,status,proof=distribution_qualification(q,target,arrays,action)
+   row['status']=status;row['registered_median_robustness']=proof
+ table={r['variable']:r for r in q['rows']}
+ q['unresolved_required']=[name for name in q['primary_stop_targets'] if not table[name]['status'].startswith('QUALIFIED')]
+ q['status']='UNRESOLVED' if q['unresolved_required'] else 'QUALIFIED'
+ q['registered_classifier']='V3 direct-mean ESS, severe-state precedence, genuine-draw median robustness'
+ return q

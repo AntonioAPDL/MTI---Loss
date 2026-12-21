@@ -38,20 +38,6 @@ def ks_bounds(intervals):
  minimum=max(0.,float(np.max(i-upper)),float(np.max(lower-previous)))
  from scipy.stats import kstwo
  return dict(D_lower=minimum,D_upper=maximum,p_lower=float(kstwo.sf(maximum,n)),p_upper=float(kstwo.sf(minimum,n)),scope='Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws.')
-def rank_records(arrays,truth,spec,cfg):
- raw=arrays['raw'];errors=arrays['errors'];N=raw.shape[1];spacing=cfg['SBC']['rank_spacing_outer_states'];indices=N-1-spacing*np.arange(7,-1,-1)
- if indices.min()<0:raise ValueError('too few states for registered rank schedule')
- rows=[];rng=generator(cfg['master_seed'],970,spec['domain']=='positive',spec['replicate']);correlations=[]
- for target in cfg['SBC']['targets']:
-  t=FULL.index(target);intervals=[];sensitivity=[]
-  for c in range(4):
-   for i in indices:
-    interval=enclosures(raw[c,i,0,0],errors[c,i,0])[target]
-    if not np.isfinite(interval).all():raise ArithmeticError('nonfinite rank interval')
-    intervals.append(interval)
-   for lag in [32,64,128]:
-    x=raw[c,:,0,0,t];cor=float(np.corrcoef(x[:-lag],x[lag:])[0,1]) if len(x)>lag and np.std(x)>0 else None;cor=cor if cor is not None and math.isfinite(cor) else None;correlations.append(dict(target=target,chain=c,lag=lag,correlation=cor))
-  rank=interval_rank(truth['bounds'][target],intervals,rng);jitter=float(rng.random());M=len(intervals);U=[(rank[0]+jitter)/(M+1),(rank[1]+jitter)/(M+1)]
-  sub=np.asarray(intervals).reshape(4,8,2)[:,::2,:].reshape(16,2);r16=interval_rank(truth['bounds'][target],sub,rng);j16=float(rng.random())
-  rows.append(dict(target=target,rank=rank,M=M,U_interval=U,truth_interval=truth['bounds'][target],ambiguous=rank[0]!=rank[1],sensitivity16=dict(rank=r16,U_interval=[(r16[0]+j16)/17,(r16[1]+j16)/17]),posterior_interval_endpoints=intervals))
- return dict(rows=rows,correlations=correlations,indices=indices.tolist(),draws_per_chain=8,actual_spacing_outer_states=spacing,scope='Approximate MCMC SBC; first genuine inner draw only. Four independent chains; correlated within-chain draw limitations retained.')
+
+# Robust numerical rank sets: exact executed V3 logic, no infinite-bound failure.
+from .derived_analysis_correction_v3 import rank_records

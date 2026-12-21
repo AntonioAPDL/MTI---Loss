@@ -1,0 +1,33 @@
+"""Executed private classifier versus portable release: semantic and actual-input checks."""
+import ast,hashlib,importlib.util,json,sys,time
+from pathlib import Path
+from collections import Counter
+OUT=Path(__file__).resolve().parent;sys.path.insert(0,str(OUT/'worktree'))
+from research.bayesian_population.stage_b3_target_oriented_evaluation.common import read,write,sha,accounting
+
+def functions(path):return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(path.read_text()).body if isinstance(n,ast.FunctionDef)}
+def module(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+def main():
+ private=OUT/'derived_analysis_correction_v3.py';public=OUT/'release-staging-v4/derived_analysis_correction_v3.py';a=functions(private);b=functions(public);assert a==b,'Active function definitions differ'
+ old=module('b3_actual_private_classifier',private);new=module('b3_public_release_classifier',public)
+ for name in ['np','FULL','generator','interval_rank','enclosures']:assert getattr(old,name) is getattr(new,name)
+ n=0;transitions=Counter()
+ for p in sorted((OUT/'fits').glob('B3-*/result.json')):
+  r=read(p);q=r['qualification'];left=old.qualification(q);right=new.qualification(q);assert left==right;pairs=zip(q['rows'],right['rows'])
+  for initial,final in pairs:
+   if initial['status']!=final['status']:transitions[initial['kind']+': '+initial['status']+' -> '+final['status']]+=1
+  n+=1
+ assert n==113
+ primary=read(OUT/'SBC_PRIMARY.json');validated=read(OUT/'SBC_VALIDATED.json');byid={r['id']:r for r in primary['per_ID']};comparisons=0
+ for row in validated['per_ID']:
+  before={r['target']:r for r in byid[row['id']]['targets']}
+  for target in row['targets']:
+   for key in ['rank','U_interval','eligible','calibration_U_interval','sensitivity_U_interval']:assert before[target['target']][key]==target[key]
+   comparisons+=1
+ assert comparisons==512
+ write('PUBLIC_CLASSIFIER_SEMANTIC_READBACK.json',dict(status='PASS',UTC=time.time(),actual_private_SHA256=sha(private),portable_release_SHA256=sha(public),all_active_function_ASTs_equal=True,active_functions=sorted(a),import_bindings_identical=True,actual_complete_fit_qualifications_equivalent=n,actual_SBC_primary_vs_validated_target_ranks_identical=comparisons,derived_nonDistribution_claim_status_changes_from_original=dict(transitions),scope='Removed only a shadowed unused definition in portable classifier. No numerical posterior sample or primary rank changed. Canonical pipeline wiring is separately exercised by the final120 release checks; this proof is not extra independent scientific datasets/tests.'))
+ print(json.dumps(dict(status='PASS',fit_inputs=n,SBC_rank_pairs=comparisons,claim_status_changes=dict(transitions))),flush=True)
+if __name__=='__main__':
+ with accounting('B3-public-classifier-active-semantics-and-all-actual-input-readback'):main()

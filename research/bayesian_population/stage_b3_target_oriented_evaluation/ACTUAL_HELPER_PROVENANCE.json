@@ -1,0 +1,187 @@
+{
+  "status": "PORTABLE_RELEASE_SOURCE_WITH_IMMUTABLE_EXECUTED_SNAPSHOTS",
+  "actual_sampling_source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "files": [
+    {
+      "path": "derived_analysis_correction_v3.py",
+      "actual_private_SHA256": "5555c029e4c1cf4cc18a606b83b0f67af9f7716ed7376ea9cbb0c30c2e0d974f",
+      "portable_public_SHA256": "81263e1eb28c8a11a3b8d03f032389d847a9703e49998d6a9fccd9c6910f51e2",
+      "changes": [
+        "removed shadowed unused earlier qualification definition; last executed definition unchanged"
+      ]
+    },
+    {
+      "path": "validated_analysis_v3.py",
+      "actual_private_SHA256": "a59095aeb103a3e5ec5bd11da5979ab21355bbe15305338be251778af647995b",
+      "portable_public_SHA256": "a59095aeb103a3e5ec5bd11da5979ab21355bbe15305338be251778af647995b",
+      "changes": []
+    },
+    {
+      "path": "verify_recorded_runs.py",
+      "actual_private_SHA256": "342e5e80bc9f5c5fc28a08a1607f1b6a3f6c5ca132330edc87da24f2dc6202c6",
+      "portable_public_SHA256": "342e5e80bc9f5c5fc28a08a1607f1b6a3f6c5ca132330edc87da24f2dc6202c6",
+      "changes": []
+    },
+    {
+      "path": "independent_summary_checks.py",
+      "actual_private_SHA256": "a9230272a4782fb5f9d75f147c14e4b3d368e71cd8aab8dbb5c659a38dcd7e8d",
+      "portable_public_SHA256": "74bad52a938ce76b466d45b380844904ff55f0f76e1a292a0ebb580ecf17c199",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap",
+        "main guard prevents execution on import"
+      ]
+    },
+    {
+      "path": "observed_tail_decomposition.py",
+      "actual_private_SHA256": "d935e0aa15bbd64dd904d121db081ca376bc2e4b42e23a72ce4baeb33d35421c",
+      "portable_public_SHA256": "b50b316506f964efb530462ec05cad592a1955494ddb17924aa7660620b06873",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap"
+      ]
+    },
+    {
+      "path": "analyze_sensitivity.py",
+      "actual_private_SHA256": "305d4e2ac4b4afa7eae240f0da226c07ab46498456367aa9def355453deb7ef5",
+      "portable_public_SHA256": "6fa5487510ccb7e07e22e7b823a5eee545ae339798c16285467148d307d9cdeb",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap",
+        "relative import when run as package"
+      ]
+    },
+    {
+      "path": "target_ledger.py",
+      "actual_private_SHA256": "f5dc322dcd5e245ae65cea158c1b10be336c0f528d5e04350ec822b28c7adeb8",
+      "portable_public_SHA256": "d8b714b3c1017e88549eb379588dd1146f8a941ef259fc35bcc4b6b3c218b4ec",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap",
+        "relative import when run as package"
+      ]
+    },
+    {
+      "path": "export_endpoint_tables.py",
+      "actual_private_SHA256": "672e3000da5b8e92dcba1cd25dc94de6663d2129bdeabbb459912bc2cb029157",
+      "portable_public_SHA256": "b49303fc2848ddf16550a1bdec76ac31ed039ffd623d69d015cf88d4ea392f2e",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap"
+      ]
+    },
+    {
+      "path": "summarize_science.py",
+      "actual_private_SHA256": "3eacd112941745ac97011ef541db9a375935fcecd6362462534b8f385c757adf",
+      "portable_public_SHA256": "23964244f82d2e41f604f76e8ef185d447cde22a7947c570ffa189f2f8d208fa",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap"
+      ]
+    },
+    {
+      "path": "numerical_risk_readback.py",
+      "actual_private_SHA256": "fbc5a32c4657c846c79c5c3863eb0f61ca0935f16b91393312e8eef5441879d8",
+      "portable_public_SHA256": "21d4487d6035eedecee6fbf704300439d19efbd66dba60c9ec0ede6aced9d4a6",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap"
+      ]
+    },
+    {
+      "path": "prepare_reports.py",
+      "actual_private_SHA256": "74b0917a6211751f5ed7665d1857b87162cc5a14854aae5f268f6302982aee5e",
+      "portable_public_SHA256": "74b0917a6211751f5ed7665d1857b87162cc5a14854aae5f268f6302982aee5e",
+      "changes": []
+    },
+    {
+      "path": "build_advisor.py",
+      "actual_private_SHA256": "d2efcc0f5020385db2ef043599016df92967b702f98b7a8d733d2c32a04dd238",
+      "portable_public_SHA256": "f26fde8d2a9a86b8730179da49d02f117e4dcdebd52ec1275af36b37601dd327",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap",
+        "main guard prevents execution on import"
+      ]
+    },
+    {
+      "path": "delivery_b3.py",
+      "actual_private_SHA256": "f7039b38d692cafb8549420cd9190f598ba017456d8478f5af4402ca067bc6f7",
+      "portable_public_SHA256": "f7039b38d692cafb8549420cd9190f598ba017456d8478f5af4402ca067bc6f7",
+      "changes": []
+    },
+    {
+      "path": "recover_b3.py",
+      "actual_private_SHA256": "27898e4c18622e567bbdea2a627ad63d395a18a47d87557bbf6697459320de0a",
+      "portable_public_SHA256": "54ac2eb24894d5030b3271782cd920cc88d8accdeaff946eed3116cff4072de4",
+      "changes": [
+        "package OUT/ROOT bootstrap; actual full source/algorithm otherwise identical, including extracted-payload posterior replay"
+      ]
+    },
+    {
+      "path": "summarize_gates.py",
+      "actual_private_SHA256": "590ba99b2a56d3b75018137d49ad95edb65cae36fd19c696250da1b916cbf17a",
+      "portable_public_SHA256": "c630396df9040b9c49c28c845c3500b0523541d0d1c9ad4791d194e590b0d73a",
+      "changes": [
+        "package-aware OUT/ROOT bootstrap"
+      ]
+    },
+    {
+      "path": "correction_tests.py",
+      "actual_private_SHA256": "755e7c449be00fb976d7e3f3ea08aab1575fd9c580e480aa39c1cc8ee3934551",
+      "portable_public_SHA256": "d325589835acca7ab5a60ea46952d0181e1d97b762e01f3eebee4ba4026f78ef",
+      "changes": [
+        "package bootstrap",
+        "severe-state fixture supplies valid direct diagnostics so shared-state precedence is isolated",
+        "description accurately names six distinct regressions",
+        "existing six regressions additionally exercise canonical gate/rank wiring; no new distinct-test count"
+      ]
+    },
+    {
+      "path": "validation.py",
+      "actual_sampling_SHA256": "743c68884a4b83431c73ea69770122795bf8204aedee22666d1a24ba419c91d9",
+      "portable_public_SHA256": "c6a90696b677d3573cc0cad2563434c22883352492d79aebab4527cc0f71e90f",
+      "changes": [
+        "release suite99inherited+15B3+6correction=120distinct",
+        "record exact tested Python source hashes; no inference changes"
+      ]
+    },
+    {
+      "path": "diagnostics.py",
+      "actual_sampling_SHA256": "bf270b47d091f952767d7e58ecbb693999ae3b5102d6182827f68386e14d5222",
+      "portable_public_SHA256": "1508eeab17913fb2011e0877160b535cf7306c31493010c508d9d67399e5b797",
+      "changes": [
+        "route canonical diagnostics through the already tested intended V3 registered classifier",
+        "recompute primary stopping diagnostics consistently; no sampler/emission/prior or stored-bank change"
+      ]
+    },
+    {
+      "path": "calibration.py",
+      "actual_sampling_SHA256": "8da28cbb027a2c46b0826d7bb2d669132f426c1891f7af8a7a805f0a7a88a6ef",
+      "portable_public_SHA256": "b4ff54b7195fa8bff01e8d981382d0cefb281d92f25884ac6858515f9b0aa873",
+      "changes": [
+        "canonical rank API uses registered robust rank sets; truth generator/KS/seeds unchanged"
+      ]
+    },
+    {
+      "path": "pipeline.py",
+      "actual_sampling_SHA256": "942d5368d375e3ae548f4165a5a27701415a4b81cdf1eb1d4f5c3692ffc67918",
+      "portable_public_SHA256": "037e2f2ae0dae4da53c533c4eeb07ace43af4ef2db326efacf8fe1d6f8ac0f03",
+      "changes": [
+        "canonical derived pipeline uses supported V3 analysis; closed actual run remains at6312 with external immutable source receipts"
+      ]
+    },
+    {
+      "path": "health.py",
+      "actual_private_SHA256": "7679e12aec1521956d79d978b4d8d577123221516de75280430c24c5e65f0caf",
+      "portable_public_SHA256": "a0332535d14d9bac07a7de50d7c48bfa441a17ce5bb147efd76e327db8f510b0",
+      "changes": [
+        "package OUT bootstrap",
+        "clear missing-private-output message; same read-only progress/count semantics"
+      ]
+    },
+    {
+      "path": "prepare_reviewed_report.py",
+      "actual_private_SHA256": "47618de04dbab14617bf5fef658593e8de044af215df60729a46c7b622aa9d75",
+      "portable_public_SHA256": "47618de04dbab14617bf5fef658593e8de044af215df60729a46c7b622aa9d75",
+      "changes": [
+        "none; module-aware reviewed editorial synthesis, no inference/fit change"
+      ]
+    }
+  ],
+  "snapshot_scope": "Exact executed private helper snapshots as text for byte/source-lock comparison; portable public adapters do not pretend to be the actual earlier sampling/analysis source. Full release checks still required. Frozen original numerical configuration and sampler unchanged.",
+  "canonical_fix_scope": "Corrected gate/rank wiring uses the same V3 analysis already registered/tested before scientific outcome review. Actual source6312 and all original stopping/checkpoint receipts remain immutable. No retrospective replacement of primary fits or ranks.",
+  "release_validation": "See final120-test release receipt; this provenance map does not self-certify those tests."
+}

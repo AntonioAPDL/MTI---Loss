@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\pdftrailerid{}
+\usepackage[margin=.7in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,hyperref}
+\emergencystretch=2em
+\title{Stage B.3: target-oriented posterior validation}
+\author{}\date{21 December 2026}
+\begin{document}\maketitle
+\noindent\textbf{Decision: mixed regimes; no default promotion.}
+Analytical A reacts to observed tails, but recovery depends on domain and
+conditional count. No advantage over matched BB was established. Practical A
+remains \textbf{NOT ESTABLISHED}. The main article proceeds independently.
+\section*{Actual design and completion}
+All 64 own-model SBC fits, 32 ordinary mechanisms and six paired allocation
+counterfactuals finished: 102 core fits, 96 independent datasets. All nine
+one-time continuations finished. Two historical T continuations are engineering
+evidence, not independent scientific datasets. No new prior, sampler, action
+or scientific result was tuned.
+\begin{center}\small\begin{tabular}{lp{5.5in}}\toprule
+Question & Bounded result\\\midrule
+SBC & 14/16 no detected departure; two numerical tail families inconclusive.\\
+M2 means & 27 direct, four conditional state-warning, one unresolved primary case.\\
+q & 42/64 ordinary estimates qualified; 0/23 assessed infeasible actions falsely confident, 13 more unresolved.\\
+Matched BB & All 64 action MC estimates qualified; 0/36 infeasible actions falsely confident.\\
+Oracle & Separate denominator: two false-confidence cases among 8/9 assessed infeasible actions; constrained positive body model.\\
+Longer banks & Two whole-fit screens pass, seven unresolved. One conditional M2 case loses qualification.\\
+Scope & No superiority, uniform reliability, optimized widths, contact/L2/W2 or manuscript-integration claim.\\\bottomrule
+\end{tabular}\end{center}
+\section*{Interpretation}
+Posterior spread, Monte Carlo error and across-dataset uncertainty differ.
+Four conditional-count replicates per cell do not estimate unconditional
+operating characteristics. Own-model computational calibration is not real-law
+adequacy or joint-decision validation. A completed negative/inconclusive study
+is a successful diagnostic delivery.
+\newpage
+\section*{Primary SBC: all 16 families}
+\begin{center}\footnotesize\begin{tabular}{llllll}\toprule
+Domain&Target&Eligible&Ambiguous&Outcome&KS p enclosure\\\midrule
+real & mu & 32/32 & 0 & No detected departure & 0.75712--0.75712 \\
+real & M2 & 32/32 & 0 & No detected departure & 0.80821--0.80821 \\
+real & SD & 32/32 & 0 & No detected departure & 0.035438--0.035438 \\
+real & tail\_mass & 32/32 & 7 & Inconclusive & 0.0024092--0.89233 \\
+real & tail\_M2 & 32/32 & 9 & Inconclusive & 9.2257e-05--0.85193 \\
+real & content & 32/32 & 0 & No detected departure & 0.040422--0.040422 \\
+real & displacement & 32/32 & 5 & No detected departure & 0.77063--0.9998 \\
+real & score & 32/32 & 0 & No detected departure & 0.3434--0.3434 \\
+positive & mu & 32/32 & 0 & No detected departure & 0.02796--0.02796 \\
+positive & M2 & 32/32 & 0 & No detected departure & 0.26682--0.26682 \\
+positive & SD & 32/32 & 0 & No detected departure & 0.41879--0.41879 \\
+positive & tail\_mass & 32/32 & 0 & No detected departure & 0.41217--0.41217 \\
+positive & tail\_M2 & 32/32 & 1 & No detected departure & 0.47514--0.76497 \\
+positive & content & 32/32 & 0 & No detected departure & 0.59617--0.59617 \\
+positive & displacement & 32/32 & 0 & No detected departure & 0.072504--0.072504 \\
+positive & score & 32/32 & 0 & No detected departure & 0.79979--0.79979 \\
+\bottomrule\end{tabular}\end{center}
+Every family retains all 32 independent datasets. All 512 rank sets pass direct
+exploration/dependence screens; 490 are unambiguous, 22 ambiguous. These are
+not 512 independent datasets. The registered reference threshold is .003125.
+The real tail-mass enclosure [.002409,.892332] and tail-M2
+[.00009226,.851929] straddle it. Numerical ordering resolution at very small
+tail values remains unresolved; no clipping or favorable replacement was used.
+\par\medskip
+The largest measured absolute lag-64 chain correlation is .0785. This does
+not prove exchangeability. Primary ranks use 32 genuine draws (eight per chain)
+from fixed 3072-state banks, first inner population only. The 16-draw sensitivity
+changes real tail mass to no detected departure; tail-M2 remains inconclusive.
+It never replaces primary results.
+\par\medskip
+Reused gross-defect toy power (2048 experiments/alternative) and a small
+stationary Gaussian serial-rank reference are software evidence, not new DPM
+datasets. Complete-rank toy power does not establish sensitivity with seven or
+nine ambiguous ranks. Nonrejection is not calibration proof.
+\newpage
+\includegraphics[width=.94\linewidth,height=.88\textheight,keepaspectratio]{figures/sbc-ranks.pdf}
+\par\small Qualified, unambiguous ranks only; omitted/ambiguous counts remain in
+the full denominator table. Shading is a pointwise binomial reference guide,
+not a simultaneous certification of the families.
+\newpage
+\section*{All ordinary primary cases}
+\includegraphics[width=\linewidth]{figures/mechanism-moments.pdf}
+\small Thin ranges: descriptive posterior central 90\%; dots/bars: posterior
+mean plus/minus working 3 MCSE. Red crosses flag unresolved means, outlined
+diamonds conditional state warnings. Quantile qualification is in the CSV.
+Positive M2 uses a log axis. All cases are retained. These are not across-dataset
+confidence intervals. The longer check removes one warning-bearing M2
+qualification; see the next page.
+\normalsize
+\par\medskip
+Real count-one M2 means are 1.2272,1.5619,.9602,1.3160 versus truth 1.3525;
+count three is higher but deliberately oversamples the remote population.
+Positive count-one means 5.9382,8.4013,8.8190,6.2626 versus 9.7621 give three
+resolved practical underestimates; BB is 6.5902,9.5284,10.3271,6.2380.
+Positive count-three tail probabilities are close while moments remain mixed.
+No uniform improvement follows.
+\par\medskip
+Ordinary zero false confidence among 23 assessed infeasible actions leaves 13
+unresolved: logical bounds[0,13/36], not a confidence interval. One frequency
+.9510 has working band[.9427,.9593], so it is not qualified false confidence.
+BB also has zero with all 36 assessed. Unequal qualification denominators matter.
+\newpage
+\section*{Counterfactuals change more than allocation}
+\begin{center}\small\begin{tabular}{lrrl}\toprule
+Case&Ordinary M2&Oracle M2&Ordinary/oracle g\\\midrule
+real tail0 & 0.73703 & 0.74944 & -0.097129 / 0.044754 \\
+real tail1 & 1.2272 & 1.3776 & 1.1521 / 3.1183 \\
+real tail3 & 1.8576 & 1.9737 & 0.89571 / 2.7785 \\
+positive tail0 & 45.587 & 2.1107 & 0.82793 / 0.0352 \\
+positive tail1 & 5.9382 & 2.6012 & -0.13874 / 0.99996 \\
+positive tail3 & 6.7242 & 3.952 & -0.090555 / 0.84751 \\
+\bottomrule\end{tabular}\end{center}
+Real count-one replicate zero changes g 1.1521 to 3.1183, occupied tail-M2
+.3586 to .4041 and unoccupied tail-M2 .00638 to .11069. A large residual-tail
+change accompanies the apparent rescue; this is not a pure numerical
+intervention. Thinned component summaries are descriptive, not causally identified.
+\par\medskip
+Positive ordinary remote-containing groups often include body points:
+count-one replicate zero has co-clustering fraction .2165 and singleton
+fraction .00586. The singleton retention identity .8 is not a universal
+mechanism. Union group weights are not latent mixture epsilon estimates.
+Positive threshold mass .11453 includes body tail mass .10565. Component
+membership and observed-threshold diagnostics remain separate.
+\par\medskip
+The positive oracle forces one body kernel with log variance at most .25,
+versus true body log variance 1. The mismatch was recorded before generation.
+Its two false-confidence cases occur in count zero; never pool them with
+ordinary performance or call this counterfactual a gold standard.
+\section*{Fixed longer banks do not guarantee improvement}
+Nine banks add exactly 1024 states per chain. Two whole-fit screens pass,
+seven remain unresolved. Real tail-three replicate two stays M2-unresolved.
+Replicate one loses conditional qualification: g/K Rhat 1.01936/1.02042,
+bulk ESS 335/342, and one early/late M2 working contrast .09438 exceeds .08022.
+Its pooled mean shifts only-.00103. This warning cannot be dismissed as
+an imprecise g mean alone. Positive count-zero M2 changes 45.5867 to 45.4665;
+SD mean precision still misses. No repeated extension until pass.
+\newpage
+\section*{Verification, resources and handoff}
+The final 120-check release suite is a separate delivery gate; consult its receipt.
+Recorded-source checks verified 9184 NPZ chunks across 113 fit directories,
+including 4702208 stored full-population outputs. Seven representative
+independent reductions and 684 all-case action/target checks pass. Physical
+integration covers all eight law/action cases. Both decompositions sum
+correctly at 21504 designated coordinates, replayed twice for distinct
+classifications, not independent new populations.
+\par\medskip
+Historical n 50/n 100 g rows reproduce within 1 e-10. Fixed engineering
+continuations reduce g MCSE .021704 to .019078 and .047183 to .040014.
+The latter still misses the descriptive .02 benchmark; reviewed plots
+do not prove absence of hidden modes. Historical B2 R/Stage 16 remain closed.
+\par\medskip
+Canonical release gates use the tested registered medians, direct-mean ESS,
+state-warning precedence and honest rank ambiguity. Exact executed snapshots
+and adapter hashes remain. No fitted sample or primary rank changed.
+The frozen config's unused legacy scope prose is superseded by the B .3
+protocol and actual gate evidence. Original stopping/source receipts remain
+authoritative; hypothetical earlier stops were not reconstructed.
+\par\medskip
+Charged snapshot 45.287 CPU-hours against 64 planned/80 hard; final external
+resource/readback receipt adds actual delivery and conservative unwrapped
+charges. Initial delivery reserve 7 hours, max 8 one-thread workers,12 GiB
+private output. Actual source\texttt{6312f0c5ac9e8a6131242229a58af3777cbc603d}.
+Exact paths, archive/bundle, actual extraction/hash/mode checks, offline
+source/first-output replay, deterministic PDF rebuild and final remote refs
+are in HANDOFF.md and final delivery receipts. This document does not
+self-certify a later commit or push.
+\section*{Next scientific decision}
+Coauthors review the bounded mixed finding. If a real application needs
+extrapolation beyond BB, independently elicit physical prior/support assumptions
+before registering a separate validation/allocation. Plan numerical resolution
+and power with ambiguity, and isolate relevant exploration problems. Do not
+launch a generic prior grid or deeper MCMC to remove already resolved
+statistical errors. No automatic B .4; the main article proceeds independently.
+\section*{Method references}
+\small Vehtari et al.(2021), DOI10.1214/20-BA1221.
+Talts et al., \href{https://arxiv.org/abs/1804.06788}{arXiv:1804.06788}.
+Modr\'ak et al., DOI10.1214/23-BA1404.
+\end{document}
