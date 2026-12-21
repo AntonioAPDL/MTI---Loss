@@ -1,11 +1,20 @@
-\subsection{Estimation of width and placement}
-For the lognormal with log standard deviation 1.25, a shortest interval of mass .90 changes the mean by $-.222$ standard deviations. Its width is 2.269 in the original units. Restricting the change to .10 standard deviations increases the width to 4.598. Requiring exact mean preservation increases it further to 11.168. At $n=500$ the empirical constrained solution had mean absolute width error .360 in standard deviation units. The corresponding errors were 1.210 for the unrestricted solution and 4.662 for exact mean preservation. Both alternatives target different intervals. The negative boundary gave the same error to three decimal places. The positive boundary was unattainable in all 2,000 samples.
+\subsection{Estimation accuracy}
+For the lognormal with log standard deviation 1.25, the shortest mass-.90
+interval changes the mean by $-.222$ population SDs. Its width is 2.269 in
+original units, compared with 4.598 when displacement is limited to .10 SDs
+and 11.168 under exact mean preservation. At $n=500$, mean absolute width
+errors relative to the constrained target were .360 for the empirical
+constrained solution, 1.210 for the unrestricted solution and 4.662 for
+exact mean preservation, all in population SD units. The last two estimate
+different population intervals. The negative boundary gave the same error
+as the constrained solution to three decimals; the positive boundary was
+unattainable in all 2,000 samples.
 
 \input{editorial/estimation_table}
 
 The posterior median of width and the empirical width usually gave similar errors (Table~\ref{tab:estimation}). For the normal law both lost accuracy relative to equal tails, whose error was .105. Under reflection of the lognormal with log standard deviation .50, the preferred signed boundary reversed. For the unreflected law the negative boundary had error .150 and the positive boundary 2.514 in population SD units. Under reflection the errors were 2.546 and .150, respectively, among reports. One negative boundary was infeasible after reflection.
 
-\subsection{Uncertainty quantification}
+\subsection{Coverage of credible intervals}
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{editorial/coverage.pdf}
 \caption{Coverage of nominal 95\% equal-tail Bayesian-bootstrap intervals at
@@ -15,7 +24,15 @@ mark .95. Lognormal labels give log standard deviation; Contact uses
 $h\simeq .184241$, and Reflected .50 is the reflection about zero.}\label{fig:coverage}
 \end{figure}
 
-Coverage of width for the .50 lognormal rose from .942 at $n=100$ to .956 at $n=1500$. Coverage for the normal law was .879 and .878 at these sizes. For the uniform law it was .726 and .722 (Figure~\ref{fig:coverage}). At contact, even though the population width is unique, the interval for the lower endpoint covered only .7595 of the time at $n=500$. The average posterior probability of an increase in width was .471 there. High coverage for the increase itself is easy to obtain when its true value is zero and the posterior assigns appreciable probability to zero. Under the uniform law, many starts attain the same population width while random weights usually distinguish among them.
+Across $n=100,500,1500$, width coverage was near .95 for the .50 lognormal,
+.88 for the normal law and .72 for the uniform law
+(Figure~\ref{fig:coverage}). At numerical contact, lower-endpoint
+coverage was .7595 at $n=500$, despite uniqueness of the population width.
+The average posterior probability of positive additional width was .471.
+High coverage of zero additional width can be uninformative when the
+posterior places appreciable mass at zero. For the uniform law, many starts
+have the same population width, while random weights usually distinguish
+among them.
 
 \input{editorial/contact_table}
 
@@ -24,24 +41,26 @@ the eventual zero endpoint coverage in Proposition~\ref{th:contact}.
 The generating law is specified to numerical precision, and the solver
 uses fixed tolerances. The asymptotic result requires exact contact and
 exact optimization; it does not remove the observed width undercoverage.
-The supplement gives interval lengths and Monte Carlo errors for all laws
-and sample sizes.
+Complete results are in Supplement Section~\ref{S-supp:simulation}.
 
 The two-uniform mixture illustrates a separate difficulty. At $n=1500$, coverage of width was .9445 at allowance .20 and .8730 at .25. The population optimum drops from 2.981 to .957 between those allowances. None of the grid points coincides with the discontinuity. These results concern points on each side.
 
-\subsection{Joint reliability and width}
+\subsection{Reliability and width of reported intervals}
 Every primary procedure returned an interval for every sample. Strict and Dense cleared the lower probability limit of .95 for all 15 laws. Figure~\ref{fig:comparison} gives all paired width comparisons. We specified Stretch and Below in advance as favorable and adverse cases, respectively.
 
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{editorial/reporting.pdf}
 \caption{Joint reliability and paired width differences at $n=500$,
-$c=.90$, $\eta=.10$, from 12,000 samples per law. Left: estimates and
-Chernoff lower limits adjusted over 75 law--procedure combinations.
-Right: Strict minus Dense mean width and paired $t$ upper limits adjusted
-over 15 laws. Each family uses error probability .025. Filled circles
-mark differences meeting the common reliability-floor criterion.
-Shift labels give (probability, shift); other population definitions
-are in the supplement.}\label{fig:comparison}
+$c=.90$, $\eta=.10$, from 12,000 samples per law. Left: circles (Strict)
+and squares (Dense) are point estimates; each segment joins an estimate to
+its capped one-sided Chernoff lower confidence bound, adjusted over 75
+law--procedure combinations. Right: circles are estimated mean width
+differences, Strict minus Dense in population SD units; each segment joins
+an estimate to its capped one-sided paired $t$ upper confidence bound,
+adjusted over 15 laws. Filled circles mark comparisons meeting the common
+reliability-floor criterion; open circles mark the others. Each family
+uses error probability .025. Shift labels give (probability, shift); other
+population definitions are in the supplement.}\label{fig:comparison}
 \end{figure}
 
 On Stretch the two joint success rates were .9929 and .9915 for Strict and Dense. Their mean widths were 5.716 and 6.206 in population standard deviations. The paired difference was $-.491$ (Monte Carlo standard error .064) with upper limit $-.303$. Median widths were much closer, 4.338 and 4.373. The 120 largest absolute differences, 1\% of samples, contributed $-.439$ to the signed mean difference and 47.76\% of the sum of absolute paired differences. Thus the advantage in expectation depended heavily on a small fraction of samples.

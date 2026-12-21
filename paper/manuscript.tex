@@ -6,13 +6,15 @@
 \usepackage{xr-hyper}
 \externaldocument[S-]{MTI_Supplement}
 \usepackage[breaklinks,hidelinks]{hyperref}
-\hypersetup{pdftitle={Short intervals with a constraint on the retained mean},pdfauthor={}}
+\hypersetup{pdftitle={Minimum-width intervals with a constraint on the retained mean},pdfauthor={}}
 \setlength{\headheight}{14pt}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Short intervals with a constraint on the retained mean}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Minimum-width intervals with a retained-mean constraint}
 \fancyhead[R]{\small Working paper}\fancyfoot[C]{\thepage}
 \setlength{\parindent}{1.4em}
 \setlength{\emergencystretch}{2em}
 \linespread{1.09}
+\clubpenalty=10000
+\widowpenalty=10000
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\ind}{\mathbf 1}
@@ -20,7 +22,7 @@
 
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newtheorem{prop}{Proposition}
-\title{\bfseries Short intervals with a constraint on the retained mean}
+\title{\bfseries Minimum-width intervals with a constraint on the retained mean}
 \author{}\date{Working paper \quad 21 December 2026}
 \begin{document}
 \maketitle
@@ -30,20 +32,17 @@
 \noindent\textit{Keywords:} Bayesian bootstrap, interval estimation, order statistics, tolerance intervals, trimming.
 
 \section{Introduction}
-Intervals used to select part of a population are often chosen by the fraction
-retained. Yet intervals with the same content can have different widths and
-retained means. A grain-size band, for example, may retain a specified fraction
-of the solid volume in a sand inventory while changing the mean diameter of
-the retained material. We consider how to choose short intervals while
-limiting this change.
+Intervals with the same population content can have different retained means.
+A grain-size band, for example, may retain most of
+the solid volume in a sand inventory but omit grains that contribute strongly
+to the mean diameter. We seek minimum-width intervals that meet a content
+requirement and limit the change in the retained mean.
 
-Three familiar placement criteria answer different questions. Equal-tailed
-intervals balance omitted probabilities; mean-preserving intervals balance
-first moments; shortest contiguous intervals minimize length. These criteria
-can agree under symmetry but differ under asymmetric distributions. The
-choice depends on the purpose of selection: the required content and
-acceptable mean displacement are scientific specifications, rather than
-quantities determined by the observations alone.
+Equal-tailed intervals balance omitted probabilities, mean-preserving
+intervals balance first moments, and shortest contiguous intervals minimize
+length. These criteria can agree under symmetry but differ under asymmetry.
+The required content and acceptable mean displacement depend on the purpose
+of selection; observations alone do not determine them.
 
 Let $F$ be the distribution used to define retention, with mean $\mu$ and
 variance $0<\sigma^2<\infty$. For a finite closed interval $I=[L,U]$, define
@@ -94,7 +93,7 @@ treatment \citep{legacy}; regression and dynamic extensions are considered
 separately \citep{extensions}.
 
 \section{Mean-tilted intervals}
-\subsection{A loss for a specified retained mean}
+\subsection{The mean-tilted interval loss}
 For ordered endpoints $L<U$, the product residual $(x-L)(x-U)$ is negative
 inside the interval and nonnegative outside. Applying the check loss
 $\rho_c(z)=cz+(-z)_+$ to this product gives the criterion of \citet{rqr}.
@@ -105,7 +104,7 @@ For a fixed signed displacement $\delta$, put $s=L+U$, $v=LU$ and define
 The subtraction leaves the minimizing endpoints unchanged and makes the
 centered risk finite under a first moment. The tilt $\delta$ is a
 retained-mean offset, not a learning rate or a width penalty.
-\begin{prop}\label{prop:loss}
+\begin{prop}[Characterization of mean-tilted intervals]\label{prop:loss}
 Let $0<c<1$, $\delta\in\R$ and $\E|X|<\infty$. For distinct finite roots with zero probability at each root, a pair minimizes expected loss over the open distinct-root domain if and only if
 \[
  p_F([L,U])=c,\qquad m_F([L,U])=\mu+\delta.
@@ -121,7 +120,7 @@ minima at different tilts: adding a function of $\delta$ alone changes that
 comparison without changing any fixed-tilt minimizer. We use width in
 \eqref{eq:target} to select among admissible tilts.
 
-\subsection{Minimum width through quantile slices}
+\subsection{Minimum-width intervals}
 For a continuous strictly increasing quantile function $Q$ on $(0,1)$, write
 \begin{equation}\label{eq:slide}
  I(u)=[Q(u),Q(u+c)],\quad
@@ -134,7 +133,7 @@ equal mass of upper observations, so the retained mean increases even when
 width does not. The extreme means are the univariate trimmed-barycenter
 bounds \citep{koshevoy}; fixed-mass, fixed-mean quantile slices also appear
 in the shadow of an atom \citep[Example~4.7]{shadow}.
-\begin{prop}\label{prop:profile}
+\begin{prop}[Minimum-width characterization]\label{prop:profile}
 Assume also $\E|X|<\infty$, and $0<\sigma^2<\infty$ for the standardized constraint. Then $W_F(\eta)$ is the minimum of $w$ over the closed interval of starts satisfying $|M(u)-\mu|\le\eta\sigma$. The feasible set is a compact interval and contains the unique interior solution of $M(u)=\mu$.
 \end{prop}
 \begin{proof}
@@ -170,17 +169,19 @@ displacement bound over populations with unrestricted scale.
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{editorial/population.pdf}
 \caption{Placement and width for a mean-one lognormal population with log
-standard deviation .50 and content .90. Left: the same density with three
-intervals; bars give limits, markers give retained means, and the vertical
-line marks the population mean. Labels give width $W$ and standardized
-displacement $d$. Right: minimum width against the allowance; the vertical
-line marks first contact $\eta_0$. All quantities are deterministic population
-calculations.}\label{fig:curve}
+standard deviation .50 and content .90. Left: capped bars mark interval
+endpoints $L,U$; diamonds mark retained means $m_F(I)$, and the dotted line
+marks the population mean $\mu=1$. Retained means need not equal geometric
+midpoints. The horizontal coordinate is in original measurement units;
+labels give standardized width $W/\sigma$ and displacement $d$.
+Right: minimum width in population SD units against the standardized
+allowance; the dotted line marks first contact $\eta_0$.
+All quantities are deterministic population calculations.}\label{fig:curve}
 \end{figure}
 \input{contact}
 
-\section{Nonparametric Bayesian inference}
-\subsection{Weighted empirical optimization}
+\section{Bayesian bootstrap inference}
+\subsection{Empirical and Bayesian bootstrap estimators}
 Let $x_1<\cdots<x_N$ denote distinct observed values with masses $w_i>0$
 summing to one. The equal-weight empirical law assigns each distinct value
 its observed frequency divided by the sample size $n$. A Bayesian-bootstrap
@@ -202,7 +203,6 @@ A physical closed interval includes the entire atom, so its mass and mean
 must be evaluated separately. The inventory example instead optimizes over
 whole grains directly.
 
-\subsection{Posterior distributions of interval functionals}
 Optimizing each bootstrap draw gives a posterior distribution of the selected
 interval, its width and its additional width. Within each draw we use the
 same weighted distribution for the constrained and unconstrained solutions
@@ -233,7 +233,7 @@ show that stable widths need not imply stable locations or contact events.
 Posterior concentration transfers only when those hypotheses are separately
 established \citep{chae}.
 
-\section{Reporting intervals with joint reliability}\label{sec:choice}
+\section{Joint reliability of reported intervals}\label{sec:choice}
 Let $S_F(I)$ mean that a closed report meets both constraints in
 \eqref{eq:target}, with zero content counted as failure. For a reporting
 procedure $D$ and independent auxiliary randomization $R$, distinguish
@@ -245,7 +245,7 @@ The first is posterior feasibility at the observed data. The second is
 repeated-sampling joint reliability at a fixed population. A large posterior
 probability does not establish the corresponding sampling guarantee.
 
-\subsection{A posterior-feasibility rule}
+\subsection{Interval selection by posterior probability}
 One may minimize length subject to $q_x(I)\ge q_0$. Under the Bayesian
 bootstrap, shrinking a report to the extreme observations it contains
 preserves its mass and mean in every draw. The sample range has posterior
@@ -269,14 +269,14 @@ were chosen in earlier simulation work; the error bound concerns numerical
 checking, not population reliability. The range's posterior feasibility
 does not supply uniform population mean protection.
 
-\subsection{Unrestricted sampling reliability}
+\subsection{Distribution-free reliability bounds}
 Let $\mathcal F$ consist of all atomless laws on $\R$ with finite positive
 variance, allowing support gaps. A rule uses $n$ iid observations and optional
 independent randomization, with no access to the unknown population mean,
 variance or support. Reports are measurable and have finite endpoints almost
 surely under every $F\in\mathcal F$. Abstention, reversed endpoints and zero
 retained mass count as failure.
-\begin{prop}[Sharp unrestricted joint reliability]\label{th:sharp-joint}
+\begin{prop}[Maximin joint reliability]\label{th:sharp-joint}
 For $n\ge1$, $0<c<1$ and $\eta\ge0$, over the preceding finite reporting rules,
 \begin{equation}\label{eq:sharp-joint}
  \sup_D\inf_{F\in\mathcal F}J_F(D)=1-\rho^n,
@@ -329,7 +329,7 @@ statement makes the range or $H_1$ width-optimal, nor applies to
 weighted dependent inventories.
 
 \section{Simulation study}
-\subsection{Design}
+\subsection{Simulation design}
 The functional-estimation study assesses errors and credible-interval coverage;
 the reporting study assesses joint reliability and width. The design contains
 48,000 and 180,000 datasets, respectively. Each replication used fresh data
@@ -369,7 +369,7 @@ and the width upper limit is negative. This compares methods at a common
 reliability floor, not at identical reliability.
 \input{findings}
 
-\section{Grain-size selection}\label{sec:sand}
+\section{Grain-size selection in sand inventories}\label{sec:sand}
 The Hamburg and Ottawa files from the Sand Atlas \citep{sand} contain
 8,037 and 3,367 measured particles. For solid volume $V_i$, equivalent
 spherical diameter is $X_i=(6V_i/\pi)^{1/3}$. Number weights are equal
@@ -417,5 +417,6 @@ allowance, conditional on volume-point sampling and stipulated support.
 That uninformative selection is separate from Strict; Supplement
 Section~\ref{S-supp:simulation} records its interpretation.
 \input{discussion}
+\clearpage
 \input{references}
 \end{document}

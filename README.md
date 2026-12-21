@@ -1,4 +1,4 @@
-# Short intervals with a constraint on the retained mean
+# Minimum-width intervals with a constraint on the retained mean
 
 Successor to the Stage 16 manuscript, maintained on `main` at [AntonioAPDL/MTI---Loss](https://github.com/AntonioAPDL/MTI---Loss). The original paper history ends at `4fe22b78d3dba5e1803be04ee843f7f700d9bb5e`; the following organization commit places the manuscript under `paper/` alongside `run16/`. Legacy RQR-GIBBS and MTI-EXTENSIONS are separate projects.
 
@@ -10,8 +10,13 @@ has retired from submission. Both public preliminary manuscripts are cited;
 regression and dynamic modeling remain in the separate companion. The working
 revision adds first-contact theory and a supplementary proof document without
 changing the frozen numerical study. Its mathematical checks are internal;
-independent human review of the strongest theorem remains necessary before
-submission.
+independent coauthor review of the contact and reliability proofs and their
+novelty remains necessary before submission.
+
+The current [manuscript PDF](paper/editorial/artifacts/MTI_Manuscript.pdf),
+[supplement PDF](paper/editorial/artifacts/MTI_Supplement.pdf) and
+[revision report](paper/editorial/README.md) are available together under
+`paper/editorial/`.
 
 Build the manuscript with `cd paper && bash build.sh` in a normal TeX Live environment. No simulation is required. The TeX files include article text and numbers. Review changes against the archived CSVs before committing.
 

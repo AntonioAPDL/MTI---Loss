@@ -1,7 +1,7 @@
-\section{Simulation details and full results}\label{supp:simulation}
+\section{Simulation methods and complete results}\label{supp:simulation}
 The randomized comparator Dense uses the following fixed rule. Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
 
-The policy uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. Training and evaluation samples are separate. The same outer datasets are used for all methods; Dense integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
+The rule uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. Training and evaluation samples are separate. The same outer datasets are used for all methods; Dense integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
 
 The functional-table labels Mild, Contact, Active and Heavy denote log
 standard deviations .15, .184241, .50 and 1.25. Reflected reverses the
@@ -9,11 +9,12 @@ standard deviations .15, .184241, .50 and 1.25. Reflected reverses the
 table, LN090, LN125 and LN160 denote log standard deviations .90, 1.25
 and 1.60; the other laws are defined in Section~\ref{app:laws}.
 
+\clearpage
 \input{editorial/coverage_detail}
 \clearpage
 \input{revision/protection_detail}
 
-\subsection{Reporting comparisons and Monte Carlo limits}
+\subsection{Confidence bounds for simulation comparisons}
 For the five reporting procedures under each of 15 laws, a Chernoff
 lower limit $p<\bar J$ solves
 \[
@@ -34,7 +35,7 @@ The posterior weight helps explain the change between one and two remote observa
 Fixed ranks 17 and 484 attained the content requirement on .9947 of the Below samples, yet joint success was only .0083. Trimming one observation at each end gave joint success .9695 and mean width 9.747. Here the cost of using the distribution-free rule in Proposition~\ref{th:rank} in place of Strict was about .052 standard deviations in mean width.
 
 
-\subsection{Known-inventory pilot}
+\subsection{Sampling from the measured inventories}
 The separate whole-grain pilot used volume-point sampling from each measured
 frame and a stipulated support bound. At the 10\um{} allowance it retained
 all material in 300 of 300 runs for each specimen. These overlapping-frame

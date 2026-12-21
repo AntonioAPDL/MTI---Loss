@@ -1,11 +1,11 @@
-\section{Weighted optimization and fixed-shift inference}\label{supp:weighted}
+\section{Weighted optimization and inference at a fixed shift}\label{supp:weighted}
 Let $x_1<\cdots<x_N$ be the distinct observations, $w_i>0$ their masses summing to one, $C_i=\sum_{j\le i}w_j$ and $H_i=\sum_{j\le i}w_jx_j$, with $C_0=H_0=0$. Linear interpolation through $(C_i,H_i)$ gives the integrated quantile $H$. The mass-$c$ window has mean $\{H(u+c)-H(u)\}/c$. Its support is the smallest closed interval containing the observations assigned positive mass.
 
 For each candidate endpoint pair $(x_i,x_j)$ intersect $[C_{i-1},C_i]$ with $[C_{j-1}-c,C_j-c]$. The window mean is affine on that intersection, so two evaluations determine the attainable shifts. Retain the pair if the range of shifts meets the prescribed band. At a breakpoint a vanishing endpoint mass may allow a smaller support. Evaluate tight breakpoint windows explicitly, including the case $C_j-C_{i-1}=c$. Merge the two ordered lists of breakpoints to scan the whole family in linear time after sorting. Sorting costs $O(N\log N)$ initially; a fixed grid of $K_\eta$ allowances then takes $O(K_\eta N)$ operations per weighted draw. Among tied widths we choose the lower left endpoint.
 
 The fractional end masses give the two subgradient equations for \eqref{M-eq:loss}, using the same allocation in both scores. A feasible single-support-point selection can have zero width; it belongs to the discrete problem, not the distinct-root proposition. For the fitted discrete distribution an interval with both ends included may have greater content and a different retained mean. We use the closed interval for every reporting decision and re-evaluate its mass and mean. When whole units must be retained, as in Section~\ref{M-sec:sand}, we optimize the whole-unit criterion directly.
 
-\subsection{Fractional empirical score balance}
+\subsection{Score equations with fractional boundary masses}
 For arbitrary probability masses $w_i$, an interior coefficient-risk
 minimizer admits joint subgradient allocations $z_i\in[0,1]$, equal
 to one strictly inside and zero strictly outside its roots, satisfying
