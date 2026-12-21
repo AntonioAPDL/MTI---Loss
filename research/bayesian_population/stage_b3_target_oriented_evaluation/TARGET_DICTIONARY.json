@@ -1,0 +1,244 @@
+[
+  {
+    "MCSE": 0.01,
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "mu",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": ".02 max(1,abs(mean))",
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "M2",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.001,
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "tail_mass",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.01,
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "tail_M1",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": ".02 max(1,abs(mean))",
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "tail_M2",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.001,
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "content",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.01,
+    "estimand": "Posterior expectation",
+    "primary": "Theta-integrated conditional RB with same actual g/partition/v",
+    "raw_mean_precision": "Reported, not redundant prerequisite",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "A",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.01,
+    "estimand": "Posterior expectation",
+    "primary": "Average of same-population genuine draws within each outer group",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "SD",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.002,
+    "estimand": "Posterior expectation",
+    "primary": "Average of same-population genuine draws within each outer group",
+    "required_SBC_rank": false,
+    "required_mechanism": true,
+    "target": "displacement",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "mu",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "M2",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "SD",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "tail_mass",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "tail_M2",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "content",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": true,
+    "rhat": 1.01,
+    "target": "displacement",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "CDF_MCSE": 0.01,
+    "ESS_bulk": 400,
+    "ESS_tail": "400 for continuous genuine draws; direct mean ESS for grouped indicators",
+    "estimand": "Marginal posterior distribution/rank",
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "primary": "Genuine first-inner draws for ranks; all equally weighted draws for marginal CDF/quantiles",
+    "required_SBC_rank": true,
+    "required_mechanism": false,
+    "rhat": 1.01,
+    "target": "score",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "MCSE": 0.005,
+    "ambiguity": 0.001,
+    "estimand": "Joint feasibility posterior probability",
+    "primary": "Definite/possible indicators per full joint F, averaged within outer groups",
+    "required_SBC_rank": false,
+    "required_for_claim": "Approval/false-confidence only; constant event unresolved and enclosure[0,1]",
+    "target": "q",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  },
+  {
+    "estimand": "Marginal posterior descriptive summary",
+    "required_SBC_rank": false,
+    "required_mechanism": false,
+    "status": "Descriptive only; no precision or scientific claim by implication",
+    "target": "tail_centered_share",
+    "B3_scope": "Independent per target/estimator/claim; inherited thresholds, revised progression. Rank does not require expectation/CDF/q precision."
+  }
+]

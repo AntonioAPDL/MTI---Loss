@@ -1,0 +1,798 @@
+{
+  "master": 202612218031,
+  "ids": [
+    {
+      "id": "B3-SBC-real-0",
+      "domain": "real",
+      "replicate": 0,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-1",
+      "domain": "real",
+      "replicate": 1,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-2",
+      "domain": "real",
+      "replicate": 2,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-3",
+      "domain": "real",
+      "replicate": 3,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-4",
+      "domain": "real",
+      "replicate": 4,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-5",
+      "domain": "real",
+      "replicate": 5,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-6",
+      "domain": "real",
+      "replicate": 6,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-7",
+      "domain": "real",
+      "replicate": 7,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-8",
+      "domain": "real",
+      "replicate": 8,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-9",
+      "domain": "real",
+      "replicate": 9,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-10",
+      "domain": "real",
+      "replicate": 10,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-11",
+      "domain": "real",
+      "replicate": 11,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-12",
+      "domain": "real",
+      "replicate": 12,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-13",
+      "domain": "real",
+      "replicate": 13,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-14",
+      "domain": "real",
+      "replicate": 14,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-15",
+      "domain": "real",
+      "replicate": 15,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-16",
+      "domain": "real",
+      "replicate": 16,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-17",
+      "domain": "real",
+      "replicate": 17,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-18",
+      "domain": "real",
+      "replicate": 18,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-19",
+      "domain": "real",
+      "replicate": 19,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-20",
+      "domain": "real",
+      "replicate": 20,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-21",
+      "domain": "real",
+      "replicate": 21,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-22",
+      "domain": "real",
+      "replicate": 22,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-23",
+      "domain": "real",
+      "replicate": 23,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-24",
+      "domain": "real",
+      "replicate": 24,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-25",
+      "domain": "real",
+      "replicate": 25,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-26",
+      "domain": "real",
+      "replicate": 26,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-27",
+      "domain": "real",
+      "replicate": 27,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-28",
+      "domain": "real",
+      "replicate": 28,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-29",
+      "domain": "real",
+      "replicate": 29,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-30",
+      "domain": "real",
+      "replicate": 30,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-real-31",
+      "domain": "real",
+      "replicate": 31,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-M-real-body-only-0",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-body-only-1",
+      "domain": "real",
+      "replicate": 1,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-body-only-2",
+      "domain": "real",
+      "replicate": 2,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-body-only-3",
+      "domain": "real",
+      "replicate": 3,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail0-0",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail0-0-oracle",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-real-tail0-0"
+    },
+    {
+      "id": "B3-M-real-tail0-1",
+      "domain": "real",
+      "replicate": 1,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail0-2",
+      "domain": "real",
+      "replicate": 2,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail0-3",
+      "domain": "real",
+      "replicate": 3,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail1-0",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail1-0-oracle",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-real-tail1-0"
+    },
+    {
+      "id": "B3-M-real-tail1-1",
+      "domain": "real",
+      "replicate": 1,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail1-2",
+      "domain": "real",
+      "replicate": 2,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail1-3",
+      "domain": "real",
+      "replicate": 3,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail3-0",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail3-0-oracle",
+      "domain": "real",
+      "replicate": 0,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-real-tail3-0"
+    },
+    {
+      "id": "B3-M-real-tail3-1",
+      "domain": "real",
+      "replicate": 1,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail3-2",
+      "domain": "real",
+      "replicate": 2,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-real-tail3-3",
+      "domain": "real",
+      "replicate": 3,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-SBC-positive-0",
+      "domain": "positive",
+      "replicate": 0,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-1",
+      "domain": "positive",
+      "replicate": 1,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-2",
+      "domain": "positive",
+      "replicate": 2,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-3",
+      "domain": "positive",
+      "replicate": 3,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-4",
+      "domain": "positive",
+      "replicate": 4,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-5",
+      "domain": "positive",
+      "replicate": 5,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-6",
+      "domain": "positive",
+      "replicate": 6,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-7",
+      "domain": "positive",
+      "replicate": 7,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-8",
+      "domain": "positive",
+      "replicate": 8,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-9",
+      "domain": "positive",
+      "replicate": 9,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-10",
+      "domain": "positive",
+      "replicate": 10,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-11",
+      "domain": "positive",
+      "replicate": 11,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-12",
+      "domain": "positive",
+      "replicate": 12,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-13",
+      "domain": "positive",
+      "replicate": 13,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-14",
+      "domain": "positive",
+      "replicate": 14,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-15",
+      "domain": "positive",
+      "replicate": 15,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-16",
+      "domain": "positive",
+      "replicate": 16,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-17",
+      "domain": "positive",
+      "replicate": 17,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-18",
+      "domain": "positive",
+      "replicate": 18,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-19",
+      "domain": "positive",
+      "replicate": 19,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-20",
+      "domain": "positive",
+      "replicate": 20,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-21",
+      "domain": "positive",
+      "replicate": 21,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-22",
+      "domain": "positive",
+      "replicate": 22,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-23",
+      "domain": "positive",
+      "replicate": 23,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-24",
+      "domain": "positive",
+      "replicate": 24,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-25",
+      "domain": "positive",
+      "replicate": 25,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-26",
+      "domain": "positive",
+      "replicate": 26,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-27",
+      "domain": "positive",
+      "replicate": 27,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-28",
+      "domain": "positive",
+      "replicate": 28,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-29",
+      "domain": "positive",
+      "replicate": 29,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-30",
+      "domain": "positive",
+      "replicate": 30,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-SBC-positive-31",
+      "domain": "positive",
+      "replicate": 31,
+      "phase": "SBC",
+      "n": 50
+    },
+    {
+      "id": "B3-M-positive-body-only-0",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-body-only-1",
+      "domain": "positive",
+      "replicate": 1,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-body-only-2",
+      "domain": "positive",
+      "replicate": 2,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-body-only-3",
+      "domain": "positive",
+      "replicate": 3,
+      "cell": "body-only",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail0-0",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail0-0-oracle",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-positive-tail0-0"
+    },
+    {
+      "id": "B3-M-positive-tail0-1",
+      "domain": "positive",
+      "replicate": 1,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail0-2",
+      "domain": "positive",
+      "replicate": 2,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail0-3",
+      "domain": "positive",
+      "replicate": 3,
+      "cell": "tail0",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail1-0",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail1-0-oracle",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-positive-tail1-0"
+    },
+    {
+      "id": "B3-M-positive-tail1-1",
+      "domain": "positive",
+      "replicate": 1,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail1-2",
+      "domain": "positive",
+      "replicate": 2,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail1-3",
+      "domain": "positive",
+      "replicate": 3,
+      "cell": "tail1",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail3-0",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail3-0-oracle",
+      "domain": "positive",
+      "replicate": 0,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-positive-tail3-0"
+    },
+    {
+      "id": "B3-M-positive-tail3-1",
+      "domain": "positive",
+      "replicate": 1,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail3-2",
+      "domain": "positive",
+      "replicate": 2,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    },
+    {
+      "id": "B3-M-positive-tail3-3",
+      "domain": "positive",
+      "replicate": 3,
+      "cell": "tail3",
+      "phase": "mechanism",
+      "n": 100
+    }
+  ],
+  "coordinates": {
+    "truth_CRPGamma": [
+      930,
+      "domain",
+      "replicate"
+    ],
+    "mechanisms": [
+      940,
+      "domain",
+      "cell",
+      "replicate"
+    ],
+    "BB": [
+      950,
+      "domain",
+      "cell",
+      "replicate"
+    ],
+    "rank_ties": [
+      970,
+      "domain",
+      "replicate"
+    ],
+    "sampler": "master+SHA256identity(first4bytes), chain index",
+    "occupied_output": "master+SHA256(id+emission)+chain; iteration,801",
+    "inner_output": "same seed;iteration,802,inner index"
+  },
+  "independent_data_sets": 96,
+  "oracle_same_data_fits": 6
+}
