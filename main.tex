@@ -1,14 +1,6 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
-
-\title{MTI - Loss}
-\author{Antonio De Leon}
-\date{December 2026}
-
-\begin{document}
-
-\maketitle
-
-\section{Introduction}
-
-\end{document}
+% Overleaf entry point for the integrated article in paper/.
+\makeatletter
+\def\input@path{{paper/}}
+\makeatother
+\AtBeginDocument{\graphicspath{{paper/}}}
+\input{paper/manuscript.tex}
