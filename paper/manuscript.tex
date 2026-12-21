@@ -6,9 +6,9 @@
 \usepackage{xr-hyper}
 \externaldocument[S-]{MTI_Supplement}
 \usepackage[breaklinks,hidelinks]{hyperref}
-\hypersetup{pdftitle={Minimum-width intervals with a constraint on the retained mean},pdfauthor={}}
+\hypersetup{pdftitle={Short Tolerance Intervals under a Retained-Mean Constraint},pdfauthor={Antonio De Leon, Raquel Prado, Bruno Sans\'o},unicode=true}
 \setlength{\headheight}{14pt}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Minimum-width intervals with a retained-mean constraint}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Short Tolerance Intervals under a Retained-Mean Constraint}
 \fancyhead[R]{\small Working paper}\fancyfoot[C]{\thepage}
 \setlength{\parindent}{1.4em}
 \setlength{\emergencystretch}{2em}
@@ -22,8 +22,10 @@
 
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
 \newtheorem{prop}{Proposition}
-\title{\bfseries Minimum-width intervals with a constraint on the retained mean}
-\author{}\date{Working paper \quad 21 December 2026}
+\title{\bfseries Short Tolerance Intervals \mbox{under a Retained-Mean Constraint}}
+\author{Antonio De Leon \and Raquel Prado \and Bruno Sans\'o}
+\date{\small Department of Statistics, University of California, Santa Cruz\\[3pt]
+Working paper \quad 21 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,8 +37,11 @@
 Intervals with the same population content can have different retained means.
 A grain-size band, for example, may retain most of
 the solid volume in a sand inventory but omit grains that contribute strongly
-to the mean diameter. We seek minimum-width intervals that meet a content
-requirement and limit the change in the retained mean.
+to the mean diameter. We develop a framework for constructing short tolerance
+intervals that limit this change. We first identify the shortest feasible
+interval when the population is known. For a random sample, we use ranks
+to protect population content and the Bayesian bootstrap to assess both
+requirements jointly.
 
 Equal-tailed intervals balance omitted probabilities, mean-preserving
 intervals balance first moments, and shortest contiguous intervals minimize
@@ -253,9 +258,12 @@ joint feasibility one. Thus observed endpoint pairs suffice for the exact
 posterior-constrained optimum; an approximate search does not inherit that
 optimality automatically.
 
-We study the following rule, denoted Strict in the saved results. At $n=500$,
-eligible spans contain at least 467 observations, a restriction with
-simultaneous content protection (Supplement Section~\ref{S-supp:rank}).
+Our reporting rule, Strict, considers spans containing at least 467 of
+500 observations. Under iid sampling from a continuous distribution,
+the probability that every such span contains at least 90\% of the
+population is approximately .95525 (Supplement Section~\ref{S-supp:rank}).
+Thus even after selection the report is a 90\% content tolerance interval
+with at least 95\% confidence. This confidence applies to content alone.
 Using 768 common posterior draws, select the shortest eligible span with
 estimated joint feasibility at least .99. Accept it only if at least 744
 of 768 independent check draws succeed. Otherwise check the shortest span

@@ -1,6 +1,6 @@
 # Final focused editorial revision — 21 December 2026
 
-The title is **Minimum-width intervals with a constraint on the retained mean**.
+The title is **Short Tolerance Intervals under a Retained-Mean Constraint**.
 The requested seven-section outline and five descriptive proposition titles
 are in place. Main and supplementary title pages, running titles, PDF metadata
 and repository navigation agree. The manuscript is 16 pages; the supplement
@@ -11,7 +11,17 @@ is 20 pages. Font size, margins and line spacing are unchanged.
 [Manuscript source](../manuscript.tex) · [Supplement source](../supplement.tex) ·
 [Figure source](figures.py) · [Verification](verification.json).
 
-## Changes
+## Title and byline update
+
+The byline follows the RQR-GIBBS manuscript. The abstract, introduction,
+Section 4.1 and discussion distinguish simultaneous content protection from
+posterior joint feasibility. Both documents compiled without unresolved
+references or overfull boxes. All 42 label numbers agree with the prior
+version and the page map is updated. The scientific checks and hashes in
+verification.json and the review below refer to the preceding version
+at ca3f889. This update changed no statistical procedure or result.
+
+## Prior revision
 
 The reviewed baseline was `d4578d5d07d5c7bafe24fd8cad15a504372dcba5`, verified
 against remote main before editing. The revision shortens the opening and

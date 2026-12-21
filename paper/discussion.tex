@@ -16,21 +16,17 @@ Accurate width estimation therefore does not ensure accurate endpoint
 uncertainty. Confidence sets for near-minimizing intervals may be useful,
 but their construction and calibration remain open here.
 
-Reporting a single interval raises a different question from estimating
-the optimizer. The unrestricted reliability bound allows arbitrarily wide
-reports, whereas observed-rank bounds justify particular actions.
-In the simulations, narrower expected widths under a common reliability
-floor did not establish efficiency at identical reliability. Below gave
-nearly equal widths but lower joint success for Strict; on Stretch a small
-fraction of large paired differences drove much of the mean-width gain.
-These examples make tail observations relevant to both the reference
-mean and the reporting decision.
+For a short tolerance interval, ranks protect content and the Bayesian
+bootstrap assesses joint feasibility. The unrestricted joint reliability
+bound allows arbitrarily wide reports. In simulations, shorter average
+width at a common reliability floor did not establish an advantage at
+equal reliability. On Below, Strict had lower joint success at nearly
+the same width as Dense. On Stretch, a few large paired differences
+accounted for much of the average width gain.
 
-Bayesian-bootstrap uncertainty is confined to observed support. Extrapolation
-requires defensible scale and tail information; flexibility or calibration
-under the fitted population model alone does not supply it.
-For a known measured inventory, direct selection needs no such extrapolation.
-Future-lot sampling, dependence and known physical bounds require their
-own assumptions and validation. In an application, the first question is
-whether preserving the chosen mean addresses the material-selection
-decision and what displacement is scientifically acceptable.
+The Bayesian bootstrap cannot represent unobserved tails that may shift
+the population mean. Extrapolation requires credible scale and tail
+information. For a measured inventory, the practitioner can instead
+choose the retention measure and an acceptable mean displacement directly.
+Inference for future lots requires assumptions about sampling, dependence
+and physical bounds.

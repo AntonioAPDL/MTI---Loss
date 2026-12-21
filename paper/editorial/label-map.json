@@ -13,7 +13,7 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "1",
-        "page": "1"
+        "page": "2"
       }
     },
     {
@@ -43,7 +43,7 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "1",
-        "page": "2"
+        "page": "3"
       }
     },
     {
@@ -223,7 +223,7 @@
         "document": "manuscript",
         "path": "paper/contact.tex",
         "number": "3",
-        "page": "4"
+        "page": "5"
       }
     },
     {
@@ -343,7 +343,7 @@
         "document": "manuscript",
         "path": "paper/editorial/contact_table.tex",
         "number": "2",
-        "page": "10"
+        "page": "11"
       }
     },
     {
@@ -433,7 +433,7 @@
         "document": "supplement",
         "path": "paper/supp-contact.tex",
         "number": "S3",
-        "page": "3"
+        "page": "4"
       }
     },
     {
