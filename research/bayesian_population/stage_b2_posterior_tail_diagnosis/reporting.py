@@ -33,9 +33,12 @@ def prepare():
  row('G1','both','tiny posterior predictive means','PASS',4,OUT/'TINY_PREDICTIVE_ORACLE.json','Real/positive n4 posterior mu/M2 agree with independent integrated predictive reference within declared MC uncertainty')
  for spec,c in zip(specs,cases):
   path=OUT/'fits'/spec['id']/'result.json'
-  row('G2',spec['domain'],spec['id']+' cohort',c['status'],1,path,'Four independent chains, fixed warmup and at most one extension; all registered primary targets required',kind='four-chain fits',details=dict(CPU_seconds=c['CPU_seconds'],retained_per_chain=c['retained_per_chain'],extension=c['extension_used']))
+  row('G2',spec['domain'],spec['id']+' operational cohort screens',c['status'],1,path,'Frozen operational screens; broader dictionary ingredients require their own criteria (TARGET_SCOPE_NOTE.md)',kind='four-chain screened fits',details=dict(CPU_seconds=c['CPU_seconds'],retained_per_chain=c['retained_per_chain'],extension=c['extension_used']))
   for t in c['qualification']['targets']:
    row('G2',spec['domain'],spec['id']+':'+t['target'],t['status'],1,path,'Target-specific Rhat/ESS/MCSE, constant-event and ambiguity checks; no averaging away an unresolved target',kind='fit/target pairs',details=t)
+ for spec in specs:
+  for ingredient in ['tail first moment','retained first moment']:
+   row('G2',spec['domain'],spec['id']+':'+ingredient+' descriptive precision','UNRESOLVED',1,OUT/'AUXILIARY_TARGETS.json','Evaluated/diagnosed but no separate prospective MCSE margin; no post-outcome threshold invented',kind='descriptive ingredients')
  for domain in ['real','positive']:
   row('G3',domain,'own-model SBC','NOT RUN',32,OUT/'SBC_NOT_RUN.json','Prerequisite G2 not passed. Synthetic rank-power tests are software evidence, not SBC outer replicates',kind='independent registered datasets')
   row('G4',domain,'controlled mechanisms','NOT RUN',16,OUT/'MECHANISMS_NOT_RUN.json','G2/G3 closed; no scientific ordinary/oracle/comparator fits',kind='independent registered datasets')
@@ -90,7 +93,7 @@ def prepare():
  text=f'''# B.2 posterior qualification: authorized stopping branch
 
 The normalized frozen-A posterior implementation passed independent mathematical
-checks, and {npass}/8 corrected four-chain fixtures met every registered target.
+checks, and {npass}/8 corrected four-chain fixtures passed the operational screens.
 G2 remains **UNRESOLVED** because at least one required full-population target
 misses precision after its single permitted extension. B.2b/B.2c were therefore
 **NOT RUN**. This is category A: computational qualification incomplete. It is
@@ -135,6 +138,11 @@ required raw-mean precision. The q lower estimate is
 These describe a deterministic engineering fixture, not true-law decision
 performance. More iterations, relaxed margins or success-only domain selection
 were not used to obtain a pass.
+
+Tail first and interval retained first moments are also evaluated/diagnosed,
+but no separate inferential MCSE margins were registered for these ingredients.
+Their precision remains descriptive/unresolved; cohort screens do not qualify
+them by implication. See TARGET_SCOPE_NOTE.md and AUXILIARY_TARGETS.json.
 
 ## Questions the stage does not answer
 
@@ -181,7 +189,7 @@ No such change is launched here; main-paper coauthor review need not wait.
 \author{}\date{20 December 2026}\begin{document}\maketitle
 \noindent\textbf{Decision: computational qualification incomplete (category A).}
 The normalized frozen-A implementation passed independent mathematical checks.
-@@PASS@@ of eight corrected four-chain fixtures meet every registered target.
+@@PASS@@ of eight corrected four-chain fixtures pass the operational screens.
 One unresolved prerequisite closes own-model calibration and scientific mechanisms.
 This is not a scientific verdict against A, a proof of convergence or evidence
 of DPM superiority. The main manuscript and supplement are unchanged.
