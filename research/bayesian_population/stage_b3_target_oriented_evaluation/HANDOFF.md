@@ -52,6 +52,11 @@ Archive manifest: /data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_
 
 Payload-commit full-ancestor Git bundle: /data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/B3-repository.bundle
 
+The final carrier bundle is an incremental delta with the full payload bundle
+as prerequisite. Restore the full bundle first, then fetch the carrier delta;
+do not clone the delta alone. FINAL_GIT_RECOVERY.json records both bundle hashes
+and the actual restored final HEAD.
+
 Final closeout-carrier bundle: /data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/B3-final-repository.bundle
 
 Final carrier Git restore: /data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/final-git-recovery
