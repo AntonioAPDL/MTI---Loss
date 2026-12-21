@@ -1,0 +1,326 @@
+{
+  "baseline": "cbc621723bf2e37b71b05ed61608d591912993b5",
+  "basis_commit": "00c324638df21c4a1a68e0ab7296d7c99c2ac36b",
+  "files": [
+    {
+      "SHA256": "f801738a52d7453ecd003a7505311eed647bcb2c27a66b353f91f740ad8f701a",
+      "bytes": 4278,
+      "git_mode": "100644",
+      "path": "paper/contact-inference.tex"
+    },
+    {
+      "SHA256": "a8f83afbbb603d722742820942aaba44d44ff87a3b97fc0271a164bffa3621eb",
+      "bytes": 4006,
+      "git_mode": "100644",
+      "path": "paper/discussion.tex"
+    },
+    {
+      "SHA256": "394962eca8918f22b7ec6142ddac9d8514509147eb20863849579c8b61cf6f8b",
+      "bytes": 34956,
+      "git_mode": "100644",
+      "path": "paper/manuscript.tex"
+    },
+    {
+      "SHA256": "3fda260d43849ff2f593f5b933312ba8d3a490ed9d85d916e0e6b06849af887b",
+      "bytes": 9870,
+      "git_mode": "100644",
+      "path": "paper/supp-stability.tex"
+    },
+    {
+      "SHA256": "5102459d07b209fd9e37c7597635e691f00b24d7a5ae887e39ab1806d49523e6",
+      "bytes": 4286,
+      "git_mode": "100644",
+      "path": "paper/supplement.tex"
+    },
+    {
+      "SHA256": "73927be2d52e23f35c2bfac8e3d8663e0a803883c02e135991fe1d0b7e8c289c",
+      "bytes": 9550,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/APPLICATION_FEASIBILITY.md"
+    },
+    {
+      "SHA256": "3ae76688cf171d11b8d86aaf14237843f08ec4463c7c73dbfc55d10ccc6f04d2",
+      "bytes": 4352,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/B3_INTERPRETATION.md"
+    },
+    {
+      "SHA256": "32761db28f2564bbf34e74a6d060364bddd810ac4de40526c4be888d18bb6071",
+      "bytes": 2538,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/DECISION.md"
+    },
+    {
+      "SHA256": "af4c87f3e0dd825ccabbd9de98d31d72f7e9ab04e62dfe87b9a9ac332d198877",
+      "bytes": 3910,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/ELICITATION_QUESTIONS.md"
+    },
+    {
+      "SHA256": "39b7e7dd4dd716a532d6edf2dd8c6dbb8894f49c8dbda7985c5c635779480871",
+      "bytes": 3320,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/EXECUTIVE.md"
+    },
+    {
+      "SHA256": "d4d72253b74298e1b39662048e47c76965d48931f99af348ed4fa3c9e42f79e9",
+      "bytes": 7381,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/HANDOFF.md"
+    },
+    {
+      "SHA256": "89a0b2df1bcd8c58a78aa866b99423faaadfde7b833fca3c0bc10c207318b5ac",
+      "bytes": 6780,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/PRIORITY_UPDATE.md"
+    },
+    {
+      "SHA256": "5a61028f5d3aaab8e746190187196f7f6f243e7ac12c26892228c3dcd40168e2",
+      "bytes": 11838,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/PROOF_REVIEW.md"
+    },
+    {
+      "SHA256": "15b2fb2f3dbe4e888991bb08aa806f25ecc011f5fc4fe90c0ece837ef0c26fc3",
+      "bytes": 4222,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/PROTOCOL.md"
+    },
+    {
+      "SHA256": "e6eccfeeb3778de4674f585476c0e472f410c66bdf48021a30f8cfdbb503b7f5",
+      "bytes": 4821,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/TEST_REPORT.md"
+    },
+    {
+      "SHA256": "74090d760769ea3e43d09c6d54387f0967155e79489c322e3da8503512edaefc",
+      "bytes": 83,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/__init__.py"
+    },
+    {
+      "SHA256": "d055e91f8a1e01ef19a84c4a55819ab12a5ff45c5b74d12f31b056c56924613e",
+      "bytes": 390078,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/artifacts/MTI_Manuscript.pdf"
+    },
+    {
+      "SHA256": "563e9d0c5aee34aed90a62c4ccbe3553d3efb3d40de4e44c7b1db71d9a0285fd",
+      "bytes": 314542,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/artifacts/MTI_Supplement.pdf"
+    },
+    {
+      "SHA256": "a3ed236b0d61098aa94db464a0ccb8abaeeccbda96f83b9a37ff2481b5391179",
+      "bytes": 5561,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/checks.py"
+    },
+    {
+      "SHA256": "3d871a71f8cec2fb88f3cced126c42a4c7ac6135c88379c6f98c0eb9c14eca69",
+      "bytes": 4103,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/common.py"
+    },
+    {
+      "SHA256": "760fcffa2433fc4fd56fb63f7918dacecef75275ed80da2b3d1ef6cade93f44c",
+      "bytes": 158,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/accounting-portability.json"
+    },
+    {
+      "SHA256": "b5b09602e3d51fe8400cdfa2e46d0d70f2344c3c1f5d03b63f09542f4fcb3fcc",
+      "bytes": 832,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/application-descriptors.json"
+    },
+    {
+      "SHA256": "50a5a3d1fe3f9ec06a65cd0897413fd5fe8ff0937cb2fd4147236c03d37d047b",
+      "bytes": 5762,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/bibliographic-metadata.json"
+    },
+    {
+      "SHA256": "c94f6a96482f5e36fa6434c0b263c099fd95cdfe419beb16365f3b037d61b609",
+      "bytes": 8583,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/build.json"
+    },
+    {
+      "SHA256": "a4daaad13200f504698b408351aa0fd29ce86ed4fb1a1b14afe6e9ad2e294501",
+      "bytes": 6869,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/edit-ledger.json"
+    },
+    {
+      "SHA256": "85700746cbacc34bd71749346a8fa559ee68fe3e479cbcf9f08a324acd480f70",
+      "bytes": 484,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/focused-failure-01.json"
+    },
+    {
+      "SHA256": "d286f2b0d17067403088bad008541ca20a05c699879cb3442bfc5fb11fca208c",
+      "bytes": 753,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/focused-failure-02.json"
+    },
+    {
+      "SHA256": "aa08850a895fbbb3aa6ddd7706da2b312f8742965947fea066aa90ae5de2ba9a",
+      "bytes": 7953,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/inventory-reproduction.json"
+    },
+    {
+      "SHA256": "ca6878ad6b7d2e1ed01eafcbfd5701b801ff611ee1cc92c14d6f83fad3a1edf1",
+      "bytes": 2260,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/log-manifest.json"
+    },
+    {
+      "SHA256": "4f28c51c304dc60429e12c9bbcac35fc31e03643c149264b744d45bf254b5b7d",
+      "bytes": 257,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/calculation_checks.py.log"
+    },
+    {
+      "SHA256": "ebe625160cb341edf267f4eef27cbaeeddc5bddca1427f09014f3c375f9e6bda",
+      "bytes": 1215,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/contact_check.py.log"
+    },
+    {
+      "SHA256": "b72669cf1049742983c8eef0e22b0b3d9f062e392cad95e8b8f7493ce288bea1",
+      "bytes": 191,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/convex_order_check.py.log"
+    },
+    {
+      "SHA256": "f7d51722a76e6584a62f426c34d4956cbbb028e9920802309d258135d1624377",
+      "bytes": 607,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/embedded-exact-arithmetic.log"
+    },
+    {
+      "SHA256": "b52ee258d16fc1794e23d3bd2056bfb832d1432529de39b98a8527de0661d18f",
+      "bytes": 962,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/existing-stability-regressions.log"
+    },
+    {
+      "SHA256": "fc7aa2956581c2098f9e722bdf24230756e717c4ecf1e2a2f3c44faa2b97bdbb",
+      "bytes": 684,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/focused-final-corrected.log"
+    },
+    {
+      "SHA256": "eb0842ddc07e115ba6961cb4dd531ed83950efc0a7c1a3e4285ac6f6fab03f95",
+      "bytes": 1340,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/focused-final.log"
+    },
+    {
+      "SHA256": "193c2049837fd81b5dd14f3555560b2c957db9d74ef12bb05c3e489a9e601911",
+      "bytes": 684,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/focused-tests-corrected.log"
+    },
+    {
+      "SHA256": "85e0fd9eba1a35c2069c9b57d4b31a5ac6c2d607b0ef68c91c658182ee96ae14",
+      "bytes": 1865,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/focused-tests.log"
+    },
+    {
+      "SHA256": "9aa50aadd3cc784b1413000b4b058bd1a3b9d9b867e05871218fefc01bc363aa",
+      "bytes": 125,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/frozen-display-reproduction.log"
+    },
+    {
+      "SHA256": "31abdcc8f768c7a74f2491ca37c7e73982a33e30c4d212f0819907179c400fb2",
+      "bytes": 1338,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/new-adversarial-tests.log"
+    },
+    {
+      "SHA256": "761363956c7f8831e101a697747806379d0dea3b7e85cc69af04fa464daa349e",
+      "bytes": 110,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/prose_check.py.log"
+    },
+    {
+      "SHA256": "4bfd05ba0eff466da1be609e45f3aa1c00c3f19d182529b9318f6c7cc0cd1dd1",
+      "bytes": 437,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/logs/rank_check.py.log"
+    },
+    {
+      "SHA256": "4afd41fcd99f58b32025edf77ea77137e0ee49b51ed01755e87e93a82c69aaa5",
+      "bytes": 4859,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/numerical-trace.json"
+    },
+    {
+      "SHA256": "83a2582a2143b6b198716cc26796378ee82d30885efdb672a01549ab815e33e6",
+      "bytes": 552,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/preservation.json"
+    },
+    {
+      "SHA256": "ea1021667eb8e11b993d589d0bf912f0f789586d201a01c8c98f93a7e8b677ae",
+      "bytes": 5055,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/resource-checkpoint.json"
+    },
+    {
+      "SHA256": "4abc36dedebc726c6706ccd73912bd72f46b7781efee3e8fce37ac80fc28ffb4",
+      "bytes": 10387,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/source-access.json"
+    },
+    {
+      "SHA256": "bf6527ffa28be2a6a038068d09c4801454fe830680a0633bd048a8b6303066f7",
+      "bytes": 444218,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/source-inputs.json"
+    },
+    {
+      "SHA256": "7b5b5c96879d60b77e304e5118541d610d33c5244b2975c16a101c5bd3af5175",
+      "bytes": 5299,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/tests.json"
+    },
+    {
+      "SHA256": "9b797503c07f8d76ad85d505cde2b4b7f25fdec09fd55464c21d01a58458db98",
+      "bytes": 240,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/toolchain.json"
+    },
+    {
+      "SHA256": "14baed9f974b88f790b926ad2ff428831e247f54b97a5d4dec788fec818a3af6",
+      "bytes": 7375,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/evidence/visual-review.json"
+    },
+    {
+      "SHA256": "03b20816995eefd1af2d2041e7362a22ca2c8466613d84a1579298160d3531f1",
+      "bytes": 4419,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/inventory.py"
+    },
+    {
+      "SHA256": "c279914384671ccff0286db1fbdfc148e0c4687cda474a89e5886d65ff9259e4",
+      "bytes": 4750,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/sources.py"
+    },
+    {
+      "SHA256": "b73665a1ae29ab73db6f850a64da7fb8841d1dcf73ff1c09ddd2ed8c781b879c",
+      "bytes": 2611,
+      "git_mode": "100644",
+      "path": "research/manuscript_post_b3/verify.py"
+    }
+  ],
+  "scope": "Five revised canonical source files plus complete new review namespace. This manifest excludes itself; immutable history separately checked by source-inputs.json. No self-referential final commit claim.",
+  "status": "SEALED"
+}
