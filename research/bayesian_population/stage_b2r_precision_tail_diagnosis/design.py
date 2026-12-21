@@ -39,6 +39,8 @@ def draft():
   sbc_action=[-1.6,1.6] if domain=='real' else [math.exp(-1.6),math.exp(1.6)];ad=actions[domain]
   hold.append(dict(id='B2R-Q-'+str(i)+'-'+domain,phase='qualification',domain=domain,kind=kind,n=n,data=y.tolist(),threshold=2. if domain=='real' else math.exp(1),actions=[sbc_action,ad['main_action'],ad['informative_action']],with_score=True))
  cfg['qualification']=hold
+ cfg['SBC'].update(missing_allowed=2,ambiguous_allowed=2,lag64_abs_warning=.1,lag64_abs_gate=.2)
+ cfg['scope']['SBC']='All64 datasets retained. At most2 missing+ambiguous ranks per target/domain (6.25%) allowed only if full32 worst-case KS sensitivity still passes; no replacement/qualified-only null test. Target/exploration precision required, not redundant arithmetic-mean precision. All16 families required for mechanisms; approximate MCMC limits explicit.'
  # Menu-specific timing on the exact predeclared profile families, no holdouts.
  menu=[]
  for domain in ['real','positive']:
