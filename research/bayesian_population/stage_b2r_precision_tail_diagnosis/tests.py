@@ -69,7 +69,7 @@ class Tests(unittest.TestCase):
   validate_spec(dict(base,oracle=True,oracle_labels=[0,1]))
  def test_missing_chain_rejected(self):
   from ..stage_b2_posterior_tail_diagnosis.study import assess
-  with self.assertRaises(ValueError):assess(np.ones((3,5,1)),['x'],OUT/'tests'/'no-write-missing-chain')
+  with self.assertRaises(ValueError):assess(np.ones((3,5,1)),['x'],OUT/'tests'/('missing-chain-'+str(time.time_ns())))
  def test_phase_dependencies_fail_closed(self):
   for gates in [{},{'R0':'PASS','R1':'PASS'},{'R0':'PASS','R1':'PASS','R2':'UNRESOLVED'}]:
    with self.assertRaises(RuntimeError):require(gates,'SBC')

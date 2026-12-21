@@ -1,7 +1,9 @@
 """Outer-group precision, genuine marginal distributions, separate event scope."""
-import math
+import math,hashlib
+from pathlib import Path
 import numpy as np
 from .emissions import LINEAR,FULL
+from .common import write,sha
 from ..stage_b2_posterior_tail_diagnosis.study import assess
 
 RANK_TARGETS=['mu','M2','SD','tail_mass','tail_M2','content','displacement','score']
@@ -36,7 +38,12 @@ def diagnostics(arrays,spec,cfg,dest):
     quantiles.append((variable,data,level,location))
  values=np.stack(columns,axis=-1)
  if not np.isfinite(values).all():raise ArithmeticError('nonfinite diagnostic input')
- result=assess(values,[r['variable'] for r in defs],dest);table={r['variable']:r for r in result['variables']};rows=[]
+ result=assess(values,[r['variable'] for r in defs],dest)
+ input_file=Path(dest)/'diagnostic_input.csv'
+ if input_file.exists():
+  write(Path(dest)/'input-reconstruction.json',dict(CSV_SHA256=sha(input_file),matrix_float64_little_endian_SHA256=hashlib.sha256(np.asarray(values,dtype='<f8').tobytes()).hexdigest(),shape=list(values.shape),columns=[r['variable'] for r in defs],method='Exact matrix reconstructed from saved raw/RB/state NPZ arrays and registered diagnostic source; format %.17g, chain/iteration prefixes. R output and input hash retained; remove only new redundant intermediate CSV after success. Failed R call retains input.'))
+  input_file.unlink()
+ table={r['variable']:r for r in result['variables']};rows=[]
  for definition,column in zip(defs,columns):
   r=table[definition['variable']];constant=bool(np.unique(column).size<2);keys=['rhat','ess_bulk','mcse_mean']+(['ess_tail'] if definition['tail_ESS'] else [])
   valid=all(r.get(k) is not None and math.isfinite(r[k]) for k in keys)

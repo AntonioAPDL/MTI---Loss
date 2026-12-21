@@ -149,6 +149,9 @@ includes all extensions/diagnostics/startup/I-O and6.4h delivery; CPU ceiling64
 remains hard, not a runtime promise. Per-job caps reserve R child CPU as well;
 worker ledger measures self+waited diagnostics once, supervisor charges self
 only. Failed hard-kill without worker receipt charges entire reservation.
+Successful R inputs retain a hash/matrix reconstruction manifest; redundant
+new-stage raw input CSV is removed after NPZ state and R results are durable.
+Failed diagnostic inputs remain. Compact output/state arrays reproduce inputs.
 Phase reservation prevents overspending even when outstanding jobs finish at
 their caps. Original600-second tool allowance and final administration charge
 are explicitly conservative, not measured timings. Private source/seed/config
