@@ -78,16 +78,20 @@
   "archived_computation_exact": true,
   "bibliography_no_missing_or_unused": true,
   "scientific_datasets_generated": 0,
-  "review_reference": "6f5583782ec8b144719b3ac6bb29d498a9ef6fd5",
-  "paired_samples": 180000,
-  "paired_table_rows_verified": 15,
-  "compiled_labels": 43,
-  "visual_layout_review_pages": 37,
+  "review_reference": "613cb2731791be10d06510880b01b96efed49cb5",
+  "archive_shards_verified": 1800,
+  "reporting_replay_pairs": 180000,
+  "independent_scoring": true,
+  "ym_package_checks": 120,
+  "inventory_bands": 12,
+  "compiled_labels": 45,
   "independent_builds_identical": true,
+  "visual_review_pages": 38,
   "sha256": {
-    "paper/editorial/artifacts/MTI_Manuscript.pdf": "cd6ae1310ad54bdeb55dd3bafbfa7fa2365c9548304f7111d44270dd79dd5a5c",
-    "paper/editorial/artifacts/MTI_Supplement.pdf": "8349a01989b0bdaed756651bf43f5f3eb1b24e8bf741b1db62a26a11c95fd883",
-    "paper/editorial/rank_rows.tex": "db08fbc6340dcb2c8bc0a61c24466b5ea3c791bbe552c4b31258b7f121226c3d",
+    "paper/editorial/artifacts/MTI_Manuscript.pdf": "97fbe123d7187252ce798582f4927fa0db8033e0437639612a991c7ed419b27a",
+    "paper/editorial/artifacts/MTI_Supplement.pdf": "2dcefdab9264e2926a481165596888722b268f512720999e9cfc08a5e087151b",
+    "paper/editorial/comparison.csv": "18077adc376dbcec623c4e4fb421390bd417d099dcf4daa9d1e761a941f6758d",
+    "paper/editorial/inventory_rows.tex": "c88b9976cea622235255ef80fa95e13b20fb9c6fe1cbe169a8f9b9f752e676a9",
     "run16/out/protection.csv": "86174330e92a2ea22d1b4e501c68a6c216e057d0ea5c401d719933ccb4e7ba08"
   }
 }
