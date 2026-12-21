@@ -41,3 +41,7 @@ contact or reliability certificates.
 The stable evidence manifest seals the study payload. A later, separate
 delivery-closeout.json attests the verified payload commit and closes G6;
 its carrier adds only that receipt. Exact source/artifact hashes remain unchanged.
+
+The final TeX receives ordinary editorial proofreading. The committed TeX and
+figure files are the canonical PDF reproduction inputs; machine tables and
+numerical results remain unchanged.
