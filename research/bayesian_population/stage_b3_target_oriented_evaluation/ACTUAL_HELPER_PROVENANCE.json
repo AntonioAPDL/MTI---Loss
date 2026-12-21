@@ -121,12 +121,13 @@
     {
       "path": "correction_tests.py",
       "actual_private_SHA256": "755e7c449be00fb976d7e3f3ea08aab1575fd9c580e480aa39c1cc8ee3934551",
-      "portable_public_SHA256": "d325589835acca7ab5a60ea46952d0181e1d97b762e01f3eebee4ba4026f78ef",
+      "portable_public_SHA256": "21332cc3822d60132136d14cee72d041f0b7e80b972ba81616504cb0ed8c10e6",
       "changes": [
         "package bootstrap",
         "severe-state fixture supplies valid direct diagnostics so shared-state precedence is isolated",
         "description accurately names six distinct regressions",
-        "existing six regressions additionally exercise canonical gate/rank wiring; no new distinct-test count"
+        "existing six regressions additionally exercise canonical gate/rank wiring; no new distinct-test count",
+        "normalize final newline before committed release candidate"
       ]
     },
     {

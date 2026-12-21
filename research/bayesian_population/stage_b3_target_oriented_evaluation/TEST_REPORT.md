@@ -19,6 +19,7 @@ Preserved failures and corrections:
 | Import/API smoke and launch metadata | A stale unused import and a 99-versus-114 receipt-selection mismatch were caught before launch; source 6312 and the explicit 114-check gate were frozen before fitting. |
 | Derived classifier development | Successive three-, five- and six-check receipts pass; they extend coverage rather than count as independent suites. |
 | First portable staging | An indented fallback matched a generic bootstrap replacement and failed syntax compilation. Partial staging and failure receipt remain; anchored replacements and subsequent staging compile. No sampling checkout was changed. |
+| Release whitespace | An extra EOF blank line was caught; the local implementation commit remained preserved and a normal follow-up corrects it before the full release suite. No remote was updated. |
 | Canonical release wiring | Six focused regressions pass against the public APIs. Final full release result is recorded separately. |
 
 Numerical verification is not inflated into the 120 unit/regression count:

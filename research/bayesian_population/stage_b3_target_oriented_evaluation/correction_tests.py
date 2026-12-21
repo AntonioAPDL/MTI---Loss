@@ -55,4 +55,3 @@ if __name__=='__main__':
  with accounting('B3-independent-derived-analysis-correction-regressions'):
   r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests));write('DERIVED_CORRECTION_TESTS_V3.json',dict(status='PASS' if r.wasSuccessful() else 'FAIL',distinct_tests=r.testsRun,failures=len(r.failures),errors=len(r.errors),source_SHA256=sha(OUT/'derived_analysis_correction_v3.py'),validated_analysis_SHA256=sha(OUT/'validated_analysis_v3.py'),scope='Six software counterexamples only, not scientific data; sampling worktree unchanged'))
   if not r.wasSuccessful():raise RuntimeError('Derived correction tests failed')
-
