@@ -40,7 +40,7 @@ continuous $Q$ there, and $M$ continuous and strictly increasing on $K$.
 Each integrated $M_j$ is continuous. For $\eta>0$, assume $K$ contains a
 strictly feasible point. For $\eta=0$, instead assume a unique interior root
 $M(u_*)=\mu_F$ with strict signs on either side. Then constrained minimum
-values on $K$ converge, as do free minimum values and their paired differences.
+values on $K$ converge, as do unconstrained minimum values and their paired differences.
 Every cluster point of feasible $\epsilon_j$-minimizers, $\epsilon_j\downarrow0$,
 is optimal for the limiting problem. If that optimum is unique, starts and
 selected endpoints converge. No inner convergence of optimal sets is asserted.
@@ -63,8 +63,8 @@ that optimum. Compactness supplies a convergent subsequence of any near-minimize
 realizing the liminf; outer feasibility and uniform objective convergence bound
 it below by the same value. They also show its limit is optimal. Uniqueness
 gives convergence of the full sequence; continuity of $Q$ and uniform endpoint
-convergence give the selected endpoint conclusion. The free problem uses the
-constant recovery sequence, and subtraction gives the paired price statement.
+convergence give the selected endpoint conclusion. The unconstrained problem uses the
+constant recovery sequence, and subtraction gives the paired additional-width statement.
 Approximate minimizers avoid imposing attainment on a discontinuous empirical
 support objective; its tight endpoint convention is retained throughout.
 \end{proof}
@@ -110,17 +110,16 @@ $1+e(2x-1)$ there, $0<e<1$. Direct integration and inversion give
 \]
 Its quantiles converge uniformly to $Q_0(t)=t$, hence $W_2\to0$.
 Increasing density makes $Q_e$ strictly concave, so $w_e(u)$ is strictly
-decreasing and its unique free minimizing start is $1-c$. In the limit every
+decreasing and its unique unconstrained minimizing start is $1-c$. In the limit every
 $u\in[0,1-c]$ is freely optimal. Define the critical allowance as the minimum
-of $|d|$ over the free optimal set. It is zero for $F_0$, but tends to
-$\sqrt3(1-c)>0$ for $F_e$. A leftmost free selector has signed standardized
+of $|d|$ over the unconstrained optimal set. It is zero for $F_0$, but tends to
+$\sqrt3(1-c)>0$ for $F_e$. A leftmost unconstrained selector has signed standardized
 tilt $-\sqrt3(1-c)$ at $F_0$ and tends to $+\sqrt3(1-c)$ along $F_e$.
-For fixed $0<\eta<\sqrt3(1-c)$, the unique free optimum is infeasible for
-small positive $e$, so price is strictly positive; compact value consistency
-nevertheless makes price tend to zero. At $F_0$ price is exactly zero.
-Thus a zero-price indicator and contact allowance need not be continuous even
-when width and price are. No added simulation or figure is needed for this
-counterexample.
+For fixed $0<\eta<\sqrt3(1-c)$, the unique unconstrained optimum is infeasible for
+small positive $e$, so additional width is strictly positive; compact value consistency
+nevertheless makes additional width tend to zero. At $F_0$ additional width is exactly zero.
+Thus a zero-additional-width indicator and contact allowance need not be continuous even
+when width and additional width are.
 
 \paragraph{Density convergence without moment control.}
 Take $F_e=(1-e)\operatorname{Exp}(1)+e\{M+\operatorname{Exp}(1)\}$.
@@ -128,8 +127,8 @@ It has a continuous CDF, total variation distance at most $e$ to the body,
 mean $1+eM$ and variance $1+e(1-e)M^2$. For $M=e^{-1/2}$, variance tends
 to 2 rather than 1; for $M=e^{-1}$, mean equals 2 and SD diverges. In the
 latter case, the shortest body window of mass $c$ is eventually mean-feasible
-for each fixed $\eta>0$, and price tends to zero. The uncontaminated exponential
-has strictly positive price at $c=.9,\eta=.1$, since its free window's
+for each fixed $\eta>0$, and additional width tends to zero. The uncontaminated exponential
+has strictly positive additional width at $c=.9,\eta=.1$, since its unconstrained window's
 displacement magnitude is $-(1-c)\log(1-c)/c=.25584\ldots$.
 To verify the global comparison, below $M$ use
 $Q_e(t)=-\log\{1-t/(1-e)\}$ and integrate it using
@@ -145,7 +144,7 @@ continuity counterexample, distinct from the main minimax reporting argument.
 A separately established posterior concentration theorem in $W_2$, together
 with the variance, quantile, localization and feasible-recovery hypotheses
 holding with the requisite posterior probability, transfers concentration to
-width and paired price. A unique isolated optimum adds endpoint consistency.
+width and paired additional width. A unique isolated optimum adds endpoint consistency.
 For example, \citet[Theorems 2.1--2.2]{chae} require KL support and appropriate
 posterior moment control; moments finite for each population draw do not
 establish those hypotheses. No such result is proved here for a new population

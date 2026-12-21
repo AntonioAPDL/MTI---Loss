@@ -10,6 +10,19 @@ Define
  B_j(t)=\Pr\{\operatorname{Bin}(n,t)\le j\}.
 \]
 
+For the atomless finite-positive-variance class in Proposition~\ref{M-th:sharp-joint},
+let the rule use $n$ iid observations and optional independent randomization,
+with no unknown-population information. Put
+$H_m=[X_{(m+1)},X_{(n-m)}]$, where $2m+2\le n$.
+\begin{proposition}\label{th:rank}
+Suppose $\eta>0$, $a<s\le b$, $s+b\le1$ and $g(s)+g(b)>1$. Every rule whose interval contains $H_m$ almost surely satisfies
+\begin{equation}\label{eq:lower}
+ \inf_{F\in\mathcal F}J_F(D)\ge
+ 1-B_{2m+1}(1-c)-\max\{2B_m(s), B_m(a)+B_m(b)\}.
+\end{equation}
+For any rule with almost surely finite endpoints the infimum is at most $1-B_0(a)$. For a rule contained in $H_m$ almost surely the upper bound is $1-B_m(a)$.
+\end{proposition}
+
 \subsection{Sufficiency and tail thresholds}
 First, for an event of probability $p>0$ and retained mean $m$,
 the omitted mean is $-pm/(1-p)$. The between-group contribution to

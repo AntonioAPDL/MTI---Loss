@@ -1,7 +1,44 @@
-\section{Frozen randomized policy and numerical evidence}
-Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
+\section{Simulation details and full results}\label{supp:simulation}
+The randomized comparator Dense uses the following fixed rule. Let $j$ index allowances $.10j/32$ and use the shortest support admitting a fractional window of mass $467/500$ at each allowance. Below or at log standard deviation .95 the rule uses $j=0$. Between .95 and 1.55 inclusive at the upper end it uses $j=14$ unless the maximum absolute standardized value exceeds 10, when it mixes 12 and 13 with probabilities $19/21$ and $2/21$. Above 1.55 the corresponding choices are 12 and a mixture of 18 and 19 with probabilities $5/8$ and $3/8$. The fitted probabilities were fixed before evaluation.
 
-The policy uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the release implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. No historical training replicate is pooled with the current evaluation. The same outer datasets are used for all methods; Dense integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
+The policy uses the sample SD of log observations and the maximum absolute standardized observation. Its complete fixed probabilities are in \texttt{run16/legacy/C.json}; the implementation is in \texttt{run16/pilot.py}. It receives observations and a seed, not population labels or latent component counts. Training and evaluation samples are separate. The same outer datasets are used for all methods; Dense integrates over its action probabilities within each dataset, while realized width quantiles weight the individual actions.
 
-\input{revision/coverage_detail}
+The functional-table labels Mild, Contact, Active and Heavy denote log
+standard deviations .15, .184241, .50 and 1.25. Reflected reverses the
+.50 lognormal about zero; Gap is the two-uniform mixture. In the reporting
+table, LN090, LN125 and LN160 denote log standard deviations .90, 1.25
+and 1.60; the other laws are defined in Section~\ref{app:laws}.
+
+\input{editorial/coverage_detail}
+\clearpage
 \input{revision/protection_detail}
+
+\subsection{Reporting comparisons and Monte Carlo limits}
+For the five reporting procedures under each of 15 laws, a Chernoff
+lower limit $p<\bar J$ solves
+\[
+ R\{\bar J\log(\bar J/p)+(1-\bar J)\log[(1-\bar J)/(1-p)]\}
+ =\log(75/.025),
+\]
+where $R=12000$ is the number of replications and $\bar J$ the observed
+mean joint-success indicator or integrated action probability.
+Convexity bounds the moment generating function of any variable in $[0,1]$
+by that of a Bernoulli variable with the same mean, so the bound also
+applies to Dense's integrated outcomes. The 75 lower bounds and 15 paired
+width upper limits use the separate error allocations described in the
+main article. Width limits use a large-sample paired $t$ approximation.
+
+\subsection{Remote observations in the Below example}
+The posterior weight helps explain the change between one and two remote observations. With $k$ such observations, $0<k<n$, their combined bootstrap weight $V$ has a $\mathrm{Beta}(k,n-k)$ distribution. Move the upper component arbitrarily far away with the sample within each component held fixed. For the interval containing the entire observed lower component alone, posterior content is $1-V$ and the absolute standardized shift converges almost surely to $\sqrt{V/(1-V)}$. By bounded convergence its posterior success probability tends to $\Pr(V\le1/101)$, or .9930 at $k=1$ and .9582 at $k=2$. Only the first clears .99. This limiting calculation concerns a specified interval. At finite separation the within-component means and the choice of endpoints also enter the decision.
+
+Fixed ranks 17 and 484 attained the content requirement on .9947 of the Below samples, yet joint success was only .0083. Trimming one observation at each end gave joint success .9695 and mean width 9.747. Here the cost of using the distribution-free rule in Proposition~\ref{th:rank} in place of Strict was about .052 standard deviations in mean width.
+
+
+\subsection{Known-inventory pilot}
+The separate whole-grain pilot used volume-point sampling from each measured
+frame and a stipulated support bound. At the 10\um{} allowance it retained
+all material in 300 of 300 runs for each specimen. These overlapping-frame
+experiments are not additional validation of Strict or evidence about
+independent future lots. The census selections in the main text use the
+measured inventory directly and need no posterior uncertainty about its
+known values.

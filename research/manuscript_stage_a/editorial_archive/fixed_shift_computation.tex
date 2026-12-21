@@ -1,0 +1,100 @@
+\subsection{Why a width penalty defines a different target}
+The quadratic width penalty in the regularized criterion of \citet{rqr}
+provides a useful contrast with outer minimization. For
+$\E\rho_q\{(X-a)(X-b)\}+\lambda_W(b-a)^2/2$, the coefficient
+coordinates give penalty $\lambda_W(s^2-4v)/2$. At an interior differentiable stationary point with $p>0$, the scores imply
+\[
+ p=q-2\lambda_W,\qquad
+ m(I)=\mu+\frac{2\lambda_W}{p}(\mu-m_0),\quad m_0=(a+b)/2.
+\]
+Even after setting $q=c+2\lambda_W$ to restore content, this generally
+changes mean-preserving placement. It is a different target, not a
+way to choose among equivalent MPI minimizers. For a differentiable
+penalty $P(w)$, $w=b-a>0$, the content score becomes
+$p=q-2P'(w)/w$; a width-independent correction requires a quadratic
+penalty up to a constant. The outer criterion in the main article
+instead compares widths after specifying the admissible mean shifts.
+
+\subsection{A separate fixed-target generalized posterior}
+\label{supp:fixed-computation}
+For completeness, fixed-shift Gibbs and ECM calculations can be
+retained without making them the posterior on the optimized width
+functional. Give raw roots $a,b$ independent $N(0,\lambda^{-1})$
+priors, $\lambda>0$, and fix $c,\delta$ and loss scale $s_R>0$.
+With $e_i=(x_i-a)(x_i-b)$ the generalized posterior is proportional to
+\[
+ \exp\left[-s_R^{-1}\sum_i
+ \{\rho_c(e_i)-c\delta(a+b-2x_i)\}\right]
+ \exp\{-\lambda(a^2+b^2)/2\}.
+\]
+The report-independent subtraction in the main loss cancels from
+this finite-data posterior. Since $\rho_c\ge0$, a linear exponential
+tilt times a Gaussian prior has finite integral; positivity is
+immediate. This proves propriety, not a response likelihood or
+frequentist coverage.
+
+Write $\xi=(1-2c)/\{c(1-c)\}$ and
+$\phi=2/\{c(1-c)\}$. The normal--exponential identity
+\citep{kozumi} represents the unnormalized loss factor by
+\[
+ e^{-\rho_c(e)/s_R}\ \propto\
+ \int_0^\infty N(e\mid\xi v,\phi s_Rv)
+                  s_R^{-1}e^{-v/s_R}\,dv.
+\]
+This identity is in the product residual $e$, without a change-of-variable
+Jacobian in $x$; it is not an observation density for $x$.
+Let $d_{ai}=x_i-b$, $d_{bi}=x_i-a$ and
+$q_i=(\phi s_Rv_i)^{-1}$. Conditional on the other root and scales,
+root $j\in\{a,b\}$ is normal with precision and canonical mean
+\[
+ Q_j=\lambda+\sum_iq_i d_{ji}^2,\qquad
+ H_j=\sum_iq_i d_{ji}(x_i d_{ji}-\xi v_i)+\frac{nc\delta}{s_R}.
+\]
+Its mean is $H_j/Q_j$ and variance $Q_j^{-1}$. The positive tilt
+has a positive canonical shift for both roots. The scale conditional
+has density proportional to
+\[
+ v_i^{-1/2}\exp\left\{-\frac12\left(
+ \frac{v_i}{2s_Rc(1-c)}+
+ \frac{c(1-c)e_i^2}{2s_Rv_i}\right)\right\}.
+\]
+For $e_i\ne0$, its inverse expectation is
+$\tau_i=1/\{c(1-c)|e_i|\}$. Replacing inverse scales by these
+expectations gives the ECM conditional maximizations
+\[
+ \widetilde Q_j=\lambda+\frac{\sum_i\tau_i d_{ji}^2}{\phi s_R},\qquad
+ \widetilde H_j=\frac{\sum_i d_{ji}(\tau_i x_i d_{ji}-\xi)}{\phi s_R}
+                         +\frac{nc\delta}{s_R}.
+\]
+The second root update uses the updated first root but the same
+E-step weights. At zero residual the inverse expectation diverges;
+a numerical floor changes the update and must be checked against
+the original objective. Conditional normality does not make the
+joint root objective quadratic or guarantee a global ECM mode.
+Sorting each pair is needed before interpreting lower/upper endpoint
+summaries. No new fits from these algorithms are reported here.
+
+One could instead condition on bootstrap weights and use a separately
+normalized law
+\[
+ \pi(\theta\mid w,x)\propto\pi_0(\theta)
+ \exp\{-\lambda_G n\textstyle\sum_i w_i\ell_{c,\delta}(x_i;\theta)\}.
+\]
+This generalized update \citep{bissiri} adds conditional uncertainty, an
+endpoint prior and a learning rate; it is not the bootstrap optimizer.
+For fixed weights, assume a unique minimizer separated in risk from the
+complement of each neighborhood, positive prior mass in each neighborhood,
+and a finite normalizing integral at some positive learning rate.
+Increasing $\lambda_G$ then concentrates this law at that minimizer.
+In a regular fixed-target
+large-sample setting let $H$ be the population risk Hessian and $V$ the
+loss-score covariance. The generalized posterior has covariance
+$H^{-1}/(n\lambda_G)$, whereas the sampling and loss-likelihood-bootstrap
+covariance is $H^{-1}VH^{-1}/n$ under the corresponding regularity
+conditions \citep[Sections~2--3]{lyddon}. Full covariance matching by a
+scalar requires $V=H/\lambda_G$. These regular statements do not extend
+automatically to width-optimized endpoints at contact. Neither extra
+conditional uncertainty nor augmentation supplies unobserved tail mass
+or establishes calibrated coverage. Conjugate augmentation can still be
+useful for the structured models in \citet{extensions}; no hybrid
+posterior is used in this article.

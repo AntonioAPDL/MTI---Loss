@@ -2,18 +2,51 @@
 Here $\mathcal F$ is the main article's class of atomless laws with finite
 positive variance, and reports use observations and independent auxiliary
 randomness without population-specific oracle information. Invalid reports,
-abstention and zero content fail. The main theorem's two bounds have different
+abstention and zero content fail. Proposition~\ref{M-th:sharp-joint}'s two bounds have different
 roles: content at least $\rho=\max\{c,(1+\eta^2)^{-1}\}$ is a sufficient joint
 success event, while the separated-component argument bounds every fixed rule.
 It does not assert that every population's joint success equals $1-\rho^n$.
 
+
+\subsection{Proof of Proposition~\ref{M-th:sharp-joint}}
+\begin{proof}
+By \eqref{M-eq:cs}, content at least $\rho$ suffices for joint success.
+Fix $z\in\R$ independently of the data, set $R_n=\max_i|X_i-z|$,
+and report $[z-R_n,z+R_n]$. Under an atomless $F$, the CDF $H$ of
+$|X-z|$ is continuous, even with support gaps. Hence $H(R_n)$ is the
+maximum of $n$ independent uniforms and exceeds or equals $\rho$ with
+probability $1-\rho^n$. This is a sufficient event, not the exact joint
+success probability for each $F$. For $\eta=0$ nonnegativity suffices.
+
+For the upper bound fix a rule, including its independent randomization,
+and $0<e<1$. Take
+$F_{M,e}=(1-e)\operatorname{Unif}(0,1)+e\operatorname{Unif}(M,M+1)$.
+Conditional on all observations coming from the body, sample and auxiliary
+randomization have a law independent of $M$. Their reported endpoints are
+finite almost surely because the uniform body itself belongs to $\mathcal F$.
+For almost every such outcome they eventually exclude the remote support.
+Positive retained mass is at most $1-e$ and its mean is in $[0,1]$, whereas
+\[
+ \mu_{M,e}=\tfrac12+eM,\qquad
+ \sigma_{M,e}^2=\tfrac1{12}+e(1-e)M^2.
+\]
+Thus standardized signed displacement tends to $-\sqrt{e/(1-e)}$.
+Content eventually fails if $e>1-c$; the mean constraint eventually fails
+if $e>\eta^2/(1+\eta^2)$. At least one strict obstruction applies for
+every $e>1-\rho$. Zero mass and abstention already fail. Dominated convergence
+on this fixed conditional outcome space gives conditional failure tending to
+one. Its conditioning event has probability $(1-e)^n$, so
+$\inf_F J_F(D)\le1-(1-e)^n$. Let $e\downarrow1-\rho$ after the
+separation limit, then take the supremum over rules. No uniform bound on
+random endpoints or interchange of that supremum and limit is used.
+\end{proof}
 The threshold follows by solving $\rho^n\le\alpha$ for the integer $n$.
 For $\eta>0$, $-\log\rho=\min\{-\log c,\log(1+\eta^2)\}>0$.
 At an integer boundary, power inequalities at $n$ and $n-1$ decide the ceiling;
 rounded logarithms need not. At $c=.9,\eta=.1$, the unrestricted values at
 $n=100,301,302,500$ are respectively $.630288787671$, $.949965854008$,
 $.950461241592$ and $.993092623819$. These are worst-case existence bounds,
-not estimates of the frozen procedures' reliability. At $\eta=0$ the value is
+not estimates of the evaluated procedures' reliability. At $\eta=0$ the value is
 zero for each finite $n$, including $n=1$.
 
 \paragraph{Strictly positive smooth densities.}

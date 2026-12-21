@@ -1,11 +1,11 @@
 \subsection{First contact with the mean constraint}\label{sec:contact}
-Let $u_0$ be the unrestricted minimizing start and put
+Let $u_0$ be an unconstrained minimizing starting probability and put
 $d(u)=\{M(u)-\mu\}/\sigma$. The first allowance at which this
-window is feasible is $\eta_0=|d(u_0)|$. If the free minimizer is
+window is feasible is $\eta_0=|d(u_0)|$. If the unconstrained minimizer is
 not unique, the corresponding threshold is the minimum of $|d|$ over
-the free minimizing set. The next result assumes a unique minimizer.
+the unconstrained minimizing set. The next result assumes a unique minimizer.
 
-\begin{prop}[The price at first contact]\label{prop:contact}
+\begin{prop}[Width and placement at first contact]\label{prop:contact}
 Suppose $Q$ is continuous and strictly increasing, the variance is finite
 and positive, and the extended width has a unique global minimum at
 $u_0\in(0,1-c)$. Suppose $w$ is twice continuously differentiable near
@@ -17,7 +17,7 @@ As $\eta\uparrow\eta_0$,
  P_F(\eta)&=\frac{K}{2D^2}(\eta_0-\eta)^2
                   +o\{(\eta_0-\eta)^2\}.\label{eq:contact-price}
 \end{align}
-For $\eta\ge\eta_0$ the price is zero. If $F$ is differentiable at both endpoints with strictly positive derivatives
+For $\eta\ge\eta_0$ the additional width is zero. If $F$ is differentiable at both endpoints with strictly positive derivatives
 $f(L_0)$ and $f(U_0)$, both endpoints move to first order by
 $r(\eta_0-\eta)/\{Df(L_0)\}$, where $f(L_0)=f(U_0)$.
 \end{prop}
@@ -35,14 +35,11 @@ of either quantile is the reciprocal endpoint density; $w'(u_0)=0$
 makes those densities equal. If $\eta\ge\eta_0$, $u_0$ is feasible.
 \end{proof}
 
-The price is locally a squared positive part: its first derivative is
-continuous and zero at contact, whereas its second derivative generally
-jumps. A small price can therefore accompany appreciable motion of both
-endpoints. For the mean-one lognormal with exact contact at $c=.90$ and
-$\eta_0=.10$, solving the mass and mean equations gives log standard
-deviation $h=0.184240745485511\ldots$. Its free width is $.595032$,
-$D=3.558083$, $K=65.441724$, and $K/(2D^2)=2.584595$ in measurement
-units. At allowances $.09$ and $.099$ the price divided by
-$(.10-\eta)^2$ is $2.523040$ and $2.577953$, approaching this coefficient.
-These are deterministic population calculations. A zero-contact symmetric
-law, flat or multiple minima, and a quantile gap require different analyses.
+
+The additional width begins quadratically, although both endpoints move
+linearly as the constraint tightens. A small width increase can therefore
+accompany appreciable movement of the selected observations.
+Figure~\ref{fig:curve} illustrates the constraint becoming inactive.
+Supplement Section~\ref{S-app:laws} gives the numerical contact calibration.
+Zero contact, flat or multiple minima, and support gaps fall outside this
+local result; Figure~\ref{S-fig:gap} illustrates the last case.

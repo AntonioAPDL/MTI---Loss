@@ -1,20 +1,36 @@
 \section{Discussion}
-The allowance has a direct interpretation in the units of the measurement. A useful analysis can report a range of allowances when the acceptable change in mean is uncertain. For the Hamburg inventory, increasing the volume-weighted allowance from 10 to 25\um{} removes the entire width penalty. In Ottawa the same relaxation has no effect. The value of preserving a mean depends on the use of the retained material. A constraint on this one moment leaves considerable freedom in the rest of the distribution.
+The retained mean gives interval placement an interpretable coordinate.
+The tilted residual-product loss fixes that coordinate and the content,
+while width selects among admissible shifts. The resulting constraint
+can change the observations retained even when it adds little width.
+For the two sand inventories, the definition of retention and an absolute
+mean allowance produce different selections; neither choice is universal.
 
-The MTI loss identifies a specified retained-mean shift, while width chooses among admissible shifts. First contact separates accuracy in width from accuracy in location: the endpoints move linearly as the constraint tightens but the population width price begins quadratically. Under the smooth exact-contact assumptions, fractional empirical and Bayesian-bootstrap optimizers have nonregular endpoint behavior despite a regular leading width term. The resulting endpoint coverage failure is a pointwise theorem about this procedure, not a universal failure of Bayesian inference. Uniform ties and support gaps fall outside that analysis.
+At smooth positive contact, endpoint location and width have different
+local behavior. The directional endpoint limit prevents the specified
+Bayesian-bootstrap equal-tail intervals from attaining pointwise coverage
+at exact contact, despite the Gaussian leading width term.
+At the sample sizes studied, endpoint coverage did not exhibit the limiting
+collapse, while width undercoverage persisted even for the normal law.
+Accurate width estimation therefore does not ensure accurate endpoint
+uncertainty. Confidence sets for near-minimizing intervals may be useful,
+but their construction and calibration remain open here.
 
-The finite numerical study documents a different scale of evidence. Contact endpoint coverage does not fall to zero over the three examined sample sizes, and width coverage remains below nominal even at a normal law. Neither uniqueness nor a first-order asymptotic result guarantees useful finite-sample coverage. A method for confidence sets of near-minimizing intervals could address a different inferential target, but the present results do not establish or calibrate such a method.
+Reporting a single interval raises a different question from estimating
+the optimizer. The unrestricted reliability bound allows arbitrarily wide
+reports, whereas observed-rank bounds justify particular actions.
+In the simulations, narrower expected widths under a common reliability
+floor did not establish efficiency at identical reliability. Below gave
+nearly equal widths but lower joint success for Strict; on Stretch a small
+fraction of large paired differences drove much of the mean-width gain.
+These examples make tail observations relevant to both the reference
+mean and the reporting decision.
 
-If an application requires a uniform guarantee for a single interval, $H_1$ has a direct justification at the sample size studied. Strict's expected-width advantage over the frozen Dense policy occurs only on specified laws at a common reliability floor, with reliability losses in three favorable width cases and a highly tail-sensitive gain on Stretch. It does not establish matched-reliability efficiency or universal superiority. On Below, nearly equal expected widths coexist with lower joint success for Strict. Randomizing weights of observed values assigns no mass to a component that was never observed; adding such mass would require independently justified information about its frequency and distance. These comparisons remain closed to tuning on the evaluated samples.
-
-A separately archived exploratory comparison of one fully Bayesian population
-mixture with matched bootstrap references found heterogeneous tail learning,
-target-specific numerical qualifications and no established practical advantage.
-Own-model calibration checks do not establish application adequacy. The
-unobserved-tail obstruction also does not excuse errors when tail observations
-are present. Population extrapolation would need independently justified
-scale and tail information, with validation of the relevant moments and joint
-decision rather than density fit alone. The supplement identifies the supporting
-study; it is separate from the closed evaluation reported above.
-
-The inventory illustration supports direct selection from two known measured lists. It does not establish future-lot performance or translate equivalent diameters into calibrated sieve settings. The illustration remains useful without a successful protection comparison: it shows how the definition of material and a mean allowance change an otherwise elementary width decision. The unrestricted minimax equality characterizes existence for unknown-law iid reporting, while the observed-rank bounds constrain specified actions. Neither is a width-optimality result. A known finite support or quantitative tail restriction changes the population class; dependence requires a separate analysis. The stability result likewise needs moment and tail control in addition to local geometry. It does not supply posterior consistency or calibration for a generic model-based extension.
+Bayesian-bootstrap uncertainty is confined to observed support. Extrapolation
+requires independently defensible scale and tail information; a flexible
+population model or own-model calibration alone does not supply it.
+For a known measured inventory, direct selection needs no such extrapolation.
+Future-lot sampling, dependence and known physical bounds require their
+own assumptions and validation. In an application, the first question is
+whether preserving the chosen mean addresses the material-selection
+decision and what displacement is scientifically acceptable.

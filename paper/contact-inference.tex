@@ -1,20 +1,23 @@
 \subsection{Endpoint and width uncertainty at contact}\label{sec:contact-inference}
-The unconstrained shorth has classical root-$n$ length and cube-root location
-asymptotics \citep{grubel,kim}; related concentration-length profiles are studied
-by \citet{einmahl}. We consider how the retained-mean constraint changes this
-distinction at first contact. The following result concerns exact fractional optimization,
-with an allowance exactly equal to the population contact value.
+The classical shorth separates cube-root location from root-$n$ length
+\citep{grubel,kim}; related concentration-length profiles are studied by
+\citet{einmahl}. At positive contact the constraint makes the location
+limit directional. Endpoints fluctuate on the $n^{-1/3}$ scale, width on
+the $n^{-1/2}$ scale, and additional width on the $n^{-2/3}$ scale.
+The following joint result fixes the allowance at the true positive
+contact value and concerns exact fractional optimization.
 
-\begin{theorem}[Inference at a smooth positive contact]\label{th:contact}
+\begin{prop}[Inference at a smooth positive contact]\label{th:contact}
 Assume Proposition~\ref{prop:contact}, $\E X^4<\infty$, and a positive
 continuously differentiable density on an open neighborhood of
 $[L_0,U_0]$. For iid observations give each value mass
 $A_i/\sum_j A_j$, where either all $A_i=1$, or the $A_i$ are independent
 unit exponentials independent of the data. Put $\nu=\E A_i^2$ ($1$ or $2$).
 Use this law's mean and population-divisor SD in the fractional constraint.
+Denote the weighted law by $F_n^A$ and fix the allowance at $\eta=\eta_0$.
 Use tight support endpoints, and choose the smallest start in its closure if a
 minimizing support admits multiple fractional starts. Let
-$\widehat u_n,\widehat u_n^0$ be constrained and free minimizing starts,
+$\widehat u_n,\widehat u_n^0$ be constrained and unconstrained minimizing starts,
 $W_n,W_n^0$ their tight-support widths, and $P_n=W_n-W_n^0$.
 For two-sided standard Brownian motion $B$, define
 \[
@@ -35,41 +38,36 @@ $(T_r/f_0,T_r/f_0)$, with $rT_r>0$ almost surely. In contrast,
  W_n-w(u_0)=\frac{c-F_n^A([L_0,U_0])}{f_0}+o_p(n^{-1/2}),
 \end{equation}
 so $\sqrt n\{W_n-w(u_0)\}$ converges to a centered normal law with
-variance $\nu c(1-c)/f_0^2$. The free width has the same expansion.
-\end{theorem}
+variance $\nu c(1-c)/f_0^2$. The unconstrained width has the same expansion.
+\end{prop}
+Supplement Section~\ref{S-supp:contact} proves the result. The local
+criterion is the Brownian process from shorth asymptotics
+\citep[Example~6.1]{kim}, restricted by a moving mean boundary.
+That boundary has $O_p(n^{-1/2})$ error and vanishes on the cube-root
+location scale. The constrained argmin is generally not the projection
+of $T_0$ onto the half-line.
 
-The complete proof is in the supplement. Its local empirical-quantile
-increments give the Brownian criterion familiar from shorth asymptotics
-\citep[Example~6.1]{kim}. The estimated mean-constraint boundary has
-error $O_p(n^{-1/2})$, which vanishes on the $n^{-1/3}$ location scale;
-the limiting feasible set is a half-line. Its argmin is generally not
-the projection of $T_0$ onto that half-line.
+For Bayesian-bootstrap draws, the posterior probability of lying on the
+opposite side of either true endpoint tends to zero in sampling probability.
+Hence ideal equal-tail endpoint intervals with fixed positive tail
+probabilities have repeated-sampling coverage tending to zero at this
+exact-contact law. The same holds for percentile intervals from a fixed
+number of independent draws. This is a pointwise result for the specified
+optimizer, not for every Bayesian model or nearby population.
 
-For Bayesian-bootstrap draws, the directional endpoint limit implies
-that the posterior probability of being on the opposite side of either
-true endpoint tends to zero in sampling probability. Thus each ideal
-equal-tail endpoint interval with a fixed positive tail probability has
-repeated-sampling coverage tending to zero at this exact-contact law.
-This also holds for sample percentile intervals from a fixed number of
-independent posterior draws. It is a pointwise result for this optimizer,
-not a conclusion about every Bayesian model or nearby distribution.
-
-For width, centering an exponential-weight draw at the empirical optimum
-removes the sampling component in \eqref{eq:regular-width}. Its
-conditional limiting variance is $c(1-c)/f_0^2$, rather than the doubled
-joint sample-and-weight variance. Exact posterior equal-tail width
-intervals consequently have asymptotic nominal coverage here. A fixed
-Monte Carlo budget adds quantile error. The price has a non-Gaussian
-$n^{-2/3}$ limit with an atom of probability one half at zero; this joint
-limit alone supplies no calibrated conditional price interval.
+For width, subtracting the empirical expansion from an exponential-weight
+draw removes the sampling component. The conditional limiting variance is
+$c(1-c)/f_0^2$, rather than the doubled joint sample-and-weight variance.
+Ideal posterior equal-tail width intervals thus have asymptotic nominal
+coverage here; a fixed number of draws adds quantile error. The paired
+additional-width limit has an atom of probability one half at zero, but
+does not establish calibrated conditional credible intervals for that
+quantity.
 
 Bootstrap difficulties for cube-root estimators are well established
-\citep{cjn}. Neither a general resampling remedy nor a result for strictly
-active boundaries, uniform ties or support gaps follows from
-Theorem~\ref{th:contact}. In particular, estimating the contact allowance
-from the same data changes the moving-boundary problem; the theorem fixes
-the true allowance and makes no local-uniform assertion near contact.
-The finite numerical contact approximation and
-fixed tolerances in the empirical study also differ from its ideal
-exact-contact experiment. We report their observed coverage without
-claiming that the studied sample sizes exhibit the asymptotic collapse.
+\citep{cjn}. Proposition~\ref{th:contact} does not cover strictly active
+boundaries, ties, gaps or zero contact. Estimating the contact allowance
+from the same data changes the moving-boundary problem; no local-uniform
+claim near contact is made. Numerical contact approximation and fixed
+solver tolerances also differ from the exact experiment. The finite-sample
+results below do not exhibit the limiting endpoint collapse.

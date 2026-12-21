@@ -1,5 +1,5 @@
-\section{Proof of the contact inference theorem}\label{supp:contact}
-This section proves the contact inference theorem of the main article; the argument does not
+\section{Proof of the contact inference proposition}\label{supp:contact}
+This section proves Proposition~\ref{M-th:contact}; the argument does not
 use the simulation outputs. We retain its notation $u_0,L_0,U_0,K,D,r$
 and $\eta_0>0$. Write $I_0=[L_0,U_0]$. All probability orders initially
 refer to the joint law of observations and marks. For empirical weights
@@ -68,7 +68,7 @@ spacings, represented by normalized independent exponential variables,
 have maximal gap $O_p(\log n/n)$. Positive local density transfers this
 bound to the observations near either endpoint. This is negligible at
 the $n^{-2/3}$ objective scale. Thus \eqref{eq:bahadur} covers the
-tight conventions actually used in the theorem.
+tight conventions actually used in the proposition.
 
 \subsection{The feasible boundary and global localization}
 Let $d_n^A$ use the exact integrated quantile, weighted mean and
@@ -203,14 +203,14 @@ Localize to a compact interval with the preceding rate bound. The
 rescaled feasible boundary tends to zero and every point on the
 limiting half-line can be approximated by feasible starts. Uniform
 local convergence, uniqueness and continuity then give the constrained
-and free argmin and minimum limits jointly, as in the argmin argument
+and unconstrained argmin and minimum limits jointly, as in the argmin argument
 of \citet[Theorem~2.7]{kim}. In particular,
 \begin{align*}
  n^{2/3}\{W_n-w_n^A(u_0)\}&\Longrightarrow\min_{rt\ge0}Z_\nu(t),\\
  n^{2/3}\{W_n^0-w_n^A(u_0)\}&\Longrightarrow\min_{t\in\R}Z_\nu(t).
 \end{align*}
-Their paired difference proves the price limit. It is nonnegative and
-is zero exactly when the free limiting minimum is on the feasible
+Their paired difference proves the additional-width limit. It is nonnegative and
+is zero exactly when the unconstrained limiting minimum is on the feasible
 side. Reflection symmetry and absence of a minimum at zero make the
 probability of this event one half.
 
@@ -219,18 +219,18 @@ $\Pr(P_n>0)\to1/2$, because weak convergence to a law with an atom
 does not suffice. Distinct positive sample support widths are almost
 surely unequal: condition on all observations except one in any
 nontrivial endpoint-difference equality, and use its atomless law.
-On the event of distinct observations and a positive free width (whose
-probability tends to one), every free minimizing support is therefore the same
+On the event of distinct observations and a positive unconstrained width (whose
+probability tends to one), every unconstrained minimizing support is therefore the same
 pair. It may represent several fractional starts, but all lie in the
 intersection of two endpoint-jump intervals; its diameter is at most the
 largest normalized atom, $O_p(\log n/n)$. Endpoint openness at zero assigned
 mass changes only its closure and not this bound.
-Positive price is equivalent to infeasibility of this free support.
+Positive additional width is equivalent to infeasibility of this unconstrained support.
 The negligible range of its starts and $b_n-u_0=O_p(n^{-1/2})$ reduce
-that event to the sign of the free cube-root start. Indeed the free start and the vanishing boundary/tie corrections converge
+that event to the sign of the unconstrained cube-root start. Indeed the unconstrained start and the vanishing boundary/tie corrections converge
 jointly on the cube-root scale, and the limiting $T_0$ has no atom at zero.
 The sign event is therefore a continuity event with probability one half. This proves the assertion, and also that the
-sampling average posterior probability of positive price tends to
+sampling average posterior probability of positive additional width tends to
 one half for exponential weights. No datasetwise constant posterior
 probability is asserted.
 

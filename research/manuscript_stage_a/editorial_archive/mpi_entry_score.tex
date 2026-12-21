@@ -1,0 +1,22 @@
+There is also a useful path in content. Where the density is positive
+and continuous, differentiating the MPI mass and first-moment equations
+with respect to $c$ gives
+\[
+ \frac{dL_c}{dc}=\frac{\mu-U_c}{(U_c-L_c)f(L_c)}<0,
+ \qquad
+ \frac{dU_c}{dc}=\frac{\mu-L_c}{(U_c-L_c)f(U_c)}>0.
+\]
+Thus the regular MPI intervals are nested. With a continuous positive
+density on an interval support the unique path extends continuously
+through $0<c<1$. Define its entry score
+$S_F(x)=\inf\{c:x\in[L_c,U_c]\}$, with infimum one if empty.
+Nesting and boundary continuity give
+\[
+ \Pr\{S_F(X)\le c\}=c,\qquad
+ \E[(X-\mu)\ind\{S_F(X)\le c\}]=0.
+\]
+The lower half-lines determine the finite signed measure in the
+second identity, hence $S_F(X)$ is uniform and
+$\E[X\mid S_F(X)]=\mu$ almost surely. This population property is
+not an automatic property of a fitted score or a new tolerance
+guarantee.
