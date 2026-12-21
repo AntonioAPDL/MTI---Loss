@@ -28,7 +28,8 @@ def git(*args, cwd=ROOT):
     return subprocess.check_output(['git', *args], cwd=cwd, text=True).strip()
 
 def ledger():
-    return [json.loads(line) for line in (OUT / 'usage.jsonl').read_text().splitlines()]
+    path = OUT / 'usage.jsonl'
+    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
 
 def charged():
     return sum(row['CPU_seconds'] for row in ledger())
@@ -45,6 +46,7 @@ def charge(label, seconds, **details):
 def accounting(label, delivery=False):
     for key in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS']:
         assert os.environ.get(key) == '1', key
+    OUT.mkdir(parents=True, exist_ok=True, mode=0o700)
     assert charged() < CAP - (0 if delivery else RESERVE)
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start, wall, failed = time.process_time(), time.monotonic(), False
