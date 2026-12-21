@@ -241,6 +241,9 @@ mean@@RB@@ and MCSE@@RBSE@@. The estimates agree, but full-draw mean precision
 does not pass. Its rank Rhat is@@RHAT@@ and bulk/tail ESS@@ESS@@. Good rank
 diagnostics do not certify an unstable raw mean. The registered full target
 set is not retrospectively replaced with the better-behaved subset.
+Tail first and interval retained first moments have descriptive diagnostics;
+separate inferential precision margins were not registered, so these
+ingredients do not inherit a cohort-screen pass.
 \newpage
 \section*{What uncertainty remains}
 \begin{center}\includegraphics[width=.97\linewidth]{figures/tail-moment-traces.pdf}\end{center}
