@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "sources": {
+    "run16/geometry.py": "9dc2235929c2575b6c5aa8eb6f9bb0d3dfecaea9604770ce56c1f0417711f3cd",
+    "run16/out/coverage.csv": "8865c8d7ea04fde8a4eb46000f2af7b90d8cd0c8d45205758f280c4957c2c62d",
+    "run16/out/function.csv": "2f1ac26efeb4b65a095f023e56df373a15061d6bb94ef347d05296808fb93fdb",
+    "run16/out/protection.csv": "86174330e92a2ea22d1b4e501c68a6c216e057d0ea5c401d719933ccb4e7ba08",
+    "run16/out/contrasts.csv": "bf2846f925f6704309b97d83b6091c1d5f09f76ce7e412b374b63031da4043c2",
+    "paper/inventory/results.csv": "c4ffc1b469f41be284cfd1106594f295abc9d656a78d99ad93915915fb95f3d6",
+    "paper/revision/inventory_audit.csv": "7b1662f9c3d38a428dbee196b77695e53875b138f8ee5ed50e24f96b1b6eee37"
+  },
+  "population": [
+    {
+      "label": "Shortest",
+      "L": 0.27406894106126906,
+      "U": 1.7235318635953902,
+      "W": 1.4494629225341211,
+      "d": -0.21488541220675114,
+      "u": 0.009674157110949643,
+      "eta0": 0.21488541220675114,
+      "sd": 0.5329403500277883
+    },
+    {
+      "label": "$\\eta=.10$",
+      "L": 0.38075325238897373,
+      "U": 1.9744226976209904,
+      "W": 1.5936694452320168,
+      "d": -0.10000000000000005,
+      "u": 0.046361309554675455,
+      "eta0": 0.21488541220675114,
+      "sd": 0.5329403500277883
+    },
+    {
+      "label": "MPI",
+      "L": 0.42836042939208097,
+      "U": 2.3344826724988965,
+      "W": 1.9061222431068154,
+      "d": 4.1664063325933866e-16,
+      "u": 0.07414743194676393,
+      "eta0": 0.21488541220675114,
+      "sd": 0.5329403500277883
+    }
+  ],
+  "gap_threshold": 0.206477020850835,
+  "figures": [
+    "population",
+    "gap",
+    "coverage",
+    "reporting",
+    "allowance"
+  ],
+  "scope": "Saved results and deterministic population calculations only; all original figure assets and generation source preserved."
+}

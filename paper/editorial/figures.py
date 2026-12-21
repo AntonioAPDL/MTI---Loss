@@ -1,0 +1,188 @@
+"""Deterministic editorial displays from unchanged results; no fitted data."""
+import csv, datetime, hashlib, json, os
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy.optimize import brentq
+from scipy.special import ndtr, ndtri
+
+PAPER = Path(__file__).resolve().parents[1]
+ROOT = PAPER.parent
+OUT = Path(os.environ.get('MTI_EDITORIAL_FIGURES', str(Path(__file__).parent)))
+OUT.mkdir(parents=True, exist_ok=True)
+plt.rcParams.update({'font.family':'DejaVu Serif','font.size':9,
+ 'mathtext.fontset':'cm','pdf.fonttype':42,'axes.spines.top':False,
+ 'axes.spines.right':False,'axes.linewidth':.6,'lines.linewidth':1.3})
+BLUE, RED, GREEN = '#17617d', '#ab4a32', '#29714b'
+EPOCH = datetime.datetime.fromtimestamp(1797595200,datetime.timezone.utc)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(fig,name):
+    fig.savefig(OUT/(name+'.pdf'),bbox_inches='tight',
+                metadata={'CreationDate':EPOCH,'ModDate':EPOCH})
+    fig.savefig(OUT/(name+'.png'),bbox_inches='tight',dpi=160)
+    plt.close(fig)
+
+def lognormal_window(eta,h=.5):
+    sd=np.sqrt(np.expm1(h*h))
+    q=lambda u:np.exp(h*ndtri(u)-h*h/2)
+    H=lambda u:ndtr(ndtri(u)-h)
+    z=brentq(lambda z:ndtr(z-h)-ndtr(-z-h)-.9,0,15)
+    u0=ndtr(-h-z)
+    d=lambda u:((H(u+.9)-H(u))/.9-1)/sd
+    u=u0 if abs(d(u0))<=eta else brentq(lambda u:d(u)+eta,u0,.1,xtol=3e-16)
+    return dict(L=float(q(u)),U=float(q(u+.9)),W=float(q(u+.9)-q(u)),
+                d=float(d(u)),u=float(u),eta0=float(abs(d(u0))),sd=float(sd))
+
+for eta in [0,.1,1]:
+    v=lognormal_window(eta)
+    from scipy.stats import lognorm
+    law=lognorm(s=.5,scale=np.exp(-.5*.5**2))
+    mass=law.cdf(v['U'])-law.cdf(v['L'])
+    moment=law.expect(lambda x:x,lb=v['L'],ub=v['U'])
+    assert abs(mass-.9)<1e-12
+    assert abs((moment/mass-1)/v['sd']-v['d'])<1e-11
+    assert abs(v['d'])<=eta+1e-11
+    if eta==1:assert abs(law.pdf(v['L'])-law.pdf(v['U']))<1e-12
+fig=plt.figure(figsize=(6.6,3.0),layout='constrained')
+gs=fig.add_gridspec(2,2,width_ratios=[1.38,1],height_ratios=[1,1.05])
+density=fig.add_subplot(gs[0,0]);bars=fig.add_subplot(gs[1,0],sharex=density)
+profile=fig.add_subplot(gs[:,1])
+xx=np.linspace(.025,3.7,1200);h=.5
+yy=np.exp(-.5*((np.log(xx)+h*h/2)/h)**2)/(xx*h*np.sqrt(2*np.pi))
+density.plot(xx,yy,color='0.25');density.axvline(1,color='0.45',ls=':',lw=1)
+density.set(xlim=(0,3.7),ylabel='Density');density.tick_params(labelbottom=False)
+records=[]
+for i,(eta,label,col,marker) in enumerate([(1,'Shortest',BLUE,'o'),(.1,r'$\eta=.10$',RED,'s'),(0,'MPI',GREEN,'^')]):
+    v=lognormal_window(eta);records.append(dict(label=label,**v))
+    bars.plot([v['L'],v['U']],[i,i],color=col,marker='|',ms=9,lw=2)
+    bars.plot(1+v['d']*v['sd'],i,marker,color=col,ms=4)
+    bars.text(v['U']+.08,i,r'$W=%.2f,\ d=%+.2f$'%(v['W'],v['d']),va='center',fontsize=8)
+bars.axvline(1,color='.45',ls=':',lw=1)
+bars.set(yticks=[0,1,2],yticklabels=['Shortest',r'$\eta=.10$','MPI'],ylim=(2.65,-.65),xlabel='Diameter / reference measurement')
+bars.set_xlabel('Measurement')
+for spine in ['left','top','right']:bars.spines[spine].set_visible(False)
+bars.tick_params(axis='y',length=0)
+etas=np.linspace(0,.35,240);v=[lognormal_window(e) for e in etas];eta0=v[0]['eta0']
+profile.plot(etas,[r['W']/r['sd'] for r in v],color=BLUE)
+profile.axvline(eta0,ls=':',color='.4',lw=1)
+profile.text(eta0+.008,max(r['W']/r['sd'] for r in v)-.08,r'$\eta_0$',fontsize=10)
+profile.set(xlabel=r'Allowance $\eta$',ylabel='Minimum width / population SD')
+profile.text(.02,.16,'Active',transform=profile.transAxes,fontsize=8)
+profile.text(.70,.16,'Inactive',transform=profile.transAxes,fontsize=8)
+save(fig,'population')
+
+fig,ax=plt.subplots(figsize=(4.5,2.3),layout='constrained')
+q=(.68-.49/.94)/np.sqrt(1/12+9*.94*.06)
+Q=lambda u:np.where(u<=.94,u/.94,3+(u-.94)/.06)
+H=lambda u:np.minimum(u,.94)**2/1.88+3*np.maximum(u-.94,0)+np.maximum(u-.94,0)**2/.12
+mu=.68;sd=np.sqrt(1/12+9*.94*.06)
+def gap_width(e):
+    d=lambda u:((H(u+.9)-H(u))/.9-mu)/sd
+    u=0 if d(0)>=-e else brentq(lambda u:d(u)+e,0,.1,xtol=3e-16)
+    return float(Q(u+.9)-Q(u))
+for es in [np.linspace(0,q-1e-7,100),np.linspace(q+1e-7,.35,100)]:
+    ax.plot(es,[gap_width(e) for e in es],color=BLUE)
+ax.plot(q,.9/.94,'o',color=BLUE,ms=4);ax.plot(q,2+.9/.94,'o',mfc='white',mec=BLUE,ms=4)
+ax.axvline(q,ls=':',color='.5',lw=.8)
+ax.set(xlabel=r'Allowance $\eta$',ylabel='Minimum width',ylim=(.6,4.2))
+save(fig,'gap')
+
+C=pd.read_csv(ROOT/'run16/out/coverage.csv')
+order=['normal','mild','contact','active','left','heavy','split','box']
+labels=['Normal','Lognormal .15','Contact','Lognormal .50','Reflected .50','Lognormal 1.25','Gap mixture','Uniform']
+fig,axs=plt.subplots(1,2,figsize=(6.6,3.25),layout='constrained',sharey=True)
+for ax,key in zip(axs,['W','Price']):
+    for n,offset,col,mark in [(100,.20,BLUE,'o'),(500,0,RED,'s'),(1500,-.20,GREEN,'^')]:
+        z=C[(C.key==key)&np.isclose(C.eta,.1)&(C.n==n)].set_index('law').loc[order]
+        ax.errorbar(z.coverage,np.arange(8)+offset,xerr=1.96*z.seCoverage,color=col,marker=mark,ms=3.5,lw=.8,ls='',label=str(n))
+    ax.axvline(.95,color='.4',ls='--',lw=.8)
+    ax.set(yticks=np.arange(8),yticklabels=labels,ylim=(7.6,-.6),
+           xlim=(.66,1.01) if key=='W' else (.925,1.003),
+           xlabel='Coverage of width' if key=='W' else 'Coverage of additional width')
+axs[0].legend(ncol=3,loc='upper center',bbox_to_anchor=(1,-.17),frameon=False,title='Sample size')
+save(fig,'coverage')
+
+P=pd.read_csv(ROOT/'run16/out/protection.csv');D=pd.read_csv(ROOT/'run16/out/contrasts.csv')
+names={'LN125':'Lognormal 1.25','LN090':'Lognormal .90','LN160':'Lognormal 1.60',
+       'Exp':'Exponential','Gamma2':'Gamma (shape 2)','Mixture':'Two lognormals',
+       'Shift100':'Shift (.015, 100)','Shift20':'Shift (.015, 20)',
+       'Shift12':'Shift (.012, 100)','Shift50p013':'Shift (.013, 50)'}
+fig,axs=plt.subplots(1,2,figsize=(6.6,4.35),layout='constrained',sharey=True)
+y=np.arange(len(D))
+for method,col,offset,marker in [('Strict',BLUE,-.14,'o'),('Dense',RED,.14,'s')]:
+    z=P[P.method==method].set_index('law').loc[D.law]
+    axs[0].hlines(y+offset,z.lower,z.J,color=col,lw=1.2)
+    axs[0].plot(z.J,y+offset,marker,color=col,ms=3.5,label=method)
+axs[0].axvline(.95,color='.4',ls='--',lw=.8)
+axs[0].set(yticks=y,yticklabels=[names.get(l,l) for l in D.law],ylim=(14.65,-.65),xlabel='Joint reliability')
+axs[0].legend(loc='upper center',ncol=2,bbox_to_anchor=(.5,-.12),frameon=False)
+axs[1].axvline(0,color='.4',ls='--',lw=.8)
+for i,r in D.iterrows():
+    col=GREEN if r.passBoth else '.3'
+    axs[1].plot([r.dW,r.upper],[i,i],color=col,lw=1.1)
+    axs[1].plot(r.upper,i,'|',color=col,ms=6)
+    axs[1].plot(r.dW,i,'o' if r.passBoth else 's',mfc=col if r.passBoth else 'white',mec=col,ms=4)
+axs[1].set_xlabel('Mean width difference / SD\nStrict minus Dense')
+for ax in axs:ax.grid(axis='y',color='.9',lw=.4);ax.set_axisbelow(True)
+save(fig,'reporting')
+
+T=pd.read_csv(PAPER/'inventory/results.csv')
+fig,axs=plt.subplots(1,2,figsize=(6.6,2.25),layout='constrained',sharey=True)
+for ax,(lot,z) in zip(axs,T.groupby('lot')):
+    for measure,col,mark in [('volume',BLUE,'o'),('number',RED,'s')]:
+        u=z[z.measure==measure].sort_values('allowance')
+        baseline=float(u.iloc[-1].width)
+        ax.plot([1,5,10,25,50,62],u.width-baseline,marker=mark,ls='',color=col,ms=4,label=measure.capitalize())
+    ax.axhline(0,lw=.6,color='.65');ax.axvline(56,lw=.6,ls='--',color='.6')
+    ax.set(xticks=[1,5,10,25,50,62],xticklabels=['1','5','10','25','50','Unconstr.'],xlabel='Mean allowance (µm)')
+    ax.text(.5,.95,lot.split('-')[0].capitalize(),transform=ax.transAxes,ha='center',va='top')
+axs[0].set_ylabel('Additional width (µm)')
+axs[1].legend(frameon=False,loc='upper center',bbox_to_anchor=(.48,.72))
+save(fig,'allowance')
+
+# Smaller main tables; the original complete derived tables remain unchanged.
+F=pd.read_csv(ROOT/'run16/out/function.csv')
+def table(name,caption,label,columns,rows,align):
+    lines=[r'\begin{table}[ht]',r'\centering\small',r'\caption{'+caption+'}'+r'\label{'+label+'}',
+           r'\begin{tabular}{'+align+r'}\toprule',columns+r'\\\midrule']
+    lines += [' & '.join(row)+r'\\' for row in rows]
+    lines += [r'\bottomrule\end{tabular}',r'\end{table}']
+    (OUT/(name+'.tex')).write_text('\n'.join(lines)+'\n')
+rows=[]
+for law,label in zip(order,labels):
+    emp=F[(F.law==law)&(F.method=='emp')&(F.n==500)&np.isclose(F.eta,.1)]
+    posterior=C[(C.law==law)&(C.key=='W')&(C.n==500)&np.isclose(C.eta,.1)]
+    assert len(emp)==len(posterior)==1
+    # function.csv "median" is a different endpoint-summary action. The
+    # posterior median of width is recorded by coverage.csv key=W, column=mae.
+    vals=[f'{emp.iloc[0].maeW:.4f}',f'{posterior.iloc[0].mae:.4f}']
+    rows.append([label,*vals])
+    baseline_line=next(line for line in (PAPER/'revision/functional_table.tex').read_text().splitlines()
+                       if line.startswith(dict(zip(order,['Normal','Mild','Contact','Active','Reflected','Heavy','Gap','Uniform']))[law]+' &'))
+    assert baseline_line.split(' & ')[1:3]==vals
+table('estimation_table','Mean absolute width errors in population SD units at $n=500$, $c=.90$, $\\eta=.10$. Each entry uses 2,000 samples. The empirical and posterior-median estimates target the same constrained population width.','tab:estimation','Law & Empirical & Posterior median',rows,'lrr')
+rows=[]
+for n in [100,500,1500]:
+    z=C[(C.law=='contact')&(C.n==n)&np.isclose(C.eta,.1)].set_index('key')
+    rows.append([str(n),*[f'{z.loc[k].coverage:.4f}' for k in ['L','U','W','Price']]])
+table('contact_table','Coverage of nominal 95\\% equal-tail intervals at the numerical contact law, $c=.90$, $\\eta=.10$. Each row uses 2,000 samples and 1,000 posterior draws per sample.','tab:contact','$n$ & Lower endpoint & Upper endpoint & Width & Additional width',rows,'rrrrr')
+I=pd.read_csv(PAPER/'revision/inventory_audit.csv');rows=[]
+for _,r in I.iterrows():
+    rows.append([r.lot.split('-')[0].capitalize(),r.measure.capitalize(),
+      f'{r.constrained_lower:.2f}',f'{r.constrained_upper:.2f}',
+      f'{100*r.constrained_count:.3f}',f'{100*r.constrained_volume:.3f}',
+      f'{r["constrained_D"+("count" if r.measure=="number" else "volume")]:+.2f}',f'{r.extra:.2f}'])
+table('sand_table','Whole-grain selections at 80\\% retention and a 10$\\,\\mu\\mathrm m$ allowance. Limits, signed mean displacement $\\delta$ under the target weights, and additional width are in $\\mu\\mathrm m$. Both retained fractions refer to the full measured inventory; additional width uses the same-weight unconstrained optimum.','tab:sand','Inventory & Weights & $L$ & $U$ & Count (\\%) & Volume (\\%) & $\\delta$ & Extra',rows,'llrrrrrr')
+full=(PAPER/'revision/coverage_detail.tex').read_text()
+full=full.replace('Price cov.',r'$P_F$ cov.').replace('Price length',r'$P_F$ length')
+full=full.replace('All lengths are in population SD units;',
+                  r'$P_F$ denotes additional width. All lengths are in population SD units;')
+(OUT/'coverage_detail.tex').write_text(full)
+sources=['run16/geometry.py','run16/out/coverage.csv','run16/out/function.csv','run16/out/protection.csv','run16/out/contrasts.csv','paper/inventory/results.csv','paper/revision/inventory_audit.csv']
+(OUT/'figure-inputs.json').write_text(json.dumps(dict(status='PASS',sources={s:sha(ROOT/s) for s in sources},population=records,
+  gap_threshold=q,figures=['population','gap','coverage','reporting','allowance'],
+  scope='Saved results and deterministic population calculations only; all original figure assets and generation source preserved.'),indent=2)+'\n')
+print('Five figures and three compact tables generated from verified inputs.')
