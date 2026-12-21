@@ -1,0 +1,12 @@
+{
+  "UTC": 1797830753.2609694,
+  "timing": "Before generation of B3 scientific data",
+  "model_unchanged": true,
+  "experiment_unchanged": true,
+  "positive_body_log_variance": 1.0,
+  "positive_A_kernel_variance_max": 0.25,
+  "real_body_variance": 1.0,
+  "real_A_kernel_variance_max": 4.0,
+  "finding": "The positive known-allocation variant fixes all body labels to one DPM cluster, while its true body log variance1 exceeds allowed kernel variance.25. It is a correctly targeted constrained counterfactual, not a gold-standard true DPM allocation or a pure correction of numerical exploration.",
+  "interpretation": "Ordinary A can use multiple body atoms; oracle forces one body group. Changes can reflect imposed conditional structure and variance support as well as remote separation/g/weights. Do not identify a causal allocation-suppression mechanism from improvement or deterioration alone. No new oracle/prior or sampler is introduced."
+}

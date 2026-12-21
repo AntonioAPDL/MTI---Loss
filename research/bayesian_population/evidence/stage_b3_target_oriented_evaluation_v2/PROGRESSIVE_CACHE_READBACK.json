@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "UTC": 1797854262.5368538,
+  "all38_progressive_inputs_equal_final_phase": true,
+  "all38_result_file_hashes_unchanged": true,
+  "analysis_source_lock_unchanged": true,
+  "validated_mechanism_SHA256": "ed8d22b87900a059f65fee3856ca33bb5e7f717c425094d1340e1f1481d4d0fa",
+  "registration_SHA256": "e1011764e5d78925e9950768266ca4e9aa75cb85c72d763163c850904c8beae2",
+  "final_core_phase_SHA256": "e6e0b6cf984199c197a603985035c90da6bde7b7be8927441b10c2e123f88b10",
+  "scope": "Progressive cache uses exactly the final immutable mechanism inputs; no premature all-stage completion claim."
+}

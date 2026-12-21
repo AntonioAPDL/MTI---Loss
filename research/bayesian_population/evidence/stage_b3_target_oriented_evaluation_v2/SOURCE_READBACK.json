@@ -1,0 +1,144 @@
+{
+  "prior_reports": {
+    "stage_b2r_precision_tail_diagnosis/PROTOCOL.md": "f18770b4cc4a3d8b0edeafcdb397ca16cc9eb55d06d7189b619de67a22acc13f",
+    "stage_b2r_precision_tail_diagnosis/config.json": "16d7d1a31fc5141414ff680f02fbf5c198ee8f0c6eed468d319e4d178c7783c8",
+    "stage_b2r_precision_tail_diagnosis/TARGET_DICTIONARY.json": "7d43f5e828a39aa5ebfd5ff1bb85855000ec5a176bb211bdf545cdc71a20c307",
+    "stage_b2r_precision_tail_diagnosis/B2R_REPORT.md": "8ff650b1a8d9c1574012999769cd421fb808732d3cbf110acaf6c4b1e00cd189",
+    "stage_b2r_precision_tail_diagnosis/DECISION.md": "fba51f836ebda5994a10b3cead9a0992f4a0c5ebaa5c3ef4b82684711c5877e0",
+    "stage_b2r_precision_tail_diagnosis/GATES.json": "13a8e8664acbe13a3d4874765c130b431159d7cc3e0f76e322183b742edb1d32",
+    "stage_b2r_precision_tail_diagnosis/PROFILE_PROTOCOL.md": "74eb0c340d09bc0dd329cf4757fbbdb56571be691809523aa246be8cb4de72d8",
+    "stage_b2r_precision_tail_diagnosis/THEORY_ADDENDUM.md": "3ed6811f8a278907008d74127a742894db7d1fa1cc22e85c6183eb168f1f78bf",
+    "evidence/stage_b2r_precision_tail_diagnosis_v1/ESTIMATOR_COMPARISON.json": "121d4965e47f85fbe6382f0e30b87eaadccccd9b217c18eb762ed4b764d8164e"
+  },
+  "power_receipt_SHA256": "56cb9608fb8a9c9bb2ada311e1d5ee283d949dbedf2a6d8d7b96a3f130946d30",
+  "power": {
+    "data_dependent_toy": {
+      "independent_datasets": 256,
+      "known_correct_p": 0.7388574229834655,
+      "known_wrong_prior_only_p": 8.199153287827348e-104,
+      "scope": "Separate software normal-conjugate fixture; not DPM scientific SBC"
+    },
+    "design_selection": "Before holdout, choose largest supported unknown-rank allowance from fixed menu0/1/2 using all four gross-defect powers>=.8; never select after scientific outcomes.",
+    "maximum_supported_unknown_ranks": 0,
+    "null_experiments": 2048,
+    "null_false_rejection": 0.00439453125,
+    "per_target_alpha": 0.003125,
+    "rows": [
+      {
+        "MCSE": 0.007992510888333432,
+        "a": 0.15,
+        "b": 0.15,
+        "experiments": 2048,
+        "outer_replicates": 32,
+        "power": 0.84521484375,
+        "rejected": 1731,
+        "status": "PASS",
+        "unknown_rank_sensitivity": [
+          {
+            "MCSE": 0.007992510888333432,
+            "power": 0.84521484375,
+            "unknown_ranks": 0
+          },
+          {
+            "MCSE": 0.008984304510752267,
+            "power": 0.791015625,
+            "unknown_ranks": 1
+          },
+          {
+            "MCSE": 0.009881830242029805,
+            "power": 0.7236328125,
+            "unknown_ranks": 2
+          }
+        ]
+      },
+      {
+        "MCSE": 0.004177008153313371,
+        "a": 15.0,
+        "b": 15.0,
+        "experiments": 2048,
+        "outer_replicates": 32,
+        "power": 0.962890625,
+        "rejected": 1972,
+        "status": "PASS",
+        "unknown_rank_sensitivity": [
+          {
+            "MCSE": 0.004177008153313371,
+            "power": 0.962890625,
+            "unknown_ranks": 0
+          },
+          {
+            "MCSE": 0.01043307916271303,
+            "power": 0.66455078125,
+            "unknown_ranks": 1
+          },
+          {
+            "MCSE": 0.009228773718963874,
+            "power": 0.22509765625,
+            "unknown_ranks": 2
+          }
+        ]
+      },
+      {
+        "MCSE": 0.0,
+        "a": 1.0,
+        "b": 12.0,
+        "experiments": 2048,
+        "outer_replicates": 32,
+        "power": 1.0,
+        "rejected": 2048,
+        "status": "PASS",
+        "unknown_rank_sensitivity": [
+          {
+            "MCSE": 0.0,
+            "power": 1.0,
+            "unknown_ranks": 0
+          },
+          {
+            "MCSE": 0.0,
+            "power": 1.0,
+            "unknown_ranks": 1
+          },
+          {
+            "MCSE": 0.0,
+            "power": 1.0,
+            "unknown_ranks": 2
+          }
+        ]
+      },
+      {
+        "MCSE": 0.0,
+        "a": 12.0,
+        "b": 1.0,
+        "experiments": 2048,
+        "outer_replicates": 32,
+        "power": 1.0,
+        "rejected": 2048,
+        "status": "PASS",
+        "unknown_rank_sensitivity": [
+          {
+            "MCSE": 0.0,
+            "power": 1.0,
+            "unknown_ranks": 0
+          },
+          {
+            "MCSE": 0.0,
+            "power": 1.0,
+            "unknown_ranks": 1
+          },
+          {
+            "MCSE": 0.0,
+            "power": 1.0,
+            "unknown_ranks": 2
+          }
+        ]
+      }
+    ],
+    "scope": "Gross discretized-rank alternatives, correct 33-rank randomized reference; no statement about subtle defects or actual model calibration",
+    "status": "PASS"
+  },
+  "prior_model_sources": {
+    "stage_b2_posterior_tail_diagnosis/posterior.py": "c8d14f769ed102ab7550e51a72de9deba6e4dc3f94d79e55966a85915b205212",
+    "dpm_target_qualification/model.py": "398b4695b3b1bece1f02d9f4dbe3bea93b1c7f68f979b2f982f60a96636f3fb2",
+    "stage_b2r_precision_tail_diagnosis/emissions.py": "5123d5458690659824feb9ed3847adf163c4146d8bd416a8e4de4516a8cf93e2"
+  }
+}

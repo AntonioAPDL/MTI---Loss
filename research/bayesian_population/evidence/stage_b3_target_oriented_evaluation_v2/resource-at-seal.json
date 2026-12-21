@@ -1,0 +1,15 @@
+{
+  "charged_CPU_hours": 45.2963966049789,
+  "limits": {
+    "AS_per_worker_bytes": 1073741824,
+    "delivery_reserve_seconds": 25200,
+    "disk_bytes": 12884901888,
+    "initial_CPU_seconds": 14400,
+    "planned_CPU_seconds": 230400,
+    "threads": 1,
+    "total_CPU_seconds": 288000,
+    "workers": 8
+  },
+  "private_bytes": 1093988102,
+  "scope": "Snapshot only; final external receipt adds actual delivery/Git/archive charges without double counting."
+}

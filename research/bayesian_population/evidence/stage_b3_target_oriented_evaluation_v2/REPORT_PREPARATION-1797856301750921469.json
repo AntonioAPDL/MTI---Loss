@@ -1,0 +1,52 @@
+{
+  "executive_SHA256": "f3edd0d7f6d20c17f6eccd7a35a3226f563be2185d4e69d0df8cdeb51ac72a1b",
+  "overview": {
+    "SBC_datasets": 64,
+    "SBC_family_verdicts": {
+      "INCONCLUSIVE": 2,
+      "NO_DETECTED_DEPARTURE_AT_RESOLUTION": 14
+    },
+    "actual_run_source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+    "charged_CPU_snapshot_hours": 45.28487440122003,
+    "clear_M2_overestimation_in_observed_tail_cases": [
+      "B3-M-real-tail1-1",
+      "B3-M-real-tail3-0",
+      "B3-M-real-tail3-1",
+      "B3-M-real-tail3-3",
+      "B3-M-positive-tail3-1",
+      "B3-M-positive-tail3-2"
+    ],
+    "clear_M2_underestimation_in_observed_tail_cases": [
+      "B3-M-real-tail1-2",
+      "B3-M-positive-tail1-0",
+      "B3-M-positive-tail1-1",
+      "B3-M-positive-tail1-3",
+      "B3-M-positive-tail3-0"
+    ],
+    "core_completed": 102,
+    "core_planned": 102,
+    "high_unresolved_infeasible_q_frequencies": [],
+    "infeasible_action_denominator": 36,
+    "interpretation": "Working direction criteria describe case-level evidence, no automatic superiority or prior-adequacy verdict. Review full uncertainty and denominator tables.",
+    "observed_tail_cases": 16,
+    "oracle_completed": 6,
+    "ordinary_M2_status": {
+      "MIXING_UNRESOLVED": 1,
+      "QUALIFIED": 27,
+      "QUALIFIED_TARGET_WITH_STATE_WARNING": 4
+    },
+    "ordinary_completed": 32,
+    "q_action_status": {
+      "EVENT_UNRESOLVED": 22,
+      "QUALIFIED": 37,
+      "QUALIFIED_TARGET_WITH_STATE_WARNING": 5
+    },
+    "qualified_false_confidence": [],
+    "qualified_infeasible_action_denominator": 23
+  },
+  "report_SHA256": "08bac8a3262d1c9a207f6144521bf85f6f14fa2307de4a655dda1dc13690dc87",
+  "scope": "Actual scientific verdict requires human/agent review of the reported values and limitations before final delivery",
+  "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "status": "DRAFT_GENERATED",
+  "tex_SHA256": "22f71421d58fb84d15c7e525c3ff268c82bc173c0c813830cf8ad740a4875563"
+}

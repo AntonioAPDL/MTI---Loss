@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "commit": "1352df47d3b44545e1687b6e569672bbd0dafc7b",
+  "receipt_SHA256": "4ccdf863e19f6daad4d0359bad35bd7906db8f13665a7d9d2416ee774b840b9a",
+  "archive_SHA256": "4dd961260144a7fb94236dd622ba9cdadbb82243ef02fc3841fddf8658bd3aea",
+  "bundle_SHA256": "4dd74d7cea0368feda9e6c9466ccb23a592f3e207dcae984e4605091e4b1ce12",
+  "old_ledger_SHA256": "24daf41b43231d76618fe92897b938586ca866069cad2c03ac603cf629c22bb8",
+  "root": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2r_precision_tail_diagnosis_v1_20261220",
+  "protected_paths": 1057
+}

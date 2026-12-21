@@ -1,0 +1,16 @@
+[
+  {
+    "private_name": "SBC_VALIDATED.json",
+    "private_original_SHA256": "6fcb4dfe1a4b4e44fbe84d27e405f3a1f8dbbe2ebcc4866497f99abe6cc47a2b",
+    "public_compact_name": "SBC_VALIDATED_COMPACT.json.gz",
+    "public_gzip_SHA256": "9de3b7079a0d236daf667f54a984166fd39fe7f62622875119f6de20e873dd97",
+    "transformations": "Canonical compact JSON; omit bulky per-state decomposition rows or per-draw numerical endpoints only. Full original files/hash references remain in private archive, no statistical rows or statuses dropped."
+  },
+  {
+    "private_name": "MECHANISM_VALIDATED.json",
+    "private_original_SHA256": "ed8d22b87900a059f65fee3856ca33bb5e7f717c425094d1340e1f1481d4d0fa",
+    "public_compact_name": "MECHANISM_VALIDATED_COMPACT.json.gz",
+    "public_gzip_SHA256": "1809c2c10b559fe5d863d4fbe6838733631a25c453d9d66cbda7293bc33fe5f7",
+    "transformations": "Canonical compact JSON; omit bulky per-state decomposition rows or per-draw numerical endpoints only. Full original files/hash references remain in private archive, no statistical rows or statuses dropped."
+  }
+]

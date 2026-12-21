@@ -1,0 +1,9 @@
+{
+  "UTC": 1797833887.3841388,
+  "timing": "During core execution; only computational checkpoint metadata inspected, no scientific truth-error/rank outcomes used",
+  "scope": "Align derived rank robustness with frozen config median convention, not raw arithmetic means",
+  "frozen_contract": "All chain pairs and early/late split: absolute difference +2*combined block mean MCSE <= 2*registered expectation tolerance; distribution medians contrast <=.1*pooled posterior SD; mean-precision-independent rank coupling uses latter only. Failure => unresolved, no equivalence inferred from nonrejection.",
+  "implementation_issue": "The generic contrasts helper uses arithmetic means even for distribution/rank state-warning checks, contradicting registered distribution medians and potentially duplicating raw-mean precision as a rank gate.",
+  "correction": "Use the same .1 pooled posterior SD tolerance on per-chain/early-late medians with working batch-median MC bands; direct Rhat/ESS and state warnings still required. No new tolerance, prior, target, data or estimator for posterior expectations.",
+  "retention": "All original sampling/checkpoint/stop receipts retained. SBC primary fixed length unchanged. Mechanisms retain actual banks; any extra conservative sampling is reported, never retroactively shortened. Registered one optional continuation per fit only, computational triggers/CPU reservation/balanced order unchanged."
+}

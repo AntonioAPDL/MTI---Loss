@@ -1,0 +1,708 @@
+{
+  "all_launched_attempts_schedule_upper": 5193728,
+  "conservative_replay_output_allowance": 200000,
+  "family_risk": 0.001,
+  "independent_scientific_truth_populations": 64,
+  "launches": [
+    {
+      "id": "B3-T-B2R-Q-4-real",
+      "launch_SHA256": "c5c19a5e2907733f18a757214b3cfb6f4beb46dc8550802e0915f4ca5a332876",
+      "maximum_new_population_outputs": 16384,
+      "phase": "T"
+    },
+    {
+      "id": "B3-T-B2R-Q-6-real",
+      "launch_SHA256": "a0e509bd9a44898dde7aa1e029ac7c7e58c948200851422418e9a4fa8595b3ea",
+      "maximum_new_population_outputs": 16384,
+      "phase": "T"
+    },
+    {
+      "id": "B3-M-positive-body-only-0",
+      "launch_SHA256": "f5c45b1276b0576f688934ffbb38cc3b637c2a1bb46a4923e5deda4c01e900da",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-body-only-1",
+      "launch_SHA256": "c75e3a04d5429d328ad88fcda2a4556ec7c047de4a91a9ce5d8e0920ce3b7d76",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-body-only-2",
+      "launch_SHA256": "cb8863a970809712cebbe33ff115ef692e77f00dd6f54c422aa16db95fe64072",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-body-only-3",
+      "launch_SHA256": "a03ee39aa4bf0542b2b6e68ee2b8be71cb93aa5541bbab325c0894f7177829cd",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail0-0",
+      "launch_SHA256": "a95d29785a52eaa8c59d7f16015fa132aa90f116bb2c01f78325f67567ad201e",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail0-0-oracle",
+      "launch_SHA256": "608d6750304f094f579f6ddaae8b3b30a668a9d30260c4801c5d3fcfda785831",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail0-1",
+      "launch_SHA256": "dc9fe496e31adc5058a6fc7242a4eeed2cdbcffd123eb79c03f587fe9299af95",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail0-2",
+      "launch_SHA256": "80bd387e785189e08d96374a0c3295f61ab394f66517873764ee9beee3a4c488",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail0-3",
+      "launch_SHA256": "4436bb829da38a93909dba01b81597a3fba9e80a2c4a7692520b7d8e2d37d35d",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail1-0",
+      "launch_SHA256": "ff4a163465efadc36776dcbf91f466e8dfae411a75dce645562f3b2d28a33944",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail1-0-oracle",
+      "launch_SHA256": "69b2ed527aa6b7860152331ae1ca16d44e50117b660462f763b24405f6a103b6",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail1-1",
+      "launch_SHA256": "dc274aeabfbe851d7df79bde6ffd6617d554ea395bce34ed2ba193e7ac3cea63",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail1-2",
+      "launch_SHA256": "ff3cc0e98b62102f5d87b2904346a7b62042d6c3e993d3ee72f80380455a6387",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail1-3",
+      "launch_SHA256": "4d35c69bf1b0eed3aefbf9c0d52e025599a06c621fca3e28aaa0c507fe119f5a",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail3-0",
+      "launch_SHA256": "0043e88d74a96fb7837677039a8c993bfb1ed781b17a029f1368159e9eec76bd",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail3-0-oracle",
+      "launch_SHA256": "d0211279a13f85af624129848b47742dee4f7a74c41eb4bd02572c9bf83934b9",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail3-1",
+      "launch_SHA256": "f1d07a7c606287702638d9e5053619ff7f13251c9b322645a84ff259a9ddd3f8",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail3-2",
+      "launch_SHA256": "1f43b707d24a5116e3b8dfa76ff3a4546dcb85a3107b3dbba5f5631a00c3f997",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail3-3",
+      "launch_SHA256": "a4743fc8715d532af95758d57d47bbadea89bdae9b889cbfdbbcc8e59bfaa483",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-body-only-0",
+      "launch_SHA256": "a6f3e893bc0272e01e4e9087e0884306898b4136f5de8ccc9be5c4e69c6f28a0",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-body-only-1",
+      "launch_SHA256": "049451b2fe680e38d877f31d703eee59d53e3505930d5163c0a636377d10d05e",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-body-only-2",
+      "launch_SHA256": "249caa3823fae64d15283d9e1c19fa1e49d0875df7e061012feda28c1986c209",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-body-only-3",
+      "launch_SHA256": "d386a6e512eefead435aeec111020f402420896dbcfaaf72ecec97bd53436c5c",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail0-0",
+      "launch_SHA256": "4c45463950073896fa3e48d63eb5ab47489bd4e8826ea0755fceacef8c9710f6",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail0-0-oracle",
+      "launch_SHA256": "964c04e2052d9052d85d8900702418d524ffeea8dbca3847ffc218a14eada913",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail0-1",
+      "launch_SHA256": "09f7e655c77c384b2e8611af2f821d9869e7987f05f5934d5f0a25d4925a13e9",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail0-2",
+      "launch_SHA256": "f6e13be5839ed2569da572bba9972a8e86971490e0614affe861b9c809b52ffa",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail0-3",
+      "launch_SHA256": "f4e86a8cf60e4acaf2e4a7145f08cfb50cb1050e5dc2294e45d86f88b8045d78",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail1-0",
+      "launch_SHA256": "0d240b4b8ee3e615501923d3d0d12f2d36b632b1012ea36e9f7cb238baefe5bb",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail1-0-oracle",
+      "launch_SHA256": "a8f293824e4eb2654826d9c324cedf4430be70ee751c6cbf03dd6fe2212c5def",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail1-1",
+      "launch_SHA256": "5edc2ba1d6e0fa3175046aba5f42d06cbc2d35fa72712df5330383fca0960e63",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail1-2",
+      "launch_SHA256": "1362b6c4faf0c955efd0a16db14b378ad9a6ad736006e9c3d7c901be8a81f330",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail1-3",
+      "launch_SHA256": "d94185aa47debf64b898e1c937cb1fa83e371ee09293b5688017e300b08b07df",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail3-0",
+      "launch_SHA256": "3b0d6e8d92d44325ba08eaadf28c62eb255c34c789b14fee7e262a3ccf7e02e9",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail3-0-oracle",
+      "launch_SHA256": "6d2dd9b5c74219cf260c30619f94ee22c11de7680c17feb87dcda033dc42a252",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail3-1",
+      "launch_SHA256": "60e96420eb3c0fa81b4323a0e62fca7dde3d197bda8691cc6f5d23259f07fdc4",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail3-2",
+      "launch_SHA256": "daed1b21615d7f4c9a5ea5668decb8b3cb28a9915a8ddcb03b0cbffd165044a7",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-real-tail3-3",
+      "launch_SHA256": "c2cc6b0c9f74fdd59ee7ef41c3a94ac45729e5bdc1de75719681d9d647dd6037",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-0",
+      "launch_SHA256": "8feab798501eb7520cd8969b1f328fd9d08054040c5d26410d3e23dbc8637286",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-1",
+      "launch_SHA256": "8da4b3b8918e1162a4a770bc8699e917ad2e9c6fb68ed6bd94c4c8b492a42344",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-10",
+      "launch_SHA256": "f8593edfa25b9431466828c957b21f222bb94fbb465bc7c5b6bb2fdc0de42cd1",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-11",
+      "launch_SHA256": "c8975618343294521184b1a07a0d36ec3c1ca7f78b3af40405d3c32494bbc6d5",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-12",
+      "launch_SHA256": "3ede2460a2ef7e0f4ccb08899d31943421935f98541b023d810285db95ab1c73",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-13",
+      "launch_SHA256": "801138c53b6dbd384e4dc554570997aca4fbdb10f76c3324c63821b110e38133",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-14",
+      "launch_SHA256": "e3287b8bc0a3052f0ddfef8c7a84856d916f1975291da1819b47850dae7e7c5a",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-15",
+      "launch_SHA256": "f300d9c01d9dea72136067b17f8e7c7d05c1491ec1c8e01be21d30affc5d3a29",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-16",
+      "launch_SHA256": "6fd931dc129f5e38f0e8c63655af9037c70494f68ed0ae11f438bacd7081044a",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-17",
+      "launch_SHA256": "e059da468f8c88f168a9fc7501bea8cf9ff6c8781d2e11d57dabdd777d7d660b",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-18",
+      "launch_SHA256": "8c4e9c7f0afbd07ee8d6849a2269a4ea9a338ecaa99c4d176815cdec306c73e0",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-19",
+      "launch_SHA256": "b8987a9d445622d5de944b23834d502f896ba793287ae771d071be58752a9f46",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-2",
+      "launch_SHA256": "976a8aa02987a5065c0a1a6d5a920486be21bd9bcaa518b05425a9f0b575d927",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-20",
+      "launch_SHA256": "d9456301ab77fda411cef1c9558efc05dd7c7e64fbf09b8fd8ed9bb781229672",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-21",
+      "launch_SHA256": "19d5fd616a2ad40d54907830ce16ff92efce41aeeec3657f95fc12022044e699",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-22",
+      "launch_SHA256": "aa396910dfd4021153b182256bfaf6889e4a5d3bb30972c55699c8aa2e044538",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-23",
+      "launch_SHA256": "7fa7115f3e88212986571d8c6405db7b0b54c96d5a4238ec29117656046cc53f",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-24",
+      "launch_SHA256": "9aaeb5e851fa145b635364baa2d78a13bfa02dc723ee6de1a23c75c68504143c",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-25",
+      "launch_SHA256": "327450b2b97e4858513e7a210cdd0ea19e080c6ee1173c27907d5baa70fee227",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-26",
+      "launch_SHA256": "0ea667cf3a194c2278681ccd7f8e9bb2cc507bf6743ab3cb18f71c563e9569dd",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-27",
+      "launch_SHA256": "e7d17e7cc1311b47a7e8820ddd95e8a6a32c74c2f58bc8114c2dca24961041e9",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-28",
+      "launch_SHA256": "26cdad511dc2d04c7f697f1c20752ca3d7eb3a61b3d674d117ae6cdc723df1bf",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-29",
+      "launch_SHA256": "8e02ea942d69fc7a913a70bfccc6bfb53bd38e07f6b349142cb828fae1012645",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-3",
+      "launch_SHA256": "0c59eced3bf280e4501aecbe566a5c56896ff1c0db29f5b8905eed789527391e",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-30",
+      "launch_SHA256": "362a3d6fbcead619e2ed640f1715fb79f1db30fe05ad649c0273dc806d31c0c0",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-31",
+      "launch_SHA256": "a2b6531c24b61aa1ca5615acbddd22e21f0a80691d4aa8019176c606d967e133",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-4",
+      "launch_SHA256": "692289450c25f35687f068e8e251ccf52e151585aaab55b25894c31094734f62",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-5",
+      "launch_SHA256": "76caf113f446caeb85fae647f67b9b7bc1412aa6b578aa807595ec491590ad75",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-6",
+      "launch_SHA256": "0bb30d868593ab88ef2c0feddbed9717704c36fff3f1f4928dca09b82fe42a8c",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-7",
+      "launch_SHA256": "8ef8c7e4b493c8a216ee42a1683e1f22b2f1fc16314556250f20e29529c3b017",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-8",
+      "launch_SHA256": "20339c76ee17bd6d17ede9171ef330b25f264ef73693d3c7c1e26b56f57304d9",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-positive-9",
+      "launch_SHA256": "1ce76b3139c816f5e9167da50701fead2278aa82816aa2c4be682b4be9089984",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-0",
+      "launch_SHA256": "5f6681ee9f7f5e489a206451ebc61d65a385d6ae0fa813bc7f2a5df9308aad12",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-1",
+      "launch_SHA256": "f10a0c6c27ebe2838a85e6498a284f11c7aa33da6234d3d264c1c3e55a8382c6",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-10",
+      "launch_SHA256": "7dbe93528cfe25ddc369c8aaaeee77ed042e67b1d2cb1fa3e155f44743536268",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-11",
+      "launch_SHA256": "34684653e42b39a4721a81cdbcd79e25d17cf3e9339e581f4602b666f8f3777e",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-12",
+      "launch_SHA256": "a2c28d9d25ad970c0885a4da668b2d5d16da7db89c5cbd0c78d930ad7415a902",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-13",
+      "launch_SHA256": "c84ae3c10205230c41f7ae9f02e0f8dc322bc03298e2c6433c0fc4f002201ed4",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-14",
+      "launch_SHA256": "2577c84ac612861e9516c22ad782f71b932ddd13109624155167a9990b36f7f5",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-15",
+      "launch_SHA256": "d42d8fd905835f9b4ec223a60ae057aeb48c8b197c704f97e6fc69bebe50a15e",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-16",
+      "launch_SHA256": "cf4681bb79ea181699f5dba33ca83c8b7380f368d196c4116b0ad73ceb5507a8",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-17",
+      "launch_SHA256": "73df27115c6d06519ad8f986d8722abefc008cc8da072cb7df7aa67cd7515e50",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-18",
+      "launch_SHA256": "c3361d397d6371c7c0e506cb4ac904d814684e87d3e439fe27c3c7110cac02dc",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-19",
+      "launch_SHA256": "e28563783d99fe12af65fc79d0b3bfa291f54da037977ad0c0915041fe5242ff",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-2",
+      "launch_SHA256": "0d78925661cbc795e04aeb2359425caa631cdbead56f73c434450bba47cdbb62",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-20",
+      "launch_SHA256": "3047ed9cd5303ad82e1f7d0697a06a4f86357fe2d33a60f7d4249908b5e4d847",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-21",
+      "launch_SHA256": "373fa44d44f1a74bbd24fb89ef5ddf1e997564e1cd4ede78a2610aab8e549d94",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-22",
+      "launch_SHA256": "bee6e4d651d2dc868fbb57e094be36d264ca57e60cd509050c5aa26a6c6ea492",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-23",
+      "launch_SHA256": "7bb78b0bdede3a2d9e7cc771e13858decff9da2a3d81e4fa53de8592184ed675",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-24",
+      "launch_SHA256": "5a1f1b16504c314ff612c623b808d18d800b4f01903305ef19aad382f500b7a3",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-25",
+      "launch_SHA256": "e9d58e36ab9e2a0c4bb42e7caf1fca60a83669f741cde7eec2abbbc764bd1bc4",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-26",
+      "launch_SHA256": "03557d56b061d9d5beed7d567d675336f0bf86017db9aac60e9a9d717d982203",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-27",
+      "launch_SHA256": "66408536cb9f7806c472a7b4ddfd2c3b2f6bd59fb2ccbdfb54f09c614ad95433",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-28",
+      "launch_SHA256": "43a06d60fade2e37777be685ef374872f2a053b83e535845c151795c1413461d",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-29",
+      "launch_SHA256": "4796d07f01ec1cb51ace7327b8e069b6df409f9903d430fec9edf29c407b3b33",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-3",
+      "launch_SHA256": "6f2bd82faba879f7b64c2deb31e4e5a5d6c5efceb9d59c0193bf639b8cda151a",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-30",
+      "launch_SHA256": "bbe6950c2e0493daefe7991b4504854032dede4ad2bbac6bdc9d2dd26e2d44b4",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-31",
+      "launch_SHA256": "38ed9b5b2fea48215683de2c388112a93483453e605b88eca950d04ce516a3a1",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-4",
+      "launch_SHA256": "f5e5274dea7e4c4c062c916b0a47afcccdc337fa4a75f7cda49a04aed4665467",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-5",
+      "launch_SHA256": "dfcf7ae24d04b3736888714479b6c3c8a8bc31cd9788766905308b1fb01882d2",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-6",
+      "launch_SHA256": "a96f0355df95973efa50edfa171e02b463184833cba9512fce1f1f5e906e6915",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-7",
+      "launch_SHA256": "4dcc0814fdfe1150cc3e2817640a26646654ffdf4d537cd76cfe729a1a71a9bb",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-8",
+      "launch_SHA256": "22c4b66c643098c4ba05709a931f0c3655e9053c67dca5c1d7783eeb1342c1e1",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-SBC-real-9",
+      "launch_SHA256": "d43eb1798f68e744d2a2871fc26fa18f43df44ca0eafa36e06dcf684e4e38dc6",
+      "maximum_new_population_outputs": 49152,
+      "phase": "scientific"
+    },
+    {
+      "id": "B3-M-positive-tail0-0-sensitivity",
+      "launch_SHA256": "9e3b5b9b409bebd37182af6e517a3badd6a7bf50f2d737e4ab0a34ba0f664021",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-body-only-1-sensitivity",
+      "launch_SHA256": "2cbf850e291c84656cd3cf43a68e67c350982777548fa102f06983ec88b684d7",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-body-only-2-sensitivity",
+      "launch_SHA256": "7e92f11e0feb9f3fc3f654ca63afa6111679670a98e4fcba8275a2130fad9262",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-tail0-2-sensitivity",
+      "launch_SHA256": "95336d6831318c49fc3c7d2fa9ac2afbbbfc74017c5bb58b8110ed337f9c7fcc",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-tail0-3-sensitivity",
+      "launch_SHA256": "29f3ae7f3f209e6ad4260319a1ca75e6cf4044684c4f2824facaa45bcbb2c1aa",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-tail1-1-sensitivity",
+      "launch_SHA256": "fb5343477892b50e7088636bd712d54ece2c0e5bbca9756b9eb538080933bf79",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-tail1-3-sensitivity",
+      "launch_SHA256": "60a117af27c5eb2cdedb3c8616f10a3600224740affc2ac55ffe516e07971aea",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-tail3-1-sensitivity",
+      "launch_SHA256": "256a3d3d616fc067bd566fdcbb3f3299961651a87437df7febeb0faae89bcdf0",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    },
+    {
+      "id": "B3-M-real-tail3-2-sensitivity",
+      "launch_SHA256": "de44f4e58a0a5db1f7bed0d6397ce32f30ec57ab3e655fb31358afa20e750bc7",
+      "maximum_new_population_outputs": 16384,
+      "phase": "sensitivity"
+    }
+  ],
+  "registered_output_ceiling": 40000000,
+  "risk_per_order_checkpoint": 6.25e-12,
+  "scope": "Conservative evaluation bound includes failures/retries, truth, repeated software receipts and exact population replays. One population moment-residual bound controls all actions/derived targets jointly; no extra risk per scalar coordinate. BB/empirical/quadrature/serial Gaussian rank references have no DP truncation event. Floating padding remains separate; no formal L2 or exact frequentist certificate.",
+  "software_population_output_upper": 720896,
+  "software_receipt_SHA256": {
+    "DERIVED_CORRECTION_FINAL_TESTS.json": "7833baf0e5dc4e1a2d1727bf62e42c10b96ac2cd1fc7373fff658acfbad41750",
+    "DERIVED_CORRECTION_TESTS.json": "23fce9d51d7d8ca7a34be6771d1d9922ac4e4be719b90ff51804c9044e3b08db",
+    "DERIVED_CORRECTION_TESTS_V2.json": "2eb9e6b68b2d0965712b012af7608b967a9c87f42d9fd822f575a24244fc23a9",
+    "DERIVED_CORRECTION_TESTS_V3.json": "16ea0a09934f0e6965b5d163e16817be84614197efa2b25a43078e5d248faed3",
+    "FOCUSED_FINAL.json": "80666cbfb3ad708b14a1806e1c26d68091ff45d75913e2eef09127e01d62792c",
+    "TESTS-1797829663586325779.json": "7e01030d105cff2c2d7a1d5ca2c5f4be880e3cf3eaa9d3a3a9173d021c91fda4",
+    "TESTS-1797829664185295865.json": "fd6d1db3fe140644783b2add8aa775467f88aea899ed5e1a0f2461464a4aab60",
+    "TESTS-1797829824545409724.json": "a50837c1d60acdf1948585f19015556e019a36464ca2c5fec86e5b991d480735",
+    "TESTS-1797829825446315033.json": "f8ce13470f0b8a4e36c595bd8621bb4e0b11bdd90e317e7d846bc96b79755be3",
+    "TESTS-1797857111617342783.json": "fec3899065fc7ff71015fe8bb83ecd343e3326f52877560fddc2e103b8724c23",
+    "TESTS-1797857112175246567.json": "9dfb9d20d554b19ca749aba574a9953b3f0e48c41c18a839d40eb20cb520e60b"
+  },
+  "software_receipts_upper_count": 11,
+  "status": "PASS",
+  "union_bound_at_whole_exposure": 0.0001528672,
+  "verified_stored_population_outputs": 4702208,
+  "whole_exposure_upper": 6114688
+}

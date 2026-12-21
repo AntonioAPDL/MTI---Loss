@@ -1,0 +1,1945 @@
+{
+  "config_SHA256": "750bc24c303c493d54223e1fac3ff235bc791ab008bad53dcb14eab549c85595",
+  "data_hashes": {
+    "B3-M-positive-body-only-0": "f9e13611b65b394cab4d94b7848dd917148de365433ef4c0d8eab0a5560ef6c0",
+    "B3-M-positive-body-only-1": "69255467f89b532ebeeb95523ee9f1837b9b5a49ba51740e5ef0776b2900807c",
+    "B3-M-positive-body-only-2": "38d5c72b57680835a5d331fb68807f1db180bed1c13d540905ba567270ee2a64",
+    "B3-M-positive-body-only-3": "a052762e4b1e63c0954cd3e11b0b8fdbbedcfea3375e3120a5ba38b03bbb4624",
+    "B3-M-positive-tail0-0": "1b0f50789b01eeca31e7ba419bd16c9503188436fd93d44e9cc6dfdb15d7249c",
+    "B3-M-positive-tail0-0-oracle": "1b0f50789b01eeca31e7ba419bd16c9503188436fd93d44e9cc6dfdb15d7249c",
+    "B3-M-positive-tail0-1": "a4391710bc15ae8ff5703d6f70b30d57b07490932b30f444a5b6f5ac2ae32f7d",
+    "B3-M-positive-tail0-2": "9ab158e004968252a139c09e8d86f61bada06e1d9f6539139da8222379822173",
+    "B3-M-positive-tail0-3": "06e5b1a3398894667eb8ca2e53dbbf86314157269721f2d7244321804918ac2e",
+    "B3-M-positive-tail1-0": "9c3b96b08b51daa7cfacf1394718c1ef03bd04a2d9a83e39d1b78965960152a3",
+    "B3-M-positive-tail1-0-oracle": "9c3b96b08b51daa7cfacf1394718c1ef03bd04a2d9a83e39d1b78965960152a3",
+    "B3-M-positive-tail1-1": "c0b8d887e3a6a9b3494bf5e51dead33b27c818b5cea78266cd0aa7d0fc832604",
+    "B3-M-positive-tail1-2": "de19d2990622aab741522359b0f1d59097d87c8ba2343f308dfdd8615a51cd03",
+    "B3-M-positive-tail1-3": "a100f002f71cdc85e545a39b82ad5fc860c439b6113db60cc927f275e184d852",
+    "B3-M-positive-tail3-0": "937b4f166bb2b8d52b653d490f1b32bcc3f7c599a64207a002be1a5fd9469bcf",
+    "B3-M-positive-tail3-0-oracle": "937b4f166bb2b8d52b653d490f1b32bcc3f7c599a64207a002be1a5fd9469bcf",
+    "B3-M-positive-tail3-1": "a8c5f4438fb46253a97d5687136b6fbab4d10f7822ff1fc4d48ce607577c9d30",
+    "B3-M-positive-tail3-2": "5d3c9d6167a273f845ec674f44a3a956d0c0209a04c6dcd2a3d221a3d5ed3057",
+    "B3-M-positive-tail3-3": "a6fa2efc59ee7dd0b600b21baafded8ebdd5d8f3e461f929f1da920a67e5fd18",
+    "B3-M-real-body-only-0": "5886d573c90f600ba7ef71d2ddf48b32a7b19ffecb60a4ccf951815918842acc",
+    "B3-M-real-body-only-1": "54ca500d9c918d60193321f3e1929b8a5cfdfc60b99c45871bde258854165082",
+    "B3-M-real-body-only-2": "1be32aa98247798679749598092fbb418b8000e6dba477f8854ac0538e839bc2",
+    "B3-M-real-body-only-3": "20707aeda958837a74cce93faa01a76ca4e20f32c2a84dbafd5bf8582ce10519",
+    "B3-M-real-tail0-0": "d4f40eb7a9f53222755e69ce562015c95c5cbfeb58edbac8422ef8e68f15cd5b",
+    "B3-M-real-tail0-0-oracle": "d4f40eb7a9f53222755e69ce562015c95c5cbfeb58edbac8422ef8e68f15cd5b",
+    "B3-M-real-tail0-1": "87853205e97a9a4d4f067b625239d54a230bbddeb56bb359d77b3cd1e88e0853",
+    "B3-M-real-tail0-2": "f33ec6391f841f2e2e7fc8df24cde20982184bbcc4b73561bc5d1a1aa7d10e4c",
+    "B3-M-real-tail0-3": "3bdb984f9c1386f5e65d597640994b032bc7d33808c4dd17ddf7e5b6e2c40e2d",
+    "B3-M-real-tail1-0": "378a3a1886c5d27f8680ee7ce7f51f9e05b78305b5b3aa1f6fe1765cde9ede65",
+    "B3-M-real-tail1-0-oracle": "378a3a1886c5d27f8680ee7ce7f51f9e05b78305b5b3aa1f6fe1765cde9ede65",
+    "B3-M-real-tail1-1": "cbe3ed976805c2d02644664b979c4d31f12bf8a435b003f6674130e1902432d4",
+    "B3-M-real-tail1-2": "77dabf53ff9f2b84f9c46a29e67531d8125c0edc62d741b0926eb3bc3325a6c2",
+    "B3-M-real-tail1-3": "3939e0e9e9222b1f6cc16f5e4bfce1dae462e6ad90fdc518b0d75e005bc58449",
+    "B3-M-real-tail3-0": "487d2ae9266edc03bc827d2e7dee5235e055c166e7a3f44ba4da1030335831df",
+    "B3-M-real-tail3-0-oracle": "487d2ae9266edc03bc827d2e7dee5235e055c166e7a3f44ba4da1030335831df",
+    "B3-M-real-tail3-1": "b99f1d2ae9796de5bf8b45e9c9b4fad0a373114e7a6a205f7e67c749463309fa",
+    "B3-M-real-tail3-2": "acd20484f8214a553d6468f933e0db33424cbfdcccb6c2dd9c93878d58378c60",
+    "B3-M-real-tail3-3": "a0aa8c5343b0363e086bdc9509a70001654efee656bd54c3c4691a60a8948356",
+    "B3-SBC-positive-0": "2f7f9decfa56b9ffa011fc721cb7537a9c742cb5c2bfdbb0ba6a845eae2b02dd",
+    "B3-SBC-positive-1": "46375adf4d17407025b07d93de2ea1b35e59efedcf94693b3b5fdf38374b9e2d",
+    "B3-SBC-positive-10": "f36e10d5298f4b4d7a2fd3e3a46b2cea3e4416b3b5fc0b21af636a90d855efe4",
+    "B3-SBC-positive-11": "8a0fbe1fe62f4c5c7f44a368dbbe4dbb331ea7dc90d4a7376b265b61bdd76a76",
+    "B3-SBC-positive-12": "5f45c5bca4ff9251f12bc69ab67e7442970759a1eb3abc65ac7bfb98f3fc979c",
+    "B3-SBC-positive-13": "162e35f4aaa5f4a7d602980e42787d45b6b0721ecf4d29d22bc513e703704919",
+    "B3-SBC-positive-14": "cf1386324057d6dbc3e4d80927b6a8e8c79ffa0b6b687f2d78bd931227427363",
+    "B3-SBC-positive-15": "0053c0d2338c35e644c39501c671079edcf9fccebfcadb691727ec259d27eaa1",
+    "B3-SBC-positive-16": "ce5bf99dc0b1ee5a71cb2c0c3d2dabab6a15de75fc61bcb8bac399d68adad233",
+    "B3-SBC-positive-17": "1b6e4af458ee10a57f041878763ae127ff9b65f6beeb9b6be51a2621ef9a2e6b",
+    "B3-SBC-positive-18": "688a8e393cbf0af997d543dbeff504843be507fed12df206981e85e095d3aa09",
+    "B3-SBC-positive-19": "82b7fba31208496dc4feb224e18ad7c129a65d5fca45fedfaa53372272516883",
+    "B3-SBC-positive-2": "f9d6f27783503a0ffae47a391a98595ad96a478715e1a3ac22dc48ce216d732f",
+    "B3-SBC-positive-20": "e6f4922ed6358a99041bee85af87ba5e20e585d27334a45e2492395e0891ff18",
+    "B3-SBC-positive-21": "34d3602419d065aebe36ecce3bb6295d9e9635e7fab420d93f3415a99ad989ea",
+    "B3-SBC-positive-22": "06b68847c6b726deb6906edd1b7ae8848d0c3c2adbab123ed54ccea1a59a74b3",
+    "B3-SBC-positive-23": "c8788b9bc25e9d01570440566975af35c8afcffbc36f7f4d227d6f3e77a2898c",
+    "B3-SBC-positive-24": "1d81729cf62bb751d38fb7aba813a3ec682443b7a3e30b452cdefcf685d931c9",
+    "B3-SBC-positive-25": "d1b098c8533e70deb92263be3cb6e0906b79199541a96728845e67c88d6471a7",
+    "B3-SBC-positive-26": "ba342c298d64079abd1f1932bebdd195f0ce5d105f03a1c9e9c31773233ea7ef",
+    "B3-SBC-positive-27": "23caace9f46a32a2932f503b432bd7f6926ea868d70ce5d49dae65fe5b896345",
+    "B3-SBC-positive-28": "167f5efff50ab14dd1d044cc514484e96190ea977b2487c4b3a272352e058cc4",
+    "B3-SBC-positive-29": "8c7d9cc518668406fc333afe62e21017ebe6d22defd21c5e40d5c08be1ef8fad",
+    "B3-SBC-positive-3": "9dbb18b443b3c814d2ad2bac822fa6009a2a2ccd5b7af673f1d739209152b2c8",
+    "B3-SBC-positive-30": "38efd4e771b713cddab032fa1932a601dd855490e60bb27242442362ad3ef1b3",
+    "B3-SBC-positive-31": "7a7024cf015c777f985e261e574f9065ae3d17d97b7c3c1e06bd2ad6b6ff1d0d",
+    "B3-SBC-positive-4": "03aab4d210d460f49e4be1dcdf6f6fd5f80b7693ad17c1937d25057304278f9b",
+    "B3-SBC-positive-5": "69c1b1161c021fae5b63caac6572048644b4c6547f4da243592e9f7348fd9d92",
+    "B3-SBC-positive-6": "d96ed3e6b74f6bb484f8fff19d0a896a2d85fa53f04a5143beb6b60228f51914",
+    "B3-SBC-positive-7": "76a9a317cf67d540e319ad4f5bb5ae441e333b77ab6a9b216d4b476b785da864",
+    "B3-SBC-positive-8": "8096c3ea624c181c69a80b116994ec03eebac6faaaad44db991f0c1cf007a899",
+    "B3-SBC-positive-9": "6f36f30f8c88985fc93906b891ed09b07640d7730c2c76a7e6549907ce4632f9",
+    "B3-SBC-real-0": "a8ae34b5ebad64747c4438a1206ec01b295d21f65620cd79a30e5747d6c60d01",
+    "B3-SBC-real-1": "f03181ed182c18309f66dcad188a387c2d8386eaaf76970156058d26980e0b47",
+    "B3-SBC-real-10": "168e50b252bbb18828e80086e582d8ec5c9539c8a1e129176ac27b1317531401",
+    "B3-SBC-real-11": "4408f8b11b79313d04ac9fc24c33f12bd03c03d7e294ae4bd62554c38fd8607e",
+    "B3-SBC-real-12": "db8fe05eb4d28f0f06398389ad6450c6392dea5423de36475f0eed8e13696a75",
+    "B3-SBC-real-13": "7ae6ca326c5c178a724e1bca0798423bda587741ada5077706fe441cef0a29ba",
+    "B3-SBC-real-14": "2be4e4d65e896524de2b0f57b4c863dba37efebdbcbadce5b6878b62e3c88f49",
+    "B3-SBC-real-15": "4bdc32481cb6fef683f10a49a65f08513a3e2580ac770e6c908e1d6d4ade460d",
+    "B3-SBC-real-16": "bc68187523d752203427836a6be4bd448c35ed82dc841797ccaff17fe088b5f3",
+    "B3-SBC-real-17": "52fd877af7e8ababa305d4a355f2351b354a37e3cbb44f03035f26063ee143c1",
+    "B3-SBC-real-18": "94ce20ba068dcbaa90fc548e6af2bb309e6f2846644a896245b96244d33e8854",
+    "B3-SBC-real-19": "531a1d06c6d09cc598cd1b1211c1ec32afb02aca2f379f74222983d668c36ad1",
+    "B3-SBC-real-2": "fcd351ce18b1b8b7893969d6f78ca0417d527ccf4c8adad61d1e7f759d0542c0",
+    "B3-SBC-real-20": "382bc9c82dd9c8455587af814d898986c7f718c36ecf70cd183e49a802f6e925",
+    "B3-SBC-real-21": "5c101f9ad2a2a148a58e02569c159729d607bfc5b1604360729947d97d1b4213",
+    "B3-SBC-real-22": "87c1a6b58263330ba40e4f19fede94ba8a7c202565d37244cbfcd0fbed2b9e4f",
+    "B3-SBC-real-23": "9319e8648340005a61f6cc80f06b167fb210ee0d57c0646f7a54e46382d89c8d",
+    "B3-SBC-real-24": "cc9aeb2d79250d9c6b1a43240100004a7ccc08ee884c828feeee70c79fedbef9",
+    "B3-SBC-real-25": "6e6d8d44dff7ccadd419d0cd6678804b72b8c3c16f50c9bf819c84bc4f1afcf1",
+    "B3-SBC-real-26": "d25dfa93d3b075350529764b05cf8f88365ae9c765bc2ca4afacbfb569a0e9a4",
+    "B3-SBC-real-27": "449f36d4a022e42208b126d4eb5864a9723f8667fbabf9c20d43117a98e25879",
+    "B3-SBC-real-28": "08f8041625b75b5c0b8bb32333035d0b1e01413da61c1ddaaf13163dc155559b",
+    "B3-SBC-real-29": "6fade88ebf72902fa00726aef64e642d5cd582442c070e4947e3b2f82f2db7d1",
+    "B3-SBC-real-3": "e9d296da61f4ff25235b3ccbcd725a5e0285b50551ecb57343d0344930b5140a",
+    "B3-SBC-real-30": "239da1fd4670c6dbb2689401f64e38ac7c257a01c8bfe2b818651495d5d82f11",
+    "B3-SBC-real-31": "31d8c236aa55dbb2604d61624fdb4fa2c9ed6457e91987b453f33ccfba269c4a",
+    "B3-SBC-real-4": "211b0ef4d8b1f4dc2bbb31e801bce92b6d84c13af79ac2eae7e209015316dada",
+    "B3-SBC-real-5": "865983dde4f31ad0c4ef8ff00e939e13dacb578c1c5103c88f2436c49157b447",
+    "B3-SBC-real-6": "133364a12d9fe32da995cc2d5d21196e2b8d2d67bf2c097a95206b2306bf6b41",
+    "B3-SBC-real-7": "de8e7e7bb80fc30f48a65036e5358f999cc399bad6bf3b65a59a078ea058d330",
+    "B3-SBC-real-8": "9b6aaa8b4791f02842c312f307fe676a5e0cd03246dd6d655ed4fd0379a76df3",
+    "B3-SBC-real-9": "4654b9140f4e3ef00b0ec9f819f8414883f5b10523325e0ec8c2de7a39972bae"
+  },
+  "ids": [
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-0",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 0,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "real",
+      "id": "B3-M-real-body-only-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-0",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 0,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-1",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 1,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "real",
+      "id": "B3-M-real-tail0-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-1",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 1,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-2",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 2,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "real",
+      "id": "B3-M-real-tail1-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-2",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 2,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-3",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 3,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "real",
+      "id": "B3-M-real-tail3-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-3",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 3,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-0",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-4",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 4,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "real",
+      "id": "B3-M-real-tail0-0-oracle",
+      "kind": "conditional-count",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-real-tail0-0",
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-4",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 4,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-0-oracle",
+      "kind": "conditional-count",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-positive-tail0-0",
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-5",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 5,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "real",
+      "id": "B3-M-real-tail1-0-oracle",
+      "kind": "conditional-count",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-real-tail1-0",
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-5",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 5,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-0-oracle",
+      "kind": "conditional-count",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-positive-tail1-0",
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-6",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 6,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "real",
+      "id": "B3-M-real-tail3-0-oracle",
+      "kind": "conditional-count",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-real-tail3-0",
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-6",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 6,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-0-oracle",
+      "kind": "conditional-count",
+      "n": 100,
+      "oracle": true,
+      "paired_id": "B3-M-positive-tail3-0",
+      "phase": "mechanism",
+      "replicate": 0,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-7",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 7,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "real",
+      "id": "B3-M-real-body-only-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-7",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 7,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-8",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 8,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "real",
+      "id": "B3-M-real-tail0-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-8",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 8,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-9",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 9,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "real",
+      "id": "B3-M-real-tail1-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-9",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 9,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-10",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 10,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "real",
+      "id": "B3-M-real-tail3-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-10",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 10,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-1",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 1,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-11",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 11,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "real",
+      "id": "B3-M-real-body-only-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-11",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 11,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-12",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 12,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "real",
+      "id": "B3-M-real-tail0-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-12",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 12,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-13",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 13,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "real",
+      "id": "B3-M-real-tail1-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-13",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 13,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-14",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 14,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "real",
+      "id": "B3-M-real-tail3-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-14",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 14,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-2",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 2,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-15",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 15,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "real",
+      "id": "B3-M-real-body-only-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-15",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 15,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "body-only",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-16",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 16,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "real",
+      "id": "B3-M-real-tail0-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-16",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 16,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail0",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-17",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 17,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "real",
+      "id": "B3-M-real-tail1-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-17",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 17,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail1",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-18",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 18,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          -2.5,
+          1.7
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "real",
+      "id": "B3-M-real-tail3-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.0,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-18",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 18,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.1353352832366127,
+          7.38905609893065
+        ],
+        [
+          0.09536916221554961,
+          8.166169912567652
+        ]
+      ],
+      "cell": "tail3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-3",
+      "kind": "conditional-count",
+      "n": 100,
+      "phase": "mechanism",
+      "replicate": 3,
+      "threshold": 3.4903429574618414,
+      "with_score": false
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-19",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 19,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-19",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 19,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-20",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 20,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-20",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 20,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-21",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 21,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-21",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 21,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-22",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 22,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-22",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 22,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-23",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 23,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-23",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 23,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-24",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 24,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-24",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 24,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-25",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 25,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-25",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 25,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-26",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 26,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-26",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 26,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-27",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 27,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-27",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 27,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-28",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 28,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-28",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 28,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-29",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 29,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-29",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 29,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-30",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 30,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-30",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 30,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          -1.6,
+          1.6
+        ]
+      ],
+      "domain": "real",
+      "id": "B3-SBC-real-31",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 31,
+      "threshold": 2.0,
+      "with_score": true
+    },
+    {
+      "actions": [
+        [
+          0.20189651799465538,
+          4.953032424395115
+        ]
+      ],
+      "domain": "positive",
+      "id": "B3-SBC-positive-31",
+      "kind": "own-model",
+      "n": 50,
+      "phase": "SBC",
+      "replicate": 31,
+      "threshold": 2.718281828459045,
+      "with_score": true
+    }
+  ],
+  "scope": "102 planned fits, 96 independent scientific datasets; six same-data oracle contrasts. No truth/labels in ordinary fitter specs.",
+  "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d"
+}

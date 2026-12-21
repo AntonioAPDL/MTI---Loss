@@ -1,0 +1,15 @@
+{
+  "status": "DOCUMENTATION_CLARIFICATION",
+  "UTC": 1797839653.3826509,
+  "actual_frozen_source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "issue": "The immutable config.scope object contains inherited B2R prequalification/SBC-global-gate prose. It is descriptive metadata, never read by B3 scheduling. Its all-eight/all-families wording is superseded by the user B3v2 brief, PROTOCOL and actual systemic-only require/execute logic.",
+  "effective_policy": {
+    "prequalification": "Two historical T engineering continuations only, no new eight-fit panel",
+    "scientific_launch": "Systemic correctness and resource safety only; local target/SBC failures do not block unrelated IDs",
+    "primary_SBC": "64fixed3072-state fits; mean/CDF/q or g-absolute-mean precision do not veto genuine target ranks",
+    "mechanism": "32ordinary+6oracles; no global SBC-family prerequisite",
+    "q": "Per-action event qualification; retain empirical frequencies/ambiguity/working[0,1] ifunresolved",
+    "practical_A": "NOT_ESTABLISHED"
+  },
+  "resolution": "Keep frozen config bytes and all run source/provenance unchanged. Explain stale scope metadata prominently in final README/protocol/report and handoff; use actual G0-G6 outcomes and target ledgers for conclusions. No sampling/stopping/selection change."
+}

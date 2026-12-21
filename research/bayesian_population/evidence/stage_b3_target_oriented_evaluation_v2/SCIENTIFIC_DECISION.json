@@ -1,0 +1,51 @@
+{
+  "status": "SCIENTIFIC_REVIEW_COMPLETE",
+  "reviewed_actual_results": true,
+  "verdict": "MIXED_REGIMES",
+  "finding": "Analytical A responds to observed tails but shows mixed domain/target performance, additional positive-domain moment shrinkage in observed-tail cases, unresolved shared-state/functional diagnostics in affected real tail-three cases, and no established advantage over matched BB. Own-model SBC detects no robust departure in14families and remains numerically inconclusive in2; this is not calibration or practical-prior proof.",
+  "actual_sampling_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "core_fits_completed": 102,
+  "independent_scientific_datasets": 96,
+  "additional_registered_continuations_completed": 9,
+  "SBC_families": {
+    "NO_DETECTED_DEPARTURE_AT_RESOLUTION": 14,
+    "INCONCLUSIVE": 2
+  },
+  "SBC_target_dataset_rank_pairs": 512,
+  "SBC_ambiguous_rank_pairs": 22,
+  "ordinary_M2_mean_scope": {
+    "QUALIFIED": 27,
+    "QUALIFIED_TARGET_WITH_STATE_WARNING": 4,
+    "MIXING_UNRESOLVED": 1
+  },
+  "ordinary_q_actions": 64,
+  "ordinary_q_qualified": 42,
+  "infeasible_ordinary_actions": 36,
+  "infeasible_ordinary_q_qualified": 23,
+  "qualified_false_confidence": 0,
+  "infeasible_unresolved": 13,
+  "oracle_qualified_false_confidence": 2,
+  "BB_qualified_false_confidence": 0,
+  "practical_A": "NOT_ESTABLISHED",
+  "sensitivity_caveat": "Primary results retained. Real-tail3-replicate1 M2 loses its conditional qualification in the longer bank because the shared g/K warning and an early/late M2 contrast fail; real-tail3-replicate2 remains unresolved. Two of9whole-fit stopping screens pass after the fixed continuation, seven remain unresolved. Never continue until pass.",
+  "next_decision": "Coauthor review of this completed bounded diagnostic study. Keep the main article independent. Only if an application needs extrapolation beyond BB, first independently elicit physically defensible prior/support assumptions and preregister a separate validation question/allocation. No automatic B4, prior grid, kernel campaign, optimizer/contact/L2 claims or manuscript integration.",
+  "scientific_limits": [
+    "32own-model datasets/domain, approximate MCMC ranks; marginal calibration is not joint-q/decision validation",
+    "Real tail-family ambiguity7/32 and9/32; gross-defect complete-rank toy power does not establish sensitivity with these ambiguities",
+    "Four conditional-count replicates/cell; no unconditional operating characteristic or superiority",
+    "Posterior uncertainty, MC uncertainty and across-dataset variation are distinct",
+    "Positive known-allocation counterfactual forces body kernel variance cap.25 versus truebody logvariance1; not a gold standard or pure allocation/numerical intervention",
+    "Zero qualified ordinary false confidence among23assessed infeasible actions leaves13/36unresolved; logical bounds[0,13/36], not confidence intervals"
+  ],
+  "evidence_SHA256": {
+    "SBC_VALIDATED.json": "6fcb4dfe1a4b4e44fbe84d27e405f3a1f8dbbe2ebcc4866497f99abe6cc47a2b",
+    "MECHANISM_VALIDATED.json": "ed8d22b87900a059f65fee3856ca33bb5e7f717c425094d1340e1f1481d4d0fa",
+    "SENSITIVITY_ANALYSIS.json": "937b1d1f1812413e8799e892ca2d654bb34ef775dbc5629dde91861c9e4e70bd",
+    "SCIENTIFIC_INTERPRETATION_TABLES.json": "7d0b4558745a9e5e19711e8d70d5f884f6ac3f2008c069ee05c3628b365b489b",
+    "OBSERVED_TAIL_DECOMPOSITION.json": "7d91ba228bf34c83f66865c50d688d8ec279027b409c45cac928e76f35fda5ad",
+    "INDEPENDENT_SUMMARY_VERIFICATION.json": "6b57759014b2dc0dd76a0740224ba2d4bbd81509c1d9886528373eec9fe37843",
+    "PUBLIC_CLASSIFIER_SEMANTIC_READBACK.json": "152847e01d3038210a4a551ff2cf6a3bbfecd4dac338cef4728b018a7451f26d"
+  },
+  "delivery_acceptance": "Separate final tests/PDF/archive/Git/resource receipts pending at this scientific review",
+  "UTC": 1797856345.1397805
+}

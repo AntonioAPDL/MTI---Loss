@@ -1,0 +1,16 @@
+{
+  "available_sensitivity_seconds": 57600,
+  "ids": [
+    "B3-M-positive-tail0-0-sensitivity",
+    "B3-M-real-body-only-1-sensitivity",
+    "B3-M-real-tail1-1-sensitivity",
+    "B3-M-real-tail3-1-sensitivity",
+    "B3-M-real-body-only-2-sensitivity",
+    "B3-M-real-tail0-2-sensitivity",
+    "B3-M-real-tail3-2-sensitivity",
+    "B3-M-real-tail0-3-sensitivity",
+    "B3-M-real-tail1-3-sensitivity"
+  ],
+  "maximum_reserved_seconds": 12564,
+  "selection": "Computational primary-target/rank diagnostics only; no truth/rank/error/q outcome. Fixed balanced ID priority. Core102 and matched references completed first; delivery7h and extra1h analysis protected."
+}

@@ -1,0 +1,13 @@
+{
+  "refs/heads/main": "1352df47d3b44545e1687b6e569672bbd0dafc7b",
+  "refs/heads/research/mti-bayesian-population": "9b9f1ebbb7038861877cafc4518dcf9d85688d5e",
+  "refs/heads/research/mti-dpm-target-qualification": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
+  "refs/heads/research/mti-extended-dpm": "8888848994198eb6fdcf906d1f4c2626dcf776bd",
+  "refs/heads/research/mti-population-validation-v2": "a663b38d5f6f6b00cbcf62a1b61c95869841f1ff",
+  "refs/heads/research/mti-sharp-minimax": "29e301acfde2ddd969160bc8d1953bdb275cada6",
+  "refs/heads/research/mti-stage-a-manuscript": "48edff70b50637a82ff73f46a68a5a8d531d950f",
+  "refs/heads/research/mti-stage-b1-prior-qualification": "3a6d134fd688c8f267a55d59d728f08083824731",
+  "refs/heads/research/mti-stage-b1r-prior-refinement": "0a6ed272b46d6c22762754f635251b73987dcf3f",
+  "refs/heads/research/mti-stage-b2-posterior-tail-diagnosis": "d1ff7e2c12de9a91dee8a9364b062eb9fce98a13",
+  "refs/heads/research/mti-stage-b2r-precision-tail-diagnosis": "1352df47d3b44545e1687b6e569672bbd0dafc7b"
+}

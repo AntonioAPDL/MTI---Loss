@@ -1,0 +1,15 @@
+{
+  "PDF": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/B3_ADVISOR_REPORT.pdf",
+  "PDF_SHA256": "4c3a0ac4b4fb256a011a359b962c5a424e9592977b918ad5aafd9de5c54db675",
+  "SOURCE_DATE_EPOCH": 1797830107,
+  "figures": {
+    "mechanism-moments.pdf": "d43a2a64e21901c76058ef06a33d69efb8d4cc86626459a52ef89fb9569d940f",
+    "sbc-ranks.pdf": "1607639b5d1fde0b61dae60e647b41fbf564451821cfe6df1112b39322e06a84"
+  },
+  "pages": 6,
+  "path_independent_trailer_ID": true,
+  "source_TeX_SHA256": "45f85647e85417f0880297847a8268f405fd3a22dea5fdc13def73e80c5138ff",
+  "source_commit": "6c0f4004933b6206411a9776e74bd6394dfcefab",
+  "status": "BUILT_PENDING_VISUAL_REVIEW",
+  "warnings": []
+}

@@ -1,0 +1,62 @@
+{
+  "PDF_SHA256": "4c3a0ac4b4fb256a011a359b962c5a424e9592977b918ad5aafd9de5c54db675",
+  "UTC": 1797857613.393227,
+  "build_receipt": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/receipt.json",
+  "checks": [
+    "all16SBCfamilies/full32denominators",
+    "allordinarycases and posterior-versus-MC spread",
+    "red unresolved/conditional markers and longer-bank caveat",
+    "oracle body-support caveat and separate false-confidence counts",
+    "actual120-test count, sourceSHA, no automaticB4"
+  ],
+  "pages": 6,
+  "rendered_pages": [
+    {
+      "SHA256": "ce5d01597de4605b50b642f6f1a88bfc7401b9cc4cea93fc226a364325053ea9",
+      "identical_to_previously_reviewed_page": true,
+      "page": 1,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/visual/page-1.png"
+    },
+    {
+      "SHA256": "5d1bd3c4c8240575c0b60d060e67252ee5f898ba9167a5c3e1742d7b85e11472",
+      "identical_to_previously_reviewed_page": true,
+      "page": 2,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/visual/page-2.png"
+    },
+    {
+      "SHA256": "e8800e0f49820eb1ec5caa6c5862b4016bcd0bf5f07ab158bed1911673e585bc",
+      "identical_to_previously_reviewed_page": true,
+      "page": 3,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/visual/page-3.png"
+    },
+    {
+      "SHA256": "5e5eeb7e053e1db625d768486688428e425c79e264f1fb64d521605aea0606c9",
+      "identical_to_previously_reviewed_page": false,
+      "page": 4,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/visual/page-4.png"
+    },
+    {
+      "SHA256": "5032f8dccd60a26ab022a1a8c3f5d54519701480f7ee5fea3e0e4e8a129f32a6",
+      "identical_to_previously_reviewed_page": true,
+      "page": 5,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/visual/page-5.png"
+    },
+    {
+      "SHA256": "0a42df2479e5cfca6f09c9ed8b350dfb636a98a2577246572ed337289ea4952d",
+      "identical_to_previously_reviewed_page": false,
+      "page": 6,
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/builds/1797857419344880243/visual/page-6.png"
+    }
+  ],
+  "review_method": "All6pages visually inspected in initial render; final pages1/2/3/5 are byte-identical rendered images, finalchangedpages4/6 additionally viewed. Tables/figures/captions/denominators/identifiers checked, no clipping or build warnings.",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "source_TeX_SHA256": "45f85647e85417f0880297847a8268f405fd3a22dea5fdc13def73e80c5138ff",
+  "status": "PASS"
+}

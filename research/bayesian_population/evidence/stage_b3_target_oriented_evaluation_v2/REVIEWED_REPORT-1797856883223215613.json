@@ -1,0 +1,12 @@
+{
+  "SBC_SHA256": "6fcb4dfe1a4b4e44fbe84d27e405f3a1f8dbbe2ebcc4866497f99abe6cc47a2b",
+  "charged_CPU_snapshot": 45.28658165663558,
+  "decision_SHA256": "865a5375ee526c49fb39194e2104ad18a7cd1dbeb11db79265b386c72eb9c9fe",
+  "mechanism_SHA256": "ed8d22b87900a059f65fee3856ca33bb5e7f717c425094d1340e1f1481d4d0fa",
+  "release_test_receipt_present": false,
+  "report_SHA256": "6a9ea6ded8694fc2254faabc1776b703c46194a54d9de07dd0077c3140f228b5",
+  "scope": "Editorial synthesis of actual verified outputs; no new fit, tuning or altered primary data. PDF visual/build and final Git/recovery acceptance remain separate.",
+  "sensitivity_SHA256": "937b1d1f1812413e8799e892ca2d654bb34ef775dbc5629dde91861c9e4e70bd",
+  "source_TeX_SHA256": "381b675deeb58ad293a0d7829ec17fce3c3f61d41114403bb78dbbd5bcf0811c",
+  "status": "REVIEWED_SCIENTIFIC_TEXT_WRITTEN_DELIVERY_SEPARATE"
+}

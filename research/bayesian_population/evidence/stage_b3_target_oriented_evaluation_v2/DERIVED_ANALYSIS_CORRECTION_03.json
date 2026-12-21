@@ -1,0 +1,7 @@
+{
+  "UTC": 1797834864.720467,
+  "scope": "Derived claim correction03: direct mean ESS for grouped probability/count diagnostics, no sampling change",
+  "evidence": "Installed posterior1.7.0 mcse_mean.default is sd(x)/sqrt(ess_mean(x)); inherited R export sd is the same base sd. Thus ess_mean=(sd/MCSE)^2 when finite/nonconstant.",
+  "issue": "Rank-normalized ess_bulk is not generally direct mean ESS for grouped five-level indicators or discrete counts. User protocol explicitly requires direct mean ESS for these quantities.",
+  "correction": "Use derived ess_mean>=400 for CDF/event and cluster-count mean diagnostics, retain Rhat and constant handling, ambiguity/MCSE and state robustness. Continuous genuine-draw rank targets keep bulk/tail ESS. Preserve all original banks/statuses, re-evaluate intended claims; no new thresholds or chosen outcomes."
+}

@@ -1,0 +1,9 @@
+{
+  "SHA256": "8a48b4743f4ff9d11bc0e493de3eb99efc6d67a4f088719076715cc5453e75dc",
+  "all_requested_core_IDs_retained": true,
+  "fits_with_identity": 113,
+  "rows": 6536,
+  "scope": "Per-target statuses are not independent datasets. Original raw analysis and fits unchanged.",
+  "source_classification_lock_SHA256": "6822f714d3717f6477de7d0be80f41713fbc4082931eb5e59e61ec815478e23d",
+  "status": "PASS"
+}

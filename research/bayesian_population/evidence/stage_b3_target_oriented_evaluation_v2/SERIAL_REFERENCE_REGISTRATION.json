@@ -1,0 +1,21 @@
+{
+  "AR_rho": [
+    0.0,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "UTC": 1797830826.9239914,
+  "experiments": 2048,
+  "family_alpha": 0.003125,
+  "four_independent_stationary_chains_length": 8,
+  "independent_datasets_per_experiment": 32,
+  "posterior_draws": 32,
+  "purpose": "Sensitivity of iid finite-rank reference to correlated MCMC draws; reproduce old gross-power receipt separately by hash. No thresholds or study design chosen from toy results; not DPM or scientific data.",
+  "seed_coordinates": [
+    202612218031,
+    981,
+    0
+  ],
+  "timing": "Before B3 scientific generation"
+}

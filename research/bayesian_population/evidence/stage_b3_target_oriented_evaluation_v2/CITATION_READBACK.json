@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_PRIMARY_METADATA",
+  "UTC_epoch": 1797837802.7604105,
+  "sources": [
+    {
+      "URL": "https://arxiv.org/abs/1903.08008",
+      "title": "Rank-normalization, folding, and localization: An improved R-hat for assessing convergence of MCMC",
+      "related_DOI": "10.1214/20-BA1221",
+      "point": "Bulk rank ESS differs from mean ESS; diagnostics complement rather than prove exploration."
+    },
+    {
+      "URL": "https://arxiv.org/abs/1804.06788",
+      "title": "Validating Bayesian Inference Algorithms with Simulation-Based Calibration",
+      "point": "Own-model computational validation, not practical model adequacy."
+    },
+    {
+      "URL": "https://arxiv.org/abs/2211.02383",
+      "title": "Simulation-Based Calibration Checking for Bayesian Computation: The Choice of Test Quantities Shapes Sensitivity",
+      "related_DOI": "10.1214/23-BA1404",
+      "point": "Test-quantity choice controls sensitivity; data-dependent scores can detect otherwise missed defects."
+    }
+  ],
+  "scope": "Primary arXiv metadata and publisher excerpts checked using browser; no new literature campaign."
+}

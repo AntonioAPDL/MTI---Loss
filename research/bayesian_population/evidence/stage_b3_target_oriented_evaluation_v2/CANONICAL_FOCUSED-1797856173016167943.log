@@ -1,0 +1,11 @@
+test_NaN_is_invalid_not_qualified_finite_rank (research.bayesian_population.stage_b3_target_oriented_evaluation.correction_tests.Tests.test_NaN_is_invalid_not_qualified_finite_rank) ... ok
+test_distribution_median_drift_cannot_pass_state_exception (research.bayesian_population.stage_b3_target_oriented_evaluation.correction_tests.Tests.test_distribution_median_drift_cannot_pass_state_exception) ... ok
+test_distribution_medians_do_not_require_raw_mean_precision (research.bayesian_population.stage_b3_target_oriented_evaluation.correction_tests.Tests.test_distribution_medians_do_not_require_raw_mean_precision) ... ok
+test_event_direct_mean_ESS_not_rank_bulk_ESS (research.bayesian_population.stage_b3_target_oriented_evaluation.correction_tests.Tests.test_event_direct_mean_ESS_not_rank_bulk_ESS) ... ok
+test_severe_state_imprecision_claim_precedence_and_stop_invariance (research.bayesian_population.stage_b3_target_oriented_evaluation.correction_tests.Tests.test_severe_state_imprecision_claim_precedence_and_stop_invariance) ... ok
+test_unbounded_displacement_retains_rank_set_and_unrelated_targets (research.bayesian_population.stage_b3_target_oriented_evaluation.correction_tests.Tests.test_unbounded_displacement_retains_rank_set_and_unrelated_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.705s
+
+OK

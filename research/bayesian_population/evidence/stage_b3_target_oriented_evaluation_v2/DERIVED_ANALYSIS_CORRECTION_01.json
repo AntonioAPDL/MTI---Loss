@@ -1,0 +1,12 @@
+{
+  "UTC": 1797831738.5781286,
+  "timing": "Scientific data generated; before any core posterior fit completed or scientific outcome inspected",
+  "actual_sampling_source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "scope": "Derived-analysis correctness correction, no sampling/prior/model/estimator/threshold/design change",
+  "changes": [
+    "Unbounded valid numerical ratio enclosures propagate to admissible rank sets, per target; NaN invalidity remains explicit, unrelated ranks retained",
+    "Shared-state unresolved exploration takes precedence over imprecise-mean claim labels. Mean-MCSE imprecision preserved separately. Unsupported direction-of-error claims disabled when state robustness not established."
+  ],
+  "sampling_invariance": "Both old IMPRECISE and corrected MIXING_UNRESOLVED are unqualified, so primary stopping and optional unresolved-target selection Booleans unchanged; SBC schedule fixed regardless.",
+  "retention": "All original arrays, fitted results, diagnostic rows, analysis attempts and source versions preserved. Rerun derived analysis from immutable saved outputs only; no favorable stochastic rerun."
+}

@@ -1,0 +1,26 @@
+{
+  "UTC": 1797855839.266835,
+  "active_functions": [
+    "corrected_phase",
+    "distribution_qualification",
+    "mean_ess",
+    "median_contrasts",
+    "median_se",
+    "qualification",
+    "rank_qualification",
+    "rank_records"
+  ],
+  "actual_SBC_primary_vs_validated_target_ranks_identical": 512,
+  "actual_complete_fit_qualifications_equivalent": 113,
+  "actual_private_SHA256": "5555c029e4c1cf4cc18a606b83b0f67af9f7716ed7376ea9cbb0c30c2e0d974f",
+  "all_active_function_ASTs_equal": true,
+  "derived_nonDistribution_claim_status_changes_from_original": {
+    "CDF: IMPRECISE -> MIXING_UNRESOLVED": 7,
+    "event: IMPRECISE -> EVENT_UNRESOLVED": 54,
+    "event: MIXING_UNRESOLVED -> EVENT_UNRESOLVED": 6
+  },
+  "import_bindings_identical": true,
+  "portable_release_SHA256": "81263e1eb28c8a11a3b8d03f032389d847a9703e49998d6a9fccd9c6910f51e2",
+  "scope": "Removed only a shadowed unused definition in portable classifier. No numerical posterior sample or primary rank changed. Canonical pipeline wiring is separately exercised by the final120 release checks; this proof is not extra independent scientific datasets/tests.",
+  "status": "PASS"
+}

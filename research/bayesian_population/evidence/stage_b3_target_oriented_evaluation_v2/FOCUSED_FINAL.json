@@ -1,0 +1,21 @@
+{
+  "code_files": {
+    "__init__.py": "65cfe148568dd6f0026bb82758dc8451adb8cb06303067d2a46ff363005cf74c",
+    "analysis.py": "9ebf1629bca0f4a8646e2e99b7d891e01bc066a1d68a056f4b7898556e8b1005",
+    "calibration.py": "8da28cbb027a2c46b0826d7bb2d669132f426c1891f7af8a7a805f0a7a88a6ef",
+    "common.py": "3a899385dc10d7f4d49d9892eba1ce7f8fffa433e345d0de9b4d2b66893b415d",
+    "decomposition.py": "af784cfe98da8dcee532fc4c8a412ed0a120e88244dd10941aa9b3c7fa5ee999",
+    "diagnostics.py": "bf270b47d091f952767d7e58ecbb693999ae3b5102d6182827f68386e14d5222",
+    "emissions.py": "c834c8dfd2fdb36b432147e43084eb90107c61e1ce4e39c226a9c184521f2633",
+    "pipeline.py": "942d5368d375e3ae548f4165a5a27701415a4b81cdf1eb1d4f5c3692ffc67918",
+    "science.py": "6a61435069cf001684965ceedc7a6d567ae58ef759d000a1115a0f46fdb787e1",
+    "study.py": "ed1ebc4364d555266e3474855190decf26fbac26d4ccbaae722cc66f6177dc26",
+    "tests.py": "b7421c3342f597327ff592525691a3b11dc46d8e1a3bb2558d59a86e54b6e2a9",
+    "validation.py": "743c68884a4b83431c73ea69770122795bf8204aedee22666d1a24ba419c91d9"
+  },
+  "config_SHA256": "750bc24c303c493d54223e1fac3ff235bc791ab008bad53dcb14eab549c85595",
+  "distinct_tests": 15,
+  "errors": 0,
+  "failures": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/T-plots/B3-T-B2R-Q-4-real.png",
+      "SHA256": "f7c1ab33f2f740ff05c592fab3f5d28d34ca4f2308b7ba3b3ca1bfcbb2e3c88f",
+      "review": "Viewed all six panels: full traces, pooled ranks, autocorrelation, RB M2 stability, g-target relation and occupied counts. Old/new boundary visible; no clipping. Heuristics do not prove global exploration."
+    },
+    {
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/T-plots/B3-T-B2R-Q-6-real.png",
+      "SHA256": "6e24862018f2ee1e136f3992435888b7bf975bd7a7b6f4dd7e9471e410e602b5",
+      "review": "Viewed all six panels: full traces, pooled ranks, autocorrelation, RB M2 stability, g-target relation and occupied counts. Old/new boundary visible; no clipping. Heuristics do not prove global exploration."
+    }
+  ],
+  "interpretation": "n50 g MCSE.01908/Rhat1.00301; n100 MCSE.04001/Rhat1.00513. The n100 historical mean-MCSE benchmark still missed, despite improved state diagnostics and qualified direct scope. Visible g-M2 association remains; no kernel change or historical gate amendment."
+}

@@ -1,0 +1,9 @@
+{
+  "distinct_tests": 5,
+  "errors": 0,
+  "failures": 0,
+  "scope": "New3 software counterexamples only, not scientific data; sampling worktree unchanged",
+  "source_SHA256": "ef01151b40fa31bca65009ed18eb9062ac084637d69e22430553d8cc974d51fb",
+  "status": "PASS",
+  "validated_analysis_SHA256": "2d8b8e31ae09637f8c9d58f59fe804a73ab7a6305d99b93617d914bc648551cb"
+}

@@ -1,0 +1,12 @@
+{
+  "T_completed": 2,
+  "UTC": 1797855637.2300158,
+  "completed_scientific_fits": 102,
+  "delivery": "Pending actual analysis verification, documents, recovery and Git readback",
+  "planned_scientific_fits": 102,
+  "resource_stop": false,
+  "sensitivity_completed": 9,
+  "sensitivity_requested": 9,
+  "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+  "status": "SCIENTIFIC_EXECUTION_FINISHED"
+}

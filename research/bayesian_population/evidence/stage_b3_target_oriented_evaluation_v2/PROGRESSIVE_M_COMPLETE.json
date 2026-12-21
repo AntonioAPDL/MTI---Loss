@@ -1,0 +1,8 @@
+{
+  "MECHANISM_VALIDATED_SHA256": "ed8d22b87900a059f65fee3856ca33bb5e7f717c425094d1340e1f1481d4d0fa",
+  "UTC": 1797852820.6706603,
+  "oracles": 6,
+  "ordinary": 32,
+  "scope": "Cache of identical final mechanism inputs/registered derived code, reused by final controller. No all-stage success claim.",
+  "status": "MECHANISM_ANALYSIS_DELIVERED_SBC_PENDING"
+}

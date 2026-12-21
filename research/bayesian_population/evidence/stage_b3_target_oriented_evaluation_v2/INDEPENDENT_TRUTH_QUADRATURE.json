@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "A": 0.0,
+      "action": "main",
+      "domain": "real",
+      "law": "body",
+      "physical_quad": {
+        "M2": 1.0,
+        "SD": 1.0,
+        "content": 0.9544997361036417,
+        "displacement": 0.0,
+        "mu": 0.0,
+        "tail_M1": 0.004431848411938008,
+        "tail_M2": 0.014645443267444115,
+        "tail_centered_share": 0.014645443267444115,
+        "tail_mass": 0.0013498980316300963
+      },
+      "raw_displacement": 0.0,
+      "status": "PASS"
+    },
+    {
+      "A": -0.07652077688331843,
+      "action": "informative",
+      "domain": "real",
+      "law": "body",
+      "physical_quad": {
+        "M2": 1.0,
+        "SD": 1.0,
+        "content": 0.9492248719156808,
+        "displacement": -0.0806139610826756,
+        "mu": 0.0,
+        "tail_M1": 0.004431848411938008,
+        "tail_M2": 0.014645443267444115,
+        "tail_centered_share": 0.014645443267444115,
+        "tail_mass": 0.0013498980316300963
+      },
+      "raw_displacement": -0.0806139610826756,
+      "status": "PASS"
+    },
+    {
+      "A": 1.268127470456034e-17,
+      "action": "main",
+      "domain": "real",
+      "law": "mixture",
+      "physical_quad": {
+        "M2": 1.3525,
+        "SD": 1.1614215427655885,
+        "content": 0.9449547387426054,
+        "displacement": -0.05166082924303926,
+        "mu": 0.0600000000000003,
+        "tail_M1": 0.0643875298990028,
+        "tail_M2": 0.3769989887505464,
+        "tail_centered_share": 0.27378849151102036,
+        "tail_mass": 0.011336399041447918
+      },
+      "raw_displacement": -0.06000000000000029,
+      "status": "PASS"
+    },
+    {
+      "A": -0.07575556911448528,
+      "action": "informative",
+      "domain": "real",
+      "law": "mixture",
+      "physical_quad": {
+        "M2": 1.3525,
+        "SD": 1.1614215427655885,
+        "content": 0.9397326231965242,
+        "displacement": -0.12107056387799091,
+        "mu": 0.0600000000000003,
+        "tail_M1": 0.0643875298990028,
+        "tail_M2": 0.3769989887505464,
+        "tail_centered_share": 0.27378849151102036,
+        "tail_mass": 0.011336399041447918
+      },
+      "raw_displacement": -0.14061396108267593,
+      "status": "PASS"
+    },
+    {
+      "A": 1.3849173732369804,
+      "action": "main",
+      "domain": "positive",
+      "law": "body",
+      "physical_quad": {
+        "M2": 7.389056098930658,
+        "SD": 2.161197415895083,
+        "content": 0.9544997361036418,
+        "displacement": -0.09151683986682616,
+        "mu": 1.6487212707001369,
+        "tail_M1": 0.6616214166439817,
+        "tail_M2": 5.714493878665848,
+        "tail_centered_share": 0.8178560794966886,
+        "tail_mass": 0.1056497736668557
+      },
+      "raw_displacement": -0.19778595783106878,
+      "status": "PASS"
+    },
+    {
+      "A": 1.4243795716132015,
+      "action": "informative",
+      "domain": "positive",
+      "law": "body",
+      "physical_quad": {
+        "M2": 7.389056098930658,
+        "SD": 2.161197415895083,
+        "content": 0.972748873902345,
+        "displacement": -0.08534081104839435,
+        "mu": 1.6487212707001369,
+        "tail_M1": 0.6616214166439817,
+        "tail_M2": 5.714493878665848,
+        "tail_centered_share": 0.8178560794966886,
+        "tail_mass": 0.1056497736668557
+      },
+      "raw_displacement": -0.1844383403081804,
+      "status": "PASS"
+    },
+    {
+      "A": 1.380290649165405,
+      "action": "main",
+      "domain": "positive",
+      "law": "mixture",
+      "physical_quad": {
+        "M2": 9.762084860583554,
+        "SD": 2.5745279743698886,
+        "content": 0.9465412912819198,
+        "displacement": -0.12120014694193831,
+        "mu": 1.7702797998538062,
+        "tail_M1": 0.7928645966630002,
+        "tail_M2": 8.103699037932893,
+        "tail_centered_share": 0.8532403567995397,
+        "tail_mass": 0.11453117927692939
+      },
+      "raw_displacement": -0.3120331687997613,
+      "status": "PASS"
+    },
+    {
+      "A": 1.4234986706041628,
+      "action": "informative",
+      "domain": "positive",
+      "law": "mixture",
+      "physical_quad": {
+        "M2": 9.762084860583554,
+        "SD": 2.5745279743698886,
+        "content": 0.9651399391491554,
+        "displacement": -0.11472608995624463,
+        "mu": 1.7702797998538062,
+        "tail_M1": 0.7928645966630002,
+        "tail_M2": 8.103699037932893,
+        "tail_centered_share": 0.8532403567995397,
+        "tail_mass": 0.11453117927692939
+      },
+      "raw_displacement": -0.2953655279824281,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Physical real/lognormal densities integrated independently, no primary moment/truth helper; practical numerical references, not outward L2 certificates",
+  "status": "PASS"
+}

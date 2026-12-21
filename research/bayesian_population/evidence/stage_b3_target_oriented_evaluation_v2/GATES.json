@@ -1,0 +1,628 @@
+{
+  "final_completion_not_self_certified": true,
+  "gates": {
+    "G0": {
+      "actual_source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "charged_CPU_seconds": 163050.11369972708,
+      "hard_CPU_seconds": 288000,
+      "outcome": "PASS",
+      "planned_CPU_seconds": 230400,
+      "preservation": {
+        "all_bytes_and_modes": true,
+        "protected_paths": 1057,
+        "status": "PASS"
+      },
+      "resource_stop": false,
+      "scope": "Integrity/resources through this snapshot; final external receipt closes delivery cost and all workers"
+    },
+    "G1": {
+      "all_target_claim_status_counts": {
+        "EVENT_UNRESOLVED": 174,
+        "IMPRECISE": 26,
+        "MIXING_UNRESOLVED": 213,
+        "QUALIFIED": 5910,
+        "QUALIFIED_TARGET_WITH_STATE_WARNING": 191,
+        "SBC_RANK_AMBIGUOUS": 22
+      },
+      "classification_corrections": [
+        "unbounded rank enclosures retained as local ambiguity",
+        "severe shared-state warning precedes mean imprecision",
+        "registered median robustness for genuine marginal draws",
+        "direct-mean ESS for CDF/event/K"
+      ],
+      "derived_analysis": "PASS",
+      "exact_recorded_replays": "PASS",
+      "failed_attempts_preserved": true,
+      "final_release_tests": 120,
+      "independent_physical_integration": "PASS",
+      "independent_saved_draw_summary_checks": "PASS",
+      "outcome": "PASS",
+      "scope": "Verified implemented components, not proof of global exploration or prior adequacy"
+    },
+    "G2": {
+      "N_historical_fits": 2,
+      "additional_states_per_chain": 1024,
+      "combined_states_per_chain": 4096,
+      "no_new_eight_fit_prequalification_claim": true,
+      "original_B2R_outcomes_unchanged": true,
+      "original_g_quantities": [
+        "mean",
+        "mcse_mean",
+        "rhat",
+        "ess_bulk",
+        "ess_tail"
+      ],
+      "original_g_row_tolerance": 1e-10,
+      "original_old_rows_reproduced": true,
+      "outcome": "DELIVERED_BOUNDED_T_AUDIT",
+      "receipt_SHA256": "b882a395a1b52c64d5967cef45e110066dbef730c186142cc588b0f229e8a202",
+      "scope": "Two fixed engineering continuations, no independent new qualification panel; no veto of registered scientific execution"
+    },
+    "G3": {
+      "N_completed": 64,
+      "N_generated": 64,
+      "N_planned": 64,
+      "by_domain": [
+        {
+          "N_completed": 32,
+          "N_planned": 32,
+          "domain": "real"
+        },
+        {
+          "N_completed": 32,
+          "N_planned": 32,
+          "domain": "positive"
+        }
+      ],
+      "families": {
+        "INCONCLUSIVE": 2,
+        "NO_DETECTED_DEPARTURE_AT_RESOLUTION": 14
+      },
+      "outcome": "ACTUAL_SBC_DELIVERED",
+      "per_family": [
+        {
+          "KS": {
+            "D_lower": 0.11407414164933927,
+            "D_upper": 0.11407414164933927,
+            "p_lower": 0.7571165906415309,
+            "p_upper": 0.7571165906415309,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.15064541790513253,
+            "D_upper": 0.15064541790513253,
+            "p_lower": 0.42060891841637993,
+            "p_upper": 0.42060891841637993,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "mu",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.10834164485573383,
+            "D_upper": 0.10834164485573383,
+            "p_lower": 0.8082136083689455,
+            "p_upper": 0.8082136083689455,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.11551162105590251,
+            "D_upper": 0.11551162105590251,
+            "p_lower": 0.743842613585421,
+            "p_upper": 0.743842613585421,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "M2",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.2450100178913835,
+            "D_upper": 0.2450100178913835,
+            "p_lower": 0.035437761137526724,
+            "p_upper": 0.035437761137526724,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.2721026376452977,
+            "D_upper": 0.2721026376452977,
+            "p_lower": 0.013880428781593124,
+            "p_upper": 0.013880428781593124,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "SD",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.09751499782055502,
+            "D_upper": 0.316264997820555,
+            "p_lower": 0.0024092125945475162,
+            "p_upper": 0.8923317309183257,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 7,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.15053263503282321,
+            "D_upper": 0.2906437488279521,
+            "p_lower": 0.006885446129607287,
+            "p_upper": 0.4215330901990675,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "tail_mass",
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "KS": {
+            "D_lower": 0.1030314789669448,
+            "D_upper": 0.3842814789669448,
+            "p_lower": 9.22574070531333e-05,
+            "p_upper": 0.8519294216049139,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 9,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.0724051291770356,
+            "D_upper": 0.35365512917703557,
+            "p_lower": 0.00043740597402327586,
+            "p_upper": 0.9916410120065355,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "tail_M2",
+          "verdict": "INCONCLUSIVE"
+        },
+        {
+          "KS": {
+            "D_lower": 0.2409520918239484,
+            "D_upper": 0.2409520918239484,
+            "p_lower": 0.04042187268612196,
+            "p_upper": 0.04042187268612196,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.2141438085940136,
+            "D_upper": 0.2141438085940136,
+            "p_lower": 0.09109371343578854,
+            "p_upper": 0.09109371343578854,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "content",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.056436594940603914,
+            "D_upper": 0.1125923119791758,
+            "p_lower": 0.7706311286419856,
+            "p_upper": 0.9997958985311518,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 5,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.07859964354694082,
+            "D_upper": 0.11088782055087751,
+            "p_lower": 0.7859311043872279,
+            "p_upper": 0.9800401635563301,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "displacement",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.1606555992660223,
+            "D_upper": 0.1606555992660223,
+            "p_lower": 0.3433995787515488,
+            "p_upper": 0.3433995787515488,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "real",
+          "sensitivity16_KS": {
+            "D_lower": 0.15102608512065918,
+            "D_upper": 0.15102608512065918,
+            "p_lower": 0.4174982068416523,
+            "p_upper": 0.4174982068416523,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "score",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.2521483430069415,
+            "D_upper": 0.2521483430069415,
+            "p_lower": 0.027959517733922246,
+            "p_upper": 0.027959517733922246,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.20640708147906195,
+            "D_upper": 0.20640708147906195,
+            "p_lower": 0.1130849943833635,
+            "p_upper": 0.1130849943833635,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "mu",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.17218721537021492,
+            "D_upper": 0.17218721537021492,
+            "p_lower": 0.2668244118694397,
+            "p_upper": 0.2668244118694397,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.1826525372592343,
+            "D_upper": 0.1826525372592343,
+            "p_lower": 0.20875855444830127,
+            "p_upper": 0.20875855444830127,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "M2",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.15086814095134948,
+            "D_upper": 0.15086814095134948,
+            "p_lower": 0.4187872763007858,
+            "p_upper": 0.4187872763007858,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.12449875320169035,
+            "D_upper": 0.12449875320169035,
+            "p_lower": 0.6585698090818888,
+            "p_upper": 0.6585698090818888,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "SD",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.15168203235567568,
+            "D_upper": 0.15168203235567568,
+            "p_lower": 0.4121692012032012,
+            "p_upper": 0.4121692012032012,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.1084973047816849,
+            "D_upper": 0.1084973047816849,
+            "p_lower": 0.8068731486312274,
+            "p_upper": 0.8068731486312274,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "tail_mass",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.11321585649734245,
+            "D_upper": 0.144208535380286,
+            "p_lower": 0.4751350605454727,
+            "p_upper": 0.764966807454766,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 1,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.10562163980544037,
+            "D_upper": 0.10562163980544037,
+            "p_lower": 0.8311222510177154,
+            "p_upper": 0.8311222510177154,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "tail_M2",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.13101682108200347,
+            "D_upper": 0.13101682108200347,
+            "p_lower": 0.5961702940054507,
+            "p_upper": 0.5961702940054507,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.1392702108877707,
+            "D_upper": 0.1392702108877707,
+            "p_lower": 0.5192050331327221,
+            "p_upper": 0.5192050331327221,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "content",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.22201095357076506,
+            "D_upper": 0.22201095357076506,
+            "p_lower": 0.07250379542788643,
+            "p_upper": 0.07250379542788643,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.19241503580522845,
+            "D_upper": 0.19241503580522845,
+            "p_lower": 0.16378599081656275,
+            "p_upper": 0.16378599081656275,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "displacement",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        },
+        {
+          "KS": {
+            "D_lower": 0.10931473096773586,
+            "D_upper": 0.10931473096773586,
+            "p_lower": 0.7997856392123471,
+            "p_upper": 0.7997856392123471,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "N_ambiguous_eligible": 0,
+          "N_completed": 32,
+          "N_missing_or_unqualified": 0,
+          "N_planned": 32,
+          "N_rank_eligible": 32,
+          "domain": "positive",
+          "sensitivity16_KS": {
+            "D_lower": 0.11995639892824066,
+            "D_upper": 0.11995639892824066,
+            "p_lower": 0.7020207266564378,
+            "p_upper": 0.7020207266564378,
+            "scope": "Worst-case missing/ambiguous interval KS; D_lower is a valid lower bound, D_upper exact maximum. Randomized finite-rank U reference is uniform only under exchangeable draws."
+          },
+          "target": "score",
+          "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+        }
+      ],
+      "scope": "Own-model approximate MCMC SBC, first32 genuine draws. Nonrejection does not prove calibration/adequacy; 32datasets/domain, finite reference power, lag and numerical unknowns retained. No retroactive rank replacement."
+    },
+    "G4": {
+      "all_fixed_action_reliability": [
+        {
+          "BB_high_q_infeasible_descriptive": 0,
+          "BB_q_qualified": 32,
+          "BB_qualified_false_confidence": 0,
+          "N_completed": 32,
+          "N_planned": 32,
+          "N_q_qualified": 20,
+          "N_q_qualified_truth_infeasible": 6,
+          "N_truth_feasible": 20,
+          "N_truth_infeasible": 12,
+          "N_unresolved_truth_infeasible": 6,
+          "action": 0,
+          "conditional_infeasible_missingness_bounds": [
+            0.0,
+            0.5
+          ],
+          "false_confidence_missingness_bounds_over_planned": [
+            0.0,
+            0.1875
+          ],
+          "feasible_q_lower_frequencies": {
+            "N": 20,
+            "maximum": 0.9900309244791666,
+            "median": 0.7772318522135417,
+            "minimum": 0.2805989583333333
+          },
+          "high_empirical_q_lower_frequency_infeasible": [],
+          "infeasible_q_lower_frequencies": {
+            "N": 12,
+            "maximum": 0.881561279296875,
+            "median": 0.475128173828125,
+            "minimum": 0.029866536458333332
+          },
+          "q_status_counts": {
+            "EVENT_UNRESOLVED": 12,
+            "QUALIFIED": 18,
+            "QUALIFIED_TARGET_WITH_STATE_WARNING": 2
+          },
+          "qualified_false_confidence": 0,
+          "scope": "All planned case/action denominators. Missingness intervals are logical bounds, not confidence intervals. Qualified working MC bands and empirical frequencies are distinct. Two actions on one dataset are not independent replications."
+        },
+        {
+          "BB_high_q_infeasible_descriptive": 0,
+          "BB_q_qualified": 32,
+          "BB_qualified_false_confidence": 0,
+          "N_completed": 32,
+          "N_planned": 32,
+          "N_q_qualified": 22,
+          "N_q_qualified_truth_infeasible": 17,
+          "N_truth_feasible": 8,
+          "N_truth_infeasible": 24,
+          "N_unresolved_truth_infeasible": 7,
+          "action": 1,
+          "conditional_infeasible_missingness_bounds": [
+            0.0,
+            0.2916666666666667
+          ],
+          "false_confidence_missingness_bounds_over_planned": [
+            0.0,
+            0.21875
+          ],
+          "feasible_q_lower_frequencies": {
+            "N": 8,
+            "maximum": 0.9934488932291666,
+            "median": 0.8156026204427083,
+            "minimum": 0.450927734375
+          },
+          "high_empirical_q_lower_frequency_infeasible": [
+            {
+              "frequency": 0.951019287109375,
+              "id": "B3-M-positive-tail1-0",
+              "status": "QUALIFIED",
+              "working_band": [
+                0.9427153438239668,
+                0.9593232303947832
+              ]
+            }
+          ],
+          "infeasible_q_lower_frequencies": {
+            "N": 24,
+            "maximum": 0.951019287109375,
+            "median": 0.423309326171875,
+            "minimum": 0.029337565104166668
+          },
+          "q_status_counts": {
+            "EVENT_UNRESOLVED": 10,
+            "QUALIFIED": 19,
+            "QUALIFIED_TARGET_WITH_STATE_WARNING": 3
+          },
+          "qualified_false_confidence": 0,
+          "scope": "All planned case/action denominators. Missingness intervals are logical bounds, not confidence intervals. Qualified working MC bands and empirical frequencies are distinct. Two actions on one dataset are not independent replications."
+        }
+      ],
+      "independent_mechanism_datasets": 32,
+      "oracles": {
+        "completed": 6,
+        "planned": 6
+      },
+      "ordinary": {
+        "completed": 32,
+        "planned": 32
+      },
+      "outcome": "CONTROLLED_DESIGN_DELIVERED",
+      "primary_mean_statuses": {
+        "M2": {
+          "MIXING_UNRESOLVED": 1,
+          "QUALIFIED": 27,
+          "QUALIFIED_TARGET_WITH_STATE_WARNING": 4
+        },
+        "SD": {
+          "IMPRECISE": 1,
+          "MIXING_UNRESOLVED": 2,
+          "QUALIFIED": 26,
+          "QUALIFIED_TARGET_WITH_STATE_WARNING": 3
+        },
+        "tail_M2": {
+          "MIXING_UNRESOLVED": 3,
+          "QUALIFIED": 27,
+          "QUALIFIED_TARGET_WITH_STATE_WARNING": 2
+        },
+        "tail_mass": {
+          "MIXING_UNRESOLVED": 3,
+          "QUALIFIED": 27,
+          "QUALIFIED_TARGET_WITH_STATE_WARNING": 2
+        }
+      },
+      "scope": "Four/cell conditional-count replications; oracle/ordinary, BB and SBC denominators separate. Mixed local qualification is not a global veto. All coefficients/errors/quantiles and empirical q frequencies remain visible."
+    },
+    "G5": {
+      "B4": "NOT_AUTHORIZED_OR_RUN",
+      "L2_W2_qualification": "NOT_RUN",
+      "confirmation": "NOT_RUN",
+      "contact_endpoints": "NOT_RUN",
+      "evidence_SHA256": "865a5375ee526c49fb39194e2104ad18a7cd1dbeb11db79265b386c72eb9c9fe",
+      "finding": "Analytical A responds to observed tails but shows mixed domain/target performance, additional positive-domain moment shrinkage in observed-tail cases, unresolved shared-state/functional diagnostics in affected real tail-three cases, and no established advantage over matched BB. Own-model SBC detects no robust departure in14families and remains numerically inconclusive in2; this is not calibration or practical-prior proof.",
+      "manuscript_integration": "NOT_RUN",
+      "optimized_widths": "NOT_RUN",
+      "outcome": "MIXED_REGIMES",
+      "practical_A": "NOT_ESTABLISHED",
+      "scope": "Model performance is distinct from mathematics/computation. Core article proceeds independently."
+    },
+    "G6": {
+      "distinct_release_tests": 120,
+      "outcome": "SOURCE_TESTS_READY_FINAL_DELIVERY_PENDING",
+      "release_tests": "PASS",
+      "required_external_final_receipts": [
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/DELIVERY_SEAL.json",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/FINAL_RECOVERY.json",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/FINAL_REMOTE_READBACK.json",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b3_target_oriented_evaluation_v2_20261220/FINAL_RESOURCES.json"
+      ],
+      "scope": "This pre-seal source cannot attest its own later commit/push/recovery. Require actual final remote, archive extraction/hash/mode, offline Git/PDF, resource and zero-job readback receipts. No completion claim until these exist and pass.",
+      "separate_public_closeout": "research/bayesian_population/evidence/stage_b3_target_oriented_evaluation_v2/delivery-closeout.json"
+    }
+  },
+  "stage": "B3-v2"
+}

@@ -1,0 +1,8 @@
+{
+  "AS_cap_bytes": 1073741824,
+  "CPU_cap_seconds": 1800,
+  "UTC": 1797852924.6574845,
+  "observed_source_SHA256": "d935e0aa15bbd64dd904d121db081ca376bc2e4b42e23a72ce4baeb33d35421c",
+  "scope": "One deterministic analysis slot alongside at most7 active core SBC workers, no queued core IDs. Same every16-state designated firstG replay, all38completedmechanism cases; no new stochastic populations/data or selection change.",
+  "wrapper_SHA256": "bc3c895cb2c2911426ab571626266e04d38e83156f0fbc5f976e209b88532dea"
+}

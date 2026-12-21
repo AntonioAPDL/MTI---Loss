@@ -1,0 +1,13 @@
+{
+  "UTC": 1797856292.8719578,
+  "charged_CPU_seconds_at_start": 163025.5478443921,
+  "hard_CPU_seconds": 288000,
+  "initial_delivery_reserve_seconds": 25200,
+  "preservation": {
+    "all_bytes_and_modes": true,
+    "protected_paths": 1057,
+    "status": "PASS"
+  },
+  "sampling_and_numerical_workers": 0,
+  "scope": "Scientific execution plus postcore numerical checks complete; release code/report/PDF/archive/Git delivery begins."
+}

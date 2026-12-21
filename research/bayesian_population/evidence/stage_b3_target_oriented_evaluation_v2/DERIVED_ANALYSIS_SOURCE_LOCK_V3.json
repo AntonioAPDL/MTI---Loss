@@ -1,0 +1,10 @@
+{
+  "UTC": 1797834962.5595133,
+  "files": {
+    "derived_analysis_correction_v3.py": "5555c029e4c1cf4cc18a606b83b0f67af9f7716ed7376ea9cbb0c30c2e0d974f",
+    "test_analysis_correction_v3.py": "755e7c449be00fb976d7e3f3ea08aab1575fd9c580e480aa39c1cc8ee3934551",
+    "validate_analysis_v3.py": "3a9d09a02ec46947cdd8aa21cbbdbaec5775ace6620859505f1dbdda06133d1d",
+    "validated_analysis_v3.py": "a59095aeb103a3e5ec5bd11da5979ab21355bbe15305338be251778af647995b"
+  },
+  "scope": "Derived correctness01/02/03; observations/primitive sampler/prior/sampling source remain immutable6312f0c. Mathematical contract restored, no true ranks/errors used to select thresholds or run length."
+}

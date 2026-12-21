@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "UTC": 1797854319.6908417,
+  "core_complete": 102,
+  "original_selected": [
+    "B3-M-positive-tail0-0-sensitivity",
+    "B3-M-real-body-only-1-sensitivity",
+    "B3-M-real-tail1-1-sensitivity",
+    "B3-M-real-tail3-1-sensitivity",
+    "B3-M-real-body-only-2-sensitivity",
+    "B3-M-real-tail0-2-sensitivity",
+    "B3-M-real-tail3-2-sensitivity",
+    "B3-M-real-tail0-3-sensitivity",
+    "B3-M-real-tail1-3-sensitivity"
+  ],
+  "corrected_computational_trigger_IDs": [
+    {
+      "id": "B3-M-real-body-only-1",
+      "unresolved_primary": [
+        "CDF0_tail_mass_0.5",
+        "CDF0_tail_M2_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-body-only-2",
+      "unresolved_primary": [
+        "CDF0_tail_mass_0.5",
+        "CDF0_tail_M2_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-tail0-2",
+      "unresolved_primary": [
+        "CDF0_tail_mass_0.5",
+        "CDF0_tail_M2_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-tail0-3",
+      "unresolved_primary": [
+        "nested0_displacement",
+        "nested1_displacement",
+        "draw0_mu",
+        "draw0_M2",
+        "draw0_SD",
+        "draw0_tail_mass",
+        "CDF0_tail_mass_0.5",
+        "draw0_tail_M2",
+        "CDF0_tail_M2_0.5",
+        "draw0_content",
+        "CDF0_content_0.5",
+        "draw0_displacement",
+        "CDF0_displacement_0.5",
+        "draw1_content",
+        "CDF1_content_0.5",
+        "draw1_displacement",
+        "CDF1_displacement_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-tail1-1",
+      "unresolved_primary": [
+        "RB0_tail_mass",
+        "RB0_tail_M2",
+        "RB0_content",
+        "nested0_displacement",
+        "RB1_tail_mass",
+        "RB1_tail_M2",
+        "RB1_content",
+        "nested1_displacement",
+        "draw0_mu",
+        "draw0_M2",
+        "CDF0_M2_0.5",
+        "draw0_SD",
+        "CDF0_SD_0.5",
+        "draw0_tail_mass",
+        "CDF0_tail_mass_0.5",
+        "draw0_tail_M2",
+        "CDF0_tail_M2_0.5",
+        "draw0_content",
+        "CDF0_content_0.5",
+        "draw0_displacement",
+        "draw1_content",
+        "CDF1_content_0.5",
+        "draw1_displacement",
+        "CDF1_displacement_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-tail1-3",
+      "unresolved_primary": [
+        "RB0_content",
+        "nested0_displacement",
+        "RB1_content",
+        "nested1_displacement",
+        "draw0_mu",
+        "draw0_M2",
+        "CDF0_M2_0.5",
+        "draw0_SD",
+        "CDF0_SD_0.5",
+        "draw0_tail_mass",
+        "draw0_content",
+        "CDF0_content_0.5",
+        "draw0_displacement",
+        "draw1_content",
+        "CDF1_content_0.5",
+        "draw1_displacement",
+        "CDF1_displacement_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-tail3-1",
+      "unresolved_primary": [
+        "RB0_tail_mass",
+        "RB0_tail_M2",
+        "RB0_content",
+        "nested0_SD",
+        "nested0_displacement",
+        "RB1_tail_mass",
+        "RB1_tail_M2",
+        "RB1_content",
+        "nested1_SD",
+        "nested1_displacement",
+        "draw0_mu",
+        "draw0_M2",
+        "CDF0_M2_0.5",
+        "draw0_SD",
+        "CDF0_SD_0.5",
+        "draw0_tail_mass",
+        "CDF0_tail_mass_0.5",
+        "draw0_tail_M2",
+        "CDF0_tail_M2_0.5",
+        "draw0_content",
+        "CDF0_content_0.5",
+        "draw0_displacement",
+        "CDF0_displacement_0.5",
+        "draw1_content",
+        "CDF1_content_0.5",
+        "draw1_displacement",
+        "CDF1_displacement_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-real-tail3-2",
+      "unresolved_primary": [
+        "RB0_M2",
+        "RB0_tail_mass",
+        "RB0_tail_M2",
+        "RB0_content",
+        "nested0_SD",
+        "nested0_displacement",
+        "RB1_M2",
+        "RB1_tail_mass",
+        "RB1_tail_M2",
+        "RB1_content",
+        "nested1_SD",
+        "nested1_displacement",
+        "draw0_mu",
+        "draw0_M2",
+        "CDF0_M2_0.5",
+        "draw0_SD",
+        "CDF0_SD_0.5",
+        "draw0_tail_mass",
+        "CDF0_tail_mass_0.5",
+        "draw0_tail_M2",
+        "CDF0_tail_M2_0.5",
+        "draw0_content",
+        "CDF0_content_0.5",
+        "draw0_displacement",
+        "CDF0_displacement_0.5",
+        "draw1_content",
+        "CDF1_content_0.5",
+        "draw1_displacement",
+        "CDF1_displacement_0.5"
+      ]
+    },
+    {
+      "id": "B3-M-positive-tail0-0",
+      "unresolved_primary": [
+        "nested0_SD",
+        "nested1_SD"
+      ]
+    }
+  ],
+  "no_corrected_trigger_ID_missed": true,
+  "corrected_trigger_IDs_not_originally_selected": [],
+  "SBC_no_state_warning_or_rank_dependence_extension_required": true,
+  "original_registration_SHA256": "eac64f79c596313b8dfc587907b224b1b276a982e1afdc9cbda54a4006b07f10",
+  "scope": "Compare only registered computational gates, never true ranks/errors/q direction. Original selected extensions retained even where intended gates need fewer. One extension perID, no new selection campaign or altered primary banks."
+}

@@ -1,0 +1,4306 @@
+{
+  "NPZ_chunks_verified": 9184,
+  "actual_fit_attempts": 113,
+  "matched_successor_replays_not_new_chains": true,
+  "no_new_independent_stochastic_outputs": true,
+  "rows": [
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f9e13611b65b394cab4d94b7848dd917148de365433ef4c0d8eab0a5560ef6c0",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-0",
+      "identity_SHA256": "5d8d9b4ccc393d933981538633e3d0100233fc5f20af48d10afca23a2962a973",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "69255467f89b532ebeeb95523ee9f1837b9b5a49ba51740e5ef0776b2900807c",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-1",
+      "identity_SHA256": "c94ada0110a6d5bb0c11e5784f12d4ab28f2b6625b1c502956a40fd5e2958a2c",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "38d5c72b57680835a5d331fb68807f1db180bed1c13d540905ba567270ee2a64",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-2",
+      "identity_SHA256": "26f60a97be031441a6f20e3c8527595790e6b853edb94d5a02ff1530414ed5a9",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a052762e4b1e63c0954cd3e11b0b8fdbbedcfea3375e3120a5ba38b03bbb4624",
+      "domain": "positive",
+      "id": "B3-M-positive-body-only-3",
+      "identity_SHA256": "ef111cbcc696ceef832ce21f748dd1085da0c55c0f7a0f5ff23392fa752c922c",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1b0f50789b01eeca31e7ba419bd16c9503188436fd93d44e9cc6dfdb15d7249c",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-0",
+      "identity_SHA256": "45c21caadb940ce838a35e6e952ce753b15c93834b72da86748af0a7518eeba2",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1b0f50789b01eeca31e7ba419bd16c9503188436fd93d44e9cc6dfdb15d7249c",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-0-oracle",
+      "identity_SHA256": "2ef47728590d1e862ef9a1fe79ca39f82884949cdd2b6d88423fca71ab60386e",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1b0f50789b01eeca31e7ba419bd16c9503188436fd93d44e9cc6dfdb15d7249c",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-0-sensitivity",
+      "identity_SHA256": "64271c80fa49ad364e0565473c30612ffb22900d1ed50372ce57105fce513c5f",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a4391710bc15ae8ff5703d6f70b30d57b07490932b30f444a5b6f5ac2ae32f7d",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-1",
+      "identity_SHA256": "4c62f77e7a4c43f8c2dbd37f2de07b3dfa7d84d124bbbc065cef7a1d5d0b8b9b",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "9ab158e004968252a139c09e8d86f61bada06e1d9f6539139da8222379822173",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-2",
+      "identity_SHA256": "d81b967ede8b70ad61fa4771d12e1852283386503561632f0ce5aa95e0056cb5",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "06e5b1a3398894667eb8ca2e53dbbf86314157269721f2d7244321804918ac2e",
+      "domain": "positive",
+      "id": "B3-M-positive-tail0-3",
+      "identity_SHA256": "be334caea5f2cf35bab6e7de948e84cdf0db492af236c7080a204aa6a4c08065",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "9c3b96b08b51daa7cfacf1394718c1ef03bd04a2d9a83e39d1b78965960152a3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-0",
+      "identity_SHA256": "329140a9a177c490159807f0c7d091e72ee982b80a4a3fc7bc790450663b2dc7",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "9c3b96b08b51daa7cfacf1394718c1ef03bd04a2d9a83e39d1b78965960152a3",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-0-oracle",
+      "identity_SHA256": "fd13979c9fe9940a86bec79a66680e7f16d8d404ebe944e026116b1e121e524e",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "c0b8d887e3a6a9b3494bf5e51dead33b27c818b5cea78266cd0aa7d0fc832604",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-1",
+      "identity_SHA256": "5bd6b6e7727b8b4283adb7901a264ad225d4a2309442beb3badb1ffa79d68c8c",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "de19d2990622aab741522359b0f1d59097d87c8ba2343f308dfdd8615a51cd03",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-2",
+      "identity_SHA256": "1321cc455e33872152add72002c57c4334cf9b93bb933f09c23bbaec7b0d3002",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a100f002f71cdc85e545a39b82ad5fc860c439b6113db60cc927f275e184d852",
+      "domain": "positive",
+      "id": "B3-M-positive-tail1-3",
+      "identity_SHA256": "8bd64369a29d987eee6888ff42238aaf556309cced12cbb5497cd437eacc1c30",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "937b4f166bb2b8d52b653d490f1b32bcc3f7c599a64207a002be1a5fd9469bcf",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-0",
+      "identity_SHA256": "7de83c18b80ad339f8861f433bb74d521b24eed81f9220d2a184d1e642243b56",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "937b4f166bb2b8d52b653d490f1b32bcc3f7c599a64207a002be1a5fd9469bcf",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-0-oracle",
+      "identity_SHA256": "8c61a8e9b7e39c51cd0d2e82596db5a95e5ebdc6c70ef85b8ae7b9ff695737d5",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a8c5f4438fb46253a97d5687136b6fbab4d10f7822ff1fc4d48ce607577c9d30",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-1",
+      "identity_SHA256": "33c0efaaef3efaf333094b6f990e957cc3ff87fce0deed7ca70634c48cee1860",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "5d3c9d6167a273f845ec674f44a3a956d0c0209a04c6dcd2a3d221a3d5ed3057",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-2",
+      "identity_SHA256": "8e799c242eb2086b99cdccd2ec4928ae69484efe7bb060f48ca0c3ee2f71ed1f",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a6fa2efc59ee7dd0b600b21baafded8ebdd5d8f3e461f929f1da920a67e5fd18",
+      "domain": "positive",
+      "id": "B3-M-positive-tail3-3",
+      "identity_SHA256": "a4d6c2de3025f019109e6b920f88080eb49be81128c94005d41a11f5043dbff5",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "5886d573c90f600ba7ef71d2ddf48b32a7b19ffecb60a4ccf951815918842acc",
+      "domain": "real",
+      "id": "B3-M-real-body-only-0",
+      "identity_SHA256": "ee51cf204bfc6599a4aa9187828c2c2770b183923905738f9f3a5bef260c71fc",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "54ca500d9c918d60193321f3e1929b8a5cfdfc60b99c45871bde258854165082",
+      "domain": "real",
+      "id": "B3-M-real-body-only-1",
+      "identity_SHA256": "6fc60f8f6541d52e6ee6b6c3f917e58d77a660d219aeed1802fe7010c7fa9536",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "54ca500d9c918d60193321f3e1929b8a5cfdfc60b99c45871bde258854165082",
+      "domain": "real",
+      "id": "B3-M-real-body-only-1-sensitivity",
+      "identity_SHA256": "9308352a73fe9a450477772986e78d22a05715907cd3761f04d5657968789ead",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1be32aa98247798679749598092fbb418b8000e6dba477f8854ac0538e839bc2",
+      "domain": "real",
+      "id": "B3-M-real-body-only-2",
+      "identity_SHA256": "617246b04ae98bab3a29c6a10bfe73a3b6b9dad7fc722d80047c99d26bc17684",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1be32aa98247798679749598092fbb418b8000e6dba477f8854ac0538e839bc2",
+      "domain": "real",
+      "id": "B3-M-real-body-only-2-sensitivity",
+      "identity_SHA256": "03374cabbe5ead9c22375c8ee95aa058dbf022e4c5b3165d02a8fc1d5c2255b9",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "20707aeda958837a74cce93faa01a76ca4e20f32c2a84dbafd5bf8582ce10519",
+      "domain": "real",
+      "id": "B3-M-real-body-only-3",
+      "identity_SHA256": "33dd6a018536ad05ebe21fc79aa9365d8b742684f464945e38b1b2e94f697a09",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "d4f40eb7a9f53222755e69ce562015c95c5cbfeb58edbac8422ef8e68f15cd5b",
+      "domain": "real",
+      "id": "B3-M-real-tail0-0",
+      "identity_SHA256": "b598dc1642f365385a89760bc7a2bb6b1d0c8e82bd1caa21368da4de6aa376fd",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "d4f40eb7a9f53222755e69ce562015c95c5cbfeb58edbac8422ef8e68f15cd5b",
+      "domain": "real",
+      "id": "B3-M-real-tail0-0-oracle",
+      "identity_SHA256": "faf5a23e07b9d847f20eb63cb5dfb4278ae7da90ee807bbc3303917622c68879",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "87853205e97a9a4d4f067b625239d54a230bbddeb56bb359d77b3cd1e88e0853",
+      "domain": "real",
+      "id": "B3-M-real-tail0-1",
+      "identity_SHA256": "adff80c0a53961b975f73fc584b66448845a3d69f8f0eef0c5e5c97b7545281b",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f33ec6391f841f2e2e7fc8df24cde20982184bbcc4b73561bc5d1a1aa7d10e4c",
+      "domain": "real",
+      "id": "B3-M-real-tail0-2",
+      "identity_SHA256": "59115dda66746a4fbad64dc2e175d93954f9a55ca8ffc0a1c2fe00186515decc",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f33ec6391f841f2e2e7fc8df24cde20982184bbcc4b73561bc5d1a1aa7d10e4c",
+      "domain": "real",
+      "id": "B3-M-real-tail0-2-sensitivity",
+      "identity_SHA256": "4edc51c43d9e5048b9a5f534f5f071662082372481d74ec3bbf0febce2e4fa39",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "3bdb984f9c1386f5e65d597640994b032bc7d33808c4dd17ddf7e5b6e2c40e2d",
+      "domain": "real",
+      "id": "B3-M-real-tail0-3",
+      "identity_SHA256": "1df1efd2eb446f2b09e2ef738ca44c703fbd352288f1ae549b0928e8febe4f24",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "3bdb984f9c1386f5e65d597640994b032bc7d33808c4dd17ddf7e5b6e2c40e2d",
+      "domain": "real",
+      "id": "B3-M-real-tail0-3-sensitivity",
+      "identity_SHA256": "b52b992b03919f1ee980256ec2680fa1709961213b07bb65bc99b7e6fce6e000",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 2048
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "378a3a1886c5d27f8680ee7ce7f51f9e05b78305b5b3aa1f6fe1765cde9ede65",
+      "domain": "real",
+      "id": "B3-M-real-tail1-0",
+      "identity_SHA256": "1867c770a8ac92d4f0532630a118059899d90e2b5783859575bb9fe75149fc81",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "378a3a1886c5d27f8680ee7ce7f51f9e05b78305b5b3aa1f6fe1765cde9ede65",
+      "domain": "real",
+      "id": "B3-M-real-tail1-0-oracle",
+      "identity_SHA256": "6f3101fde3aa4137e3ed4ac3b47bd633a65d3ba1ef819db9bcc8ae5f869b3dec",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "cbe3ed976805c2d02644664b979c4d31f12bf8a435b003f6674130e1902432d4",
+      "domain": "real",
+      "id": "B3-M-real-tail1-1",
+      "identity_SHA256": "bd9bccced0afa69cae9a3de9e01cee548cac308520758b7924e357d6d81c81e4",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "cbe3ed976805c2d02644664b979c4d31f12bf8a435b003f6674130e1902432d4",
+      "domain": "real",
+      "id": "B3-M-real-tail1-1-sensitivity",
+      "identity_SHA256": "31ffa43d88b7c3dbf313f4ae7299be0e00ec853ff20d28f5c6d45dcd45a83dea",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "77dabf53ff9f2b84f9c46a29e67531d8125c0edc62d741b0926eb3bc3325a6c2",
+      "domain": "real",
+      "id": "B3-M-real-tail1-2",
+      "identity_SHA256": "f399e316a8d671b28953bf57bcc477fb57ec9284d6b10d6f21502f8baff12fa0",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "3939e0e9e9222b1f6cc16f5e4bfce1dae462e6ad90fdc518b0d75e005bc58449",
+      "domain": "real",
+      "id": "B3-M-real-tail1-3",
+      "identity_SHA256": "6689a8047deb3273bdd446280bbe7da6d5c4a73421b7c131d59e540feada5e21",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "3939e0e9e9222b1f6cc16f5e4bfce1dae462e6ad90fdc518b0d75e005bc58449",
+      "domain": "real",
+      "id": "B3-M-real-tail1-3-sensitivity",
+      "identity_SHA256": "31e1bb5e605ba608a67e635e957414f7aab979363abae6549f3819186787b035",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "487d2ae9266edc03bc827d2e7dee5235e055c166e7a3f44ba4da1030335831df",
+      "domain": "real",
+      "id": "B3-M-real-tail3-0",
+      "identity_SHA256": "1eb33503d13fe106b04a8e7ae692445a64d2999cdc0d36ea9e2f853c391bd9fc",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "487d2ae9266edc03bc827d2e7dee5235e055c166e7a3f44ba4da1030335831df",
+      "domain": "real",
+      "id": "B3-M-real-tail3-0-oracle",
+      "identity_SHA256": "efacd35c06e9847db0ad5380bf0ed5bd37d616b389dd995fdb9610c2e89631d1",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "b99f1d2ae9796de5bf8b45e9c9b4fad0a373114e7a6a205f7e67c749463309fa",
+      "domain": "real",
+      "id": "B3-M-real-tail3-1",
+      "identity_SHA256": "dfc3d28f29ac4bc116219bca42d75ed4fdfaab799f0437b449084dd086415a91",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "b99f1d2ae9796de5bf8b45e9c9b4fad0a373114e7a6a205f7e67c749463309fa",
+      "domain": "real",
+      "id": "B3-M-real-tail3-1-sensitivity",
+      "identity_SHA256": "80933104d0ffdc49e8bdaa9b8eeda11eeec013b4fef22d2ee8781d0104a689b4",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "acd20484f8214a553d6468f933e0db33424cbfdcccb6c2dd9c93878d58378c60",
+      "domain": "real",
+      "id": "B3-M-real-tail3-2",
+      "identity_SHA256": "9d6a779ba3b8333086fa8f07a9c519f4faa513979d592f596387f78669a658cf",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "acd20484f8214a553d6468f933e0db33424cbfdcccb6c2dd9c93878d58378c60",
+      "domain": "real",
+      "id": "B3-M-real-tail3-2-sensitivity",
+      "identity_SHA256": "6dec93781cef24fe2bb0c5b797b77ca795af869f2228c53f668b7943c0f701b5",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a0aa8c5343b0363e086bdc9509a70001654efee656bd54c3c4691a60a8948356",
+      "domain": "real",
+      "id": "B3-M-real-tail3-3",
+      "identity_SHA256": "f9103eb5837da0f937efe4db819adcc0b5a0d2500d16dbea235a896a8c2a29b1",
+      "orphans": [],
+      "phase": "mechanism",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "2f7f9decfa56b9ffa011fc721cb7537a9c742cb5c2bfdbb0ba6a845eae2b02dd",
+      "domain": "positive",
+      "id": "B3-SBC-positive-0",
+      "identity_SHA256": "81a32d7fcc48d33bcd938753c906fd74debe73f6f12864bff78bd7a7d6773572",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "46375adf4d17407025b07d93de2ea1b35e59efedcf94693b3b5fdf38374b9e2d",
+      "domain": "positive",
+      "id": "B3-SBC-positive-1",
+      "identity_SHA256": "3a872c7a43ab40a0369c19de97bb696537b1607c2adf52a53ac7b5e36c8beeb5",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f36e10d5298f4b4d7a2fd3e3a46b2cea3e4416b3b5fc0b21af636a90d855efe4",
+      "domain": "positive",
+      "id": "B3-SBC-positive-10",
+      "identity_SHA256": "7cc9969111dca8b74550ea31ecb1ae997468ea76e2f1bcb7b417f4d9b63a1684",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "8a0fbe1fe62f4c5c7f44a368dbbe4dbb331ea7dc90d4a7376b265b61bdd76a76",
+      "domain": "positive",
+      "id": "B3-SBC-positive-11",
+      "identity_SHA256": "0a7d05a5ed42d6887bde9f3712250da58e3db6eaa525c33941b4b7bb7dd96638",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "5f45c5bca4ff9251f12bc69ab67e7442970759a1eb3abc65ac7bfb98f3fc979c",
+      "domain": "positive",
+      "id": "B3-SBC-positive-12",
+      "identity_SHA256": "0372df40acde0b7e4560df8231bc9c486cd54e339fa90aac85bf82e8fdf440db",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "162e35f4aaa5f4a7d602980e42787d45b6b0721ecf4d29d22bc513e703704919",
+      "domain": "positive",
+      "id": "B3-SBC-positive-13",
+      "identity_SHA256": "34fa8485d096c33a9fbde4a4daba71a28cf3564e4e38ce618b8f68851983374f",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "cf1386324057d6dbc3e4d80927b6a8e8c79ffa0b6b687f2d78bd931227427363",
+      "domain": "positive",
+      "id": "B3-SBC-positive-14",
+      "identity_SHA256": "308625ade5ff7482fb99a71d7da6aa3aa84ff7b8c10ae433bc2b9aee91631051",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "0053c0d2338c35e644c39501c671079edcf9fccebfcadb691727ec259d27eaa1",
+      "domain": "positive",
+      "id": "B3-SBC-positive-15",
+      "identity_SHA256": "792289fcaa6dd605352a115e5737f16c5093490fc083d80a226741a80d975a41",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "ce5bf99dc0b1ee5a71cb2c0c3d2dabab6a15de75fc61bcb8bac399d68adad233",
+      "domain": "positive",
+      "id": "B3-SBC-positive-16",
+      "identity_SHA256": "27394c8e5a645ec6db4cf921913b85abd49259430d770f30cc900497441240f6",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1b6e4af458ee10a57f041878763ae127ff9b65f6beeb9b6be51a2621ef9a2e6b",
+      "domain": "positive",
+      "id": "B3-SBC-positive-17",
+      "identity_SHA256": "e76d06eb6c129da9a1ee2ed8ecae3b21158ce97821c66415e9e2aec11f71f9e3",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "688a8e393cbf0af997d543dbeff504843be507fed12df206981e85e095d3aa09",
+      "domain": "positive",
+      "id": "B3-SBC-positive-18",
+      "identity_SHA256": "3eb9b0aae348baaac4d18b00fd98d29e4fbc0a400d723b77ab949a4933c74ec8",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "82b7fba31208496dc4feb224e18ad7c129a65d5fca45fedfaa53372272516883",
+      "domain": "positive",
+      "id": "B3-SBC-positive-19",
+      "identity_SHA256": "d2a11f5ce495639bdf49221ff66f809cd9b8054d7bd1f02060846d493cd72826",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f9d6f27783503a0ffae47a391a98595ad96a478715e1a3ac22dc48ce216d732f",
+      "domain": "positive",
+      "id": "B3-SBC-positive-2",
+      "identity_SHA256": "8cf83d13213ae55ce69a9aed7d1d09139123e06535ee3613bffe2b2a73e7179e",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "e6f4922ed6358a99041bee85af87ba5e20e585d27334a45e2492395e0891ff18",
+      "domain": "positive",
+      "id": "B3-SBC-positive-20",
+      "identity_SHA256": "ced8268f6ab84aa91f382b310e46315d06461f99527d96dd2566968817d4a5a9",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "34d3602419d065aebe36ecce3bb6295d9e9635e7fab420d93f3415a99ad989ea",
+      "domain": "positive",
+      "id": "B3-SBC-positive-21",
+      "identity_SHA256": "ba8d3e303f6d4d89b3fcca413288eb0172e975cea1981d905aae927fb74b1c17",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "06b68847c6b726deb6906edd1b7ae8848d0c3c2adbab123ed54ccea1a59a74b3",
+      "domain": "positive",
+      "id": "B3-SBC-positive-22",
+      "identity_SHA256": "6ecc83b9ab0765d559582dc7189557bab2d570258ccd46b8af09c3a7d960f716",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "c8788b9bc25e9d01570440566975af35c8afcffbc36f7f4d227d6f3e77a2898c",
+      "domain": "positive",
+      "id": "B3-SBC-positive-23",
+      "identity_SHA256": "4996c3600a70299b165452f0f8556abc011aabfcbb2a38a96541f9ab72fc94c0",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "1d81729cf62bb751d38fb7aba813a3ec682443b7a3e30b452cdefcf685d931c9",
+      "domain": "positive",
+      "id": "B3-SBC-positive-24",
+      "identity_SHA256": "6739fa99de83213d23356a4d09dcef7d28fd101a1fac21c1da0cc6db2d3aecfe",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "d1b098c8533e70deb92263be3cb6e0906b79199541a96728845e67c88d6471a7",
+      "domain": "positive",
+      "id": "B3-SBC-positive-25",
+      "identity_SHA256": "2bc052ac510f9441385d4b432b66e5575487a4a0266564ef92b724af62ac3dc3",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "ba342c298d64079abd1f1932bebdd195f0ce5d105f03a1c9e9c31773233ea7ef",
+      "domain": "positive",
+      "id": "B3-SBC-positive-26",
+      "identity_SHA256": "7554aa7b16a57f51ef64a4c8950006c32e8a19260f2f0a54635290398b06e539",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "23caace9f46a32a2932f503b432bd7f6926ea868d70ce5d49dae65fe5b896345",
+      "domain": "positive",
+      "id": "B3-SBC-positive-27",
+      "identity_SHA256": "b9e0789c1d5421c3290767d4a7f1f7dc4edba4716a03be35bbdd51f7b1690b1b",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "167f5efff50ab14dd1d044cc514484e96190ea977b2487c4b3a272352e058cc4",
+      "domain": "positive",
+      "id": "B3-SBC-positive-28",
+      "identity_SHA256": "7cf83369e7bc296faaf4deb2e53ee2a80257473456c746987e6650ec528f3e2d",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "8c7d9cc518668406fc333afe62e21017ebe6d22defd21c5e40d5c08be1ef8fad",
+      "domain": "positive",
+      "id": "B3-SBC-positive-29",
+      "identity_SHA256": "292b913dc4df00487ba6a58766e349e0acfa2283dd92805f704f1ebbd7055986",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "9dbb18b443b3c814d2ad2bac822fa6009a2a2ccd5b7af673f1d739209152b2c8",
+      "domain": "positive",
+      "id": "B3-SBC-positive-3",
+      "identity_SHA256": "497ddf00efeb058609fcb4746e24022e63d5acaaab3cfb8723b97d9c1da72656",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "38efd4e771b713cddab032fa1932a601dd855490e60bb27242442362ad3ef1b3",
+      "domain": "positive",
+      "id": "B3-SBC-positive-30",
+      "identity_SHA256": "a5686f88c175eb6c590d2e6adef6f19dbe9e6b118897f49f40adf45ba7e9acb0",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "7a7024cf015c777f985e261e574f9065ae3d17d97b7c3c1e06bd2ad6b6ff1d0d",
+      "domain": "positive",
+      "id": "B3-SBC-positive-31",
+      "identity_SHA256": "24e546f72518e0cc0d0f80ce68e697d95fc8a5f1e0a38bf6c65f1eb1726543b6",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "03aab4d210d460f49e4be1dcdf6f6fd5f80b7693ad17c1937d25057304278f9b",
+      "domain": "positive",
+      "id": "B3-SBC-positive-4",
+      "identity_SHA256": "39cccfef0c63eed1f5be921d2e0e218ace98e7090b7608efa85fd174837f2cbf",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "69c1b1161c021fae5b63caac6572048644b4c6547f4da243592e9f7348fd9d92",
+      "domain": "positive",
+      "id": "B3-SBC-positive-5",
+      "identity_SHA256": "b6e3a840d2f69e7b17688823749a5f71debd79b1fe7e7df63b2e563ea35e4564",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "d96ed3e6b74f6bb484f8fff19d0a896a2d85fa53f04a5143beb6b60228f51914",
+      "domain": "positive",
+      "id": "B3-SBC-positive-6",
+      "identity_SHA256": "f661e9fec624b1d9498059762d557a307f33e0917beec4c7a702814237710ea7",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "76a9a317cf67d540e319ad4f5bb5ae441e333b77ab6a9b216d4b476b785da864",
+      "domain": "positive",
+      "id": "B3-SBC-positive-7",
+      "identity_SHA256": "7a84809822725a31e55a15ea29804abdac00f64745852d1cadb49926e1c3c689",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "8096c3ea624c181c69a80b116994ec03eebac6faaaad44db991f0c1cf007a899",
+      "domain": "positive",
+      "id": "B3-SBC-positive-8",
+      "identity_SHA256": "0c4cc6191e50d33c69abee0f9186c16474a830834ee07fa4cf661de04911a82d",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "6f36f30f8c88985fc93906b891ed09b07640d7730c2c76a7e6549907ce4632f9",
+      "domain": "positive",
+      "id": "B3-SBC-positive-9",
+      "identity_SHA256": "119ebea45a64f18f8028edd1d17324482d6e89570e7703b17487a9b97d71a226",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "a8ae34b5ebad64747c4438a1206ec01b295d21f65620cd79a30e5747d6c60d01",
+      "domain": "real",
+      "id": "B3-SBC-real-0",
+      "identity_SHA256": "1da7fcfcc3c25ce8010497e57891422a21ca6c4537c21232ee9da397606fd7fe",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "f03181ed182c18309f66dcad188a387c2d8386eaaf76970156058d26980e0b47",
+      "domain": "real",
+      "id": "B3-SBC-real-1",
+      "identity_SHA256": "6ee35827fe5abe9f30ec69aad67f4fba93b69ba8fd9895b2a1c444072327f36c",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "168e50b252bbb18828e80086e582d8ec5c9539c8a1e129176ac27b1317531401",
+      "domain": "real",
+      "id": "B3-SBC-real-10",
+      "identity_SHA256": "e6c2184f5bbf547342ecec04e85cc163d1ce38166a497666934b835c162b3efc",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "4408f8b11b79313d04ac9fc24c33f12bd03c03d7e294ae4bd62554c38fd8607e",
+      "domain": "real",
+      "id": "B3-SBC-real-11",
+      "identity_SHA256": "53f41782a2c9f7279d6a8fc3513d9b285a1745b612bf000123201207217016a4",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "db8fe05eb4d28f0f06398389ad6450c6392dea5423de36475f0eed8e13696a75",
+      "domain": "real",
+      "id": "B3-SBC-real-12",
+      "identity_SHA256": "413783b0aa47fd7462b029bae416a2383a58a9228f1f7a8c69089c7fa5358879",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "7ae6ca326c5c178a724e1bca0798423bda587741ada5077706fe441cef0a29ba",
+      "domain": "real",
+      "id": "B3-SBC-real-13",
+      "identity_SHA256": "de43341dd8353cdea6d207fddab3fd9b08e07e6ff8a8a41c7a512c5681970344",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "2be4e4d65e896524de2b0f57b4c863dba37efebdbcbadce5b6878b62e3c88f49",
+      "domain": "real",
+      "id": "B3-SBC-real-14",
+      "identity_SHA256": "90deaac308c28332c3600cad9644247980ca2374236fb33674ddb8a993a04569",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "4bdc32481cb6fef683f10a49a65f08513a3e2580ac770e6c908e1d6d4ade460d",
+      "domain": "real",
+      "id": "B3-SBC-real-15",
+      "identity_SHA256": "21653842645427454682a6271092aab1cb22e2b3123c48715ff9a239a03534ea",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "bc68187523d752203427836a6be4bd448c35ed82dc841797ccaff17fe088b5f3",
+      "domain": "real",
+      "id": "B3-SBC-real-16",
+      "identity_SHA256": "df141fc1ad57384dfd4a3f611eed56a02063a288b2804184cd81776811082496",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "52fd877af7e8ababa305d4a355f2351b354a37e3cbb44f03035f26063ee143c1",
+      "domain": "real",
+      "id": "B3-SBC-real-17",
+      "identity_SHA256": "34fdadc52ffc38b390ca32ca46597bb3e7357533e245abb8bcf4490a65e8eeef",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "94ce20ba068dcbaa90fc548e6af2bb309e6f2846644a896245b96244d33e8854",
+      "domain": "real",
+      "id": "B3-SBC-real-18",
+      "identity_SHA256": "5c91255be15a56b35153c5363ab09537ead5934bc4bcb5f2b318712cb73bd03e",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "531a1d06c6d09cc598cd1b1211c1ec32afb02aca2f379f74222983d668c36ad1",
+      "domain": "real",
+      "id": "B3-SBC-real-19",
+      "identity_SHA256": "0c2f7e606054f4ca925dac1ed761034e69aef02ec949e46fbdb8e3c2fc703905",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "fcd351ce18b1b8b7893969d6f78ca0417d527ccf4c8adad61d1e7f759d0542c0",
+      "domain": "real",
+      "id": "B3-SBC-real-2",
+      "identity_SHA256": "70ec12a60e01edb3e0ec136be764e6ccea54b26ae1047fa84cba63a1c4561aa9",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "382bc9c82dd9c8455587af814d898986c7f718c36ecf70cd183e49a802f6e925",
+      "domain": "real",
+      "id": "B3-SBC-real-20",
+      "identity_SHA256": "7b5e390be648a0021e70c12e5a0f5ae9974febff0b2bf3153e1f7a0cad75586e",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "5c101f9ad2a2a148a58e02569c159729d607bfc5b1604360729947d97d1b4213",
+      "domain": "real",
+      "id": "B3-SBC-real-21",
+      "identity_SHA256": "71455e248c721f6abdef9071e4da12a94312036ba5fb61738ee3446d858b5d96",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "87c1a6b58263330ba40e4f19fede94ba8a7c202565d37244cbfcd0fbed2b9e4f",
+      "domain": "real",
+      "id": "B3-SBC-real-22",
+      "identity_SHA256": "83e0ed235a6645ea2b4735791fc0be0caf0a0863dcc4fdd2676649563716e7f3",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "9319e8648340005a61f6cc80f06b167fb210ee0d57c0646f7a54e46382d89c8d",
+      "domain": "real",
+      "id": "B3-SBC-real-23",
+      "identity_SHA256": "cbf5b8241905a3a8bce06731c63dc516cc39459c6900f378910671c2aff927c0",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "cc9aeb2d79250d9c6b1a43240100004a7ccc08ee884c828feeee70c79fedbef9",
+      "domain": "real",
+      "id": "B3-SBC-real-24",
+      "identity_SHA256": "1cbb19a646d66fa5c20fa30e36ece97db8fe58b810647805d700c0b7cf6cda9f",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "6e6d8d44dff7ccadd419d0cd6678804b72b8c3c16f50c9bf819c84bc4f1afcf1",
+      "domain": "real",
+      "id": "B3-SBC-real-25",
+      "identity_SHA256": "81bef55dbf069501f5b4bcd4e204160e6a0e4533dae4e7293b4c4f57144b240d",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "d25dfa93d3b075350529764b05cf8f88365ae9c765bc2ca4afacbfb569a0e9a4",
+      "domain": "real",
+      "id": "B3-SBC-real-26",
+      "identity_SHA256": "a95f0c0963b1c0d9db88c7be56a99e2e1d50daae3e83a6d13d3695f027098463",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "449f36d4a022e42208b126d4eb5864a9723f8667fbabf9c20d43117a98e25879",
+      "domain": "real",
+      "id": "B3-SBC-real-27",
+      "identity_SHA256": "e101eae629eb7a2c76fa16ac26923a7d98203022e7deb626256be791057386b4",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "08f8041625b75b5c0b8bb32333035d0b1e01413da61c1ddaaf13163dc155559b",
+      "domain": "real",
+      "id": "B3-SBC-real-28",
+      "identity_SHA256": "7da716763ba169bbe1096d7fda970325b90704dcae3d1c31f8d5d8a523524479",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "6fade88ebf72902fa00726aef64e642d5cd582442c070e4947e3b2f82f2db7d1",
+      "domain": "real",
+      "id": "B3-SBC-real-29",
+      "identity_SHA256": "317f5f8593daa2e5629981d14eab178b96ca623b519a2b32dcd5b8b01bbd130e",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "e9d296da61f4ff25235b3ccbcd725a5e0285b50551ecb57343d0344930b5140a",
+      "domain": "real",
+      "id": "B3-SBC-real-3",
+      "identity_SHA256": "084b31c4e2b74c0cf5cf6be956605baf16ebe5b8feeb93eaec9fada0cfc3597a",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "239da1fd4670c6dbb2689401f64e38ac7c257a01c8bfe2b818651495d5d82f11",
+      "domain": "real",
+      "id": "B3-SBC-real-30",
+      "identity_SHA256": "5e9de8b1f71da368aa7d98a12fab612574d928226a693e1018e7eb79768a35f6",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "31d8c236aa55dbb2604d61624fdb4fa2c9ed6457e91987b453f33ccfba269c4a",
+      "domain": "real",
+      "id": "B3-SBC-real-31",
+      "identity_SHA256": "64965e475439931019c10a44a318fbdcaea396c5255ec87a90daa2b38fafcb6e",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "211b0ef4d8b1f4dc2bbb31e801bce92b6d84c13af79ac2eae7e209015316dada",
+      "domain": "real",
+      "id": "B3-SBC-real-4",
+      "identity_SHA256": "6d33120c49c2ef7f3a79fe6f748f3496e259780d7a96810466f7230e8db5e25a",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "865983dde4f31ad0c4ef8ff00e939e13dacb578c1c5103c88f2436c49157b447",
+      "domain": "real",
+      "id": "B3-SBC-real-5",
+      "identity_SHA256": "09fd751fe9ab2e1273ef2dec3c8fc46031ed1f31a68c870d1eec1a3e4b1ae811",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "133364a12d9fe32da995cc2d5d21196e2b8d2d67bf2c097a95206b2306bf6b41",
+      "domain": "real",
+      "id": "B3-SBC-real-6",
+      "identity_SHA256": "720bd2533d4c70835adce38f105ef277bb244bdec085e0df19cacd3d8c03c624",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "de8e7e7bb80fc30f48a65036e5358f999cc399bad6bf3b65a59a078ea058d330",
+      "domain": "real",
+      "id": "B3-SBC-real-7",
+      "identity_SHA256": "5d26afbe90c6d997ee92ec96fc42664f7e5a3cbccbf10100a5a38c801bd0edb0",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "9b6aaa8b4791f02842c312f307fe676a5e0cd03246dd6d655ed4fd0379a76df3",
+      "domain": "real",
+      "id": "B3-SBC-real-8",
+      "identity_SHA256": "ca1e5a194470e99f87450017ea6360d1afaa2c3d49a8500267ab5dd9d10f93c6",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 3072
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "4654b9140f4e3ef00b0ec9f819f8414883f5b10523325e0ec8c2de7a39972bae",
+      "domain": "real",
+      "id": "B3-SBC-real-9",
+      "identity_SHA256": "7447b300fff8a4c8351d9619301b07f721728ebd8fcec8d01fd4ab75dc13f0be",
+      "orphans": [],
+      "phase": "SBC",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "8a2625d9b1bd75577c98035a60a3a37c98b82be9ca6687f3794378fcd65d6715",
+      "domain": "real",
+      "id": "B3-T-B2R-Q-4-real",
+      "identity_SHA256": "36b28dee08b76041d8d1e657a52268b53879c5472edfad69507cf1ff868bbdfd",
+      "orphans": [],
+      "phase": "T",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    },
+    {
+      "all_new_arrays_private": true,
+      "chains": [
+        {
+          "chain": 0,
+          "first_checkpoint_successor_bitwise": "PASS",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 1,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 2,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        },
+        {
+          "chain": 3,
+          "first_checkpoint_successor_bitwise": "NOT AVAILABLE",
+          "first_output_bitwise": "PASS",
+          "stored_states": 1024
+        }
+      ],
+      "complete_four_chain_fit": true,
+      "data_SHA256": "6bb414f1d8b543afa714997aec73e86c22f3cd8dfc973783c60ccc44ce3198bb",
+      "domain": "real",
+      "id": "B3-T-B2R-Q-6-real",
+      "identity_SHA256": "4c4ced6087ac2d4f0c063852e93140ee412a3af40663dbedd3e9cc95548319a2",
+      "orphans": [],
+      "phase": "T",
+      "source_commit": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "source_files_verified": true
+    }
+  ],
+  "source_blob_entries_verified": 19,
+  "source_code_at_actual_run_versions": true,
+  "status": "PASS",
+  "stored_full_population_outputs": 4702208
+}

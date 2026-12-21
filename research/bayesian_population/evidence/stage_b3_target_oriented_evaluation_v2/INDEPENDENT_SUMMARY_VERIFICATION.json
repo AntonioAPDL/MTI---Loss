@@ -1,0 +1,68 @@
+{
+  "SBC_families": 16,
+  "all_failed_and_unresolved_denominators_retained": true,
+  "all_mechanism_action_target_crosschecks": 684,
+  "core_completed": 102,
+  "core_requested": 102,
+  "independent_scientific_datasets": 96,
+  "oracle_same_data_fits": 6,
+  "records": [
+    {
+      "id": "B3-SBC-real-0",
+      "identity_SHA256": "1da7fcfcc3c25ce8010497e57891422a21ca6c4537c21232ee9da397606fd7fe",
+      "independent_reduction_checks": 38,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    },
+    {
+      "id": "B3-SBC-positive-0",
+      "identity_SHA256": "81a32d7fcc48d33bcd938753c906fd74debe73f6f12864bff78bd7a7d6773572",
+      "independent_reduction_checks": 38,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    },
+    {
+      "id": "B3-M-real-tail3-0",
+      "identity_SHA256": "1eb33503d13fe106b04a8e7ae692445a64d2999cdc0d36ea9e2f853c391bd9fc",
+      "independent_reduction_checks": 76,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    },
+    {
+      "id": "B3-M-real-tail3-0-oracle",
+      "identity_SHA256": "efacd35c06e9847db0ad5380bf0ed5bd37d616b389dd995fdb9610c2e89631d1",
+      "independent_reduction_checks": 76,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    },
+    {
+      "id": "B3-M-positive-tail3-0",
+      "identity_SHA256": "7de83c18b80ad339f8861f433bb74d521b24eed81f9220d2a184d1e642243b56",
+      "independent_reduction_checks": 76,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    },
+    {
+      "id": "B3-M-positive-tail3-0-oracle",
+      "identity_SHA256": "8c61a8e9b7e39c51cd0d2e82596db5a95e5ebdc6c70ef85b8ae7b9ff695737d5",
+      "independent_reduction_checks": 76,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    },
+    {
+      "id": "B3-M-positive-tail0-0",
+      "identity_SHA256": "45c21caadb940ce838a35e6e952ce753b15c93834b72da86748af0a7518eeba2",
+      "independent_reduction_checks": 76,
+      "scope": "Plain sums, independently interpolated sorted quantiles, SD/D reconstruction and coherent numerical event enclosure/counts; no production summary helper",
+      "source": "6312f0c5ac9e8a6131242229a58af3777cbc603d",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

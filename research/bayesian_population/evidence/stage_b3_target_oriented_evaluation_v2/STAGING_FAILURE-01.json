@@ -1,0 +1,7 @@
+{
+  "UTC": 1797853206.4305828,
+  "status": "SYNTAX_FAILURE_PRESERVED",
+  "file": "release-staging/delivery_b3.py",
+  "reason": "Generic bootstrap replacement also matched an indented fallback block. Private actual helper and frozen sampler checkout unchanged; all partial staged files preserved.",
+  "correction": "Anchor replacements to complete unindented lines; prepare a new staging directory and compile every candidate."
+}
