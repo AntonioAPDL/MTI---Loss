@@ -1,0 +1,16 @@
+{
+  "baseline_paths": 1475,
+  "changed_allowed_paper": [
+    "paper/contact-inference.tex",
+    "paper/discussion.tex",
+    "paper/manuscript.tex",
+    "paper/supp-stability.tex",
+    "paper/supplement.tex"
+  ],
+  "companions_unchanged": true,
+  "frozen_B3_receipts_unchanged": true,
+  "immutable_paths": 1466,
+  "scope": "Original worktree file bytes, filesystem modes and Git modes; frozen external seal receipts and all companion HEAD/status readbacks. No rehash of private historic banks.",
+  "status": "PASS",
+  "unchanged_baseline_paths": 1470
+}

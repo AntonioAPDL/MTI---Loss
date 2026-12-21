@@ -1,0 +1,143 @@
+{
+  "cap_seconds": 28800,
+  "charged_CPU_seconds": 317.00564878,
+  "delivery_reserve_seconds": 3600,
+  "final_receipt": "Private FINAL_RESOURCES.json after final Git/recovery. Do not sum nested Stage A ledgers.",
+  "ledger": [
+    {
+      "CPU_seconds": 120,
+      "UTC": "2026-12-21T15:28:53.945298+00:00",
+      "label": "Startup and bounded unmetered administration allowance",
+      "measured": false
+    },
+    {
+      "CPU_seconds": 0.831139871,
+      "UTC": "2026-12-21T15:30:50.804461+00:00",
+      "failed": false,
+      "label": "Register isolated scope and protected source basis-1797867050804146981",
+      "peak_RSS_KiB": 20596,
+      "wall_seconds": 2.7875309884548187
+    },
+    {
+      "CPU_seconds": 0.19628848000000002,
+      "UTC": "2026-12-21T15:33:22.480692+00:00",
+      "failed": false,
+      "label": "Bounded public originals and inventory retrieval-1797867202480480387",
+      "peak_RSS_KiB": 26148,
+      "wall_seconds": 1.4930607005953789
+    },
+    {
+      "CPU_seconds": 15.480231644,
+      "UTC": "2026-12-21T15:34:34.118637+00:00",
+      "failed": false,
+      "label": "Existing Stage A proof transport and frozen-display checks-1797867274118445239",
+      "peak_RSS_KiB": 122412,
+      "wall_seconds": 8.731909655034542
+    },
+    {
+      "CPU_seconds": 0.085622042,
+      "UTC": "2026-12-21T15:35:18.731790+00:00",
+      "failed": false,
+      "label": "Private primary-source readable extraction-1797867318731586979",
+      "peak_RSS_KiB": 18744,
+      "wall_seconds": 0.08591685071587563
+    },
+    {
+      "CPU_seconds": 4.3007449509999995,
+      "UTC": "2026-12-21T15:35:22.877368+00:00",
+      "failed": false,
+      "label": "Raw inventory whole-grain and display reproduction-1797867322877126940",
+      "peak_RSS_KiB": 122708,
+      "wall_seconds": 5.111970458179712
+    },
+    {
+      "CPU_seconds": 0.47837248,
+      "UTC": "2026-12-21T15:37:07.180499+00:00",
+      "failed": false,
+      "label": "Implement focused supported manuscript interpretation edits-1797867427180220078",
+      "peak_RSS_KiB": 19496,
+      "wall_seconds": 0.5282251238822937
+    },
+    {
+      "CPU_seconds": 0.13357819199999998,
+      "UTC": "2026-12-21T15:38:08.729079+00:00",
+      "failed": true,
+      "label": "Four focused new deterministic interpretation and source tests-1797867488728704612",
+      "peak_RSS_KiB": 24700,
+      "wall_seconds": 0.1643732376396656
+    },
+    {
+      "CPU_seconds": 9.879549529999998,
+      "UTC": "2026-12-21T15:38:21.289564+00:00",
+      "failed": false,
+      "label": "Build supported current manuscript and supplement-1797867501289315691",
+      "peak_RSS_KiB": 34168,
+      "wall_seconds": 13.891776442527771
+    },
+    {
+      "CPU_seconds": 0.172355478,
+      "UTC": "2026-12-21T15:38:36.772408+00:00",
+      "failed": false,
+      "label": "Correct authorship-only guard and rerun four focused checks-1797867516772108186",
+      "peak_RSS_KiB": 24564,
+      "wall_seconds": 0.7665165141224861
+    },
+    {
+      "CPU_seconds": 0.07822096099999999,
+      "UTC": "2026-12-21T15:39:34.663517+00:00",
+      "failed": false,
+      "label": "Focused closest-source deposited bibliographic metadata-1797867574663255456",
+      "peak_RSS_KiB": 23620,
+      "wall_seconds": 1.537321861833334
+    },
+    {
+      "CPU_seconds": 16.953974533,
+      "UTC": "2026-12-21T15:39:45.288546+00:00",
+      "failed": false,
+      "label": "Render every canonical page for actual visual review-1797867585288224520",
+      "peak_RSS_KiB": 88688,
+      "wall_seconds": 11.002764768898487
+    },
+    {
+      "CPU_seconds": 10.243889546,
+      "UTC": "2026-12-21T15:40:52.733258+00:00",
+      "failed": false,
+      "label": "Independent-path deterministic PDF reproduction check-1797867652732823210",
+      "peak_RSS_KiB": 34664,
+      "wall_seconds": 20.682241912931204
+    },
+    {
+      "CPU_seconds": 0.5298535200000001,
+      "UTC": "2026-12-21T15:50:05.877358+00:00",
+      "failed": false,
+      "label": "visual-and-editorial-evidence-1797868205877084819",
+      "peak_RSS_KiB": 19956,
+      "wall_seconds": 0.5267167463898659
+    },
+    {
+      "CPU_seconds": 16.930776812,
+      "UTC": "2026-12-21T15:50:30.185486+00:00",
+      "failed": true,
+      "label": "final-canonical-validation-1797868230184843067",
+      "peak_RSS_KiB": 120504,
+      "wall_seconds": 8.798038840293884
+    },
+    {
+      "CPU_seconds": 0.71105074,
+      "UTC": "2026-12-21T15:51:31.718550+00:00",
+      "failed": false,
+      "label": "correct-portable-scope-and-final-focused-check-1797868291718214896",
+      "peak_RSS_KiB": 24572,
+      "wall_seconds": 0.7627519406378269
+    },
+    {
+      "CPU_seconds": 120,
+      "UTC": "2026-12-21T15:53:51.372868+00:00",
+      "label": "Bounded final reporting Git network and unmetered administration allowance",
+      "measured": false,
+      "scope": "Conservative allowance for remaining editor/tool/CLI administration through final remote/resource readback; measured wrapper tasks remain separate."
+    }
+  ],
+  "max_numerical_concurrency": 3,
+  "wall_seconds": 1498.322397
+}

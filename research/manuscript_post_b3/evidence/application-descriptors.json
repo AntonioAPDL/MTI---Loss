@@ -1,0 +1,25 @@
+{
+  "arithmetic": {
+    "Span_reduction_percent": 63.359319631467045,
+    "aperture_span_um": 12,
+    "central80_span_um": 18.53,
+    "mean_difference_um": 0.07
+  },
+  "interpretation": "Aggregate descriptors only, not yield, paired raw distribution, independent lots, hard optical cuts or fitted population.",
+  "original_ZIP_SHA256": "a29628871220f31926a06732d3db319ef3f8c1b875ec06a0225aea2d654081ab",
+  "source": "Wang et al. publisher supplement Table S1",
+  "source_values": {
+    "fraction_Span": 0.517,
+    "fraction_d10_um": 27.7,
+    "fraction_d43_um": 36.5,
+    "fraction_d90_um": 46.23,
+    "nominal_apertures_um": [
+      28,
+      40
+    ],
+    "unsieved_Span": 1.411,
+    "unsieved_d43_um": 36.43
+  },
+  "status": "PASS",
+  "supplement_PDF_SHA256": "fecd03efbd1646b0a3bd4b76a68d2bdba776eff454cac9c17037b012862109c8"
+}

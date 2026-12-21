@@ -1,0 +1,166 @@
+{
+  "BB_infeasible_actions": 36,
+  "BB_qualified_confidently_wrong": 0,
+  "SBC_families": [
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "mu",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "M2",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "SD",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 7,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "tail_mass",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "N_ambiguous_eligible": 9,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "tail_M2",
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "content",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 5,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "displacement",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "real",
+      "target": "score",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "mu",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "M2",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "SD",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "tail_mass",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 1,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "tail_M2",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "content",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "displacement",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    },
+    {
+      "N_ambiguous_eligible": 0,
+      "N_generated": 32,
+      "N_rank_eligible": 32,
+      "domain": "positive",
+      "target": "score",
+      "verdict": "NO_DETECTED_DEPARTURE_AT_RESOLUTION"
+    }
+  ],
+  "baseline_claim_ledger": {
+    "SHA256": "bc1061f2a7b8cbbb736ca901dde67e4b10d38e284226bd4287e798341d014e55",
+    "path": "paper/revision/claims.csv",
+    "rows": 1304,
+    "unchanged": true
+  },
+  "independent_unit_check": "checks.py test_frozen_B3_denominators_and_qualifications",
+  "new_B3_source_paths": [
+    {
+      "SHA256": "c42ae6f837a9fbb19f5808aeb2e87db4b7f1fff6c0409c93862beeee4cd8f605",
+      "path": "research/bayesian_population/evidence/stage_b3_target_oriented_evaluation_v2/PRIMARY_ENDPOINTS.csv"
+    },
+    {
+      "SHA256": "0476026159881216841ddd75c4429154664e2c974ca1dbb5b83b314ace642e59",
+      "path": "research/bayesian_population/evidence/stage_b3_target_oriented_evaluation_v2/FIXED_ACTIONS.csv"
+    },
+    {
+      "SHA256": "9de3b7079a0d236daf667f54a984166fd39fe7f62622875119f6de20e873dd97",
+      "path": "research/bayesian_population/evidence/stage_b3_target_oriented_evaluation_v2/SBC_VALIDATED_COMPACT.json.gz"
+    },
+    {
+      "SHA256": "52e83c3e03e69035f949c22772a8c64385c891e3144136d029734178e94ed959",
+      "path": "research/bayesian_population/evidence/stage_b3_target_oriented_evaluation_v2/ORACLE_SCOPE_NOTE.json"
+    },
+    {
+      "SHA256": "d20bc20e1d512124c6b7e742b948c42ae0dc842bfe58726522ac927c1623870a",
+      "path": "research/bayesian_population/evidence/stage_b3_target_oriented_evaluation_v2/delivery-closeout.json"
+    }
+  ],
+  "new_application_arithmetic": "application-descriptors.json",
+  "new_manuscript_B3_numbers": 0,
+  "status": "PASS"
+}

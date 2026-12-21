@@ -70,8 +70,8 @@ class PostB3(unittest.TestCase):
         patterns = [r'\$[^$]*\$', r'\\\[.*?\\\]',
                     r'\\begin\{(theorem|prop|proposition|equation|align\*?)\}.*?\\end\{\1\}']
         checked = 0
-        for row in base['protected_files']:
-            name = row['path']
+        names = [r['path'] for r in base['protected_files']] + base['allowed_current_paper']
+        for name in names:
             if not (name.startswith('paper/') and name.endswith('.tex')):
                 continue
             before = subprocess.check_output(['git','show',base['baseline']+':'+name],cwd=ROOT,text=True)

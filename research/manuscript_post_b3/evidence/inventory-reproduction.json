@@ -1,0 +1,204 @@
+{
+  "Hamburg_and_Ottawa_volume_penalty_zero_at_25": true,
+  "claim_displays_and_sources_unchanged": true,
+  "commands": [
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/inventory_recheck/recheck.py"
+      ],
+      "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/whole-grain-grid.log",
+      "log_SHA256": "8c8bda7b627f3cadd508155c093b1d9dc815a2f4334d97476a8b927369ccfed6",
+      "name": "whole-grain-grid",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/verify_and_build.py",
+        "--raw-dir",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/raw",
+        "--output",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/raw-displays"
+      ],
+      "log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/raw-display-crosswalk.log",
+      "log_SHA256": "9aa50aadd3cc784b1413000b4b058bd1a3b9d9b867e05871218fefc01bc363aa",
+      "name": "raw-display-crosswalk",
+      "status": "PASS"
+    }
+  ],
+  "exact_primary_rows": [
+    {
+      "constrained_Dcount": -9.995885659148554,
+      "constrained_Dvolume": -102.95946323402698,
+      "constrained_SDcount": 155.62678899699685,
+      "constrained_SDvolume": 125.64256374712168,
+      "constrained_count": 0.8000497698146074,
+      "constrained_lower": 205.1393798331232,
+      "constrained_upper": 750.1154379457869,
+      "constrained_volume": 0.6207080393490819,
+      "constrained_width": 544.9760581126636,
+      "extra": 34.15962893663311,
+      "free_Dcount": -50.86897530719028,
+      "free_Dvolume": -147.81752036117405,
+      "free_SDcount": 147.19398998226166,
+      "free_SDvolume": 116.51178273463324,
+      "free_count": 0.8000497698146074,
+      "free_lower": 170.70913154307243,
+      "free_upper": 681.5255607191029,
+      "free_volume": 0.4749669197666129,
+      "free_width": 510.8164291760305,
+      "lot": "hamburg-0000004",
+      "measure": "number"
+    },
+    {
+      "constrained_Dcount": 177.74041567986515,
+      "constrained_Dvolume": 9.61885545325384,
+      "constrained_SDcount": 115.8291801948918,
+      "constrained_SDvolume": 116.53630880804208,
+      "constrained_count": 0.4461863879557048,
+      "constrained_lower": 447.7144545236743,
+      "constrained_upper": 905.383916285514,
+      "constrained_volume": 0.8000180645367668,
+      "constrained_width": 457.6694617618397,
+      "extra": 5.505119152658949,
+      "free_Dcount": 197.38767966587275,
+      "free_Dvolume": 24.290471663690504,
+      "free_SDcount": 111.92679028189848,
+      "free_SDvolume": 115.4142941369141,
+      "free_count": 0.411471942267015,
+      "free_lower": 478.6852616682798,
+      "free_upper": 930.8496042774606,
+      "free_volume": 0.8000094039105307,
+      "free_width": 452.1643426091808,
+      "lot": "hamburg-0000004",
+      "measure": "volume"
+    },
+    {
+      "constrained_Dcount": 9.86093893011854,
+      "constrained_Dvolume": 0.9579635744783674,
+      "constrained_SDcount": 27.642260351179686,
+      "constrained_SDvolume": 26.74038055200258,
+      "constrained_count": 0.8001188001188001,
+      "constrained_lower": 450.8739533576097,
+      "constrained_upper": 561.4399307704637,
+      "constrained_volume": 0.8308712830690026,
+      "constrained_width": 110.56597741285395,
+      "extra": 3.100724226837656,
+      "free_Dcount": 14.11313378310752,
+      "free_Dvolume": 4.994901201636982,
+      "free_SDcount": 26.94255963962604,
+      "free_SDvolume": 26.41794481193772,
+      "free_count": 0.8001188001188001,
+      "free_lower": 461.2771856338629,
+      "free_upper": 568.7424388198792,
+      "free_volume": 0.851245180490385,
+      "free_width": 107.4652531860163,
+      "lot": "ottawa-0000009",
+      "measure": "number"
+    },
+    {
+      "constrained_Dcount": 18.45099284479877,
+      "constrained_Dvolume": 8.377573307184257,
+      "constrained_SDcount": 23.629985798714536,
+      "constrained_SDvolume": 23.48035395622042,
+      "constrained_count": 0.7347787347787348,
+      "constrained_lower": 476.1275045297748,
+      "constrained_upper": 568.7424388198792,
+      "constrained_volume": 0.8000047415841518,
+      "constrained_width": 92.61493429010444,
+      "extra": 0.0,
+      "free_Dcount": 18.45099284479877,
+      "free_Dvolume": 8.377573307184257,
+      "free_SDcount": 23.629985798714536,
+      "free_SDvolume": 23.48035395622042,
+      "free_count": 0.7347787347787348,
+      "free_lower": 476.1275045297748,
+      "free_upper": 568.7424388198792,
+      "free_volume": 0.8000047415841518,
+      "free_width": 92.61493429010444,
+      "lot": "ottawa-0000009",
+      "measure": "volume"
+    }
+  ],
+  "existing_allowance_grid_rows": 24,
+  "existing_grid_allowances": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    2000
+  ],
+  "five_TeX_tables_bytes_equal": [
+    "contact_table.tex",
+    "coverage_detail.tex",
+    "functional_table.tex",
+    "inventory_table.tex",
+    "protection_detail.tex"
+  ],
+  "full_inventory_metrics": [
+    {
+      "SD": 205.82982393519774,
+      "distinct_diameters": 7672,
+      "grains": 8037,
+      "lot": "hamburg-0000004",
+      "maximum_diameter_formula_error_um": 4.360956040727615e-13,
+      "mean": 450.93437042034935,
+      "measure": "number",
+      "total_volume_mm3": 643.936113623
+    },
+    {
+      "SD": 177.70260709454226,
+      "distinct_diameters": 7672,
+      "grains": 8037,
+      "lot": "hamburg-0000004",
+      "maximum_diameter_formula_error_um": 4.360956040727615e-13,
+      "mean": 682.5607976139212,
+      "measure": "volume",
+      "total_volume_mm3": 643.936113623
+    },
+    {
+      "SD": 51.262174024331486,
+      "distinct_diameters": 3330,
+      "grains": 3367,
+      "lot": "ottawa-0000009",
+      "maximum_diameter_formula_error_um": 2.379485497527867e-13,
+      "mean": 503.11269702960124,
+      "measure": "number",
+      "total_volume_mm3": 231.149856401234
+    },
+    {
+      "SD": 41.08158903071339,
+      "distinct_diameters": 3330,
+      "grains": 3367,
+      "lot": "ottawa-0000009",
+      "maximum_diameter_formula_error_um": 2.379485497527867e-13,
+      "mean": 516.3816352670909,
+      "measure": "volume",
+      "total_volume_mm3": 231.149856401234
+    }
+  ],
+  "numerical_claim_rows": 1304,
+  "original_byte_hashes_verified": [
+    {
+      "SHA256": "6d0df5a690c672ba3bda1fe9de4b66ef1156488a599a5c76506c7a3eb896d861",
+      "fresh_retrieval_status": "RETRIEVED",
+      "name": "hamburg-0000004.csv",
+      "raw_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/raw/hamburg-0000004.csv",
+      "selection": "FRESH_PUBLIC_BYTES_MATCH_HISTORICAL_DIGEST",
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/sources/1797867200987441620/hamburg-0000004.csv"
+    },
+    {
+      "SHA256": "4161806d5eec3f19144c2cab9558ff9e05cf512594b58aca341d98c13123264b",
+      "fresh_retrieval_status": "RETRIEVED",
+      "name": "ottawa-0000009.csv",
+      "raw_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/raw/ottawa-0000009.csv",
+      "selection": "FRESH_PUBLIC_BYTES_MATCH_HISTORICAL_DIGEST",
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/sources/1797867200987441620/ottawa-0000009.csv"
+    }
+  ],
+  "primary_content": 0.8,
+  "scope": "Fresh original bytes and deterministic existing solver/reference; entire144-row historical grid not rerun. New claim is24 c=.8 rows plus four free/constrained primary comparisons. Raw data stay private.",
+  "status": "PASS"
+}

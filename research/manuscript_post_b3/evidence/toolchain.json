@@ -1,0 +1,10 @@
+{
+  "DPI": 120,
+  "FORCE_SOURCE_DATE": 1,
+  "Python": "3.11.13",
+  "SOURCE_DATE_EPOCH": 1797595200,
+  "document_passes_per_build": 3,
+  "independent_builds": 2,
+  "numerical_threads": 1,
+  "pdfTeX": "3.14159265-2.6-1.40.19, TeX Live2018"
+}

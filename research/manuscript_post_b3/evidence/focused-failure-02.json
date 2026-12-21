@@ -1,0 +1,8 @@
+{
+  "cause": "Portable source-inputs lists1466 immutable paths, excluding9 editable sources; the loop omitted those allowed sources and counted11 instead of20 TeX inputs.",
+  "correction": "Use immutable path names plus explicit allowed current paper paths. Retain full equation/theorem/title/author comparisons across all20 TeX inputs. No paper or threshold change.",
+  "failed_log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/focused-final.log",
+  "failed_log_SHA256": "eb0842ddc07e115ba6961cb4dd531ed83950efc0a7c1a3e4285ac6f6fab03f95",
+  "prior_success": "Original private baseline check included all1475 paths and had passed; final portable regression exposed missing-scope bug.",
+  "status": "CORRECTED"
+}

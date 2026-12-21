@@ -1,0 +1,151 @@
+{
+  "failure_history": [
+    "FOCUSED_FAILURE_01.json",
+    "FOCUSED_FAILURE_02.json"
+  ],
+  "focused_command": [
+    "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "research.manuscript_post_b3.checks"
+  ],
+  "focused_log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/focused-final-corrected.log",
+  "focused_log_SHA256": "fc7aa2956581c2098f9e722bdf24230756e717c4ecf1e2a2f3c44faa2b97bdbb",
+  "focused_source_SHA256": "a3ed236b0d61098aa94db464a0ccb8abaeeccbda96f83b9a37ff2481b5391179",
+  "inherited_unit_tests": 15,
+  "new_unit_tests": 4,
+  "nine_commands": [
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/contact_check.py"
+      ],
+      "exit_code": 0,
+      "name": "contact_check.py",
+      "wall_seconds": 0.8685125894844532
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/rank_check.py"
+      ],
+      "exit_code": 0,
+      "name": "rank_check.py",
+      "wall_seconds": 2.5737490095198154
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/calculation_checks.py"
+      ],
+      "exit_code": 0,
+      "name": "calculation_checks.py",
+      "wall_seconds": 2.222356393933296
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/prose_check.py"
+      ],
+      "exit_code": 0,
+      "name": "prose_check.py",
+      "wall_seconds": 0.8681300804018974
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/convex_order_check.py"
+      ],
+      "exit_code": 0,
+      "name": "convex_order_check.py",
+      "wall_seconds": 1.3181211948394775
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/paper/revision/verify_and_build.py",
+        "--output",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/final_checks/validation/1797868221441443096/displays"
+      ],
+      "exit_code": 0,
+      "name": "frozen-display-reproduction",
+      "wall_seconds": 2.022256087511778
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/final_checks/review-input/MTI_StageA_checks.py"
+      ],
+      "exit_code": 0,
+      "name": "embedded-exact-arithmetic",
+      "wall_seconds": 4.2764474414289
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "research.manuscript_stage_a.checks"
+      ],
+      "exit_code": 0,
+      "name": "new-adversarial-tests",
+      "wall_seconds": 1.2697212360799313
+    },
+    {
+      "command": [
+        "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "research.bayesian_population.dpm_target_qualification.tests.Transport"
+      ],
+      "exit_code": 0,
+      "name": "existing-stability-regressions",
+      "wall_seconds": 1.219252061098814
+    }
+  ],
+  "paper_source_commit": "f7d0b9547da57082486dfe98cf94a0f4f38e2a2c",
+  "preservation": {
+    "baseline_paths": 1475,
+    "changed_allowed_paper": [
+      "paper/contact-inference.tex",
+      "paper/discussion.tex",
+      "paper/manuscript.tex",
+      "paper/supp-stability.tex",
+      "paper/supplement.tex"
+    ],
+    "companions_unchanged": true,
+    "frozen_B3_receipts_unchanged": true,
+    "immutable_paths": 1466,
+    "status": "PASS"
+  },
+  "scientific_datasets_generated": 0,
+  "stage_a_verdict": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/final_checks/validation/1797868221441443096/verdict.json",
+  "stage_a_verdict_SHA256": "e3edabdd181f448b4c71052dcdcc3d24f01cf68898b82cf60fd23df2619439ef",
+  "status": "PASS",
+  "table_reproduction": [
+    {
+      "bytes_equal": true,
+      "name": "contact_table.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "coverage_detail.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "functional_table.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "inventory_table.tex"
+    },
+    {
+      "bytes_equal": true,
+      "name": "protection_detail.tex"
+    }
+  ],
+  "total_distinct_unit_tests": 19
+}

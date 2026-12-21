@@ -1,0 +1,216 @@
+{
+  "records": [
+    {
+      "DOI": "10.1214/aos/1176350823",
+      "SHA256": "6fda2aafea82ed49edbf8af5b37b1a085b789a7c969fdacfd7f84ca3507339ec",
+      "URL": "https://api.crossref.org/works/10.1214/aos/1176350823",
+      "UTC": "2026-12-21T15:39:33.127603+00:00",
+      "access": "DEPOSITED_METADATA_ONLY",
+      "authors": [
+        {
+          "family": "Grubel",
+          "given": "R."
+        }
+      ],
+      "issue": "2",
+      "journal": [
+        "The Annals of Statistics"
+      ],
+      "pages": "619-628",
+      "published": {
+        "date-parts": [
+          [
+            1988,
+            6,
+            1
+          ]
+        ]
+      },
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/metadata/0.json",
+      "status": "PASS",
+      "title": [
+        "The Length of the Shorth"
+      ],
+      "volume": "16"
+    },
+    {
+      "DOI": "10.1214/aoms/1177728077",
+      "SHA256": "c661cc46c46508e760c07eac51ea42eccd3590803f7be09e4f225813c8f4e7a8",
+      "URL": "https://api.crossref.org/works/10.1214/aoms/1177728077",
+      "UTC": "2026-12-21T15:39:33.129008+00:00",
+      "access": "DEPOSITED_METADATA_ONLY",
+      "authors": [
+        {
+          "family": "Bahadur",
+          "given": "R. R."
+        },
+        {
+          "family": "Savage",
+          "given": "Leonard J."
+        }
+      ],
+      "issue": "4",
+      "journal": [
+        "The Annals of Mathematical Statistics"
+      ],
+      "pages": "1115-1122",
+      "published": {
+        "date-parts": [
+          [
+            1956,
+            12
+          ]
+        ]
+      },
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/metadata/1.json",
+      "status": "PASS",
+      "title": [
+        "The Nonexistence of Certain Statistical Procedures in Nonparametric Problems"
+      ],
+      "volume": "27"
+    },
+    {
+      "DOI": "10.1214/aoms/1177731788",
+      "SHA256": "129d7dddb209b3aa95b13c0c842ed2e27e1f68dd60ccb5167617248ad886fc6d",
+      "URL": "https://api.crossref.org/works/10.1214/aoms/1177731788",
+      "UTC": "2026-12-21T15:39:34.198829+00:00",
+      "access": "DEPOSITED_METADATA_ONLY",
+      "authors": [
+        {
+          "family": "Wilks",
+          "given": "S. S."
+        }
+      ],
+      "issue": "1",
+      "journal": [
+        "The Annals of Mathematical Statistics"
+      ],
+      "pages": "91-96",
+      "published": {
+        "date-parts": [
+          [
+            1941,
+            3
+          ]
+        ]
+      },
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/metadata/2.json",
+      "status": "PASS",
+      "title": [
+        "Determination of Sample Sizes for Setting Tolerance Limits"
+      ],
+      "volume": "12"
+    },
+    {
+      "DOI": "10.1214/aoms/1177731286",
+      "SHA256": "5f3ad3cadbbea2c3e88629ebb4175120255ba791a5cf3e3b4c4e7aa24350c7df",
+      "URL": "https://api.crossref.org/works/10.1214/aoms/1177731286",
+      "UTC": "2026-12-21T15:39:34.202270+00:00",
+      "access": "DEPOSITED_METADATA_ONLY",
+      "authors": [
+        {
+          "family": "Robbins",
+          "given": "Herbert"
+        }
+      ],
+      "issue": "2",
+      "journal": [
+        "The Annals of Mathematical Statistics"
+      ],
+      "pages": "214-216",
+      "published": {
+        "date-parts": [
+          [
+            1944,
+            6
+          ]
+        ]
+      },
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/metadata/3.json",
+      "status": "PASS",
+      "title": [
+        "On Distribution-free Tolerance Limits in Random Sampling"
+      ],
+      "volume": "15"
+    },
+    {
+      "DOI": "10.1080/00401706.2026.2699103",
+      "SHA256": "889059b85bde30c1796a1979b207b9247d71468e9c1fd6b6c621c19859a26236",
+      "URL": "https://api.crossref.org/works/10.1080/00401706.2026.2699103",
+      "UTC": "2026-12-21T15:39:34.425264+00:00",
+      "access": "DEPOSITED_METADATA_ONLY",
+      "authors": [
+        {
+          "family": "Pourmohamad",
+          "given": "Tony"
+        },
+        {
+          "family": "Richardson",
+          "given": "Robert"
+        },
+        {
+          "family": "Sans\u00f3",
+          "given": "Bruno"
+        }
+      ],
+      "issue": null,
+      "journal": [
+        "Technometrics"
+      ],
+      "pages": "1-13",
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            28
+          ]
+        ]
+      },
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/metadata/4.json",
+      "status": "PASS",
+      "title": [
+        "Calibrated Bayesian Nonparametric Tolerance Intervals"
+      ],
+      "volume": null
+    },
+    {
+      "DOI": "10.1002/gdj3.70008",
+      "SHA256": "a1341af81cecabf6c2b077080803839035096e75614304a2eed9006857b10324",
+      "URL": "https://api.crossref.org/works/10.1002/gdj3.70008",
+      "UTC": "2026-12-21T15:39:34.435020+00:00",
+      "access": "DEPOSITED_METADATA_ONLY",
+      "authors": [
+        {
+          "family": "Vego",
+          "given": "Ilija"
+        },
+        {
+          "family": "Marks",
+          "given": "Benjy"
+        }
+      ],
+      "issue": "3",
+      "journal": [
+        "Geoscience Data Journal"
+      ],
+      "pages": null,
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            5,
+            23
+          ]
+        ]
+      },
+      "source_path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/metadata/5.json",
+      "status": "PASS",
+      "title": [
+        "The Sand Atlas"
+      ],
+      "volume": "12"
+    }
+  ],
+  "status": "REVIEWED"
+}

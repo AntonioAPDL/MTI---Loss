@@ -1,0 +1,28 @@
+test_closed_whole_unit_report_must_be_rechecked (research.manuscript_post_b3.checks.PostB3.test_closed_whole_unit_report_must_be_rechecked) ... ok
+test_frozen_B3_denominators_and_qualifications (research.manuscript_post_b3.checks.PostB3.test_frozen_B3_denominators_and_qualifications) ... ok
+test_half_line_minimum_is_not_projection (research.manuscript_post_b3.checks.PostB3.test_half_line_minimum_is_not_projection) ... ok
+test_theorems_equations_title_and_authorship_preserved (research.manuscript_post_b3.checks.PostB3.test_theorems_equations_title_and_authorship_preserved) ... FAIL
+
+======================================================================
+FAIL: test_theorems_equations_title_and_authorship_preserved (research.manuscript_post_b3.checks.PostB3.test_theorems_equations_title_and_authorship_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/worktree/research/manuscript_post_b3/checks.py", line 68, in test_theorems_equations_title_and_authorship_preserved
+    self.assertEqual(re.findall(pattern,before),re.findall(pattern,after),name)
+AssertionError: Lists differ: ['\\author{}\\date{Working paper \\quad 18 December 2026}'] != ['\\author{}\\date{Working paper \\quad 21 December 2026}']
+
+First differing element 0:
+'\\author{}\\date{Working paper \\quad 18 December 2026}'
+'\\author{}\\date{Working paper \\quad 21 December 2026}'
+
+- ['\\author{}\\date{Working paper \\quad 18 December 2026}']
+?                                          -
+
++ ['\\author{}\\date{Working paper \\quad 21 December 2026}']
+?                                         +
+ : paper/manuscript.tex
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.054s
+
+FAILED (failures=1)

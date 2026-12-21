@@ -1,0 +1,223 @@
+{
+  "DPI": 120,
+  "documents": [
+    {
+      "PDF_SHA256": "d055e91f8a1e01ef19a84c4a55819ab12a5ff45c5b74d12f31b056c56924613e",
+      "document": "MTI_Manuscript",
+      "page_count": 20,
+      "pages": [
+        {
+          "PNG_SHA256": "d68941fbe0b4558a30e945ded71e333d69db956d128206903fa5ac838ed2f745",
+          "page": 1,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "4e99615b0e999e6e1ddd29668fdd67ee7d1db5b07bed515b8d0fe07c17713786",
+          "page": 2,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "6a301fe101a3cb74c9a6d43d31102257aecd95077ea1d957db674f470467539b",
+          "page": 3,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "09770e8aaee9782ebad8fe91a72e7a45f701c1aab751ff3c474932ac932f39d3",
+          "page": 4,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "cdd62acad69d435bd62b7f058992f57c3357b92dedf1d0210999232a14f82804",
+          "page": 5,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "78a0dc01f2cff14d866e02c33568dda0520a615e13b8aa2d8a3d74c9344f4336",
+          "page": 6,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "639422a57814137b5784190877f1a580e0db405295cb3956a5bc1ab4bbb87ab0",
+          "page": 7,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "2eff52ed190fe8b5d911529163795f9f5d2a820d88fcc7eacd0cdaf9a3df10d0",
+          "page": 8,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "6bd1161512c1d19696d7ca600551feba86d9181e9eedcd79ad89a9eac83a40b6",
+          "page": 9,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "a738bc8d9711992b2475c1b8b501f1ed7ee6563febc32f1c7b07ba421274440b",
+          "page": 10,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "7eac0696b61aeb2033b87ea552956489b40cd6d92f00f51344d0c337a00f3549",
+          "page": 11,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "432a39eeccda25b921438ccdf253169e7c482f0b3ee459009c9cc192581a8070",
+          "page": 12,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "69776f15ca669dcf16ff7578b9efd2639754fa76bb7cddd2558047ce28d308a9",
+          "page": 13,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "4327e823855c239253f49e7da8267c513159ff258eb3f4196bb600282a683d1b",
+          "page": 14,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "eae188ffc8c460914e841e9613e477f190e49ec11f12c73574c1858b94cb99a9",
+          "page": 15,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "1b64217f866c45a164509808a71aecb8925ec73177744a1cca3c9cdc3bd39cf5",
+          "page": 16,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "9b84313880e23dbd93e28ad61c08ff0f2914597267da6c310605a5c1e7489cb4",
+          "page": 17,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "c0084f6e2f9c977b8b8a8789c421b9ec9550409293e86d2d038f1ba43b409395",
+          "page": 18,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "f23dd172446d27174114e10c2e46dc4011718c44cf05da7e146c954edecb55ef",
+          "page": 19,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "9dea68eb3128679c41822d445aba0862733a41a8a78a4714c2f640128f34e855",
+          "page": 20,
+          "reviewed": true
+        }
+      ]
+    },
+    {
+      "PDF_SHA256": "563e9d0c5aee34aed90a62c4ccbe3553d3efb3d40de4e44c7b1db71d9a0285fd",
+      "document": "MTI_Supplement",
+      "page_count": 19,
+      "pages": [
+        {
+          "PNG_SHA256": "f7e5f60b936e5fb0c5cda90b1064c236d957dde152581b2ded82eb06aac078eb",
+          "page": 1,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "0ac3d35b092cb2bbed01cb4b5eeba296604acb1f3ebba54398876c143d103c3a",
+          "page": 2,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "c0f9cffc10a95adfbbc3e471ec7bffcdc4e8f18373b84b19bf43aa2dc04aecff",
+          "page": 3,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "fbd2356ce79d589ac494c99132416dec2defa3e67b60af5c72b4b5d4b41d750b",
+          "page": 4,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "4ff9f1c176ebfe14675ed79642d30f18feb5dc12496a1261966ea0fc61a1ef6b",
+          "page": 5,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "22cde83ffd20adac804442e3507a37bbb1aafccba21a3211af26729200f14be7",
+          "page": 6,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "4992d5f5e60077cf6822baab6768894482b190e769fb00142a25eafb6f1fa371",
+          "page": 7,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "786bda7d08c1bc159c6dbd03277d891ed0ada85a233e5030bdf3415af8622a17",
+          "page": 8,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "615eb167f1a69cef54951eebf4eaf216c4115d4442fc6f9eb299cdc28a169078",
+          "page": 9,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "5bf48a96e37689f8e42f60aa015c4ca5f2c8a2969de22f21c4444d7dd91ac5fb",
+          "page": 10,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "a36f05e60a0becd8c8744db54fd005ebd0a73577de85e7c46c1a87e14a10d75c",
+          "page": 11,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "9f4b22c6fc516f6513a6b048cfc200a7017d97bb04b6a58bc24c5c1b26a761c4",
+          "page": 12,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "af144a7138bf11f4776b9db85aa0db3129a7ebc8e983bcb936132b2ca8c33767",
+          "page": 13,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "85b8b940652526faf638887de95635111a26d12c7da64298561efabe1430d9b3",
+          "page": 14,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "919bdb42b4e6931e6b94e6d143f4cbc26cdef91695cd54d67394f81e0b727863",
+          "page": 15,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "a0430c8b0ed97099b56c1e17348cf0f4abd13442b18dded88d7b10ea2a853f07",
+          "page": 16,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "07b692226a7409d5559b8da57c0266e316bb808f9a76bb00ecf86f11b14fe8a5",
+          "page": 17,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "d38e0d88753ad8d331d8748612fa4cb2d8288986758a474e172c4c950d3e3aaf",
+          "page": 18,
+          "reviewed": true
+        },
+        {
+          "PNG_SHA256": "48d25e2395962ef308476ee750c58e931b67c0c32d5727f4289e4ef159cb9ac6",
+          "page": 19,
+          "reviewed": true
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "All39 pages actually viewed: manuscript1-20 and supplement1-19.",
+    "Equations, captions, tables, figures, contents and references fit; no clipping or unresolved labels seen.",
+    "Main20-page count vs prior19 follows short substantive additions and reference reflow; final page contains references.",
+    "Supplement table S2 continues onto S17 as before; readable continuation.",
+    "One underfull hbox badness1019 in supplementary S8 prose; visually acceptable on S17. No overfull box, undefined reference/citation or remaining rerun warning."
+  ],
+  "reviewer": "Codex internal visual inspection, not human approval",
+  "status": "PASS"
+}

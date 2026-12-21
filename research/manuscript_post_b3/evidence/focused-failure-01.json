@@ -1,0 +1,7 @@
+{
+  "failed_log": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_post_b3_20261221/focused-tests.log",
+  "failed_log_SHA256": "85e0fd9eba1a35c2069c9b57d4b31a5ac6c2d607b0ef68c91c658182ee96ae14",
+  "failure": "Authorship regex incorrectly included same-line working-paper date; authorized18-to21December update was flagged. Narrow capture to author argument, keeping date review separate.",
+  "scientific_source_unchanged": true,
+  "status": "CORRECTED_CHECK_BUG"
+}

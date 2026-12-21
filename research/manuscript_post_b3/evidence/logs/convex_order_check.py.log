@@ -1,0 +1,1 @@
+PASS: 240 independent LP comparisons; fractional boundary atoms, gaps, nonzero shifts and MPI retained/full/rejected convex order. Numerical fixtures support, rather than replace, the proof.
