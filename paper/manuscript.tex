@@ -258,12 +258,23 @@ joint feasibility one. Thus observed endpoint pairs suffice for the exact
 posterior-constrained optimum; an approximate search does not inherit that
 optimality automatically.
 
-Our reporting rule, Strict, considers spans containing at least 467 of
-500 observations. Under iid sampling from a continuous distribution,
-the probability that every such span contains at least 90\% of the
-population is approximately .95525 (Supplement Section~\ref{S-supp:rank}).
-Thus even after selection the report is a 90\% content tolerance interval
-with at least 95\% confidence. This confidence applies to content alone.
+Let $V_{(i)}$ be the order statistics of $n\ge2$ independent standard
+uniforms. For $0<c,\alpha<1$, choose the smallest $k\in\{2,\ldots,n\}$ with
+\[
+ \Pr\left\{\min_{1\le i\le n-k+1}
+ (V_{(i+k-1)}-V_{(i)})\ge c\right\}\ge1-\alpha .
+\]
+For iid observations from a continuous law, every interval containing
+at least $k$ observations contains one of these spans on the probability
+scale. Thus even after selection the tolerance interval has content at
+least $c$ with confidence at least $1-\alpha$. If the sample range fails
+the criterion, no such $k$ exists. Supplement Section~\ref{S-supp:rank}
+gives the feasibility condition and evaluates the scan for $c\ge1/2$.
+
+For $n=500$, $c=.90$ and confidence .95, Strict requires at least 467
+observations (simultaneous probability .95525). The following posterior
+thresholds are specific to the study. The implementation requires 500
+distinct positive finite readings.
 Using 768 common posterior draws, select the shortest eligible span with
 estimated joint feasibility at least .99. Accept it only if at least 744
 of 768 independent check draws succeed. Otherwise check the shortest span

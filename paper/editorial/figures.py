@@ -212,3 +212,14 @@ sources=['run16/geometry.py','run16/out/coverage.csv','run16/out/function.csv','
   gap_threshold=q,figures=['population','gap','coverage','reporting','allowance'],
   scope='Saved results and deterministic population calculations only; all original figure assets and generation source preserved.'),indent=2)+'\n')
 print('Five figures and four tables generated from verified inputs.')
+
+# Descriptive reduction in mean width on the same samples, relative to H1.
+paired = P.set_index(['law', 'method'])
+rank_rows = []
+for law in D.law:
+    s, h = (paired.loc[(law, method)] for method in ('Strict', 'Trim1'))
+    assert s.N == h.N == 12000 and s.available == h.available == 1
+    reduction = 100 * (h.W - s.W) / h.W
+    rank_rows.append(f'{law} & {s.J:.4f} & {h.J:.4f} & {s.W:.3f} & {h.W:.3f} & {reduction:.2f}' + r' \\')
+assert len(rank_rows) == 15
+(OUT/'rank_rows.tex').write_text('\n'.join(rank_rows)+'\n')

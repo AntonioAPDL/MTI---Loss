@@ -1,32 +1,21 @@
 \section{Discussion}
-The retained mean gives interval placement an interpretable coordinate.
-The tilted residual-product loss fixes that coordinate and the content,
-while width selects among admissible shifts. The resulting constraint
-can change the observations retained even when it adds little width.
-For the two sand inventories, the definition of retention and an absolute
-mean allowance produce different selections; neither choice is universal.
+For a measured inventory, specify the retention measure and acceptable
+mean displacement, then minimize width over whole units. In the sand
+inventories, the same displacement allowance had different width costs.
+Inference for future lots requires additional sampling assumptions.
 
-At smooth positive contact, endpoint location and width have different
-local behavior. The directional endpoint limit prevents the specified
-Bayesian-bootstrap equal-tail intervals from attaining pointwise coverage
-at exact contact, despite the Gaussian leading width term.
-At the sample sizes studied, endpoint coverage did not exhibit the limiting
-collapse, while width undercoverage persisted even for the normal law.
-Accurate width estimation therefore does not ensure accurate endpoint
-uncertainty. Confidence sets for near-minimizing intervals may be useful,
-but their construction and calibration remain open here.
+For a sample, use Strict when content protection suffices and posterior
+assessment of the mean constraint is acceptable. If both requirements
+need distribution-free protection, use a rank interval whose joint bound
+meets the required confidence, such as $H_1$ at the study settings.
+The unrestricted maximin bound places no limit on width. Strict saved
+little width relative to $H_1$ on Below, where its joint success also fell
+below that of Dense. On Stretch a few extreme differences accounted for
+much of the mean width gain over Dense. The Bayesian bootstrap cannot
+represent unobserved tails that may shift the population mean.
 
-For a short tolerance interval, ranks protect content and the Bayesian
-bootstrap assesses joint feasibility. The unrestricted joint reliability
-bound allows arbitrarily wide reports. In simulations, shorter average
-width at a common reliability floor did not establish an advantage at
-equal reliability. On Below, Strict had lower joint success at nearly
-the same width as Dense. On Stretch, a few large paired differences
-accounted for much of the average width gain.
-
-The Bayesian bootstrap cannot represent unobserved tails that may shift
-the population mean. Extrapolation requires credible scale and tail
-information. For a measured inventory, the practitioner can instead
-choose the retention measure and an acceptable mean displacement directly.
-Inference for future lots requires assumptions about sampling, dependence
-and physical bounds.
+To estimate the population optimum, optimize separately in each Bayesian
+bootstrap draw. Stable widths need not imply stable endpoints or contact.
+At smooth positive contact, directional endpoint errors lead to vanishing
+equal-tail coverage in the limit. The finite samples studied did not show
+this collapse, and width intervals undercovered even for the normal law.

@@ -46,22 +46,35 @@ Complete results are in Supplement Section~\ref{S-supp:simulation}.
 The two-uniform mixture illustrates a separate difficulty. At $n=1500$, coverage of width was .9445 at allowance .20 and .8730 at .25. The population optimum drops from 2.981 to .957 between those allowances. None of the grid points coincides with the discontinuity. These results concern points on each side.
 
 \subsection{Reliability and width of reported intervals}
-Every primary procedure returned an interval for every sample. Strict and Dense cleared the lower probability limit of .95 for all 15 laws. Figure~\ref{fig:comparison} gives all paired width comparisons. We specified Stretch and Below in advance as favorable and adverse cases, respectively.
+All five procedures returned an interval on every sample. The joint bound of .9585
+applies to $H_1=[X_{(2)},X_{(499)}]$. No such bound has been established
+for Strict. Relative to $H_1$, Strict had lower mean width and lower
+estimated joint reliability in all 15 populations (Table~\ref{tab:rank}). Mean width
+reductions ranged from 0.54\% on Below to 38.99\% on LN090. This
+retrospective comparison describes a trade-off at different reliabilities.
 
-\begin{figure}[ht]
-\centering\includegraphics[width=\linewidth]{editorial/reporting.pdf}
-\caption{Joint reliability and paired width differences at $n=500$,
-$c=.90$, $\eta=.10$, from 12,000 samples per law. Left: circles (Strict)
-and squares (Dense) are point estimates; each segment joins an estimate to
-its capped one-sided Chernoff lower confidence bound, adjusted over 75
-law--procedure combinations. Right: circles are estimated mean width
-differences, Strict minus Dense in population SD units; each segment joins
-an estimate to its capped one-sided paired $t$ upper confidence bound,
-adjusted over 15 laws. Filled circles mark comparisons meeting the common
-reliability-floor criterion; open circles mark the others. Each family
-uses error probability .025. Shift labels give (probability, shift); other
-population definitions are in the supplement.}\label{fig:comparison}
-\end{figure}
+\begin{table}[htbp]
+\centering\small
+\caption{Strict and $H_1$ on the same 12,000 samples per population
+($n=500$, $c=.90$, $\eta=.10$). Joint success is the fraction satisfying
+both population constraints. Mean widths are in population SDs.
+Reduction is $100(1-\overline W_{\rm Strict}/\overline W_{H_1})$,
+computed before rounding. A rate of 1 denotes no observed failures.
+See Supplement Sections~\ref{S-app:laws} and~\ref{S-supp:simulation} for labels.}\label{tab:rank}
+\begin{tabular}{lrrrrr}
+\toprule
+&\multicolumn{2}{c}{Joint success}&\multicolumn{2}{c}{Mean width}&Reduction\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Population&Strict&$H_1$&Strict&$H_1$&(\%)\\\midrule
+\input{editorial/rank_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prespecified paired width comparison used Dense (Supplement
+Figure~\ref{S-fig:comparison}). Strict and Dense cleared the adjusted
+.95 joint reliability floor for all 15 laws. Stretch and Below were the
+prespecified favorable and adverse cases.
 
 On Stretch the two joint success rates were .9929 and .9915 for Strict and Dense. Their mean widths were 5.716 and 6.206 in population standard deviations. The paired difference was $-.491$ (Monte Carlo standard error .064) with upper limit $-.303$. Median widths were much closer, 4.338 and 4.373. The 120 largest absolute differences, 1\% of samples, contributed $-.439$ to the signed mean difference and 47.76\% of the sum of absolute paired differences. Thus the advantage in expectation depended heavily on a small fraction of samples.
 
