@@ -1,0 +1,22 @@
+{
+  "CPU_seconds_authorized": 57600,
+  "Python": "3.11.13",
+  "base": "0a6ed272b46d6c22762754f635251b73987dcf3f",
+  "config_sha256": "dc48463fecfddc2e47fbdae34f084b7d44742f1d4435008512595199fe543161",
+  "host": "jerez.be.ucsc.edu",
+  "interpreter": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
+  "mpmath": "1.3.0",
+  "numpy": "2.3.5",
+  "other_jobs_untouched": true,
+  "preservation": {
+    "all_bytes_FS_and_Git_modes": true,
+    "protected_paths": 877,
+    "status": "PASS"
+  },
+  "registration_commit": "3195ad6f8d51123f970c6a74b06262fac68df654",
+  "remote_refs": "0a6ed272b46d6c22762754f635251b73987dcf3f\trefs/heads/main\n0a6ed272b46d6c22762754f635251b73987dcf3f\trefs/heads/research/mti-stage-b1r-prior-refinement",
+  "scipy": "1.17.0",
+  "site": "Standalone Stat servers per /etc/motd; no scheduler detected; local bounded execution under fresh explicit author authorization",
+  "status": "PASS",
+  "workers_limit": 4
+}

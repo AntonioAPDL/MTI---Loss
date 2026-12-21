@@ -1,0 +1,10 @@
+{
+  "source": "Attached explicit execution authorization",
+  "attachment": "/home/jaguir26/.codex/attachments/a75279f0-5a58-4c13-aa9b-371c31a2aca9/Pasted text.txt",
+  "SHA256": "ce2a6ac00f4e37c105c18b67fc60963af992d8d3c868112af0a2b64e186bad78",
+  "UTC": "2026-12-21T00:37:36.858258+00:00",
+  "total_CPU_hours": 16,
+  "engineering_CPU_hours": 1,
+  "fresh_allocation": true,
+  "no_reconfirmation_required": true
+}

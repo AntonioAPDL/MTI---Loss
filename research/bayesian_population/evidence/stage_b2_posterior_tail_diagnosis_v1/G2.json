@@ -1,0 +1,65 @@
+{
+  "N_attempted": 8,
+  "N_qualified": 7,
+  "N_requested": 8,
+  "rows": [
+    {
+      "domain": "real",
+      "id": "R1-E-real-0",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-E-real-0/result.json",
+      "sha256": "91a26d214273833cfcb2c122501cd4a32140f45c609c26bcde5ae3d6fcc10fdf",
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "id": "R1-E-real-1",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-E-real-1/result.json",
+      "sha256": "dff437b72f9cd0773c81642a846e88829fdf76ce8ec130fb9047158e783d3d0d",
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "id": "R1-E-positive-0",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-E-positive-0/result.json",
+      "sha256": "b99f86313e08a084c9a378c6a5057f34bcd24ce9f5f0928adbc244346967afe3",
+      "status": "UNRESOLVED"
+    },
+    {
+      "domain": "positive",
+      "id": "R1-E-positive-1",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-E-positive-1/result.json",
+      "sha256": "d98ddfb46f262dd1f17ce0393628ca048d42ca9048dea8cd05e1e913aae3a96c",
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "id": "R1-L-real-0",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-L-real-0/result.json",
+      "sha256": "0dc05370ce8104c20403a48e24534b9a4e172b4dbdbea0d9dc8e6cd340a0caae",
+      "status": "PASS"
+    },
+    {
+      "domain": "real",
+      "id": "R1-L-real-1",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-L-real-1/result.json",
+      "sha256": "e120951b01243f67a526a64e63cde1f0f46bc39d41c48ca4180809a5d3893029",
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "id": "R1-L-positive-0",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-L-positive-0/result.json",
+      "sha256": "f17b0ca2057229b67a23c22dac0802ce45873f133bbc32e684ded192bc9964ad",
+      "status": "PASS"
+    },
+    {
+      "domain": "positive",
+      "id": "R1-L-positive-1",
+      "path": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/fits/R1-L-positive-1/result.json",
+      "sha256": "495e6c14b3888b3e5446d99cff42d956db98178bfacd9b4feedcdd0e266fe688",
+      "status": "PASS"
+    }
+  ],
+  "scope": "All required engineering+locked fixtures, both registered domains; no success-only narrowing",
+  "status": "UNRESOLVED"
+}

@@ -1,0 +1,340 @@
+{
+  "all_replays_use_same_saved_state_and_output_seed": true,
+  "no_new_stochastic_draws": true,
+  "rows": [
+    {
+      "checkpointed_pairs": 18944,
+      "data_SHA256_little_endian_float64": "2626bdab8985fd20c2fcbcc133c24035fc67f190a6b9e002feec8aea2863f030",
+      "domain": "positive",
+      "first_output_bitwise_replay": "PASS",
+      "id": "E-positive-0",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 8,
+      "role": "original interrupted engineering",
+      "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        4608,
+        2048
+      ]
+    },
+    {
+      "checkpointed_pairs": 14080,
+      "data_SHA256_little_endian_float64": "fdac50dd7cca28cc4d1295ff9d4bad57c44ff19180f402b3ae14c74685596cca",
+      "domain": "positive",
+      "first_output_bitwise_replay": "PASS",
+      "id": "E-positive-1",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 12,
+      "role": "original interrupted engineering",
+      "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        3840,
+        2048,
+        2048
+      ]
+    },
+    {
+      "checkpointed_pairs": 18688,
+      "data_SHA256_little_endian_float64": "c22c92dbf5c77d262fedb7260cfbeaf06faa4934dd731faac0d5f0d6a5778d78",
+      "domain": "real",
+      "first_output_bitwise_replay": "PASS",
+      "id": "E-real-0",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 8,
+      "role": "original interrupted engineering",
+      "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        4352,
+        2048
+      ]
+    },
+    {
+      "checkpointed_pairs": 14848,
+      "data_SHA256_little_endian_float64": "9fb9b6e1e1b21952af03a3e602b98a32ccf7fdd8c2175e131f49cad5c01a3a07",
+      "domain": "real",
+      "first_output_bitwise_replay": "PASS",
+      "id": "E-real-1",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 12,
+      "role": "original interrupted engineering",
+      "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        4608,
+        2048,
+        2048
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "2626bdab8985fd20c2fcbcc133c24035fc67f190a6b9e002feec8aea2863f030",
+      "domain": "positive",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-E-positive-0",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 8,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "fdac50dd7cca28cc4d1295ff9d4bad57c44ff19180f402b3ae14c74685596cca",
+      "domain": "positive",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-E-positive-1",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 12,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    },
+    {
+      "checkpointed_pairs": 8192,
+      "data_SHA256_little_endian_float64": "c22c92dbf5c77d262fedb7260cfbeaf06faa4934dd731faac0d5f0d6a5778d78",
+      "domain": "real",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-E-real-0",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 8,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        2048,
+        2048,
+        2048,
+        2048
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "9fb9b6e1e1b21952af03a3e602b98a32ccf7fdd8c2175e131f49cad5c01a3a07",
+      "domain": "real",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-E-real-1",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 12,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "0941643c8051785d9bb811eb0297e37bc3543442d28e9bf4a73769ccd0975a22",
+      "domain": "positive",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-L-positive-0",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 4,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "f95f916c71abb9e212476d4e35f6119367a9e12e2975dc00d7ca25eb1b1f7807",
+      "domain": "positive",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-L-positive-1",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 25,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "24e47000b4620fcdbe8de4c1cc0e71d922b606074f2b160811ec6ba40133fe6f",
+      "domain": "real",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-L-real-0",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 4,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    },
+    {
+      "checkpointed_pairs": 24576,
+      "data_SHA256_little_endian_float64": "277619e2d7e74eac66f3619eb42e5df530f39b55f54a8865bb60de73e4dc9256",
+      "domain": "real",
+      "first_output_bitwise_replay": "PASS",
+      "id": "R1-L-real-1",
+      "input_provenance": "Deterministically reconstructed after fitting from recorded formula/environment and verified by bitwise first-output replay; not claimed prehashed",
+      "n": 25,
+      "role": "corrected qualification",
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "source_files_verified": true,
+      "stored_pairs_by_chain": [
+        6144,
+        6144,
+        6144,
+        6144
+      ]
+    }
+  ],
+  "source_commit": "964619807269fac82a809bfacdf10280902ec65b",
+  "status": "PASS",
+  "unique_data_arrays": {
+    "0941643c8051785d9bb811eb0297e37bc3543442d28e9bf4a73769ccd0975a22": [
+      0.6703200460356393,
+      0.9048374180359595,
+      1.2214027581601699,
+      2.718281828459045
+    ],
+    "24e47000b4620fcdbe8de4c1cc0e71d922b606074f2b160811ec6ba40133fe6f": [
+      -0.4,
+      -0.1,
+      0.2,
+      1.6
+    ],
+    "2626bdab8985fd20c2fcbcc133c24035fc67f190a6b9e002feec8aea2863f030": [
+      0.3689189326368374,
+      0.5617798322755584,
+      0.7278177050999424,
+      0.9028020665496141,
+      1.1076625066022092,
+      1.373970422803444,
+      1.7800567812293597,
+      2.710622609830645
+    ],
+    "277619e2d7e74eac66f3619eb42e5df530f39b55f54a8865bb60de73e4dc9256": [
+      -1.334936791910685,
+      -1.010602836487955,
+      -0.8330085176039903,
+      -0.7022075715297214,
+      -0.5949873070978291,
+      -0.5019255892226452,
+      -0.41817451350539603,
+      -0.3408603332602266,
+      -0.2681010341369131,
+      -0.1985625122646083,
+      -0.13123076144220308,
+      -0.06528191833245534,
+      0.0,
+      0.06528191833245543,
+      0.131230761442203,
+      0.1985625122646083,
+      0.2681010341369132,
+      0.34086033326022647,
+      0.41817451350539603,
+      0.5019255892226452,
+      0.594987307097829,
+      0.7022075715297214,
+      0.8330085176039903,
+      1.010602836487955,
+      4.0
+    ],
+    "9fb9b6e1e1b21952af03a3e602b98a32ccf7fdd8c2175e131f49cad5c01a3a07": [
+      -1.1255818574794594,
+      -0.7477270972444051,
+      -0.5279415709749433,
+      -0.35653948375376365,
+      -0.20711558657684384,
+      -0.06801174614914901,
+      0.06801174614914893,
+      0.20711558657684384,
+      0.35653948375376376,
+      0.5279415709749433,
+      0.7477270972444051,
+      4.0
+    ],
+    "c22c92dbf5c77d262fedb7260cfbeaf06faa4934dd731faac0d5f0d6a5778d78": [
+      -0.9971783538291551,
+      -0.5766452633622694,
+      -0.3177046672245352,
+      -0.10225194499661096,
+      0.10225194499661096,
+      0.3177046672245352,
+      0.5766452633622694,
+      0.9971783538291551
+    ],
+    "f95f916c71abb9e212476d4e35f6119367a9e12e2975dc00d7ca25eb1b1f7807": [
+      0.263174809707191,
+      0.36399948124847836,
+      0.4347393957698262,
+      0.4954902653452412,
+      0.5515695668419507,
+      0.6053638545653276,
+      0.6582473453491401,
+      0.71115822642147,
+      0.7648305032093006,
+      0.8199085148003273,
+      0.8770153697067955,
+      0.9368033241153295,
+      1.0,
+      1.067459918488601,
+      1.1402308722757284,
+      1.2196482680064988,
+      1.3074792333777305,
+      1.4061568338061339,
+      1.5191857697042308,
+      1.651899089214758,
+      1.8130079324817872,
+      2.0182031211112355,
+      2.30022861910001,
+      2.747256662482346,
+      7.38905609893065
+    ],
+    "fdac50dd7cca28cc4d1295ff9d4bad57c44ff19180f402b3ae14c74685596cca": [
+      0.3244636208382004,
+      0.47344141704867715,
+      0.5898178190861958,
+      0.7000948285520797,
+      0.8129256812601885,
+      0.9342494996787976,
+      1.0703778812231721,
+      1.2301247494725605,
+      1.42837792712764,
+      1.6954387738730905,
+      2.112193745603766,
+      7.38905609893065
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "rows": [
+    {
+      "id": "R1-E-positive-0",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 22927.8804894051,
+          "ess_tail": 24217.6900121305,
+          "mcse_mean": 0.00146678410393837,
+          "mean": 1.17455067501219,
+          "rhat": 1.00007469933535,
+          "sd": 0.222118170088777,
+          "variable": "retained_first_moment"
+        },
+        "mean": 1.174550675012191
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "19741.1769412412",
+          "ess_tail": "22690.6988873609",
+          "mcse_mean": "0.00177085848659533",
+          "mean": "0.19214648505057",
+          "rhat": "1.00002514849747",
+          "sd": "0.260969564934272",
+          "variable": "tail_M1"
+        },
+        "mean": 0.19214648505057005
+      }
+    },
+    {
+      "id": "R1-E-positive-1",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 23852.3206403262,
+          "ess_tail": 23223.3643711678,
+          "mcse_mean": 0.00123205063075881,
+          "mean": 1.14645165377662,
+          "rhat": 0.999895195105091,
+          "sd": 0.189895394661313,
+          "variable": "retained_first_moment"
+        },
+        "mean": 1.1464516537766183
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "20252.8997914379",
+          "ess_tail": "22794.1174934802",
+          "mcse_mean": "0.00358527384544159",
+          "mean": "0.567899087749461",
+          "rhat": "0.999937343229078",
+          "sd": "0.505068877392709",
+          "variable": "tail_M1"
+        },
+        "mean": 0.5678990877494606
+      }
+    },
+    {
+      "id": "R1-E-real-0",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 7704.59237162559,
+          "ess_tail": 7936.75987120248,
+          "mcse_mean": 0.00211700713202753,
+          "mean": -0.00330424548333954,
+          "rhat": 1.00035218907606,
+          "sd": 0.185836470961326,
+          "variable": "retained_first_moment"
+        },
+        "mean": -0.003304245483339543
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "7154.89010721119",
+          "ess_tail": "7581.38635700089",
+          "mcse_mean": "0.000397834021515787",
+          "mean": "0.00782587908571661",
+          "rhat": "1.00014242890851",
+          "sd": "0.0344122733325729",
+          "variable": "tail_M1"
+        },
+        "mean": 0.007825879085716612
+      }
+    },
+    {
+      "id": "R1-E-real-1",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 22141.7200417838,
+          "ess_tail": 23233.8999178157,
+          "mcse_mean": 0.000960375651709099,
+          "mean": -0.0471372875132908,
+          "rhat": 1.00001648236851,
+          "sd": 0.143090121721043,
+          "variable": "retained_first_moment"
+        },
+        "mean": -0.047137287513290826
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "15638.2612240764",
+          "ess_tail": "20596.635993353",
+          "mcse_mean": "0.00207274324883893",
+          "mean": "0.262413085587062",
+          "rhat": "1.00023099522994",
+          "sd": "0.255046342519221",
+          "variable": "tail_M1"
+        },
+        "mean": 0.2624130855870615
+      }
+    },
+    {
+      "id": "R1-L-positive-0",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 22969.9503864103,
+          "ess_tail": 23390.3572227764,
+          "mcse_mean": 0.0020981943988625,
+          "mean": 1.34449817366718,
+          "rhat": 1.00020748551749,
+          "sd": 0.316666485770015,
+          "variable": "retained_first_moment"
+        },
+        "mean": 1.3444981736671828
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "22115.6735073079",
+          "ess_tail": "23898.0246828635",
+          "mcse_mean": "0.00337673532844176",
+          "mean": "0.395094301884379",
+          "rhat": "1.00002700507826",
+          "sd": "0.511994831645118",
+          "variable": "tail_M1"
+        },
+        "mean": 0.3950943018843794
+      }
+    },
+    {
+      "id": "R1-L-positive-1",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 24173.5852016648,
+          "ess_tail": 24707.8934073342,
+          "mcse_mean": 0.00088135385659245,
+          "mean": 1.16440124615973,
+          "rhat": 1.00009214665778,
+          "sd": 0.137312944241675,
+          "variable": "retained_first_moment"
+        },
+        "mean": 1.1644012461597255
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "19447.8482673922",
+          "ess_tail": "23427.4198276982",
+          "mcse_mean": "0.0018869497118077",
+          "mean": "0.343898467549303",
+          "rhat": "1.00009067226467",
+          "sd": "0.261139724341354",
+          "variable": "tail_M1"
+        },
+        "mean": 0.3438984675493026
+      }
+    },
+    {
+      "id": "R1-L-real-0",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 22977.0318265262,
+          "ess_tail": 23954.1316619356,
+          "mcse_mean": 0.00153411513445687,
+          "mean": 0.17623499072685,
+          "rhat": 1.00000280157224,
+          "sd": 0.23252096621754,
+          "variable": "retained_first_moment"
+        },
+        "mean": 0.17623499072685
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "22138.1741484276",
+          "ess_tail": "23383.7785103411",
+          "mcse_mean": "0.000955267270398466",
+          "mean": "0.0729350481157796",
+          "rhat": "1.0001444818763",
+          "sd": "0.140982065794684",
+          "variable": "tail_M1"
+        },
+        "mean": 0.07293504811577964
+      }
+    },
+    {
+      "id": "R1-L-real-1",
+      "precision_status": "UNRESOLVED/descriptive: no separate prospective MCSE margin registered; no qualification promotion",
+      "retained_first_moment": {
+        "diagnostic": {
+          "ess_bulk": 23633.2034888496,
+          "ess_tail": 23371.7619271957,
+          "mcse_mean": 0.000695135016264861,
+          "mean": -0.0278574555266819,
+          "rhat": 0.999971974947833,
+          "sd": 0.106863867099006,
+          "variable": "retained_first_moment"
+        },
+        "mean": -0.027857455526681906
+      },
+      "tail_first_moment": {
+        "diagnostic": {
+          "ess_bulk": "15924.5674499762",
+          "ess_tail": "21943.2374624644",
+          "mcse_mean": "0.00105989248274116",
+          "mean": "0.131553339420505",
+          "rhat": "1.00001434895073",
+          "sd": "0.130898628578109",
+          "variable": "tail_M1"
+        },
+        "mean": 0.13155333942050526
+      }
+    }
+  ],
+  "scope": "No post-outcome precision threshold invented; operational cohort screens and closed G2 unchanged",
+  "source_commit": "964619807269fac82a809bfacdf10280902ec65b",
+  "status": "DESCRIPTIVE ONLY"
+}

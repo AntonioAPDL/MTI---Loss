@@ -1,0 +1,7 @@
+{
+  "scope": "Independent deterministic checks and bounded fixed-seed software fixtures; no MCMC convergence claim",
+  "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6",
+  "status": "PASS",
+  "verdict": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/stage_b2_posterior_tail_diagnosis_v1_20261220/tests/1797814105709477747/verdict.json",
+  "verdict_SHA256": "55809a19fadb0702dc4d05b53a0838598fd55a910bed0bc18449b37f3f8807ed"
+}

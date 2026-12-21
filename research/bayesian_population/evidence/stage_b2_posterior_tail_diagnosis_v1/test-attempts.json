@@ -1,0 +1,88 @@
+[
+  {
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "205b6f63f67c34084f95e6a119317d1213f2b569ca29a99af6705b0fe969dc18",
+    "skipped": 0,
+    "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6",
+    "sources": {
+      "__init__.py": "17b9be66003f169c96712b15c9c817a8c4fa9ed311cdec63985be79da5b83d47",
+      "calibration.py": "5a8629cd102eb67243f4577f05311ab5c3e5446130fea018a108ad02b36f2509",
+      "cli.py": "92666ef98bb0b0a9de085d7e2dc90b7a0e817d2f2c93c51318607949a63c609e",
+      "common.py": "0e868506aacefec51d22c6cefdc1e877cbd6885d5e0f07f655c137e500a710cf",
+      "fixtures.py": "848e8f43cbc4497bce3e217bce7b528cf3e6c70167fb479dd31721bd1a6fb6bf",
+      "functionals.py": "909700e6979cc8779299eb13f3a2a3b130c428a1d4ea38db758a2317b47e164f",
+      "oracles.py": "3d0de98fb426a824ef1d54d943f4df2700446cb924601a9d113cd18c8dcec354",
+      "posterior.py": "c8d14f769ed102ab7550e51a72de9deba6e4dc3f94d79e55966a85915b205212",
+      "study.py": "9517035db76450e858d8d693205db324b6fb71f1af79d9811a23ecd7f4a1c7fc",
+      "tests.py": "c02c44654fe85b13cfc28d3a87e5d2f6ce4ae2d7d17cbed1dc6c61bca766bd02"
+    },
+    "status": "PASS",
+    "tests_run": 29
+  },
+  {
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "9057f2a8581dcdbd7981875fecdad8137ed6c0d1a4a963c27555fd8cd446f20d",
+    "skipped": 0,
+    "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+    "sources": {
+      "__init__.py": "17b9be66003f169c96712b15c9c817a8c4fa9ed311cdec63985be79da5b83d47",
+      "calibration.py": "5a8629cd102eb67243f4577f05311ab5c3e5446130fea018a108ad02b36f2509",
+      "cli.py": "25e4765bef7f8d9dc2959d4640a52841df0c823e9fafbac84ccca9bd312442f3",
+      "common.py": "f53d6a88cdf98055e6d95ed3a82cf73ab255d94382f6acc962df29e18e4ecd9f",
+      "fixtures.py": "848e8f43cbc4497bce3e217bce7b528cf3e6c70167fb479dd31721bd1a6fb6bf",
+      "functionals.py": "909700e6979cc8779299eb13f3a2a3b130c428a1d4ea38db758a2317b47e164f",
+      "oracles.py": "3d0de98fb426a824ef1d54d943f4df2700446cb924601a9d113cd18c8dcec354",
+      "posterior.py": "c8d14f769ed102ab7550e51a72de9deba6e4dc3f94d79e55966a85915b205212",
+      "study.py": "788fd660109db4d2c275103c7b276400f9d7b8649084f2937868f34c098cf79d",
+      "tests.py": "043cb135caf87376e78ab92eff0059a8ea1782cab26ff522a65bd3c3dfab8f18"
+    },
+    "status": "PASS",
+    "tests_run": 36
+  },
+  {
+    "counts": {
+      "research.bayesian_population.dpm_target_qualification.tests.Hierarchy": 8,
+      "research.bayesian_population.dpm_target_qualification.tests.Moments": 5,
+      "research.bayesian_population.dpm_target_qualification.tests.Residual": 3,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_independent_density_quadrature": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_registered_mass_ratio_quantiles": 1,
+      "research.bayesian_population.minimax_followup.tests.Gamma.test_restricted_predictive_extreme_fixtures": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.delivery_tests": 9,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.oracle_tests": 1,
+      "research.bayesian_population.stage_b2_posterior_tail_diagnosis.tests": 36
+    },
+    "distinct_tests": 65,
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "173d879b2f33f7aebf5fd8e6d97113e6572cb9f521db4f13f483f95358566d98",
+    "optional_NOT_RUN": [
+      "New C++/sanitizers: no native implementation introduced",
+      "Full unrelated historical 130-test suite",
+      "Scientific SBC/mechanisms: G2 closed"
+    ],
+    "regression_routing": "Only process-local MTI_MINIMAX_WORK/MTI_TARGET_WORK point to new B2 test directories; no historical source/root modified",
+    "skipped": [],
+    "source_commit": "a89909e4a6ef90117896d9990be576e3ecba4be2",
+    "source_files": {
+      "__init__.py": "17b9be66003f169c96712b15c9c817a8c4fa9ed311cdec63985be79da5b83d47",
+      "calibration.py": "71e6d7a25526c1acadf183538c7233e4cf85ce415268cf1889cf75cba1dd436d",
+      "cli.py": "42edc73f0810921262b027760a52f872bc52efdda14ebf330e978c52a9d4d4d4",
+      "common.py": "665fcbe6acd0a1b7abea82fc0f0352e28a4cc38cfe7adcf72b8e66e18d7a35b3",
+      "delivery_tests.py": "419a722c62d26559934c777611d6b90976e8bdba0a5bde2fae83dead73c2bfc6",
+      "fixtures.py": "848e8f43cbc4497bce3e217bce7b528cf3e6c70167fb479dd31721bd1a6fb6bf",
+      "functionals.py": "909700e6979cc8779299eb13f3a2a3b130c428a1d4ea38db758a2317b47e164f",
+      "later.py": "9edf5e757b09152079c547816eed0f08fb9eac44ef202dc853ea5e3d474937f5",
+      "oracle_tests.py": "f5ab3528b951bf20ba1ff75d0a9a1f28c8125afadf05b696fbecdddc4c1ff280",
+      "oracles.py": "3d0de98fb426a824ef1d54d943f4df2700446cb924601a9d113cd18c8dcec354",
+      "posterior.py": "c8d14f769ed102ab7550e51a72de9deba6e4dc3f94d79e55966a85915b205212",
+      "predictive_oracle.py": "e431489aad49576ef7409f8072bae2150f3e9c1484c53dfe5ae22d5a62a68c6d",
+      "reporting.py": "93339b89616ba0bb480d055f03623f63de5bc74ad6d2a0b3180681e6f1f87d35",
+      "study.py": "fccffb44cb6353f92f07f01a6663f5186a34322f98531c0450bf3d21cb1bd0d4",
+      "tests.py": "043cb135caf87376e78ab92eff0059a8ea1782cab26ff522a65bd3c3dfab8f18",
+      "validation.py": "0894fd21908156a3a5660c3e0af022561d67023f46d1bd3ed845d6f7ed951dc1"
+    },
+    "status": "PASS"
+  }
+]

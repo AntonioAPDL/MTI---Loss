@@ -1,0 +1,9 @@
+{
+  "CPU_snapshot_seconds": 4614.577324178,
+  "G2": "UNRESOLVED",
+  "gate_rows": 157,
+  "qualified": 7,
+  "requested": 8,
+  "source_commit": "045e214397cd96825938704fd100791517e538d0",
+  "status": "PASS"
+}

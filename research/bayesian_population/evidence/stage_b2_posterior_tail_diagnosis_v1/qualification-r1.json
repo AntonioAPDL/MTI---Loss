@@ -1,0 +1,1906 @@
+{
+  "N_attempted": 4,
+  "N_not_run": 0,
+  "N_qualified": 4,
+  "N_requested": 4,
+  "N_unresolved": 0,
+  "results": [
+    {
+      "CPU_seconds": 253.978196051,
+      "N_chains": 4,
+      "domain": "positive",
+      "extension_used": true,
+      "id": "R1-L-positive-0",
+      "identity_sha256": "b8f5287963d347df83198cf41a2ec141e2ed8b150c2abd7cd06a57d9592f8b1d",
+      "peak_RSS_KiB": 162460,
+      "phase": "B2a",
+      "posterior_fit": true,
+      "qualification": {
+        "RB_agreement": [
+          {
+            "difference": -0.002061631154019532,
+            "independent_chain_MCSE": 0.0018351132914465043,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "mu"
+          },
+          {
+            "difference": -0.08319566482404592,
+            "independent_chain_MCSE": 0.028383484709953517,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "M2"
+          },
+          {
+            "difference": 0.00021809761477770774,
+            "independent_chain_MCSE": 0.00042688151189959367,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_mass"
+          },
+          {
+            "difference": -0.08353177240222243,
+            "independent_chain_MCSE": 0.027379563650108366,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_M2"
+          },
+          {
+            "difference": 0.0003696546201914844,
+            "independent_chain_MCSE": 0.0001630786821765266,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "content"
+          }
+        ],
+        "independent_partition_agreement": {
+          "empirical_E_K": 2.4462890625,
+          "empirical_E_g": 0.19466737817275337,
+          "max_probability_error": 0.0030827361753394122,
+          "reference_E_K": 2.441508879217962,
+          "reference_E_g": 0.19556275792954672,
+          "status": "PASS"
+        },
+        "numerical_ambiguity_fraction": 0.0,
+        "q_chain_means": [
+          [
+            0.8349609375,
+            0.8349609375
+          ],
+          [
+            0.8382161458333334,
+            0.8382161458333334
+          ],
+          [
+            0.8343098958333334,
+            0.8343098958333334
+          ],
+          [
+            0.8377278645833334,
+            0.8377278645833334
+          ]
+        ],
+        "q_occurrences": [
+          5130,
+          5150,
+          5126,
+          5147
+        ],
+        "q_switches": [
+          1666,
+          1654,
+          1663,
+          1660
+        ],
+        "status": "PASS",
+        "targets": [
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 22433.0499148379,
+            "ess_tail": 24328.3193584154,
+            "mcse_mean": 0.00325918604573474,
+            "mean": 1.45798641928328,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999977256719234,
+            "sd": 0.486815234694124,
+            "status": "PASS",
+            "target": "mu",
+            "variable": "mu"
+          },
+          {
+            "MCSE_limit": 0.07064698135223325,
+            "constant": false,
+            "ess_bulk": 22717.2399436159,
+            "ess_tail": 24193.1443413776,
+            "mcse_mean": 0.0356977812839076,
+            "mean": 3.53234906761166,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999993799917992,
+            "sd": 5.53619689225671,
+            "status": "PASS",
+            "target": "M2",
+            "variable": "M2"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 23199.3537223117,
+            "ess_tail": 24151.307499623,
+            "mcse_mean": 0.00374608422347275,
+            "mean": 0.915952737955562,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00003761062104,
+            "sd": 0.575055890144403,
+            "status": "PASS",
+            "target": "SD",
+            "variable": "SD"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 21910.9999266045,
+            "ess_tail": 23908.5995765185,
+            "mcse_mean": 0.000705902538349064,
+            "mean": 0.0975233853104013,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00001331117815,
+            "sd": 0.105019979028636,
+            "status": "PASS",
+            "target": "tail_mass",
+            "variable": "tail_mass"
+          },
+          {
+            "MCSE_limit": 0.039986289584042094,
+            "constant": false,
+            "ess_bulk": 22255.2073486818,
+            "ess_tail": 22983.7321319627,
+            "mcse_mean": 0.0356660786964694,
+            "mean": 1.9993144792021,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00003390609911,
+            "sd": 5.53914103773942,
+            "status": "PASS",
+            "target": "tail_M2",
+            "variable": "tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 24176.9469239241,
+            "ess_tail": 23718.0110347589,
+            "mcse_mean": 0.000263024984439716,
+            "mean": 0.980567857954024,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999902501232817,
+            "sd": 0.0408659902714784,
+            "status": "PASS",
+            "target": "content",
+            "variable": "content"
+          },
+          {
+            "MCSE_limit": 0.002,
+            "constant": false,
+            "ess_bulk": 22082.3404695264,
+            "ess_tail": 22899.307583366,
+            "mcse_mean": 0.000580378808702334,
+            "mean": -0.0446288113319305,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00000386273525,
+            "sd": 0.0881778339009868,
+            "status": "PASS",
+            "target": "displacement",
+            "variable": "displacement"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 23755.328531112,
+            "ess_tail": null,
+            "mcse_mean": 0.00240065495984711,
+            "mean": 0.8363037109375,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 0.9998975327793,
+            "sd": 0.370007276555517,
+            "status": "PASS",
+            "target": "q_lower",
+            "variable": "q_lower"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 23755.328531112,
+            "ess_tail": null,
+            "mcse_mean": 0.00240065495984711,
+            "mean": 0.8363037109375,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 0.9998975327793,
+            "sd": 0.370007276555517,
+            "status": "PASS",
+            "target": "q_upper",
+            "variable": "q_upper"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 18505.0897441407,
+            "ess_tail": 21489.1052334581,
+            "mcse_mean": 0.00320955984588075,
+            "mean": 0.194667378172753,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00010933400248,
+            "sd": 0.437723853907047,
+            "status": "PASS",
+            "target": "g",
+            "variable": "g"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 21159.1915643665,
+            "ess_tail": 23674.594247538,
+            "mcse_mean": 0.0020417526502459,
+            "mean": 1.4600480504373,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00004448630783,
+            "sd": 0.297877118559312,
+            "status": "PASS",
+            "target": "RB_mu",
+            "variable": "RB_mu"
+          },
+          {
+            "MCSE_limit": 0.07231089464871417,
+            "constant": false,
+            "ess_bulk": 20690.0134171369,
+            "ess_tail": 23258.8923311233,
+            "mcse_mean": 0.0156531202728742,
+            "mean": 3.61554473243571,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00004357395753,
+            "sd": 2.33257786780498,
+            "status": "PASS",
+            "target": "RB_M2",
+            "variable": "RB_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 20404.0664430444,
+            "ess_tail": 23112.104676183,
+            "mcse_mean": 0.000462852235970581,
+            "mean": 0.0973052876956236,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.0001457279742,
+            "sd": 0.0674275125343155,
+            "status": "PASS",
+            "target": "RB_tail_mass",
+            "variable": "RB_tail_mass"
+          },
+          {
+            "MCSE_limit": 0.04165692503208653,
+            "constant": false,
+            "ess_bulk": 20338.4216486844,
+            "ess_tail": 23029.9582747074,
+            "mcse_mean": 0.0155497840325521,
+            "mean": 2.08284625160433,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00008716918538,
+            "sd": 2.32420848061553,
+            "status": "PASS",
+            "target": "RB_tail_M2",
+            "variable": "RB_tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 22696.0426691382,
+            "ess_tail": 24192.8736288285,
+            "mcse_mean": 0.000136706488581457,
+            "mean": 0.980198203333832,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00002130237438,
+            "sd": 0.0209432773694135,
+            "status": "PASS",
+            "target": "RB_content",
+            "variable": "RB_content"
+          }
+        ]
+      },
+      "retained_per_chain": 6144,
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "status": "PASS",
+      "summary": {
+        "M2": {
+          "mean": 3.5323490676116625,
+          "median": 2.5139147263656962,
+          "quantiles": [
+            0.9037478699549129,
+            2.5139147263656962,
+            11.615941935606198
+          ]
+        },
+        "RB_M2": {
+          "mean": 3.6155447324357084,
+          "median": 3.0865913327304613,
+          "quantiles": [
+            1.3120244225535704,
+            3.0865913327304613,
+            9.072611625012591
+          ]
+        },
+        "RB_content": {
+          "mean": 0.9801982033338325,
+          "median": 0.9877699107921901,
+          "quantiles": [
+            0.918442570286271,
+            0.9877699107921901,
+            0.993718045721276
+          ]
+        },
+        "RB_mu": {
+          "mean": 1.4600480504372995,
+          "median": 1.4253502847921582,
+          "quantiles": [
+            0.9844054523288958,
+            1.4253502847921582,
+            2.1510137172195405
+          ]
+        },
+        "RB_tail_M2": {
+          "mean": 2.0828462516043267,
+          "median": 1.4485435382233478,
+          "quantiles": [
+            0.15966112249639414,
+            1.4485435382233478,
+            7.637247105977261
+          ]
+        },
+        "RB_tail_mass": {
+          "mean": 0.09730528769562359,
+          "median": 0.08279028238414862,
+          "quantiles": [
+            0.009698757570294012,
+            0.08279028238414862,
+            0.25155670046538914
+          ]
+        },
+        "SD": {
+          "mean": 0.9159527379555619,
+          "median": 0.7818734975929198,
+          "quantiles": [
+            0.3750387657768126,
+            0.7818734975929198,
+            2.2626906356091916
+          ]
+        },
+        "clusters": {
+          "mean": 2.4462890625,
+          "median": 2.0,
+          "quantiles": [
+            1.0,
+            2.0,
+            4.0
+          ]
+        },
+        "content": {
+          "mean": 0.9805678579540239,
+          "median": 0.9950940432148037,
+          "quantiles": [
+            0.8665421983733053,
+            0.9950940432148037,
+            0.9999469544761215
+          ]
+        },
+        "displacement": {
+          "mean": -0.0446288113319305,
+          "median": -0.014175514780553167,
+          "quantiles": [
+            -0.2934028144325949,
+            -0.014175514780553167,
+            0.03950460663729457
+          ]
+        },
+        "g": {
+          "mean": 0.19466737817275337,
+          "median": 0.19093491213242753,
+          "quantiles": [
+            -0.6700625463247366,
+            0.19093491213242753,
+            1.0677734500922282
+          ]
+        },
+        "mu": {
+          "mean": 1.45798641928328,
+          "median": 1.364877640844431,
+          "quantiles": [
+            0.836471973507169,
+            1.364877640844431,
+            2.6208066578049003
+          ]
+        },
+        "q_lower": {
+          "mean": 0.8363037109375,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "q_upper": {
+          "mean": 0.8363037109375,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "remote_isolated": {
+          "mean": 0.6973063151041666,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tail_M1": {
+          "mean": 0.3950943018843794,
+          "median": 0.22007992522028177,
+          "quantiles": [
+            0.0068054129087260894,
+            0.22007992522028177,
+            1.7562032524302156
+          ]
+        },
+        "tail_M2": {
+          "mean": 1.9993144792021045,
+          "median": 0.8199793755296915,
+          "quantiles": [
+            0.021887268354802786,
+            0.8199793755296915,
+            10.239034251295134
+          ]
+        },
+        "tail_centered_share": {
+          "mean": 0.4947319299524519,
+          "median": 0.524416264307018,
+          "quantiles": [
+            0.0634672931797105,
+            0.524416264307018,
+            0.8492337433118299
+          ]
+        },
+        "tail_mass": {
+          "mean": 0.09752338531040129,
+          "median": 0.06150199357458335,
+          "quantiles": [
+            0.0021724111021148764,
+            0.06150199357458335,
+            0.3878562298895122
+          ]
+        }
+      }
+    },
+    {
+      "CPU_seconds": 256.041553812,
+      "N_chains": 4,
+      "domain": "real",
+      "extension_used": true,
+      "id": "R1-L-real-0",
+      "identity_sha256": "037dcb18aa96d79f2039a06022a1d658fa1297e8c0defb962a6b1daf69880f92",
+      "peak_RSS_KiB": 161884,
+      "phase": "B2a",
+      "posterior_fit": true,
+      "qualification": {
+        "RB_agreement": [
+          {
+            "difference": -0.001054053756866832,
+            "independent_chain_MCSE": 0.0010682469349129126,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "mu"
+          },
+          {
+            "difference": 0.0017366263231607057,
+            "independent_chain_MCSE": 0.0012892940154850682,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "M2"
+          },
+          {
+            "difference": 0.0003055992641546533,
+            "independent_chain_MCSE": 0.00017886351140219706,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_mass"
+          },
+          {
+            "difference": 0.000515261730393407,
+            "independent_chain_MCSE": 0.0012019528483047375,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_M2"
+          },
+          {
+            "difference": -0.0006201027649633922,
+            "independent_chain_MCSE": 0.00028983008512669333,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "content"
+          }
+        ],
+        "independent_partition_agreement": {
+          "empirical_E_K": 2.50732421875,
+          "empirical_E_g": 0.4230104737811471,
+          "max_probability_error": 0.006720311718588667,
+          "reference_E_K": 2.499025054068723,
+          "reference_E_g": 0.42746472559672727,
+          "status": "PASS"
+        },
+        "numerical_ambiguity_fraction": 0.0,
+        "q_chain_means": [
+          [
+            0.4549153645833333,
+            0.4549153645833333
+          ],
+          [
+            0.4518229166666667,
+            0.4518229166666667
+          ],
+          [
+            0.4405924479166667,
+            0.4405924479166667
+          ],
+          [
+            0.45849609375,
+            0.45849609375
+          ]
+        ],
+        "q_occurrences": [
+          2795,
+          2776,
+          2707,
+          2817
+        ],
+        "q_switches": [
+          2954,
+          2933,
+          2970,
+          3001
+        ],
+        "status": "PASS",
+        "targets": [
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 21295.3144416214,
+            "ess_tail": 22863.6357126091,
+            "mcse_mean": 0.0024501738170618,
+            "mean": 0.331946568632124,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00002616442805,
+            "sd": 0.356166594605422,
+            "status": "PASS",
+            "target": "mu",
+            "variable": "mu"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 22651.9904708408,
+            "ess_tail": 23569.1800374645,
+            "mcse_mean": 0.00375403007275171,
+            "mean": 0.772294899168549,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999960058918797,
+            "sd": 0.553738056831929,
+            "status": "PASS",
+            "target": "M2",
+            "variable": "M2"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 23552.6743436378,
+            "ess_tail": 23887.6646129611,
+            "mcse_mean": 0.00126184202340494,
+            "mean": 0.705595567507401,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999978781436364,
+            "sd": 0.193373498725433,
+            "status": "PASS",
+            "target": "SD",
+            "variable": "SD"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 22154.5800119955,
+            "ess_tail": 23556.5479727716,
+            "mcse_mean": 0.000376874739106465,
+            "mean": 0.0306459277388463,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00013935977603,
+            "sd": 0.0558688753685786,
+            "status": "PASS",
+            "target": "tail_mass",
+            "variable": "tail_mass"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 22138.4947425514,
+            "ess_tail": 22899.1161102919,
+            "mcse_mean": 0.00258507884159027,
+            "mean": 0.178821122889238,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00014743897371,
+            "sd": 0.380258545952395,
+            "status": "PASS",
+            "target": "tail_M2",
+            "variable": "tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 22290.5295833955,
+            "ess_tail": 23458.1227306394,
+            "mcse_mean": 0.000679900378845474,
+            "mean": 0.911091805689273,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00004262772718,
+            "sd": 0.100619773822029,
+            "status": "PASS",
+            "target": "content",
+            "variable": "content"
+          },
+          {
+            "MCSE_limit": 0.002,
+            "constant": false,
+            "ess_bulk": 20181.7915818617,
+            "ess_tail": 23224.8324209868,
+            "mcse_mean": 0.00127302728206692,
+            "mean": -0.155644507725468,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00017099060619,
+            "sd": 0.181997065199559,
+            "status": "PASS",
+            "target": "displacement",
+            "variable": "displacement"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 22927.8099286896,
+            "ess_tail": null,
+            "mcse_mean": 0.00328655616759277,
+            "mean": 0.451456705729167,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 1.0000275554845,
+            "sd": 0.497648094172136,
+            "status": "PASS",
+            "target": "q_lower",
+            "variable": "q_lower"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 22927.8099286896,
+            "ess_tail": null,
+            "mcse_mean": 0.00328655616759277,
+            "mean": 0.451456705729167,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 1.0000275554845,
+            "sd": 0.497648094172136,
+            "status": "PASS",
+            "target": "q_upper",
+            "variable": "q_upper"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 12606.7077011654,
+            "ess_tail": 17539.9192286441,
+            "mcse_mean": 0.00504690595592865,
+            "mean": 0.423010473781147,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00051508792728,
+            "sd": 0.568379390711644,
+            "status": "PASS",
+            "target": "g",
+            "variable": "g"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 16292.7475050943,
+            "ess_tail": 20790.3289215042,
+            "mcse_mean": 0.00169192823212083,
+            "mean": 0.333000622388991,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.0003302964415,
+            "sd": 0.21670709763352,
+            "status": "PASS",
+            "target": "RB_mu",
+            "variable": "RB_mu"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 18858.8145349515,
+            "ess_tail": 21186.776663869,
+            "mcse_mean": 0.00224679030014185,
+            "mean": 0.770558272845388,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00023183773447,
+            "sd": 0.306068931542274,
+            "status": "PASS",
+            "target": "RB_M2",
+            "variable": "RB_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 18978.3282425046,
+            "ess_tail": 21988.4333378243,
+            "mcse_mean": 0.00024958872470561,
+            "mean": 0.0303403284746916,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00025375170054,
+            "sd": 0.0357427220341808,
+            "status": "PASS",
+            "target": "RB_tail_mass",
+            "variable": "RB_tail_mass"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 18550.8386673518,
+            "ess_tail": 21497.6907228727,
+            "mcse_mean": 0.00162823171808039,
+            "mean": 0.178305861158845,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00028797159763,
+            "sd": 0.23382521429642,
+            "status": "PASS",
+            "target": "RB_tail_M2",
+            "variable": "RB_tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 19415.0020739532,
+            "ess_tail": 20528.0649057084,
+            "mcse_mean": 0.000452592106450503,
+            "mean": 0.911711908454236,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00022789285494,
+            "sd": 0.0623721708149227,
+            "status": "PASS",
+            "target": "RB_content",
+            "variable": "RB_content"
+          }
+        ]
+      },
+      "retained_per_chain": 6144,
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "status": "PASS",
+      "summary": {
+        "M2": {
+          "mean": 0.7722948991685487,
+          "median": 0.6270893151889811,
+          "quantiles": [
+            0.1778447254722466,
+            0.6270893151889811,
+            2.1704396037586413
+          ]
+        },
+        "RB_M2": {
+          "mean": 0.7705582728453879,
+          "median": 0.7173921324413048,
+          "quantiles": [
+            0.3483706783651215,
+            0.7173921324413048,
+            1.5129433893033812
+          ]
+        },
+        "RB_content": {
+          "mean": 0.9117119084542362,
+          "median": 0.9264800297391791,
+          "quantiles": [
+            0.7656753620625075,
+            0.9264800297391791,
+            0.9870010874129348
+          ]
+        },
+        "RB_mu": {
+          "mean": 0.3330006223889905,
+          "median": 0.331477361577521,
+          "quantiles": [
+            -0.0890759884879737,
+            0.331477361577521,
+            0.7668103279285029
+          ]
+        },
+        "RB_tail_M2": {
+          "mean": 0.17830586115884473,
+          "median": 0.09364773430904488,
+          "quantiles": [
+            0.009984101118979549,
+            0.09364773430904488,
+            0.8400068829028807
+          ]
+        },
+        "RB_tail_mass": {
+          "mean": 0.030340328474691605,
+          "median": 0.016691417868942238,
+          "quantiles": [
+            0.0015027957616965504,
+            0.016691417868942238,
+            0.13479963450347524
+          ]
+        },
+        "SD": {
+          "mean": 0.7055955675074008,
+          "median": 0.6870939386296888,
+          "quantiles": [
+            0.3930815881114531,
+            0.6870939386296888,
+            1.1422142857154642
+          ]
+        },
+        "clusters": {
+          "mean": 2.50732421875,
+          "median": 2.0,
+          "quantiles": [
+            1.0,
+            2.0,
+            4.0
+          ]
+        },
+        "content": {
+          "mean": 0.9110918056892728,
+          "median": 0.9474506364847315,
+          "quantiles": [
+            0.624805425617458,
+            0.9474506364847315,
+            0.9981846257867738
+          ]
+        },
+        "displacement": {
+          "mean": -0.15564450772546837,
+          "median": -0.10851154100768606,
+          "quantiles": [
+            -0.6222895156938004,
+            -0.10851154100768606,
+            0.0692511366874497
+          ]
+        },
+        "g": {
+          "mean": 0.4230104737811471,
+          "median": 0.3976216340580787,
+          "quantiles": [
+            -0.6416399781526863,
+            0.3976216340580787,
+            1.5786638393085621
+          ]
+        },
+        "mu": {
+          "mean": 0.3319465686321237,
+          "median": 0.3062937034160712,
+          "quantiles": [
+            -0.3055170049965976,
+            0.3062937034160712,
+            1.1001650470377198
+          ]
+        },
+        "q_lower": {
+          "mean": 0.4514567057291667,
+          "median": 0.0,
+          "quantiles": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "q_upper": {
+          "mean": 0.4514567057291667,
+          "median": 0.0,
+          "quantiles": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "remote_isolated": {
+          "mean": 0.8929850260416666,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tail_M1": {
+          "mean": 0.07293504811577964,
+          "median": 0.019706856091193166,
+          "quantiles": [
+            7.843526782877682e-05,
+            0.019706856091193166,
+            0.4814147168848705
+          ]
+        },
+        "tail_M2": {
+          "mean": 0.17882112288923813,
+          "median": 0.043958430008580116,
+          "quantiles": [
+            0.00016535583323950905,
+            0.043958430008580116,
+            1.205453030324234
+          ]
+        },
+        "tail_centered_share": {
+          "mean": 0.12939896933458406,
+          "median": 0.07205671728114457,
+          "quantiles": [
+            0.0005686469356118578,
+            0.07205671728114457,
+            0.5263994804318052
+          ]
+        },
+        "tail_mass": {
+          "mean": 0.030645927738846262,
+          "median": 0.008915929859697988,
+          "quantiles": [
+            3.661153556354436e-05,
+            0.008915929859697988,
+            0.19596144283977535
+          ]
+        }
+      }
+    },
+    {
+      "CPU_seconds": 680.5069023049999,
+      "N_chains": 4,
+      "domain": "real",
+      "extension_used": true,
+      "id": "R1-L-real-1",
+      "identity_sha256": "660d8d1bc222413ad277f1e1ced6898d8219d988067e07c5b5b7e81d447a040b",
+      "peak_RSS_KiB": 162932,
+      "phase": "B2a",
+      "posterior_fit": true,
+      "qualification": {
+        "RB_agreement": [
+          {
+            "difference": -0.0004947482719513767,
+            "independent_chain_MCSE": 0.0008488880766893024,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "mu"
+          },
+          {
+            "difference": -0.0021332323055800145,
+            "independent_chain_MCSE": 0.0029205197975354304,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "M2"
+          },
+          {
+            "difference": -0.00011646386183057527,
+            "independent_chain_MCSE": 0.00013641509156727682,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_mass"
+          },
+          {
+            "difference": -0.0021063290095823003,
+            "independent_chain_MCSE": 0.00261000434163809,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_M2"
+          },
+          {
+            "difference": 7.781630886463287e-05,
+            "independent_chain_MCSE": 0.00018697743332574024,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "content"
+          }
+        ],
+        "numerical_ambiguity_fraction": 0.0,
+        "q_chain_means": [
+          [
+            0.4461263020833333,
+            0.4461263020833333
+          ],
+          [
+            0.4230143229166667,
+            0.4230143229166667
+          ],
+          [
+            0.4241536458333333,
+            0.4241536458333333
+          ],
+          [
+            0.4412434895833333,
+            0.4412434895833333
+          ]
+        ],
+        "q_occurrences": [
+          2741,
+          2599,
+          2606,
+          2711
+        ],
+        "q_switches": [
+          2881,
+          2873,
+          2983,
+          2934
+        ],
+        "status": "PASS",
+        "targets": [
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 17641.669503125,
+            "ess_tail": 20139.9428010958,
+            "mcse_mean": 0.0013885689200521,
+            "mean": 0.102843601550227,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00017892195635,
+            "sd": 0.180138546849179,
+            "status": "PASS",
+            "target": "mu",
+            "variable": "mu"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 17436.644874999,
+            "ess_tail": 22631.7863106955,
+            "mcse_mean": 0.00404083151130103,
+            "mean": 0.846632541394595,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999997074289995,
+            "sd": 0.524055894317889,
+            "status": "PASS",
+            "target": "M2",
+            "variable": "M2"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 17769.8616409997,
+            "ess_tail": 22944.0461472039,
+            "mcse_mean": 0.00174038092795522,
+            "mean": 0.866376407363621,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00000802392213,
+            "sd": 0.230219974661277,
+            "status": "PASS",
+            "target": "SD",
+            "variable": "SD"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 15658.8264582508,
+            "ess_tail": 20498.0216714506,
+            "mcse_mean": 0.000300729649703396,
+            "mean": 0.0386592126167997,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00007212383749,
+            "sd": 0.0364484635599113,
+            "status": "PASS",
+            "target": "tail_mass",
+            "variable": "tail_mass"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 16940.9140916965,
+            "ess_tail": 22019.7140722584,
+            "mcse_mean": 0.004029893532171,
+            "mean": 0.477625128900547,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999992307228437,
+            "sd": 0.522841195290251,
+            "status": "PASS",
+            "target": "tail_M2",
+            "variable": "tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 16028.4665035847,
+            "ess_tail": 22161.6844292656,
+            "mcse_mean": 0.000334325932566544,
+            "mean": 0.948770274512027,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00005399725493,
+            "sd": 0.0404035904528333,
+            "status": "PASS",
+            "target": "content",
+            "variable": "content"
+          },
+          {
+            "MCSE_limit": 0.002,
+            "constant": false,
+            "ess_bulk": 13936.0461209385,
+            "ess_tail": 20830.4892105092,
+            "mcse_mean": 0.000870293509951444,
+            "mean": -0.129886716486266,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00007580553312,
+            "sd": 0.101482949242547,
+            "status": "PASS",
+            "target": "displacement",
+            "variable": "displacement"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 17939.842830213,
+            "ess_tail": null,
+            "mcse_mean": 0.0037000689823937,
+            "mean": 0.433634440104167,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 1.00015666826441,
+            "sd": 0.495586123874965,
+            "status": "PASS",
+            "target": "q_lower",
+            "variable": "q_lower"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 17939.842830213,
+            "ess_tail": null,
+            "mcse_mean": 0.0037000689823937,
+            "mean": 0.433634440104167,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 1.00015666826441,
+            "sd": 0.495586123874965,
+            "status": "PASS",
+            "target": "q_upper",
+            "variable": "q_upper"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 2519.00986160771,
+            "ess_tail": 2564.58810371521,
+            "mcse_mean": 0.0185182295349518,
+            "mean": 0.451463985077635,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00112746792911,
+            "sd": 0.811563260275498,
+            "status": "PASS",
+            "target": "g",
+            "variable": "g"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 8518.72690867479,
+            "ess_tail": 8016.87758642741,
+            "mcse_mean": 0.00113229559936288,
+            "mean": 0.103338349822178,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00017675593495,
+            "sd": 0.101065685844728,
+            "status": "PASS",
+            "target": "RB_mu",
+            "variable": "RB_mu"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 7303.01414582759,
+            "ess_tail": 7864.38581917645,
+            "mcse_mean": 0.00296992253020102,
+            "mean": 0.848765773700175,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00011157911915,
+            "sd": 0.238115441313482,
+            "status": "PASS",
+            "target": "RB_M2",
+            "variable": "RB_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 3684.07033695154,
+            "ess_tail": 3245.52403484125,
+            "mcse_mean": 0.00021914396731796,
+            "mean": 0.0387756764786302,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00073836063554,
+            "sd": 0.0119889484026486,
+            "status": "PASS",
+            "target": "RB_tail_mass",
+            "variable": "RB_tail_mass"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 7044.07739403369,
+            "ess_tail": 7780.02491458963,
+            "mcse_mean": 0.00288195388793533,
+            "mean": 0.479731457910129,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999970345261408,
+            "sd": 0.229423262998785,
+            "status": "PASS",
+            "target": "RB_tail_M2",
+            "variable": "RB_tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 4629.12780245535,
+            "ess_tail": 7338.95099482448,
+            "mcse_mean": 0.000259628044657984,
+            "mean": 0.948692458203162,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00040602419015,
+            "sd": 0.0163185458300842,
+            "status": "PASS",
+            "target": "RB_content",
+            "variable": "RB_content"
+          }
+        ]
+      },
+      "retained_per_chain": 6144,
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "status": "PASS",
+      "summary": {
+        "M2": {
+          "mean": 0.846632541394595,
+          "median": 0.6935954541973401,
+          "quantiles": [
+            0.3086798733933945,
+            0.6935954541973401,
+            2.2504894361304784
+          ]
+        },
+        "RB_M2": {
+          "mean": 0.8487657737001749,
+          "median": 0.8149966726193469,
+          "quantiles": [
+            0.4777582188110105,
+            0.8149966726193469,
+            1.4195241973840218
+          ]
+        },
+        "RB_content": {
+          "mean": 0.9486924582031623,
+          "median": 0.9537861946769151,
+          "quantiles": [
+            0.906510312439312,
+            0.9537861946769151,
+            0.9706168206493687
+          ]
+        },
+        "RB_mu": {
+          "mean": 0.10333834982217822,
+          "median": 0.09930314176484992,
+          "quantiles": [
+            -0.08735270931966713,
+            0.09930314176484992,
+            0.3199194655482412
+          ]
+        },
+        "RB_tail_M2": {
+          "mean": 0.47973145791012933,
+          "median": 0.4525196210523339,
+          "quantiles": [
+            0.10679809096708476,
+            0.4525196210523339,
+            1.0262901521529626
+          ]
+        },
+        "RB_tail_mass": {
+          "mean": 0.03877567647863024,
+          "median": 0.03848124383058381,
+          "quantiles": [
+            0.014772363116276655,
+            0.03848124383058381,
+            0.07384470937097104
+          ]
+        },
+        "SD": {
+          "mean": 0.8663764073636212,
+          "median": 0.8201837394800171,
+          "quantiles": [
+            0.546603079432753,
+            0.8201837394800171,
+            1.4254200414851115
+          ]
+        },
+        "clusters": {
+          "mean": 4.734293619791667,
+          "median": 5.0,
+          "quantiles": [
+            2.0,
+            5.0,
+            8.0
+          ]
+        },
+        "content": {
+          "mean": 0.948770274512027,
+          "median": 0.9596176741418451,
+          "quantiles": [
+            0.844748386846553,
+            0.9596176741418451,
+            0.994901116982962
+          ]
+        },
+        "displacement": {
+          "mean": -0.12988671648626557,
+          "median": -0.11512284311255554,
+          "quantiles": [
+            -0.3596135861511751,
+            -0.11512284311255554,
+            0.018579421262579235
+          ]
+        },
+        "g": {
+          "mean": 0.45146398507763524,
+          "median": 0.30362600247970184,
+          "quantiles": [
+            -0.6934674837278895,
+            0.30362600247970184,
+            2.799568527836332
+          ]
+        },
+        "mu": {
+          "mean": 0.10284360155022683,
+          "median": 0.08629526154145148,
+          "quantiles": [
+            -0.20311251040862854,
+            0.08629526154145148,
+            0.51539227158925
+          ]
+        },
+        "q_lower": {
+          "mean": 0.4336344401041667,
+          "median": 0.0,
+          "quantiles": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "q_upper": {
+          "mean": 0.4336344401041667,
+          "median": 0.0,
+          "quantiles": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "remote_isolated": {
+          "mean": 0.9379475911458334,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tail_M1": {
+          "mean": 0.13155333942050526,
+          "median": 0.0906870066593354,
+          "quantiles": [
+            0.004452936025046533,
+            0.0906870066593354,
+            0.48636555239924617
+          ]
+        },
+        "tail_M2": {
+          "mean": 0.4776251289005471,
+          "median": 0.30767337783242604,
+          "quantiles": [
+            0.014065791154212552,
+            0.30767337783242604,
+            1.9029296339779642
+          ]
+        },
+        "tail_centered_share": {
+          "mean": 0.4313066029697417,
+          "median": 0.44910560204417177,
+          "quantiles": [
+            0.03981285285333432,
+            0.44910560204417177,
+            0.7615790015280133
+          ]
+        },
+        "tail_mass": {
+          "mean": 0.038659212616799665,
+          "median": 0.02768480902968373,
+          "quantiles": [
+            0.0014610497677512793,
+            0.02768480902968373,
+            0.13662281920211206
+          ]
+        }
+      }
+    },
+    {
+      "CPU_seconds": 690.956724706,
+      "N_chains": 4,
+      "domain": "positive",
+      "extension_used": true,
+      "id": "R1-L-positive-1",
+      "identity_sha256": "75378cbe3df646a578f181301a2a01d06a72b32a398c70c87a3dea413ba64a5d",
+      "peak_RSS_KiB": 162988,
+      "phase": "B2a",
+      "posterior_fit": true,
+      "qualification": {
+        "RB_agreement": [
+          {
+            "difference": -0.001460664376745011,
+            "independent_chain_MCSE": 0.0015452612958355419,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "mu"
+          },
+          {
+            "difference": -0.01726444024832071,
+            "independent_chain_MCSE": 0.020894703375355265,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "M2"
+          },
+          {
+            "difference": -8.955141952668402e-05,
+            "independent_chain_MCSE": 0.0002861487427781821,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_mass"
+          },
+          {
+            "difference": -0.015569366195028625,
+            "independent_chain_MCSE": 0.021722276774606343,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "tail_M2"
+          },
+          {
+            "difference": 4.204225907578085e-05,
+            "independent_chain_MCSE": 0.0001709083509532963,
+            "interpretation": "Four independent chain means; descriptive t3 criterion, not exact MCMC confidence",
+            "status": "PASS",
+            "target": "content"
+          }
+        ],
+        "numerical_ambiguity_fraction": 0.0,
+        "q_chain_means": [
+          [
+            0.66552734375,
+            0.66552734375
+          ],
+          [
+            0.6525065104166666,
+            0.6525065104166666
+          ],
+          [
+            0.65673828125,
+            0.65673828125
+          ],
+          [
+            0.6385091145833334,
+            0.6385091145833334
+          ]
+        ],
+        "q_occurrences": [
+          4089,
+          4009,
+          4035,
+          3923
+        ],
+        "q_switches": [
+          2592,
+          2650,
+          2634,
+          2669
+        ],
+        "status": "PASS",
+        "targets": [
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 21128.1544307362,
+            "ess_tail": 23720.239763763,
+            "mcse_mean": 0.00169822617721789,
+            "mean": 1.32835756232698,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.000086116392,
+            "sd": 0.24609805735871,
+            "status": "PASS",
+            "target": "mu",
+            "variable": "mu"
+          },
+          {
+            "MCSE_limit": 0.06863737028640862,
+            "constant": false,
+            "ess_bulk": 18694.8213351271,
+            "ess_tail": 23043.4835187397,
+            "mcse_mean": 0.0192040118456457,
+            "mean": 3.43186851432043,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00005136957734,
+            "sd": 2.79157560015107,
+            "status": "PASS",
+            "target": "M2",
+            "variable": "M2"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 16717.807302549,
+            "ess_tail": 22585.4854292952,
+            "mcse_mean": 0.00386141381261653,
+            "mean": 1.15855067606595,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00019382461937,
+            "sd": 0.514338416579513,
+            "status": "PASS",
+            "target": "SD",
+            "variable": "SD"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 21490.653339146,
+            "ess_tail": 23740.5810448717,
+            "mcse_mean": 0.000303613343327669,
+            "mean": 0.0730959256717333,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00007019920979,
+            "sd": 0.0448679231378845,
+            "status": "PASS",
+            "target": "tail_mass",
+            "variable": "tail_mass"
+          },
+          {
+            "MCSE_limit": 0.042011562862797086,
+            "constant": false,
+            "ess_bulk": 16856.9356968757,
+            "ess_tail": 22549.1054350297,
+            "mcse_mean": 0.0196197115630267,
+            "mean": 2.10057814313985,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00015999860196,
+            "sd": 2.8120144227258,
+            "status": "PASS",
+            "target": "tail_M2",
+            "variable": "tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 20364.9483515265,
+            "ess_tail": 22899.6715873816,
+            "mcse_mean": 0.000175385160428857,
+            "mean": 0.974650279947412,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00016907470454,
+            "sd": 0.0251801218888363,
+            "status": "PASS",
+            "target": "content",
+            "variable": "content"
+          },
+          {
+            "MCSE_limit": 0.002,
+            "constant": false,
+            "ess_bulk": 13264.206867343,
+            "ess_tail": 18969.7561877156,
+            "mcse_mean": 0.000622647765931074,
+            "mean": -0.0855950574000931,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00022182390874,
+            "sd": 0.0747402404809848,
+            "status": "PASS",
+            "target": "displacement",
+            "variable": "displacement"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 18192.743475305,
+            "ess_tail": null,
+            "mcse_mean": 0.00352847477303137,
+            "mean": 0.6533203125,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 1.00012133040209,
+            "sd": 0.475922365695153,
+            "status": "PASS",
+            "target": "q_lower",
+            "variable": "q_lower"
+          },
+          {
+            "MCSE_limit": 0.005,
+            "constant": false,
+            "ess_bulk": 18192.743475305,
+            "ess_tail": null,
+            "mcse_mean": 0.00352847477303137,
+            "mean": 0.6533203125,
+            "quantile_tail_ESS_scope": "NOT APPLICABLE to binary mean",
+            "rhat": 1.00012133040209,
+            "sd": 0.475922365695153,
+            "status": "PASS",
+            "target": "q_upper",
+            "variable": "q_upper"
+          },
+          {
+            "MCSE_limit": 0.02,
+            "constant": false,
+            "ess_bulk": 4833.44598947693,
+            "ess_tail": 7931.41266708688,
+            "mcse_mean": 0.00639865396376102,
+            "mean": 0.220533426405672,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00126211605035,
+            "sd": 0.442081713612782,
+            "status": "PASS",
+            "target": "g",
+            "variable": "g"
+          },
+          {
+            "MCSE_limit": 0.01,
+            "constant": false,
+            "ess_bulk": 14857.4147977054,
+            "ess_tail": 21328.1556976753,
+            "mcse_mean": 0.00107095857258384,
+            "mean": 1.32981822670373,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00002082053929,
+            "sd": 0.131214365637238,
+            "status": "PASS",
+            "target": "RB_mu",
+            "variable": "RB_mu"
+          },
+          {
+            "MCSE_limit": 0.06898265909137505,
+            "constant": false,
+            "ess_bulk": 11683.6992276997,
+            "ess_tail": 18855.3975397669,
+            "mcse_mean": 0.0128827362269109,
+            "mean": 3.44913295456875,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00039042099461,
+            "sd": 1.56612364769305,
+            "status": "PASS",
+            "target": "RB_M2",
+            "variable": "RB_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 15782.5779006545,
+            "ess_tail": 18873.9200223771,
+            "mcse_mean": 0.000198649037679547,
+            "mean": 0.07318547709126,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 0.999977438033105,
+            "sd": 0.025693879588944,
+            "status": "PASS",
+            "target": "RB_tail_mass",
+            "variable": "RB_tail_mass"
+          },
+          {
+            "MCSE_limit": 0.04232295018669766,
+            "constant": false,
+            "ess_bulk": 10920.7906388832,
+            "ess_tail": 18531.7140599666,
+            "mcse_mean": 0.0133104255725372,
+            "mean": 2.11614750933488,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00044331409044,
+            "sd": 1.58096060604225,
+            "status": "PASS",
+            "target": "RB_tail_M2",
+            "variable": "RB_tail_M2"
+          },
+          {
+            "MCSE_limit": 0.001,
+            "constant": false,
+            "ess_bulk": 14296.0939941573,
+            "ess_tail": 21719.8081506884,
+            "mcse_mean": 0.000117543850492417,
+            "mean": 0.974608237688336,
+            "quantile_tail_ESS_scope": "REQUIRED",
+            "rhat": 1.00036557710687,
+            "sd": 0.0142549576145599,
+            "status": "PASS",
+            "target": "RB_content",
+            "variable": "RB_content"
+          }
+        ]
+      },
+      "retained_per_chain": 6144,
+      "source_commit": "f9560ca553dc09341e386d1a0a7f0f5c6dc390b3",
+      "status": "PASS",
+      "summary": {
+        "M2": {
+          "mean": 3.431868514320431,
+          "median": 2.736983411100095,
+          "quantiles": [
+            1.400171648074503,
+            2.736983411100095,
+            9.632534666733592
+          ]
+        },
+        "RB_M2": {
+          "mean": 3.449132954568752,
+          "median": 3.0865570133896205,
+          "quantiles": [
+            1.7462541559981373,
+            3.0865570133896205,
+            7.257412153853334
+          ]
+        },
+        "RB_content": {
+          "mean": 0.9746082376883359,
+          "median": 0.9756630487215272,
+          "quantiles": [
+            0.9448156401924359,
+            0.9756630487215272,
+            0.9961574255854587
+          ]
+        },
+        "RB_mu": {
+          "mean": 1.329818226703729,
+          "median": 1.3212605091937881,
+          "quantiles": [
+            1.0974498035067088,
+            1.3212605091937881,
+            1.610176060004593
+          ]
+        },
+        "RB_tail_M2": {
+          "mean": 2.116147509334883,
+          "median": 1.760825997510427,
+          "quantiles": [
+            0.40610166934286546,
+            1.760825997510427,
+            5.9524589611491185
+          ]
+        },
+        "RB_tail_mass": {
+          "mean": 0.07318547709126,
+          "median": 0.07017981825313054,
+          "quantiles": [
+            0.03031969349592955,
+            0.07017981825313054,
+            0.1314956095776178
+          ]
+        },
+        "SD": {
+          "mean": 1.158550676065955,
+          "median": 1.02634366900234,
+          "quantiles": [
+            0.5972120957646195,
+            1.02634366900234,
+            2.4830411343145897
+          ]
+        },
+        "clusters": {
+          "mean": 5.146158854166667,
+          "median": 5.0,
+          "quantiles": [
+            3.0,
+            5.0,
+            8.0
+          ]
+        },
+        "content": {
+          "mean": 0.9746502799474115,
+          "median": 0.982882323334327,
+          "quantiles": [
+            0.9050305766192853,
+            0.982882323334327,
+            0.9982292531072424
+          ]
+        },
+        "displacement": {
+          "mean": -0.08559505740009314,
+          "median": -0.06763666297819793,
+          "quantiles": [
+            -0.2686749474438763,
+            -0.06763666297819793,
+            0.004223003802967684
+          ]
+        },
+        "g": {
+          "mean": 0.2205334264056715,
+          "median": 0.21316242918726416,
+          "quantiles": [
+            -0.6162809879703715,
+            0.21316242918726416,
+            1.1310092849640334
+          ]
+        },
+        "mu": {
+          "mean": 1.328357562326984,
+          "median": 1.2876644358793166,
+          "quantiles": [
+            0.9846880275937512,
+            1.2876644358793166,
+            1.9210332558017327
+          ]
+        },
+        "q_lower": {
+          "mean": 0.6533203125,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "q_upper": {
+          "mean": 0.6533203125,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "remote_isolated": {
+          "mean": 0.5996500651041666,
+          "median": 1.0,
+          "quantiles": [
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "tail_M1": {
+          "mean": 0.3438984675493026,
+          "median": 0.27669134301188536,
+          "quantiles": [
+            0.05305630081757422,
+            0.27669134301188536,
+            1.009709039392615
+          ]
+        },
+        "tail_M2": {
+          "mean": 2.1005781431398542,
+          "median": 1.351512391959544,
+          "quantiles": [
+            0.2095522671420885,
+            1.351512391959544,
+            8.369019049030467
+          ]
+        },
+        "tail_centered_share": {
+          "mean": 0.6576572081720197,
+          "median": 0.6878318269885257,
+          "quantiles": [
+            0.28385220108394754,
+            0.6878318269885257,
+            0.8938450504847577
+          ]
+        },
+        "tail_mass": {
+          "mean": 0.07309592567173331,
+          "median": 0.06371354713314922,
+          "quantiles": [
+            0.013956968017287333,
+            0.06371354713314922,
+            0.1848401875559933
+          ]
+        }
+      }
+    }
+  ],
+  "wall_seconds": 707.1611280366778
+}

@@ -1,0 +1,45 @@
+{
+  "all_detected": true,
+  "null_false_rejection": 0.001953125,
+  "per_target_alpha": 0.003125,
+  "rows": [
+    {
+      "MCSE": 0.0077808379285352015,
+      "N_outer": 32,
+      "alternative": "Beta(.15,.15)",
+      "experiments": 2048,
+      "passed": true,
+      "power": 0.85498046875,
+      "rejected": 1751
+    },
+    {
+      "MCSE": 0.0039023737748740826,
+      "N_outer": 32,
+      "alternative": "Beta(15,15)",
+      "experiments": 2048,
+      "passed": true,
+      "power": 0.9677734375,
+      "rejected": 1982
+    },
+    {
+      "MCSE": 0.0,
+      "N_outer": 32,
+      "alternative": "Beta(1,12)",
+      "experiments": 2048,
+      "passed": true,
+      "power": 1.0,
+      "rejected": 2048
+    },
+    {
+      "MCSE": 0.0,
+      "N_outer": 32,
+      "alternative": "Beta(12,1)",
+      "experiments": 2048,
+      "passed": true,
+      "power": 1.0,
+      "rejected": 2048
+    }
+  ],
+  "scope": "Exact same seeded synthetic-rank computation as failed JSON dump; no own-model/SBC/mechanism scientific datasets",
+  "source_commit": "a89909e4a6ef90117896d9990be576e3ecba4be2"
+}

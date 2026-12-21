@@ -1,0 +1,23 @@
+{
+  "projection_full_four_chain_n50_CPU_seconds": 1244.775818624,
+  "rows": [
+    {
+      "CPU_per_sweep_and_draw": 0.0467538994375,
+      "CPU_seconds": 1.496124782,
+      "N": 50,
+      "domain": "real",
+      "id": "P-real-50",
+      "sweeps": 32
+    },
+    {
+      "CPU_per_sweep_and_draw": 0.044498328843750004,
+      "CPU_seconds": 1.4239465230000001,
+      "N": 50,
+      "domain": "positive",
+      "id": "P-positive-50",
+      "sweeps": 32
+    }
+  ],
+  "scope": "Actual collapsed sweep + occupied/residual/RB fixed-action output; diagnostics add separately. Not a qualified fit.",
+  "source_commit": "aabd2c957fbd8161f3aa208d7e8e818da03789c6"
+}

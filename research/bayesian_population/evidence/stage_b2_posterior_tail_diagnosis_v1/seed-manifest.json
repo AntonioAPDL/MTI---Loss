@@ -1,0 +1,222 @@
+{
+  "profiles": "Timing profiles share a root; no independence/inference claim",
+  "rows": [
+    {
+      "allocation_seed": 4550005765,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "E-positive-0",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        2924904392,
+        2924904393,
+        2924904394,
+        2924904395
+      ]
+    },
+    {
+      "allocation_seed": 5113574549,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "E-positive-1",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        4023741805,
+        4023741806,
+        4023741807,
+        4023741808
+      ]
+    },
+    {
+      "allocation_seed": 4010643636,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "E-real-0",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        5019391762,
+        5019391763,
+        5019391764,
+        5019391765
+      ]
+    },
+    {
+      "allocation_seed": 2059619400,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "E-real-1",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        2407002290,
+        2407002291,
+        2407002292,
+        2407002293
+      ]
+    },
+    {
+      "allocation_seed": 4132011026,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-E-positive-0",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        5142472933,
+        5142472934,
+        5142472935,
+        5142472936
+      ]
+    },
+    {
+      "allocation_seed": 5643598755,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-E-positive-1",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        2501623328,
+        2501623329,
+        2501623330,
+        2501623331
+      ]
+    },
+    {
+      "allocation_seed": 2838468409,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-E-real-0",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        5183844908,
+        5183844909,
+        5183844910,
+        5183844911
+      ]
+    },
+    {
+      "allocation_seed": 4958473105,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-E-real-1",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        5244759283,
+        5244759284,
+        5244759285,
+        5244759286
+      ]
+    },
+    {
+      "allocation_seed": 6292057548,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-L-positive-0",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        3145252932,
+        3145252933,
+        3145252934,
+        3145252935
+      ]
+    },
+    {
+      "allocation_seed": 4559103099,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-L-positive-1",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        5991046299,
+        5991046300,
+        5991046301,
+        5991046302
+      ]
+    },
+    {
+      "allocation_seed": 4435369621,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-L-real-0",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        6192916949,
+        6192916950,
+        6192916951,
+        6192916952
+      ]
+    },
+    {
+      "allocation_seed": 4466823747,
+      "chain_coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "generator": "NumPy PCG64 / SeedSequence; per-state (iteration,550)",
+      "id": "R1-L-real-1",
+      "manifest_reconstructed_and_bitwise_checked": true,
+      "output_seed_roots": [
+        5317848617,
+        5317848618,
+        5317848619,
+        5317848620
+      ]
+    }
+  ],
+  "software": "Disjoint fixed seeds in tests; own-model ID90001/n5 and mechanism ID901 are software checks only"
+}

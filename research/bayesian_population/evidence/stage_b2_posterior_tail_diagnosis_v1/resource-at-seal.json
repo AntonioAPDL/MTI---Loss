@@ -1,0 +1,15 @@
+{
+  "charged_CPU_seconds": 4647.733870348,
+  "limits": {
+    "RAM_per_worker_bytes": 1073741824,
+    "delivery_reserve_seconds": 5760,
+    "disk_bytes": 4294967296,
+    "execution": "foreground/nice5; standalone host, no scheduler detected; no unrelated jobs changed",
+    "initial_engineering_CPU_seconds": 3600,
+    "threads_per_worker": 1,
+    "total_CPU_seconds": 57600,
+    "workers": 4
+  },
+  "note": "Final external receipt includes Git/restores/rebuild; interruptions and failed JSON dump charged",
+  "private_file_bytes": 188748535
+}

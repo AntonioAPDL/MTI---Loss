@@ -1,0 +1,42 @@
+{
+  "N_attempted": 4,
+  "N_not_run": 0,
+  "N_qualified": 0,
+  "N_requested": 4,
+  "N_unresolved": 4,
+  "results": [
+    {
+      "N_chains_completed": 4,
+      "domain": "real",
+      "exit_code": -2,
+      "id": "E-real-0",
+      "reason": "Worker did not complete all registered chains; see retained interruption log",
+      "status": "UNRESOLVED"
+    },
+    {
+      "N_chains_completed": 4,
+      "domain": "real",
+      "exit_code": -2,
+      "id": "E-real-1",
+      "reason": "Worker did not complete all registered chains; see retained interruption log",
+      "status": "UNRESOLVED"
+    },
+    {
+      "N_chains_completed": 4,
+      "domain": "positive",
+      "exit_code": -2,
+      "id": "E-positive-0",
+      "reason": "Worker did not complete all registered chains; see retained interruption log",
+      "status": "UNRESOLVED"
+    },
+    {
+      "N_chains_completed": 4,
+      "domain": "positive",
+      "exit_code": -2,
+      "id": "E-positive-1",
+      "reason": "Worker did not complete all registered chains; see retained interruption log",
+      "status": "UNRESOLVED"
+    }
+  ],
+  "wall_seconds": 271.07211969047785
+}

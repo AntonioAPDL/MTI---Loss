@@ -1,0 +1,286 @@
+{
+  "G2_not_overridden": true,
+  "reference_source_SHA256": "e431489aad49576ef7409f8072bae2150f3e9c1484c53dfe5ae22d5a62a68c6d",
+  "rows": [
+    {
+      "id": "R1-L-real-0",
+      "moment_comparisons": [
+        {
+          "MCSE": 0.0024501738170618,
+          "absolute_difference": 0.0022330281318393985,
+          "chain_mean": 0.3319465686321237,
+          "independent_posterior_predictive_expectation": 0.3341795967639631,
+          "status": "PASS",
+          "target": "mu",
+          "tolerance": 0.0098007052682472
+        },
+        {
+          "MCSE": 0.00375403007275171,
+          "absolute_difference": 7.89073670737217e-05,
+          "chain_mean": 0.7722948991685487,
+          "independent_posterior_predictive_expectation": 0.7722159918014749,
+          "status": "PASS",
+          "target": "M2",
+          "tolerance": 0.01501613029100684
+        }
+      ],
+      "partition_probability_crosscheck_error": 2.220446049250313e-16,
+      "reference": {
+        "M2": 0.7722159918014749,
+        "N_partitions": 15,
+        "method": "Independent physical-V integration plus g/partition posterior predictive disintegration; twelve-prior-SD cutoff; ordinary numerical reference, not formal certificate",
+        "mu": 0.3341795967639631,
+        "partition_probabilities": [
+          0.026510615144557208,
+          0.46399570234358867,
+          0.004852879494571448,
+          0.025157283010792016,
+          0.157039699936521,
+          0.00643326322003532,
+          0.00509849207379173,
+          0.0710838401228148,
+          0.0049166472422455055,
+          0.012313810959398349,
+          0.12563349664444015,
+          0.0028405276532701192,
+          0.005536370977159775,
+          0.013773008474553861,
+          0.0748143627022599
+        ],
+        "partitions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R1-L-positive-0",
+      "moment_comparisons": [
+        {
+          "MCSE": 0.00325918604573474,
+          "absolute_difference": 0.00224952463056427,
+          "chain_mean": 1.45798641928328,
+          "independent_posterior_predictive_expectation": 1.4602359439138444,
+          "status": "PASS",
+          "target": "mu",
+          "tolerance": 0.01303675418293896
+        },
+        {
+          "MCSE": 0.0356977812839076,
+          "absolute_difference": 0.08009760245976105,
+          "chain_mean": 3.5323490676116625,
+          "independent_posterior_predictive_expectation": 3.6124466700714235,
+          "status": "PASS",
+          "target": "M2",
+          "tolerance": 0.14279113513563038
+        }
+      ],
+      "partition_probability_crosscheck_error": 4.399258735077183e-15,
+      "reference": {
+        "M2": 3.6124466700714235,
+        "N_partitions": 15,
+        "method": "Independent physical-V integration plus g/partition posterior predictive disintegration; twelve-prior-SD cutoff; ordinary numerical reference, not formal certificate",
+        "mu": 1.4602359439138444,
+        "partition_probabilities": [
+          0.07721422717736548,
+          0.30796855348715124,
+          0.012537360141612598,
+          0.07322490774082144,
+          0.1361994903871612,
+          0.016801155887570446,
+          0.011444563938034657,
+          0.06026921011318198,
+          0.00781547346792996,
+          0.04806616553447479,
+          0.11315745692582418,
+          0.004916559175964147,
+          0.014012192077950729,
+          0.04257717017466716,
+          0.07379551377028973
+        ],
+        "partitions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "source_commit": "960e44437659ace3d9d1356680136afc0f48eb40",
+  "status": "PASS"
+}
