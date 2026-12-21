@@ -56,7 +56,7 @@ def prepare():
  for name,obj in [('GATES.json',gates),('DECISION.json',dict(category='A: computational qualification incomplete',G2='UNRESOLVED',scientific_tail_learning_verdict='INCONCLUSIVE / NOT TESTED',practical_prior=False,B3=False,no_more_jobs=True))]:
   with (SOURCE/name).open('x') as f:json.dump(obj,f,indent=2,sort_keys=True);f.write('\n')
  with (SOURCE/'GATES.csv').open('x',newline='') as f:
-  writer=csv.DictWriter(f,fieldnames=list(gates[0]));writer.writeheader()
+  writer=csv.DictWriter(f,fieldnames=list(gates[0]),lineterminator='\n');writer.writeheader()
   for r in gates:writer.writerow({k:json.dumps(v,sort_keys=True) if isinstance(v,dict) else v for k,v in r.items()})
  summary=[];alltargets=[]
  for spec,c in zip(specs,cases):
@@ -228,17 +228,17 @@ not outward L2 certificates or application guarantees.
 Fixture & n &Retained/chain &Status &CPU seconds \\\midrule
 @@ROWS@@
 \bottomrule\end{tabular}\end{center}
-All starts/seeds, warmup512, initial2048 states and the single4096-state
-extension were registered before output. Rhat1.01, ESS400 and target-specific
+All starts/seeds, warmup of 512 iterations, initial 2048 states and the single 4096-state
+extension were registered before output. Rhat 1.01, ESS 400 and target-specific
 MCSE are separate gates. Constant event series remain unresolved. Generic
 quantile-tail ESS does not apply to Bernoulli means; Amendment01 uses direct
 indicator ESS/MCSE without relaxing their precision. Original unsuccessful
 attempts, numerical states, diagnostic error and CPU are preserved.
 \begin{center}\includegraphics[width=.94\linewidth]{figures/tail-moment-precision.pdf}\end{center}
-For positive central n8, full-population tail second moment has mean@@RAW@@
-and MCSE@@RAWSE@@, above the fixed .020000 limit. Its conditional estimate has
-mean@@RB@@ and MCSE@@RBSE@@. The estimates agree, but full-draw mean precision
-does not pass. Its rank Rhat is@@RHAT@@ and bulk/tail ESS@@ESS@@. Good rank
+For positive central n8, full-population tail second moment has mean @@RAW@@
+and MCSE @@RAWSE@@, above the fixed .020000 limit. Its conditional estimate has
+mean @@RB@@ and MCSE @@RBSE@@. The estimates agree, but full-draw mean precision
+does not pass. Its rank Rhat is @@RHAT@@ and bulk/tail ESS @@ESS@@. Good rank
 diagnostics do not certify an unstable raw mean. The registered full target
 set is not retrospectively replaced with the better-behaved subset.
 Tail first and interval retained first moments have descriptive diagnostics;
@@ -283,10 +283,10 @@ README/HANDOFF and compact evidence. Restored-source document builds and
 offline Git/archive recovery are verified at delivery. Protected sources and
 historical evidence are not rewritten.
 
-Neal (2000), JCGS9,249--265, DOI10.1080/10618600.2000.10474879, supplies
+Neal (2000), JCGS 9, 249--265, DOI 10.1080/10618600.2000.10474879, supplies
 the standard collapsed-mixture background. Vehtari et al. (2021), Bayesian
-Analysis16,667--718, DOI10.1214/20-BA1221, motivates rank diagnostics and their
-limits. Modrak et al. (2023), DOI10.1214/23-BA1404, explains the importance of
+Analysis 16, 667--718, DOI 10.1214/20-BA1221, motivates rank diagnostics and their
+limits. Modrak et al. (2023), DOI 10.1214/23-BA1404, explains the importance of
 SBC test quantities that use the data. MODEL\_AND\_THEORY.md records actual
 primary-source access and inherited DP/SBC assumptions. No novelty or
 candidate-specific consistency claim is made.
