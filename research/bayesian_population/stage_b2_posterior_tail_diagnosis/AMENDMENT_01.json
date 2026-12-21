@@ -1,0 +1,70 @@
+{
+  "amendment": 1,
+  "binary_rule": {
+    "constant_indicators": "UNRESOLVED",
+    "direct_indicator_ESS_min": 400,
+    "mean_MCSE_max": 0.005,
+    "quantile_tail_ESS": "NOT APPLICABLE, reported as unavailable rather than passed",
+    "rank_Rhat_max": 1.01
+  },
+  "engineering": [
+    {
+      "domain": "real",
+      "id": "R1-E-real-0",
+      "kind": "central",
+      "n": 8
+    },
+    {
+      "domain": "real",
+      "id": "R1-E-real-1",
+      "kind": "remote",
+      "n": 12
+    },
+    {
+      "domain": "positive",
+      "id": "R1-E-positive-0",
+      "kind": "central",
+      "n": 8
+    },
+    {
+      "domain": "positive",
+      "id": "R1-E-positive-1",
+      "kind": "remote",
+      "n": 12
+    }
+  ],
+  "fresh_chain_seeds": true,
+  "initial_CPU_hour_cap_unchanged": true,
+  "locked": [
+    {
+      "domain": "real",
+      "id": "R1-L-real-0",
+      "kind": "tiny-exact",
+      "n": 4
+    },
+    {
+      "domain": "real",
+      "id": "R1-L-real-1",
+      "kind": "remote",
+      "n": 25
+    },
+    {
+      "domain": "positive",
+      "id": "R1-L-positive-0",
+      "kind": "tiny-exact",
+      "n": 4
+    },
+    {
+      "domain": "positive",
+      "id": "R1-L-positive-1",
+      "kind": "remote",
+      "n": 25
+    }
+  ],
+  "max_further_diagnostic_corrections": 0,
+  "old_attempts_not_reclassified": true,
+  "original_engineering_stop": "All four old E attempts interrupted at saved checkpoints; all initial UNRESOLVED diagnostics retained",
+  "prior_and_numerical_targets_unchanged": true,
+  "reason": "Quantile-tail ESS is not defined for Bernoulli q indicators; direct indicator ESS/MCSE is required instead. Engineering outputs identified diagnostic-type error, not a posterior-kernel defect.",
+  "scientific_thresholds_unchanged": true
+}

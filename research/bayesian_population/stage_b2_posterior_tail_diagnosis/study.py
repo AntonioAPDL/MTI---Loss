@@ -42,10 +42,13 @@ def classify(values,diagnostics):
   'RB_tail_mass':.001,'RB_tail_M2':.02*max(1,abs(float(values[:,:,15].mean()))),'RB_content':.001}
  for name in primary:
   r=table[name];col=NAMES.index(name);a=values[:,:,col];constant=bool(np.unique(a).size<2)
-  finite=all(r[key] is not None and math.isfinite(float(r[key])) for key in ['rhat','ess_bulk','ess_tail','mcse_mean'])
-  passed=finite and r['rhat']<=cfg['rhat'] and min(r['ess_bulk'],r['ess_tail'])>=400 and r['mcse_mean']<=thresholds[name] and not constant
+  binary=name.startswith('q_')
+  needed=['rhat','ess_bulk','mcse_mean'] if binary else ['rhat','ess_bulk','ess_tail','mcse_mean']
+  finite=all(r[key] is not None and math.isfinite(float(r[key])) for key in needed)
+  effective=r['ess_bulk'] if binary else min(r['ess_bulk'] or 0,r['ess_tail'] or 0)
+  passed=finite and r['rhat']<=cfg['rhat'] and effective>=400 and r['mcse_mean']<=thresholds[name] and not constant
   if name.startswith('q_') and ambiguity>cfg['residual_ambiguity']:passed=False
-  rows.append(dict(target=name,status='PASS' if passed else 'UNRESOLVED',constant=constant,MCSE_limit=thresholds[name],**r))
+  rows.append(dict(target=name,status='PASS' if passed else 'UNRESOLVED',constant=constant,MCSE_limit=thresholds[name],quantile_tail_ESS_scope='NOT APPLICABLE to binary mean' if binary else 'REQUIRED',**r))
  # A direct paired-RB check is a separate Monte Carlo expectation equality,
  # with per-chain variation; emission noise cannot qualify outer-chain ESS.
  agreement=[]
@@ -91,7 +94,7 @@ def chain(spec,index,keep):
 def fit(spec):
  dest=OUT/'fits'/spec['id'];dest.mkdir(parents=True,exist_ok=True)
  if (dest/'result.json').exists():return json.loads((dest/'result.json').read_text())
- identity=dict(spec=spec,config_sha256=sha(SOURCE/'config.json'),source_commit=git('rev-parse','HEAD'),sources=current_sources())
+ identity=dict(spec=spec,config_sha256=sha(SOURCE/'config.json'),amendment_sha256=sha(SOURCE/'AMENDMENT_01.json') if (SOURCE/'AMENDMENT_01.json').exists() else None,source_commit=git('rev-parse','HEAD'),sources=current_sources())
  if (dest/'identity.json').exists():
   old=json.loads((dest/'identity.json').read_text());assert old['spec']==spec and old['config_sha256']==identity['config_sha256'] and old['sources']==identity['sources']
  else:write(dest/'identity.json',identity)
@@ -139,7 +142,7 @@ def run_jobs(specs,label,cap=600):
  # CLI accounting records all waited children exactly once; no per-worker
  # duplicate ledger charges. Each child has a hard CPU cap and unique log.
  queue=list(specs);running=[];results=[];start=time.monotonic();initial=sum(r['CPU_seconds'] for r in ledger());spent=0.;not_run=[]
- ceiling=3600 if label=='engineering' else CONFIG['budget']['total_CPU_seconds']-CONFIG['budget']['delivery_reserve_seconds']
+ ceiling=3600 if label.startswith('engineering') else CONFIG['budget']['total_CPU_seconds']-CONFIG['budget']['delivery_reserve_seconds']
  while queue or running:
   while queue and len(running)<CONFIG['budget']['workers']:
    if initial+spent+(len(running)+1)*(cap+64)+100>ceiling:

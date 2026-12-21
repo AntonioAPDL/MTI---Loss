@@ -29,6 +29,8 @@ def guards():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  soft,hard=resource.getrlimit(resource.RLIMIT_AS);cap=CONFIG['budget']['RAM_per_worker_bytes'];resource.setrlimit(resource.RLIMIT_AS,(min(soft,cap) if soft>0 else cap,hard))
  if git('show',REGISTRATION+':research/bayesian_population/stage_b2_posterior_tail_diagnosis/config.json')!=(SOURCE/'config.json').read_text().strip():raise RuntimeError('changed registration')
+ amendment=SOURCE/'AMENDMENT_01.json'
+ if amendment.exists() and git('show','HEAD:research/bayesian_population/stage_b2_posterior_tail_diagnosis/AMENDMENT_01.json')!=amendment.read_text().strip():raise RuntimeError('uncommitted amendment')
  if sum(r['CPU_seconds'] for r in ledger())>=CONFIG['budget']['total_CPU_seconds']:raise RuntimeError('CPU budget exhausted')
  if disk()>CONFIG['budget']['disk_bytes']:raise RuntimeError('disk budget exhausted')
 @contextlib.contextmanager

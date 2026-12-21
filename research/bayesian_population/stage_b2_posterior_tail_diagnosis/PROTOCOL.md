@@ -112,3 +112,25 @@ companions and original checkout. Reports state G0-G7 and A-E outcome, actual
 cost, exclusions and retained failures. Restore a compact archive and Git bundle,
 build/inspect advisor PDF, push research branch first, re-fetch main and integrate
 normally. No B.3, manuscript edits or practical prior qualification.
+
+## Amendment 01 — binary estimand diagnostics (after engineering only)
+
+The initial E runs found that inherited generic ess_tail operates on 5th/95th
+quantile indicators. For a Bernoulli variable one can be identically constant
+even when the event is well sampled. Its unavailable value cannot be repaired
+by more iterations and is not ESS of the event mean. This diagnostic-type
+implementation error does not imply a posterior transition defect. Preserve
+all four original attempts, UNRESOLVED assessments, checkpoints and CPU.
+
+Use rank Rhat<=1.01, direct indicator ESS>=400 and MCSE<=.005 for q; numerical
+ambiguity remains .001 and genuinely constant events remain UNRESOLVED.
+Quantile-tail ESS stays reported NOT APPLICABLE for binary means, never a
+passed package diagnostic. Continuous targets retain bulk/tail ESS400.
+No prior, transition, parameter, scientific margin or precision is changed.
+
+AMENDMENT_01.json fixes fresh R1-E/R1-L IDs and seeds before corrected output.
+Old attempts are not rerun/promoted; deterministic fixture values are identical.
+An independent synthetic Bernoulli check demonstrates the error; constant-event
+rejection remains tested. This is the single allowed diagnostic correction.
+Further qualification failures stop expansion. The one-hour initial engineering
+cap includes interrupted attempts. SBC/mechanisms remain gated and untouched.

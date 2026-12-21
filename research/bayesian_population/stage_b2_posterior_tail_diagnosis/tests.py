@@ -14,6 +14,11 @@ from .common import CONFIG,safe
 from ..dpm_target_qualification.model import design_a,log_cluster,mixture_loglikelihood
 from ..engines import generator,collapsed_global_posterior
 
+def parallel_state(index):
+ s=Sampler([-.4,-.1,.2,1.],'real',90041,index)
+ for _ in range(5):s.step()
+ return s.state()
+
 class Tests(unittest.TestCase):
  def test_frozen_model(self):
   for domain,sd,cap in [('real',2,4),('positive',1,.25)]:
@@ -140,3 +145,48 @@ class Tests(unittest.TestCase):
   s=Sampler([-.3,0,2.],'real',7,0,fixed_labels=[0,0,1]);labels=s.labels.copy()
   for _ in range(5):s.step()
   np.testing.assert_array_equal(s.labels,labels)
+ def test_serial_parallel_state_identity(self):
+  from concurrent.futures import ProcessPoolExecutor
+  expected=[parallel_state(i) for i in range(2)]
+  with ProcessPoolExecutor(max_workers=2) as pool:actual=list(pool.map(parallel_state,range(2)))
+  self.assertEqual(expected,actual)
+ def test_checkpoint_chunks_resume_exact(self):
+  from . import study
+  from .common import OUT
+  from unittest.mock import patch
+  root=OUT/'tests'/('resume-software-'+str(__import__('time').time_ns()));root.mkdir(parents=True)
+  spec=dict(id='software-checkpoint',domain='real',kind='tiny-exact',n=4)
+  with patch.object(study,'OUT',root/'resumed'):
+   study.chain(spec,0,4);a,l=study.chain(spec,0,8)
+  with patch.object(study,'OUT',root/'uninterrupted'):b,k=study.chain(spec,0,8)
+  np.testing.assert_array_equal(a,b);np.testing.assert_array_equal(l,k)
+ def test_constant_q_fail_closed(self):
+  from .study import classify,NAMES
+  values=np.ones((4,16,len(NAMES)));rows=[dict(variable=name,rhat=1.,ess_bulk=1000.,ess_tail=1000.,mcse_mean=.00001) for name in NAMES]
+  result=classify(values,dict(variables=rows))
+  self.assertTrue(all(r['status']=='UNRESOLVED' for r in result['targets'] if r['target'].startswith('q_')))
+ def test_binary_tail_ESS_type_error_independent_R(self):
+  from .study import assess,classify,NAMES
+  from .common import OUT
+  rng=generator(4729);a=rng.normal(size=(4,1024,len(NAMES)));q=rng.binomial(1,.5,size=(4,1024));a[:,:,8]=q;a[:,:,9]=q
+  dest=OUT/'tests'/('binary-diagnostic-'+str(__import__('time').time_ns()));r=assess(a,NAMES,dest)
+  row=next(x for x in r['variables'] if x['variable']=='q_lower')
+  self.assertIsNone(row['ess_tail']);self.assertGreater(row['ess_bulk'],400)
+  # The registered .005 MCSE is deliberately not met by this modest synthetic
+  # size; amended code must retain UNRESOLVED for actual precision, not tail NA.
+  decision=next(x for x in classify(a,r)['targets'] if x['target']=='q_lower')
+  self.assertEqual(decision['status'],'UNRESOLVED');self.assertGreater(decision['mcse_mean'],.005)
+ def test_rank_fault_injection_sensitivity(self):
+  from scipy.stats import kstest
+  good=(np.arange(64)+.5)/64;bad=np.minimum(.99,good*.1)
+  self.assertGreater(kstest(good,'uniform').pvalue,.5);self.assertLess(kstest(bad,'uniform').pvalue,.05/16)
+ def test_exhausted_CPU_guard(self):
+  from . import common
+  from unittest.mock import patch
+  with patch.object(common,'ledger',return_value=[dict(CPU_seconds=57600)]):
+   with self.assertRaises(RuntimeError):common.guards()
+ def test_full_population_linear_variance_MC_oracle(self):
+  p=design_a('positive');n=np.array([2.,3.]);theta=np.array([-.2,.7]);v=np.array([.1,.2]);g=.2;mean,C=posterior_moment_covariance(n,theta,v,g,p,'positive');draws=[];rng=generator(840192)
+  for _ in range(2048):
+   w,t,vv,e=full_population(n,theta,v,g,p,'positive',rng);draws.append(float(w@np.exp(t+vv/2)))
+  draws=np.array(draws);self.assertLess(abs(draws.mean()-mean[0]),5*math.sqrt(C[0,0]/len(draws)));self.assertLess(abs(draws.var()-C[0,0]),.2*C[0,0])

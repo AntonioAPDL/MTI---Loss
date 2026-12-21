@@ -11,7 +11,7 @@ def tests():
  (dest/'tests.log').write_text(stream.getvalue());verdict=dict(status='PASS' if result.wasSuccessful() else 'FAIL',tests_run=result.testsRun,failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),source_commit=git('rev-parse','HEAD'),sources={p.name:sha(p) for p in SOURCE.glob('*.py')},log_sha256=sha(dest/'tests.log'))
  write(dest/'verdict.json',verdict);print(json.dumps(dict(path=str(dest),**verdict)),flush=True)
  if not result.wasSuccessful():raise RuntimeError('deterministic/engineering software checks failed; see retained log')
- write('G1.json',dict(status='PASS',verdict=str(dest/'verdict.json'),verdict_SHA256=sha(dest/'verdict.json'),source_commit=git('rev-parse','HEAD'),scope='Independent deterministic checks and bounded fixed-seed software fixtures; no MCMC convergence claim'))
+ write('G1_AMENDMENT_01.json' if (SOURCE/'AMENDMENT_01.json').exists() else 'G1.json',dict(status='PASS',verdict=str(dest/'verdict.json'),verdict_SHA256=sha(dest/'verdict.json'),source_commit=git('rev-parse','HEAD'),scope='Independent deterministic checks and bounded fixed-seed software fixtures; no MCMC convergence claim'))
 
 def profile():
  from .posterior import Sampler
@@ -44,9 +44,10 @@ def main():
   elif a.command=='profile':
    assert json.loads((OUT/'G1.json').read_text())['status']=='PASS';profile()
   elif a.command in ['engineering','qualification']:
-   assert json.loads((OUT/'G1.json').read_text())['status']=='PASS' and (OUT/'PROFILE.json').exists()
+   amendment=SOURCE/'AMENDMENT_01.json';active=json.loads(amendment.read_text()) if amendment.exists() else CONFIG
+   assert json.loads((OUT/('G1_AMENDMENT_01.json' if amendment.exists() else 'G1.json')).read_text())['status']=='PASS' and (OUT/'PROFILE.json').exists()
    from .study import run_jobs
-   specs=CONFIG['engineering' if a.command=='engineering' else 'locked'];run_jobs(specs,a.command,cap=600 if a.command=='engineering' else 1200)
+   specs=active['engineering' if a.command=='engineering' else 'locked'];run_jobs(specs,a.command+('-r1' if amendment.exists() else ''),cap=600 if a.command=='engineering' else 1200)
   else:
    from .later import run
    run(a.command)
