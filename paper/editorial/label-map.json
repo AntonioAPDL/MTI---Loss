@@ -1,5 +1,5 @@
 {
-  "baseline": "d4578d5d07d5c7bafe24fd8cad15a504372dcba5",
+  "baseline": "6f5583782ec8b144719b3ac6bb29d498a9ef6fd5",
   "old_labels": [
     {
       "label": "eq:target",
@@ -7,7 +7,7 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "1",
-        "page": "1"
+        "page": "2"
       },
       "current": {
         "document": "manuscript",
@@ -37,7 +37,7 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "1",
-        "page": "2"
+        "page": "3"
       },
       "current": {
         "document": "manuscript",
@@ -163,7 +163,7 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "8",
-        "page": "8"
+        "page": "9"
       }
     },
     {
@@ -172,7 +172,7 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "6",
-        "page": "12"
+        "page": "13"
       },
       "current": {
         "document": "manuscript",
@@ -187,12 +187,12 @@
         "document": "manuscript",
         "path": "paper/manuscript.tex",
         "number": "4",
-        "page": "13"
+        "page": "14"
       },
       "current": {
         "document": "manuscript",
         "path": "paper/manuscript.tex",
-        "number": "4",
+        "number": "3",
         "page": "14"
       }
     },
@@ -217,7 +217,7 @@
         "document": "manuscript",
         "path": "paper/contact.tex",
         "number": "3",
-        "page": "4"
+        "page": "5"
       },
       "current": {
         "document": "manuscript",
@@ -232,7 +232,7 @@
         "document": "manuscript",
         "path": "paper/contact.tex",
         "number": "5",
-        "page": "4"
+        "page": "5"
       },
       "current": {
         "document": "manuscript",
@@ -246,7 +246,7 @@
       "old": {
         "document": "manuscript",
         "path": "paper/contact-inference.tex",
-        "number": "3.3",
+        "number": "3.2",
         "page": "6"
       },
       "current": {
@@ -292,7 +292,7 @@
         "document": "manuscript",
         "path": "paper/findings.tex",
         "number": "2",
-        "page": "10"
+        "page": "11"
       },
       "current": {
         "document": "manuscript",
@@ -310,10 +310,10 @@
         "page": "12"
       },
       "current": {
-        "document": "manuscript",
-        "path": "paper/findings.tex",
-        "number": "3",
-        "page": "12"
+        "document": "supplement",
+        "path": "paper/supp-policy.tex",
+        "number": "S2",
+        "page": "19"
       }
     },
     {
@@ -357,7 +357,7 @@
       "current": {
         "document": "manuscript",
         "path": "paper/editorial/sand_table.tex",
-        "number": "3",
+        "number": "4",
         "page": "13"
       }
     },
@@ -373,7 +373,7 @@
         "document": "supplement",
         "path": "paper/supplement.tex",
         "number": "S9",
-        "page": "19"
+        "page": "20"
       }
     },
     {
@@ -382,7 +382,7 @@
         "document": "supplement",
         "path": "paper/supp-geometry.tex",
         "number": "S1",
-        "page": "2"
+        "page": "1"
       },
       "current": {
         "document": "supplement",
@@ -397,7 +397,7 @@
         "document": "supplement",
         "path": "paper/supp-geometry.tex",
         "number": "S1.1",
-        "page": "2"
+        "page": "1"
       },
       "current": {
         "document": "supplement",
@@ -412,7 +412,7 @@
         "document": "supplement",
         "path": "paper/supp-weighted.tex",
         "number": "S2",
-        "page": "3"
+        "page": "2"
       },
       "current": {
         "document": "supplement",
@@ -457,7 +457,7 @@
         "document": "supplement",
         "path": "paper/supp-contact.tex",
         "number": "S2",
-        "page": "5"
+        "page": "4"
       },
       "current": {
         "document": "supplement",
@@ -472,7 +472,7 @@
         "document": "supplement",
         "path": "paper/supp-contact.tex",
         "number": "S3",
-        "page": "6"
+        "page": "5"
       },
       "current": {
         "document": "supplement",
@@ -487,7 +487,7 @@
         "document": "supplement",
         "path": "paper/supp-stability.tex",
         "number": "S4",
-        "page": "9"
+        "page": "8"
       },
       "current": {
         "document": "supplement",
@@ -502,7 +502,7 @@
         "document": "supplement",
         "path": "paper/supp-stability.tex",
         "number": "S4.1",
-        "page": "9"
+        "page": "8"
       },
       "current": {
         "document": "supplement",
@@ -532,7 +532,7 @@
         "document": "supplement",
         "path": "paper/supp-minimax.tex",
         "number": "S5",
-        "page": "12"
+        "page": "11"
       },
       "current": {
         "document": "supplement",
@@ -592,7 +592,7 @@
         "document": "supplement",
         "path": "paper/supp-laws.tex",
         "number": "S7",
-        "page": "16"
+        "page": "15"
       },
       "current": {
         "document": "supplement",
@@ -632,5 +632,15 @@
       }
     }
   ],
-  "added_labels": []
+  "added_labels": [
+    {
+      "label": "tab:rank",
+      "current": {
+        "path": "paper/findings.tex",
+        "document": "manuscript",
+        "number": "3",
+        "page": "12"
+      }
+    }
+  ]
 }

@@ -1,621 +1,93 @@
 {
   "status": "PASS",
   "baseline": "d4578d5d07d5c7bafe24fd8cad15a504372dcba5",
-  "checks": {
-    "status": "PASS",
-    "baseline": "d4578d5d07d5c7bafe24fd8cad15a504372dcba5",
-    "commands": [
-      {
-        "name": "contact_check.py",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/paper/revision/contact_check.py"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "ebe625160cb341edf267f4eef27cbaeeddc5bddca1427f09014f3c375f9e6bda"
-      },
-      {
-        "name": "rank_check.py",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/paper/revision/rank_check.py"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "4bfd05ba0eff466da1be609e45f3aa1c00c3f19d182529b9318f6c7cc0cd1dd1"
-      },
-      {
-        "name": "calculation_checks.py",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/paper/revision/calculation_checks.py"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "4f28c51c304dc60429e12c9bbcac35fc31e03643c149264b744d45bf254b5b7d"
-      },
-      {
-        "name": "prose_check.py",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/paper/revision/prose_check.py"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "761363956c7f8831e101a697747806379d0dea3b7e85cc69af04fa464daa349e"
-      },
-      {
-        "name": "convex_order_check.py",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/paper/revision/convex_order_check.py"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "b72669cf1049742983c8eef0e22b0b3d9f062e392cad95e8b8f7493ce288bea1"
-      },
-      {
-        "name": "claims",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/paper/revision/verify_and_build.py",
-          "--output",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/checks-reviewed/displays"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "9aa50aadd3cc784b1413000b4b058bd1a3b9d9b867e05871218fefc01bc363aa"
-      },
-      {
-        "name": "exact-arithmetic",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221/worktree/research/manuscript_stage_a/evidence/review-input/MTI_StageA_checks.py"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "f7d51722a76e6584a62f426c34d4956cbbb028e9920802309d258135d1624377"
-      },
-      {
-        "name": "stage-a-unit",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "-m",
-          "unittest",
-          "-v",
-          "research.manuscript_stage_a.checks"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "44367f3a39646881056f8d053111ecaf8b4d3b960f0b76479d83b7c7f5fb9af3"
-      },
-      {
-        "name": "transport-unit",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "-m",
-          "unittest",
-          "-v",
-          "research.bayesian_population.dpm_target_qualification.tests.Transport"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "b52ee258d16fc1794e23d3bd2056bfb832d1432529de39b98a8527de0661d18f"
-      },
-      {
-        "name": "interval-counterexamples",
-        "command": [
-          "/home/jaguir26/projects/interval-coverage/MTI-Jerez/scratch/venv/bin/python",
-          "-m",
-          "unittest",
-          "-v",
-          "research.manuscript_post_b3.checks.PostB3.test_half_line_minimum_is_not_projection",
-          "research.manuscript_post_b3.checks.PostB3.test_closed_whole_unit_report_must_be_rechecked"
-        ],
-        "exit_code": 0,
-        "log_SHA256": "5d3c130899a156bc12a0090b7980d7fcb49fcb40ecb7af42684fb8fb0a7b4073"
-      }
-    ],
-    "relevant_existing_unit_tests": 17,
-    "new_scientific_tests": 0,
-    "structural_proposition_checks": [
-      {
-        "label": "prop:loss",
-        "status": "Complete statement and assumptions unchanged apart from descriptive title",
-        "explicit_scope_additions": []
-      },
-      {
-        "label": "prop:profile",
-        "status": "Complete statement and assumptions unchanged apart from descriptive title",
-        "explicit_scope_additions": []
-      },
-      {
-        "label": "prop:contact",
-        "status": "Complete statement and assumptions unchanged apart from descriptive title",
-        "explicit_scope_additions": []
-      },
-      {
-        "label": "th:contact",
-        "status": "Complete statement and assumptions unchanged apart from descriptive title",
-        "explicit_scope_additions": []
-      },
-      {
-        "label": "th:sharp-joint",
-        "status": "Complete statement and assumptions unchanged apart from descriptive title",
-        "explicit_scope_additions": []
-      }
-    ],
-    "original_numerical_ledger_rows": 1304,
-    "original_five_TeX_tables_byte_identical": true,
-    "principal_propositions": 5,
-    "archived_computation_exact": true,
-    "bibliography_no_missing_or_unused": true,
-    "scientific_datasets_generated": 0
-  },
-  "coordinate_audit": {
-    "status": "PASS",
-    "population_coordinates": [
-      {
-        "label": "Shortest",
-        "L": 0.2740689410613044,
-        "U": 1.7235318635954253,
-        "retained_mean": 0.8854788932026794,
-        "population_mean": 1.0,
-        "geometric_midpoint": 0.9988004023283649,
-        "max_coordinate_error": 3.5360603334311236e-14
-      },
-      {
-        "label": "$\\eta=.10$",
-        "L": 0.3807532523889735,
-        "U": 1.97442269762099,
-        "retained_mean": 0.9467059649972213,
-        "population_mean": 1.0,
-        "geometric_midpoint": 1.1775879750049818,
-        "max_coordinate_error": 4.440892098500626e-16
-      },
-      {
-        "label": "MPI",
-        "L": 0.4283604293920809,
-        "U": 2.3344826724988947,
-        "retained_mean": 0.9999999999999999,
-        "population_mean": 1.0,
-        "geometric_midpoint": 1.381421550945488,
-        "max_coordinate_error": 1.7763568394002505e-15
-      }
-    ],
-    "Chernoff_lower_bounds_checked": 75,
-    "paired_upper_bounds_checked": 15,
-    "max_lower_bound_error": 4.916067553040193e-13,
-    "max_upper_bound_error": 2.96637714392034e-16,
-    "comparison_criterion_flags_checked": 15,
-    "interpretation": "Population diamonds are retained means; capped segments join reliability estimates to lower bounds and paired-width estimates to upper bounds. No centering or two-sided conversion."
-  },
-  "proof_audit": {
-    "proof_blocks": [
-      {
-        "path": "paper/contact.tex",
-        "unchanged_proof_blocks": 1
-      },
-      {
-        "path": "paper/manuscript.tex",
-        "unchanged_proof_blocks": 3
-      },
-      {
-        "path": "paper/supp-geometry.tex",
-        "unchanged_proof_blocks": 1
-      },
-      {
-        "path": "paper/supp-minimax.tex",
-        "unchanged_proof_blocks": 1
-      },
-      {
-        "path": "paper/supp-stability.tex",
-        "unchanged_proof_blocks": 2
-      }
-    ],
-    "full_contact_and_rank_arguments_unchanged_apart_from_heading": true,
-    "smooth_density_wording_clarification": {
-      "path": "paper/supp-minimax.tex",
-      "old": "the remote component's mass in it tends to zero. Its positive retained mean\nstays between those endpoints, while $\\mu=eM$ and",
-      "new": "the remote component's mass in it tends to zero. When the retained mass is\npositive, its retained mean stays between those endpoints, while $\\mu=eM$ and",
-      "reason": "Positive retained mass defines the conditional mean; that mean need not be positive. No bound or assumption changes."
-    },
-    "bibliographies_byte_identical": true
-  },
-  "figure_and_table_replay": {
-    "status": "PASS",
-    "files": [
-      {
-        "name": "allowance.pdf",
-        "SHA256": "1bfb497d09ff189208142a55988255e22cbc536756cdd5b2b2f5c81de29ccd58",
-        "bitwise_identical": true
-      },
-      {
-        "name": "gap.pdf",
-        "SHA256": "c426a56676490e7f20fabf9a5f637987d3566aa16c51e2d75442909c00c25a77",
-        "bitwise_identical": true
-      },
-      {
-        "name": "coverage.pdf",
-        "SHA256": "ccac7b34f2a36ed7463578a5bf789d69a3ddbe3279623f4a2bbce0e7f35327f4",
-        "bitwise_identical": true
-      },
-      {
-        "name": "population.pdf",
-        "SHA256": "a5d4ab5e0172203a347f9482522301d00cdc48cfc11bc420eb349afaf4f6492c",
-        "bitwise_identical": true
-      },
-      {
-        "name": "reporting.pdf",
-        "SHA256": "c2a084f7f9220f1d9264b07572810895cd32d48ea046e203f5315fa4e6af4eeb",
-        "bitwise_identical": true
-      },
-      {
-        "name": "estimation_table.tex",
-        "SHA256": "21437c9bc495a29213eec5403d84974f3d6e3d9754db9512bda22863362152a8",
-        "bitwise_identical": true
-      },
-      {
-        "name": "contact_table.tex",
-        "SHA256": "0e982f1e40ddac4ce8687085fc45e99bab603cb81b45e35e776c4ae88861d972",
-        "bitwise_identical": true
-      },
-      {
-        "name": "sand_table.tex",
-        "SHA256": "a103bcd701f0eddf4fb0687800faba02210fc17cb72f72bf2b3cfdeff668e2bb",
-        "bitwise_identical": true
-      },
-      {
-        "name": "coverage_detail.tex",
-        "SHA256": "fd3cc5b642f47240f5295fd736d0470f9d8130c71fda31a146f9baf4c6caa796",
-        "bitwise_identical": true
-      },
-      {
-        "name": "figure-inputs.json",
-        "SHA256": "8b1d470a37271857ec7505b18b1df92f77a6dc7da9c10730359751bb46eee001",
-        "bitwise_identical": true
-      }
-    ]
-  },
-  "PDFs": [
+  "commands": [
     {
-      "path": "paper/editorial/artifacts/MTI_Manuscript.pdf",
-      "pages": 16,
-      "SHA256": "08223dea52b85a26e9cd1d9c03fe57542dc897a7a55e041762e3ec7944190e03",
-      "title": "Minimum-width intervals with a constraint on the retained mean",
-      "independent_build_byte_identical": true
+      "name": "contact_check.py",
+      "exit_code": 0
     },
     {
-      "path": "paper/editorial/artifacts/MTI_Supplement.pdf",
-      "pages": 20,
-      "SHA256": "1ade66fa5ae033344438c150b929d12fadb64defaa0cc9d9c6983fb4e5fca2e8",
-      "title": "Minimum-width intervals with a constraint on the retained mean: Supplement",
-      "independent_build_byte_identical": true
+      "name": "rank_check.py",
+      "exit_code": 0
+    },
+    {
+      "name": "calculation_checks.py",
+      "exit_code": 0
+    },
+    {
+      "name": "prose_check.py",
+      "exit_code": 0
+    },
+    {
+      "name": "convex_order_check.py",
+      "exit_code": 0
+    },
+    {
+      "name": "claims",
+      "exit_code": 0
+    },
+    {
+      "name": "exact-arithmetic",
+      "exit_code": 0
+    },
+    {
+      "name": "stage-a-unit",
+      "exit_code": 0
+    },
+    {
+      "name": "transport-unit",
+      "exit_code": 0
+    },
+    {
+      "name": "interval-counterexamples",
+      "exit_code": 0
     }
   ],
-  "build_sources_SHA256": {
-    "paper/manuscript.tex": "29ea6986e439ebdced7b87bf1ab109472dba50f53bbb98c32626a50b218a90e9",
-    "paper/editorial/population.pdf": "a5d4ab5e0172203a347f9482522301d00cdc48cfc11bc420eb349afaf4f6492c",
-    "paper/editorial/allowance.pdf": "1bfb497d09ff189208142a55988255e22cbc536756cdd5b2b2f5c81de29ccd58",
-    "paper/abstract.tex": "ceb38a3b504dd106f4028e2b647615ce3c56d47ecb0f1bea67680a7f7ea846c7",
-    "paper/contact.tex": "8b42eae3a3391cb2cfa06e3a83be3744d872253bfdad9a7529223ea1b30e00d3",
-    "paper/contact-inference.tex": "754b14facb4ae70f5328c749678e6a7b0c66d5cfe0893b580c02f6e2b7ddfaaa",
-    "paper/findings.tex": "e247126b9cd6f64d97b3a21c0500fe5b541315b4381be0d47802630d37032bf7",
-    "paper/editorial/coverage.pdf": "ccac7b34f2a36ed7463578a5bf789d69a3ddbe3279623f4a2bbce0e7f35327f4",
-    "paper/editorial/reporting.pdf": "c2a084f7f9220f1d9264b07572810895cd32d48ea046e203f5315fa4e6af4eeb",
-    "paper/editorial/estimation_table.tex": "21437c9bc495a29213eec5403d84974f3d6e3d9754db9512bda22863362152a8",
-    "paper/editorial/contact_table.tex": "0e982f1e40ddac4ce8687085fc45e99bab603cb81b45e35e776c4ae88861d972",
-    "paper/editorial/sand_table.tex": "a103bcd701f0eddf4fb0687800faba02210fc17cb72f72bf2b3cfdeff668e2bb",
-    "paper/discussion.tex": "15a8911f9bc9b2aa130d2fde1e356a3fcd093423c139ad062c751ac9354913cb",
-    "paper/references.tex": "a83560fe243c3f4bfcd432445d16119de1e632e1ba18dc28b62e142bf75eb495",
-    "paper/supplement.tex": "59e712cff27560730c44619c687b9d0f98fe1e5e466c1c95c86eb39ce38981e4",
-    "paper/supp-geometry.tex": "208976dbfa8052e1fd1cca2692bd9406e4f998cfb0b1a85d2b04776693289e8e",
-    "paper/supp-weighted.tex": "6fb0ee0135a0c82c7bc020f849a04991defbf07f07205d0ef6ef97f098f4cb1e",
-    "paper/supp-contact.tex": "f66a2b2ba20bd786534da478ab2fefd93255ae7128b63012588ea3fcdf398674",
-    "paper/supp-stability.tex": "d89f2e7e2d4a0625b54e003910d8e13fd5fbfe51f6bba8e741bef4ba7cbafad9",
-    "paper/supp-minimax.tex": "2f9f00d3706bdaa2d20a30e38c12ba522a26cc8d4e86d83836010fcbb02b9dd8",
-    "paper/supp-rank.tex": "813db8d4911612e9c9420e87dba17c81ea168c9394354385edf2a4ca3f99511f",
-    "paper/supp-laws.tex": "657a121c65e5441135c5636a107008f13607fb2b05e07384ff9fe5ac7174e30f",
-    "paper/editorial/gap.pdf": "c426a56676490e7f20fabf9a5f637987d3566aa16c51e2d75442909c00c25a77",
-    "paper/supp-policy.tex": "966ea44f6746e0396512f4f967fa61f9bf1f9ca86ba00f5a47e49842a785883f",
-    "paper/editorial/coverage_detail.tex": "fd3cc5b642f47240f5295fd736d0470f9d8130c71fda31a146f9baf4c6caa796",
-    "paper/revision/protection_detail.tex": "653c11e26344a9aa2eec1aed5e85d0cfaa55b78b0651effca56db694ad62539d",
-    "paper/references-supp.tex": "a860d4b693e680b3b5e4672f5e9c5e8339eb0c627972cd99d6a3e97970bd4a9d",
-    "paper/build.sh": "143db21418aa63b43ae397d5a033f342d242a61cb743d56cfac90e5398d5778e",
-    "paper/editorial/figures.py": "46e8357ce052f1ad24d09b7af817dd5d4093a3601b0d2f84a97c8330e7cdb968",
-    "paper/editorial/verify.py": "fe06ba6cb0b4b068d8763a600ff1bd70869de87b7951689ff79d5149220e7a96",
-    "paper/editorial/figure-inputs.json": "8b1d470a37271857ec7505b18b1df92f77a6dc7da9c10730359751bb46eee001"
-  },
-  "build_environment": {
-    "SOURCE_DATE_EPOCH": 1797595200,
-    "FORCE_SOURCE_DATE": 1,
-    "engine": "pdfTeX 1.40.19"
-  },
-  "final_build_logs": {
-    "MTI_Manuscript": {
-      "SHA256": "02e4bbf774275403035c82ec64b01fd629a227241806da73dd0ba001f1a7931b",
-      "warnings": []
+  "relevant_existing_unit_tests": 17,
+  "new_scientific_tests": 0,
+  "structural_proposition_checks": [
+    {
+      "label": "prop:loss",
+      "status": "Complete statement and assumptions unchanged apart from descriptive title",
+      "explicit_scope_additions": []
     },
-    "MTI_Supplement": {
-      "SHA256": "0a5125901f8b146aa403fa177183d999b5f1fcbfd7a9ccce5c5d9a93a4414649",
-      "warnings": [
-        "Underfull \\hbox (badness 1019) in paragraph at lines 262--275"
-      ]
+    {
+      "label": "prop:profile",
+      "status": "Complete statement and assumptions unchanged apart from descriptive title",
+      "explicit_scope_additions": []
+    },
+    {
+      "label": "prop:contact",
+      "status": "Complete statement and assumptions unchanged apart from descriptive title",
+      "explicit_scope_additions": []
+    },
+    {
+      "label": "th:contact",
+      "status": "Complete statement and assumptions unchanged apart from descriptive title",
+      "explicit_scope_additions": []
+    },
+    {
+      "label": "th:sharp-joint",
+      "status": "Complete statement and assumptions unchanged apart from descriptive title",
+      "explicit_scope_additions": []
     }
-  },
-  "visual_review": {
-    "total_pages": 36,
-    "scale_to_pixels": 1300,
-    "pages": [
-      {
-        "document": "main",
-        "page": 1,
-        "visually_reviewed": true,
-        "render_SHA256": "54edf769f4d24eac5acda8c5be0872d21b83d5069bab425138d728f4acc9499b"
-      },
-      {
-        "document": "main",
-        "page": 2,
-        "visually_reviewed": true,
-        "render_SHA256": "973897ac7d18daaac93045dadc3684e27448a998dce7ea106af616959d51f901"
-      },
-      {
-        "document": "main",
-        "page": 3,
-        "visually_reviewed": true,
-        "render_SHA256": "09a06984779f5ff8cb5d31d6c19ea74316325311019dbe74d60d2f9dc918d58f"
-      },
-      {
-        "document": "main",
-        "page": 4,
-        "visually_reviewed": true,
-        "render_SHA256": "6161419535b9bf98e5f243b1f31af34352b030017caa017634b2daebd38f2aa2"
-      },
-      {
-        "document": "main",
-        "page": 5,
-        "visually_reviewed": true,
-        "render_SHA256": "b3c8acd9a5b9b544814a79e72a143b425f5cb1dffb1850469b40e5a2fc4e99b7"
-      },
-      {
-        "document": "main",
-        "page": 6,
-        "visually_reviewed": true,
-        "render_SHA256": "c7e0e89b15a1772637f3ec37c8772e41c5a66616a5fc873fd5e5386a1806819c"
-      },
-      {
-        "document": "main",
-        "page": 7,
-        "visually_reviewed": true,
-        "render_SHA256": "0355b813e7ed28ad33b0f191d4a2281634c0a753222247d51d97f8fefd91ee5f"
-      },
-      {
-        "document": "main",
-        "page": 8,
-        "visually_reviewed": true,
-        "render_SHA256": "838603684c1c5d23d1ee2d76f2e9b5ba3ddd60d08372a37e0f5319525897b6ba"
-      },
-      {
-        "document": "main",
-        "page": 9,
-        "visually_reviewed": true,
-        "render_SHA256": "ca20307d92ce8413f5e6fd1db5cb5bd6db5c940ec44dabad187ad8a0794d7317"
-      },
-      {
-        "document": "main",
-        "page": 10,
-        "visually_reviewed": true,
-        "render_SHA256": "3f7fbbb09eb7d7567e302fa48ef68ace52c2a2920cb7bde9cb38b132da05ff8d"
-      },
-      {
-        "document": "main",
-        "page": 11,
-        "visually_reviewed": true,
-        "render_SHA256": "86a7027a8c7655c73645faed82ecad5f0da7e0516fb1eeb26159a7aa92b6beaa"
-      },
-      {
-        "document": "main",
-        "page": 12,
-        "visually_reviewed": true,
-        "render_SHA256": "ef0616acad61ca4581f493081cf5b44c41cc0c2c79899e684b38b72a0dcc5ed6"
-      },
-      {
-        "document": "main",
-        "page": 13,
-        "visually_reviewed": true,
-        "render_SHA256": "897db4f1ab94e28362ff9f70e78cd7519bbfb4c15ab990296d3b1796ef13c755"
-      },
-      {
-        "document": "main",
-        "page": 14,
-        "visually_reviewed": true,
-        "render_SHA256": "7f656cad7f25c139a69872373a28307d3fa85ff55d2b3fc3a13baed6678f7e7a"
-      },
-      {
-        "document": "main",
-        "page": 15,
-        "visually_reviewed": true,
-        "render_SHA256": "ed72d2b3ddd1a2ee7a72b84e3d8c941e3b5195369cd81a03956a8fa2475c2e72"
-      },
-      {
-        "document": "main",
-        "page": 16,
-        "visually_reviewed": true,
-        "render_SHA256": "f5a5722d0b5548e14320e27ceffde76ff3862ccc09c32b0c1a008624540a924f"
-      },
-      {
-        "document": "supp",
-        "page": 1,
-        "visually_reviewed": true,
-        "render_SHA256": "9cb7d4325ef8515647a3518526a9c2917092f616f1a54dc101ec81647d3e27a9"
-      },
-      {
-        "document": "supp",
-        "page": 2,
-        "visually_reviewed": true,
-        "render_SHA256": "32b440651bd65a7bfc34b13d893f4ad51dae9177321dd57291ccd1a1d7f2ed81"
-      },
-      {
-        "document": "supp",
-        "page": 3,
-        "visually_reviewed": true,
-        "render_SHA256": "01846758c363c28a02d50c09c041d739752e94bfc27bc541dc4d3edd69fcab3b"
-      },
-      {
-        "document": "supp",
-        "page": 4,
-        "visually_reviewed": true,
-        "render_SHA256": "c4b5cbd8c5e5097a98b8080464e5e22bd40abbbaa80157de995b063f8552a97d"
-      },
-      {
-        "document": "supp",
-        "page": 5,
-        "visually_reviewed": true,
-        "render_SHA256": "352fccc9719c64694abb95fa7fb754741d505a73fa7a2bb6f5ad7982e8e3a3f1"
-      },
-      {
-        "document": "supp",
-        "page": 6,
-        "visually_reviewed": true,
-        "render_SHA256": "2094e48a7bac52b778a42a440e3199932dd68bbba39efc0efb82593087b76938"
-      },
-      {
-        "document": "supp",
-        "page": 7,
-        "visually_reviewed": true,
-        "render_SHA256": "fe23cb155a9cebac0d2b7d17a49018715fd7fe3247654ce3b0299bc6a541d07a"
-      },
-      {
-        "document": "supp",
-        "page": 8,
-        "visually_reviewed": true,
-        "render_SHA256": "b5270ad242f2ccca5109f4be59b7d4db03ef74ca628b741fcc565032c14ac07e"
-      },
-      {
-        "document": "supp",
-        "page": 9,
-        "visually_reviewed": true,
-        "render_SHA256": "9ac176c74fdb8ab6b426d4edec634eb93faebdaa100bcb8a846fca02972f1ecd"
-      },
-      {
-        "document": "supp",
-        "page": 10,
-        "visually_reviewed": true,
-        "render_SHA256": "6ffe6bc3fa7f1db568543e513c6ea7f38ee9df697129edb78abfe4622ff1cc28"
-      },
-      {
-        "document": "supp",
-        "page": 11,
-        "visually_reviewed": true,
-        "render_SHA256": "2060c04604e9e1ddb8675a88594667e7589611bc8818be7146d06ff6171706ef"
-      },
-      {
-        "document": "supp",
-        "page": 12,
-        "visually_reviewed": true,
-        "render_SHA256": "7cebc5785ba322ee977054e17b4495bed1076ff4790d6ae003380674502f8880"
-      },
-      {
-        "document": "supp",
-        "page": 13,
-        "visually_reviewed": true,
-        "render_SHA256": "f72b44f05dc2e04e6b97b60c3815c71bda2611909f8e70ad1f1c8b38f70ad3aa"
-      },
-      {
-        "document": "supp",
-        "page": 14,
-        "visually_reviewed": true,
-        "render_SHA256": "f17d198a436ed3d2d4304f690613597459f4e8639c97ea2d5d1a3a20695bdb71"
-      },
-      {
-        "document": "supp",
-        "page": 15,
-        "visually_reviewed": true,
-        "render_SHA256": "e5b8aa4948c10a42d6a020045dc7b39ff96072d3ba428db4ce0043f4583fe511"
-      },
-      {
-        "document": "supp",
-        "page": 16,
-        "visually_reviewed": true,
-        "render_SHA256": "4068651233e7c440467c6acad41ab74a6d498d3b60e4318daee6afb4f439bd00"
-      },
-      {
-        "document": "supp",
-        "page": 17,
-        "visually_reviewed": true,
-        "render_SHA256": "f197a0f53757ac92148d146037a349176ff565aa0febcc497b15e5d5fd8d51a9"
-      },
-      {
-        "document": "supp",
-        "page": 18,
-        "visually_reviewed": true,
-        "render_SHA256": "f0d7c5e69f17a67d2fbce030f3f5fcc887ea07885d8ebf202f425c98a8ffa2e4"
-      },
-      {
-        "document": "supp",
-        "page": 19,
-        "visually_reviewed": true,
-        "render_SHA256": "813762a1af5f84276ff38492979df76b5999280c3c6bf4731993d6482d8f0b1f"
-      },
-      {
-        "document": "supp",
-        "page": 20,
-        "visually_reviewed": true,
-        "render_SHA256": "56c7195bb231ead38d97d862e35a087856c2d5a03e6c4c4cf73a4ec78720b922"
-      }
-    ]
-  },
-  "preservation": {
-    "baseline_tracked_files": 1547,
-    "byte_and_mode_unchanged": 1522,
-    "modified_original_files": [
-      "README.md",
-      "paper/abstract.tex",
-      "paper/contact-inference.tex",
-      "paper/contact.tex",
-      "paper/discussion.tex",
-      "paper/editorial/README.md",
-      "paper/editorial/artifacts/MTI_Manuscript.pdf",
-      "paper/editorial/artifacts/MTI_Supplement.pdf",
-      "paper/editorial/figure-inputs.json",
-      "paper/editorial/figures.py",
-      "paper/editorial/label-map.json",
-      "paper/editorial/population.pdf",
-      "paper/editorial/reporting.pdf",
-      "paper/editorial/verification.json",
-      "paper/editorial/verify.py",
-      "paper/findings.tex",
-      "paper/manuscript.tex",
-      "paper/supp-contact.tex",
-      "paper/supp-geometry.tex",
-      "paper/supp-minimax.tex",
-      "paper/supp-policy.tex",
-      "paper/supp-rank.tex",
-      "paper/supp-stability.tex",
-      "paper/supp-weighted.tex",
-      "paper/supplement.tex"
-    ],
-    "all_original_research_run16_inputs_and_archives_unchanged": true,
-    "stage16_frozen_checksum_files": 34,
-    "stage16_checksum_status": "PASS",
-    "companion_checkouts": {
-      "MTI-STAGE16": {
-        "path": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-STAGE16",
-        "HEAD": "483f1618509105e35fdb3b92d514c3f7f52d9b3b",
-        "status": ""
-      },
-      "RQR-GIBBS": {
-        "path": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/RQR-GIBBS",
-        "HEAD": "150a7b7d8da2ebba61fed66674c8a044e550c33d",
-        "status": ""
-      },
-      "MTI-EXTENSIONS": {
-        "path": "/home/jaguir26/projects/interval-coverage/MTI-Jerez/repos/MTI-EXTENSIONS",
-        "HEAD": "488d072507f977362ba6c2890e02692e81df9d72",
-        "status": ""
-      }
-    },
-    "reviewed_worktree_HEAD": "d4578d5d07d5c7bafe24fd8cad15a504372dcba5",
-    "frozen_B3_external_receipt_hashes_unchanged": 6
-  },
-  "scope": {
-    "new_simulations": 0,
-    "posterior_fits": 0,
-    "methodological_changes": 0,
-    "raw_inventory_audit": "Previous raw-data audit reused; unchanged derived inputs and displays verified."
-  },
-  "private_evidence_root": "/data/muscat_data/jaguir26/mti_bayesian_population_runs/manuscript_final_editorial_20261221",
-  "completed_UTC": "2026-12-21T18:46:18.064090+00:00"
+  ],
+  "original_numerical_ledger_rows": 1304,
+  "original_five_TeX_tables_byte_identical": true,
+  "principal_propositions": 5,
+  "archived_computation_exact": true,
+  "bibliography_no_missing_or_unused": true,
+  "scientific_datasets_generated": 0,
+  "review_reference": "6f5583782ec8b144719b3ac6bb29d498a9ef6fd5",
+  "paired_samples": 180000,
+  "paired_table_rows_verified": 15,
+  "compiled_labels": 43,
+  "visual_layout_review_pages": 37,
+  "independent_builds_identical": true,
+  "sha256": {
+    "paper/editorial/artifacts/MTI_Manuscript.pdf": "cd6ae1310ad54bdeb55dd3bafbfa7fa2365c9548304f7111d44270dd79dd5a5c",
+    "paper/editorial/artifacts/MTI_Supplement.pdf": "8349a01989b0bdaed756651bf43f5f3eb1b24e8bf741b1db62a26a11c95fd883",
+    "paper/editorial/rank_rows.tex": "db08fbc6340dcb2c8bc0a61c24466b5ea3c791bbe552c4b31258b7f121226c3d",
+    "run16/out/protection.csv": "86174330e92a2ea22d1b4e501c68a6c216e057d0ea5c401d719933ccb4e7ba08"
+  }
 }
